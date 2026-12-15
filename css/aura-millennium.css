@@ -141,8 +141,18 @@ html .MillenniumSettings .MillenniumUpdates_Field:hover {
   background: rgba(255, 255, 255, 0.045) !important;
 }
 
-/* Active Aura Expressive card highlight */
-html .MillenniumSettings .MillenniumThemes_ThemeItem[data-theme-folder-name-on-disk^="Aura-Expressive"] {
+/* Active theme: first in the list + highlighted (data-aura-active set by js/aura-studio.js) */
+html .MillenniumSettings :has(> .MillenniumThemes_ThemeItem) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html .MillenniumSettings .MillenniumThemes_ThemeItem {
+  order: 1;
+}
+
+html .MillenniumSettings .MillenniumThemes_ThemeItem[data-aura-active] {
+  order: 0;
   background:
     linear-gradient(
       95deg,

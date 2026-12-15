@@ -27,7 +27,7 @@
   const THEME_FOLDER =
     (() => {
       const m = /\/themes\/([^/?#]+)\/js\//i.exec(SELF_SRC);
-      return m ? decodeURIComponent(m[1]) : 'Aura-Expressive-v2';
+      return m ? decodeURIComponent(m[1]) : 'Penumbra';
     })();
 
   const PRESETS = {
@@ -584,8 +584,26 @@
     return btn;
   }
 
+  const fiberOf = (el) => {
+    const k = Object.keys(el).find((x) => x.startsWith('__reactFiber$'));
+    return k ? el[k] : null;
+  };
+
+  function isActiveTheme(el) {
+    for (let f = fiberOf(el), d = 0; f && d < 8; f = f.return, d++) {
+      const p = f.memoizedProps;
+      if (p && typeof p === 'object' && p.theme && typeof p.theme === 'object' && 'activeTheme' in p)
+        return Boolean(p.activeTheme && (p.theme.data?.name === p.activeTheme || p.theme.native === p.activeTheme));
+    }
+    return Boolean(el.querySelector('.MillenniumThemes_ThemeLabel svg'));
+  }
+
   function injectTriggers() {
     injectRaf = 0;
+    for (const item of document.querySelectorAll('.MillenniumThemes_ThemeItem')) {
+      const on = isActiveTheme(item);
+      if (on !== item.hasAttribute('data-aura-active')) item.toggleAttribute('data-aura-active', on);
+    }
     const row = document.querySelector(`.MillenniumThemes_ThemeItem[data-theme-folder-name-on-disk="${THEME_FOLDER}"]`);
     if (row && !row.querySelector('[data-aura-studio]')) {
       const btn = makeTriggerButton(row.ownerDocument, 'Personalizza Aura');
