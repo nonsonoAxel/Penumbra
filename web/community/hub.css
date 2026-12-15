@@ -565,7 +565,7 @@ html:not(#aura) .apphub_NumInApp::before {
   border-radius: var(--auc-pill);
   background: var(--auc-ingame);
   box-shadow: 0 0 8px var(--auc-ingame);
-  animation: auc-live-pulse 2.2s ease-in-out infinite;
+  animation: auc-live-pulse 2.2s ease-in-out 3;
 }
 
 html:not(#aura) .apphub_recentFriendsArea .playerAvatar {

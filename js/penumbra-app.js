@@ -71,17 +71,20 @@
     const tip = row.getAttribute('data-tooltip-html') || sum?.getAttribute('data-tooltip-html') || '';
     const pct = (tip.match(/(\d{1,3})\s?%/) || [])[1];
     const cnt = (txt($('.responsive_hidden', row)) || tip).match(/\d[\d.,]*/);
+    const tone = (sum?.className.match(/positive|mixed|negative/) || [pct ? (pct >= 70 ? 'positive' : pct >= 40 ? 'mixed' : 'negative') : 'none'])[0];
+    row.dataset.pbTone = tone;
     return {
       label: txt(sum),
       pct: pct ? Number(pct) : null,
       count: cnt ? cnt[0] : '',
-      tone: (sum?.className.match(/positive|mixed|negative/) || ['none'])[0],
+      tone,
     };
   }
 
   function readData() {
     const rows = $$('#userReviews .user_reviews_summary_row');
     const allRow = rows.find((r) => r.hasAttribute('itemprop')) || rows[rows.length - 1];
+    rows.forEach(reviewRow);
     const box = $$('#game_area_purchase .game_area_purchase_game').find((b) => !b.closest('.demo_above_purchase'));
     const ach = txt($('#achievement_block .block_title')).match(/\d[\d.]*/);
     const hltb = $$('#hltb-store-data .hltb-store-row').map((r) => r.innerText.split('\n').map((s) => s.trim()).filter(Boolean));
@@ -113,7 +116,7 @@
     const cap = h('div', 'pb-cap');
     if (d.headerImg) cap.style.setProperty('--pb-cap-fallback', `url("${d.headerImg}")`);
     const cdn = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/`;
-    const capUrls = [d.base, cdn].filter(Boolean).flatMap((b) => [b + 'library_600x900_2x.jpg', b + 'library_600x900.jpg']);
+    const capUrls = [d.base, cdn].filter(Boolean).map((b) => b + 'library_600x900.jpg');
     firstOk([...new Set(capUrls)]).then((u) => {
       if (u) cap.append(Object.assign(new Image(), { src: u, alt: '' }));
       else cap.classList.add('is-wide');
@@ -195,9 +198,9 @@
       items.push([`${d.hours[d.hours.length - 1]} h`, 'giocate', true]);
       if (d.hours.length > 1) items.push([`${d.hours[0]} h`, 'ultime 2 sett.']);
     }
-    if (d.all?.pct != null) items.push([`${d.all.pct}%`, d.all.count ? `di ${d.all.count} recensioni` : 'positive', !items.length]);
+    if (d.all?.pct != null) items.push([`${d.all.pct}%`, d.all.count ? `di ${d.all.count} recensioni` : 'positive', false, d.all.tone]);
     else if (d.all?.count) items.push([d.all.count, 'recensioni']);
-    if (d.recent?.pct != null) items.push([`${d.recent.pct}%`, 'ultimi 30 giorni']);
+    if (d.recent?.pct != null) items.push([`${d.recent.pct}%`, 'ultimi 30 giorni', false, d.recent.tone]);
     if (d.meta) items.push([d.meta, 'Metacritic']);
     if (d.ach) items.push([d.ach, 'achievement']);
     if (!items.length) return null;
@@ -206,7 +209,7 @@
       'pb-nav-stats',
       items
         .slice(0, 4)
-        .map(([v, l, a]) => `<div class="pb-num${a ? ' is-accent' : ''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`)
+        .map(([v, l, a, t]) => `<div class="pb-num${a ? ' is-accent' : ''}${t ? ` is-${t}` : ''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`)
         .join('')
     );
   }
@@ -283,7 +286,19 @@
     let userPaused = false;
     let visible = true;
     let held = false;
-    const sync = () => (visible && !userPaused && !held && !document.hidden ? v.play().catch(() => {}) : v.pause());
+    let loading = true;
+    const sync = () => {
+      const on = visible && !userPaused && !held && !document.hidden;
+      if (on !== loading && v._pbHls) on ? v._pbHls.startLoad() : v._pbHls.stopLoad();
+      loading = on;
+      if (on) v.play().catch(() => {});
+      else v.pause();
+    };
+    addEventListener('pagehide', () => {
+      v._pbHls?.destroy();
+      v.removeAttribute('src');
+      v.load();
+    }, { once: true });
     heroCtl.pause = () => ((held = true), sync());
     heroCtl.resume = () => ((held = false), sync());
     const ctl = h('div', 'pb-vid-ctl');
@@ -325,7 +340,9 @@
       b.addEventListener('click', (e) => (e.stopPropagation(), fn()));
       box.append(b);
     };
+    let seq = 0;
     const show = async () => {
+      const my = ++seq;
       stage.querySelector('video')?._pbHls?.destroy();
       stage.replaceChildren();
       const it = list[i];
@@ -336,11 +353,14 @@
         const v = Object.assign(document.createElement('video'), { controls: true, autoplay: true, playsInline: true, volume: 0.6 });
         if (it.thumb) v.poster = it.thumb;
         stage.append(v);
-        if (await playInto(v, it)) v.play().catch(() => ((v.muted = true), v.play().catch(() => {})));
+        const ok = await playInto(v, it);
+        if (my !== seq || !v.isConnected) return v._pbHls?.destroy();
+        if (ok) v.play().catch(() => ((v.muted = true), v.play().catch(() => {})));
       }
     };
     const go = (n) => ((i = (i + n + list.length) % list.length), show());
     const close = () => {
+      seq++;
       stage.querySelector('video')?._pbHls?.destroy();
       box.remove();
       removeEventListener('keydown', key, true);

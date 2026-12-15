@@ -1677,3 +1677,14 @@ html.pb-app body { overflow-x: clip; }
 }
 .pb-buycol .btn_next_in_queue br { display: none; }
 .pb-buycol .btn_next_in_queue .queue_sub_text { font-size: 12px !important; font-weight: 500 !important; color: var(--pb-muted) !important; }
+
+/* Review tones: green good, amber mixed, red bad (same hues as the chip dot) */
+#pb-app { --pb-rev-pos: #4ade80; --pb-rev-mix: #fbbf24; --pb-rev-neg: #f87171; }
+#pb-app [data-pb-tone="positive"] :is(.game_review_summary, .responsive_hidden),
+#pb-app .summary:has(.steamdb_rating_good) .responsive_hidden,
+#pb-app .pb-num.is-positive b { color: var(--pb-rev-pos) !important; }
+#pb-app [data-pb-tone="mixed"] :is(.game_review_summary, .responsive_hidden),
+#pb-app .pb-num.is-mixed b { color: var(--pb-rev-mix) !important; }
+#pb-app [data-pb-tone="negative"] :is(.game_review_summary, .responsive_hidden),
+#pb-app .summary:has(.steamdb_rating_poor) .responsive_hidden,
+#pb-app .pb-num.is-negative b { color: var(--pb-rev-neg) !important; }

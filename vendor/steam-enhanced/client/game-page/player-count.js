@@ -343,6 +343,7 @@
     renderBadge(cache.get(currentAppId));
   };
 
+  const pluginPlaced = new WeakSet(); // Penumbra: move the plugin's badge once; it re-appends itself, and chasing it looped forever
   let placedRoute = null; // the route the badge's row was found for
   let settling = false; // in the after-layout pass that settles a tie
   let settleQueued = false;
@@ -361,7 +362,10 @@
     if (plugin) {
       unmountBadge();
       const row = plugin.parentElement;
-      if (row && !row.querySelector('#protondb-status-badge')) placeBeforeAchievements(row, plugin);
+      if (row && !pluginPlaced.has(plugin) && !row.querySelector('#protondb-status-badge')) {
+        pluginPlaced.add(plugin);
+        placeBeforeAchievements(row, plugin);
+      }
       if (plugin.title) {
         SE.mark(plugin, 'data-se-tip', plugin.title);
         plugin.removeAttribute('title');

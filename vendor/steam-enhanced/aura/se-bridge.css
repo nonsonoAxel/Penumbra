@@ -171,3 +171,14 @@ html[data-aura-gp="se"] .se-menu button:is(:hover, :focus-visible, [data-se-acti
   background: color-mix(in srgb, var(--aura-accent, #c084fc) 28%, transparent) !important;
   color: #fff !important;
 }
+
+/* [Penumbra] Sparkles twinkle twice, then rest; hover wakes them. Infinite twinkles kept ~70 animations
+   ticking every frame on a game page, so the compositor never idled. */
+.se-ach-spark,
+.se-ach-shine i {
+  animation-iteration-count: 2 !important;
+}
+:is(.se-ach-ico, .se-ach-tier-tile):hover .se-ach-spark,
+:hover > .se-ach-shine i {
+  animation-iteration-count: infinite !important;
+}

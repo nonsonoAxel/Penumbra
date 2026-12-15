@@ -271,55 +271,47 @@
 
   const spyAttached = new WeakMap(); // scroller -> { container, raf }
 
-  function syncHeroExt(nav, scroller) {
-    if (scroller.scrollTop > 200) return;
-    const cap = scroller.querySelector('._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP');
-    if (!cap) return;
-    const v = `${Math.max(0, Math.round(nav.getBoundingClientRect().bottom - cap.getBoundingClientRect().bottom))}px`;
-    if (scroller.style.getPropertyValue('--pb-hero-ext') !== v) scroller.style.setProperty('--pb-hero-ext', v);
-  }
-
+  // All geometry is read first, then written: a write between reads forced a full-page layout per scroll frame.
   function updateScrollSpy(c, scroller) {
     const nav = c.querySelector(':scope > .pb-lib-nav');
     if (!nav) return;
-    syncHeroExt(nav, scroller);
-    const links = [...nav.querySelectorAll('.pb-nav-a')];
-    if (!links.length) return;
+    const st = scroller.scrollTop;
+    const navRect = nav.getBoundingClientRect();
+    const cap = st <= 200 ? scroller.querySelector('._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP') : null;
+    const heroExt = cap ? `${Math.max(0, Math.round(navRect.bottom - cap.getBoundingClientRect().bottom))}px` : '';
 
     const main = c.closest(`.${window.__se?.C?.AppDetailsMain || '_2Nq6ov7A1hGcHXVOXNt_OE'}`);
     const stickyBar = main?.querySelector('._2L3s2nzh7yCnNESfI5_dN1.jnXtv79jL6SXXwlJYPtQz');
+    let barOffset = '';
     if (stickyBar) {
       const sr = scroller.getBoundingClientRect();
       const sb = stickyBar.querySelector('._3fLo166MlaNqP8r8tTyRz')?.getBoundingClientRect() || stickyBar.getBoundingClientRect();
-      const offset = Math.max(58, Math.round(sb.bottom - sr.top + 8));
-      const val = `${offset}px`;
-      if (c.style.getPropertyValue('--pb-sticky-bar-offset') !== val) {
-        c.style.setProperty('--pb-sticky-bar-offset', val);
-      }
+      barOffset = `${Math.max(58, Math.round(sb.bottom - sr.top + 8))}px`;
     }
 
-    if (scroller.scrollTop < 110) {
-      for (const b of links) b.classList.toggle('is-on', b === links[0]);
-      return;
-    }
-
-    const navBottom = nav.getBoundingClientRect().bottom + 40;
+    const links = [...nav.querySelectorAll('.pb-nav-a')];
     let active = links[0];
-    let bestTop = -Infinity;
-
-    for (const b of links) {
-      const sel = b.dataset.pbSel;
-      if (!sel) continue;
-      const target = c.querySelector(sel);
-      if (!target) continue;
-      const top = target.getBoundingClientRect().top;
-      if (top <= navBottom && top > bestTop) {
-        bestTop = top;
-        active = b;
+    if (links.length && st >= 110) {
+      const navBottom = navRect.bottom + 40;
+      let bestTop = -Infinity;
+      for (const b of links) {
+        const sel = b.dataset.pbSel;
+        const target = sel && c.querySelector(sel);
+        if (!target) continue;
+        const top = target.getBoundingClientRect().top;
+        if (top <= navBottom && top > bestTop) {
+          bestTop = top;
+          active = b;
+        }
       }
     }
 
-    for (const b of links) b.classList.toggle('is-on', b === active);
+    if (heroExt && scroller.style.getPropertyValue('--pb-hero-ext') !== heroExt) scroller.style.setProperty('--pb-hero-ext', heroExt);
+    if (barOffset && c.style.getPropertyValue('--pb-sticky-bar-offset') !== barOffset) c.style.setProperty('--pb-sticky-bar-offset', barOffset);
+    for (const b of links) {
+      const on = b === active;
+      if (b.classList.contains('is-on') !== on) b.classList.toggle('is-on', on);
+    }
   }
 
   function bindScrollSpy(c) {
@@ -376,14 +368,6 @@
       items.push({ id: 'act', label: 'Attività', icon: ICON.act, sel: '[data-se-sec="activity"]' });
     }
 
-    const order = { ach: 0, news: 1, friends: 2, act: 3, dlc: 4 };
-    const pos = (it) => {
-      const t = it.sel && c.querySelector(it.sel);
-      return t ? t.getBoundingClientRect().top : 1e6 + order[it.id];
-    };
-    const tops = new Map(items.map((it) => [it, pos(it)]));
-    items.sort((a, b) => (a.id === 'top' ? -1 : b.id === 'top' ? 1 : tops.get(a) - tops.get(b) || order[a.id] - order[b.id]));
-
     const statsHtml = buildNavStats(d);
     const achPct = d.ach ? d.ach.pct : -1;
     const sig = `${d.appid}|${items.map((i) => `${i.id}:${i.count || ''}`).join(',')}|${statsHtml}|${achPct}`;
@@ -391,6 +375,16 @@
       bindScrollSpy(c);
       return nav;
     }
+
+    const order = { ach: 0, news: 1, friends: 2, act: 3, dlc: 4 };
+    const pos = (it) => {
+      const t = it.sel && c.querySelector(it.sel);
+      return t ? t.getBoundingClientRect().top : 1e6 + order[it.id];
+    };
+    const tops = new Map(items.map((it) => [it, pos(it)]));
+    const rank = (it) => (it.id === 'top' ? -1 : it.id === 'dlc' ? 1 : 0);
+    items.sort((a, b) => rank(a) - rank(b) || tops.get(a) - tops.get(b) || order[a.id] - order[b.id]);
+
     nav.dataset.pbSig = sig;
     nav.classList.remove('has-prog');
 
@@ -532,6 +526,49 @@
 
   const containerMeta = new WeakMap(); // c -> { spansScanned: boolean, lastAppId: number }
 
+  const achOpen = new Set();
+  const achMeasure = new WeakMap();
+  function renderAchFold(c, d) {
+    const sec = c.querySelector('[data-se-sec="achievements"]');
+    const row = sec?.querySelector('.se-ach-row');
+    let btn = sec?.querySelector('.pb-ach-more');
+    let m = row && achMeasure.get(row);
+    if (row && (!m || m.n !== row.children.length || !m.h || m.w !== innerWidth)) {
+      m = { n: row.children.length, w: innerWidth, cols: getComputedStyle(row).gridTemplateColumns.split(' ').length, h: row.firstElementChild?.offsetHeight || 0 };
+      achMeasure.set(row, m);
+    }
+    const hidden = m ? m.n - m.cols : 0;
+    if (!row || !row.firstElementChild || hidden <= 0) {
+      btn?.remove();
+      sec?.removeAttribute('data-pb-fold');
+      return;
+    }
+    const open = achOpen.has(d.appid);
+    const fold = open ? 'open' : 'closed';
+    if (sec.dataset.pbFold !== fold) sec.dataset.pbFold = fold;
+    const rh = `${m.h}px`;
+    if (sec.style.getPropertyValue('--pb-ach-h') !== rh) sec.style.setProperty('--pb-ach-h', rh);
+    if (!btn || btn.previousElementSibling !== row) {
+      btn?.remove();
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pb-ach-more';
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.app);
+        if (!achOpen.delete(id)) achOpen.add(id);
+        renderAchFold(c, readGameData(c));
+      });
+      row.after(btn);
+    }
+    if (btn.dataset.app !== String(d.appid)) btn.dataset.app = String(d.appid);
+    const label = open ? 'Mostra meno' : `Mostra tutti · altri ${hidden}`;
+    if (btn.dataset.label !== label) {
+      btn.dataset.label = label;
+      btn.innerHTML = `<span>${esc(label)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+      btn.setAttribute('aria-expanded', String(open));
+    }
+  }
+
   function enhanceContainer(c, scanSections) {
     if (!c.isConnected || !c.querySelector('.OhSdLYuggDtBcWjYP0j_9')) return;
     const d = readGameData(c);
@@ -539,6 +576,7 @@
 
     renderIdentity(c, d);
     renderNav(c, d);
+    renderAchFold(c, d);
     const emph = renderEmphasisCard(c, d);
     syncActionCardState(c);
 
@@ -588,7 +626,7 @@
   function isIgnoredMutation(m) {
     const t = m.target;
     if (!(t instanceof Element)) return false;
-    if (t.closest('.pb-lib-id-left, .pb-lib-nav, .pb-lib-emphasis')) return true;
+    if (t.closest('.pb-lib-id-left, .pb-lib-nav, .pb-lib-emphasis, .pb-ach-more')) return true;
     // Ignore hover/tooltip/scroll churn inside activity feed items or achievement tooltip portals
     if (t.closest('.se-ach-tip, .se-tip-label, [data-se-sec="activity"] .UVeN0kaD3zv1feMj_mMw5')) return true;
     return false;
