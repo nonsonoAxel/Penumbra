@@ -31,6 +31,9 @@ html.se-layer-document[data-aura-gp="se"] {
   --se-radius-ml: var(--aura-r-md, 16px);
   --se-radius-md: var(--aura-r-sm, 12px);
   --se-radius-card: var(--aura-r-lg, 20px);
+  --se-radius-sm: var(--aura-r-xs, 10px);
+  --se-radius-xl: var(--aura-r-lg, 18px);
+  --se-radius-control: var(--pb-r-ui, 12px);
 }
 
 /* Transparent page wrapper onto Aura's frosted ambient artwork pane */

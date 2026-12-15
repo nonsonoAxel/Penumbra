@@ -1556,7 +1556,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   padding: 8px 13px !important;
   background: var(--aura-fr-bubble) !important;
   border: 1px solid var(--aura-gd-rim) !important;
-  border-radius: 14px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   color: var(--aura-text) !important;
   font-size: 13.5px !important;
   line-height: 1.45 !important;
@@ -1566,7 +1566,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 .chatWindow .msg.isCurrentUser:not(.serverMsg, .ChatMsgSlashEmote) .msgText:not(:has(.chatImageContainer, .ChatMessageInvite, .BBCodeImageWrapper, .ChatMessageOpenGraph)) {
   background: var(--aura-fr-bubble-own) !important;
   border-color: var(--aura-fr-bubble-own-line) !important;
-  border-radius: 14px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   box-shadow: 0 2px 12px color-mix(in srgb, var(--aura-accent) 10%, transparent) !important;
 }
 

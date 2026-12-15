@@ -354,7 +354,7 @@ html:not(#aura) .sharedfiles_filterselect_options {
 
 html:not(#aura) .dselect_container .dropcontainer li a,
 html:not(#aura) .sharedfiles_filterselect_options > div {
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   color: var(--aura-text, #f0f3f9) !important;
 }
 
@@ -620,7 +620,7 @@ html:not(#aura) .commentthread_comment_text {
 
 html:not(#aura) .commentthread_comment_text .failed_content {
   background: rgba(255, 255, 255, 0.04) !important;
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
 }
 
 /* ---------- Pagination & Legacy 9-Slice Popups / Tooltips ---------- */
@@ -729,7 +729,7 @@ html:not(#aura) .subSectionTitle {
 }
 
 html:not(#aura) .guideSubSectionSelectionLink {
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   padding: 5px 10px !important;
 }
 

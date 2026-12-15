@@ -491,7 +491,7 @@ html:not(#aura) .forum_topic_reply_count {
   justify-content: center !important;
   min-width: 44px !important;
   padding: 4px 10px !important;
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   background: var(--auc-soft) !important;
   color: var(--aura-text-muted, #8b94a6) !important;
   font-size: 12px !important;
@@ -556,7 +556,7 @@ html:not(#aura) a.recent_game_discussion {
 }
 
 html:not(#aura) a.recent_game_discussion .playerAvatar {
-  border-radius: 9px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   overflow: hidden !important;
   margin-inline-end: 10px !important;
 }
@@ -602,7 +602,7 @@ html:not(#aura) a.recent_game_discussion.quasi_official_group .playerAvatar {
 html:not(#aura) a.recent_game_discussion.quasi_official_group .playerAvatar img {
   width: 100% !important;
   height: 100% !important;
-  border-radius: 9px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   object-fit: cover !important;
 }
 

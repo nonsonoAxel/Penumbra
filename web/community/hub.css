@@ -362,7 +362,7 @@ html:not(#aura) .appHubShortcut {
   padding: 7px 12px 7px 8px !important;
   margin: 0 !important;
   min-width: 0 !important;
-  border-radius: 14px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   background: rgba(255, 255, 255, 0.055) !important;
   box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
   transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.18s var(--aura-ease-spring, ease) !important;
@@ -377,7 +377,7 @@ html:not(#aura) .appHubShortcut:hover {
 html:not(#aura) .appHubShortcut_Icon {
   width: 28px !important;
   height: 28px !important;
-  border-radius: 8px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   flex: 0 0 28px !important;
 }
 

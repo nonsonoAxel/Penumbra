@@ -144,7 +144,7 @@ html:not(#aura) .market_listing_row {
   background-image: none !important;
   border: 0 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   margin: 0 !important;
   transition: background-color 0.14s ease !important;
 }
@@ -155,7 +155,7 @@ html:not(#aura) .market_listing_row_link:hover .market_listing_row {
 }
 
 html:not(#aura) .market_listing_item_img {
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   background-color: var(--auc-field) !important;
 }
 

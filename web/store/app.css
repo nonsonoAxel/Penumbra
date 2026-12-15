@@ -1,0 +1,1679 @@
+/* Penumbra — store /app/<id>/ page in the profile language. Paired with js/penumbra-app.js. */
+@import url("reviews.css");
+:root {
+  --pb-w: min(1760px, calc(100vw - 96px));
+  --pb-side: 420px;
+  --pb-accent: var(--aura-accent, #a855f7);
+  --pb-card: color-mix(in srgb, var(--aura-surface-card, #181b26) 86%, transparent);
+  --pb-rim: rgba(255, 255, 255, 0.085);
+  --pb-r: 18px;
+  --pb-r-ui: 12px;
+  --pb-r-tile: var(--pb-r-ui);
+  --pb-muted: var(--aura-text-muted, #a7afbf);
+  --pb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px var(--pb-rim), 0 12px 30px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* Pre-paint: hide the native page until the rebuild lands (CSS fallback reveal after 2.5s). */
+html:not(.pb-ready) body.app .page_content_ctn {
+  opacity: 0;
+  animation: pb-reveal 0s 2.5s forwards;
+}
+
+@keyframes pb-reveal {
+  to { opacity: 1; }
+}
+
+html.pb-ready .page_content_ctn > .page_top_area,
+html.pb-ready .page_content_ctn > .queue_and_playtime,
+html.pb-ready .page_content_ctn > .page_content.middle_page,
+html.pb-ready .page_content_ctn > .block.game_media_and_summary_ctn {
+  display: none !important;
+}
+
+html.pb-app body.app {
+  background: var(--aura-canvas, #0d0f14) !important;
+}
+
+/* ---------- Frame ---------- */
+#pb-app {
+  position: relative;
+  width: var(--pb-w);
+  margin: 0 auto;
+  padding: 150px 0 8px;
+  color: var(--aura-text, #f0f3f9);
+  font-family: var(--aura-font-sans, "Poppins", system-ui, sans-serif);
+  isolation: isolate;
+}
+
+#pb-app > :not(.pb-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.pb-bg {
+  position: absolute;
+  z-index: 0;
+  top: -46px;
+  left: 50%;
+  width: 100vw;
+  height: 1180px;
+  transform: translateX(-50%);
+  background: var(--pb-hero, none) center top / cover no-repeat;
+  pointer-events: none;
+}
+
+.pb-bg.is-soft {
+  filter: blur(28px) saturate(1.2);
+  opacity: 0.7;
+}
+
+.pb-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--aura-canvas, #0d0f14) 55%, transparent) 0%, transparent 30%, transparent 70%, color-mix(in srgb, var(--aura-canvas, #0d0f14) 55%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-canvas, #0d0f14) 35%, transparent) 0px, transparent 140px, transparent 300px, color-mix(in srgb, var(--aura-canvas, #0d0f14) 72%, transparent) 600px, var(--aura-canvas, #0d0f14) 960px);
+}
+
+.pb-card {
+  background: var(--pb-card);
+  border-radius: var(--pb-r);
+  box-shadow: var(--pb-shadow);
+  padding: 18px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.pb-h {
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font: 700 15px/1.3 var(--aura-font-sans, "Poppins", sans-serif) !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+#pb-app svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* ---------- Identity header ---------- */
+.pb-id {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) var(--pb-side);
+  gap: 26px;
+  align-items: end;
+}
+
+.pb-cap {
+  width: 200px;
+  aspect-ratio: 2 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--pb-cap-fallback, #000) center / cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 22px 46px -18px rgba(0, 0, 0, 0.9);
+}
+
+.pb-cap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pb-id-main {
+  min-width: 0;
+  padding-bottom: 4px;
+}
+
+.pb-crumbs .breadcrumbs {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.pb-crumbs .breadcrumbs .blockbg {
+  background: none !important;
+  padding: 0 !important;
+}
+
+.pb-crumbs .breadcrumbs a {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.pb-crumbs .breadcrumbs a:hover {
+  color: #fff !important;
+}
+
+.pb-title {
+  margin: 0 0 8px;
+  font: 700 clamp(34px, 2.6vw, 54px)/1.05 var(--aura-font-sans, "Poppins", sans-serif);
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  overflow-wrap: anywhere;
+}
+
+.pb-meta {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.pb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(10, 12, 18, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.pb-chip-rev i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b93a5;
+}
+
+.pb-chip-rev.is-positive i { background: #4ade80; }
+.pb-chip-rev.is-mixed i { background: #fbbf24; }
+.pb-chip-rev.is-negative i { background: #f87171; }
+
+/* Buy card (profile: level card + CTA + square button) */
+.pb-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: color-mix(in srgb, var(--aura-surface-card, #181b26) 92%, transparent);
+}
+
+.pb-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.pb-k {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pb-muted);
+}
+
+.pb-badge {
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b1f12;
+  background: #4ade80;
+}
+
+.pb-final {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-price s,
+.pb-deal s {
+  font-size: 13px;
+  color: var(--pb-muted);
+}
+
+.pb-cta-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.pb-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: var(--pb-r-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff !important;
+  text-decoration: none !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pb-accent) 92%, #fff), color-mix(in srgb, var(--pb-accent) 82%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 24px -10px color-mix(in srgb, var(--pb-accent) 80%, transparent);
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.pb-cta:hover { filter: brightness(1.08); }
+.pb-cta:active { transform: scale(0.98); }
+.pb-cta svg { fill: currentColor; stroke: none; }
+
+.pb-sq {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--pb-r-ui);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pb-sq:hover { background: rgba(255, 255, 255, 0.12); }
+.pb-sq.is-on { color: var(--pb-accent); }
+.pb-sq.is-on svg { fill: currentColor; }
+
+.pb-queue #queueActionsCtn {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+}
+
+.pb-queue #queueActionsCtn > :is(#add_to_wishlist_area, #add_to_wishlist_area_success, #add_to_wishlist_area_fail, .expand_to_fill, a.right) {
+  display: none !important;
+}
+
+.pb-queue #queueActionsCtn > * {
+  float: none !important;
+  margin: 0 !important;
+}
+
+.pb-queue :is(.queue_control_button, #ignoreBtn) a,
+.pb-queue :is(.queue_control_button, #ignoreBtn) .btnv6_blue_hoverfade,
+.pb-queue .queue_btn_follow > div {
+  height: 30px !important;
+  padding: 0 !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.pb-queue :is(.queue_control_button, #ignoreBtn) span {
+  padding: 0 12px !important;
+  line-height: 30px !important;
+  background: none !important;
+  font-size: 12px !important;
+}
+
+/* ---------- Pill nav ---------- */
+.pb-nav {
+  display: flex;
+  gap: 4px;
+  margin: 26px 0 18px;
+  padding: 6px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--aura-surface-card, #181b26) 96%, #000);
+  box-shadow: var(--pb-shadow), 0 14px 30px -18px rgba(0, 0, 0, 0.9);
+  position: sticky !important;
+  top: calc(var(--pb-stick, 0px) + 8px);
+  z-index: 20 !important;
+}
+
+.pb-nav-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--pb-r-ui);
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pb-nav-a:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pb-nav-a.is-on {
+  color: #fff !important;
+  background: color-mix(in srgb, var(--pb-accent) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-accent) 40%, transparent);
+}
+
+.pb-nav-a em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Grid ---------- */
+.pb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pb-side);
+  gap: 18px;
+  align-items: start;
+}
+
+.pb-left,
+.pb-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.pb-sec {
+  scroll-margin-top: 112px;
+}
+
+/* ---------- Stat card (profile "Gioco preferito") ---------- */
+.pb-stats-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: color-mix(in srgb, var(--pb-accent) 34%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-accent) 55%, transparent);
+}
+
+.pb-tag svg {
+  width: 11px !important;
+  height: 11px !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+.pb-stats-name {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+}
+
+.pb-num {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pb-num b {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.pb-num.is-accent b {
+  color: color-mix(in srgb, var(--pb-accent) 80%, #fff);
+}
+
+.pb-num span {
+  font-size: 12.5px;
+  color: var(--pb-muted);
+}
+
+.pb-bar-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--pb-accent) 70%, #fff);
+}
+
+.pb-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.pb-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pb-accent);
+}
+
+/* ---------- Deal card (profile "Steam Replay") ---------- */
+
+/* ---------- Native content inside cards ---------- */
+#pb-app :is(.block, .block_content, .block_content_inner, .game_area_description, .game_page_autocollapse, .game_page_autocollapse_ctn, #game_area_purchase, .game_meta_data, .glance_ctn) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  float: none !important;
+}
+
+#pb-app .game_page_autocollapse_fade {
+  background: linear-gradient(180deg, transparent, var(--aura-surface-card, #181b26)) !important;
+}
+
+#pb-app .game_page_autocollapse_readmore {
+  display: inline-flex !important;
+  height: 30px;
+  align-items: center;
+  padding: 0 14px !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+#pb-app :is(.game_area_description, .game_area_description *, .glance_ctn, .sysreq_contents) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+#pb-app .game_area_description {
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+#pb-app .game_area_description :is(h1, h2) {
+  margin: 22px 0 10px !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+#pb-app .game_area_description img {
+  max-width: 100% !important;
+  height: auto;
+  border-radius: var(--pb-r-tile) !important;
+}
+
+#pb-app a:not(.pb-cta):not(.pb-nav-a):not([class*="btn"]) {
+  color: color-mix(in srgb, var(--pb-accent) 70%, #fff);
+}
+
+/* Media */
+#pb-sec-media #game_highlights {
+  display: block !important;
+  min-height: 0 !important;
+}
+
+#pb-sec-media #game_highlights > .rightcol {
+  display: none !important;
+}
+
+#pb-sec-media #game_highlights > .leftcol {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+#pb-sec-media #game_highlights img,
+#pb-sec-media #game_highlights video {
+  border-radius: var(--pb-r-ui);
+}
+
+/* Glance (right "Panoramica") */
+#pb-sec-glance .game_header_image_ctn {
+  display: none !important;
+}
+
+#pb-sec-glance .game_description_snippet {
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  max-height: none !important;
+}
+
+#pb-sec-glance :is(.user_reviews, .release_date, .dev_row) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#pb-sec-glance .user_reviews_summary_row,
+#pb-sec-glance .release_date,
+#pb-sec-glance .dev_row {
+  display: grid !important;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  padding: 8px 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  font-size: 12.5px !important;
+}
+
+#pb-sec-glance :is(.subtitle, .column) {
+  width: auto !important;
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#pb-sec-glance .subtitle {
+  color: var(--pb-muted) !important;
+  font-size: 11.5px !important;
+  text-transform: none !important;
+}
+
+#pb-sec-glance .glance_tags_ctn {
+  margin-top: 12px !important;
+  padding: 12px 0 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#pb-sec-glance .glance_tags_label {
+  display: none !important;
+}
+
+#pb-app .app_tag {
+  display: inline-flex !important;
+  align-items: center;
+  height: 26px;
+  margin: 0 6px 6px 0 !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-size: 12px !important;
+  line-height: 26px !important;
+}
+
+#pb-app .app_tag:hover {
+  background: color-mix(in srgb, var(--pb-accent) 25%, transparent) !important;
+}
+
+/* Purchase boxes */
+#pb-sec-buy .game_area_purchase_game_wrapper,
+#pb-sec-buy .game_area_purchase_game {
+  margin: 0 0 10px !important;
+}
+
+#pb-sec-buy .game_area_purchase_game {
+  position: relative;
+  padding: 16px 18px !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+}
+
+#pb-sec-buy .game_area_purchase_game :is(h1, h2.title) {
+  margin: 0 140px 4px 0 !important;
+  font: 700 16px/1.35 var(--aura-font-sans, "Poppins", sans-serif) !important;
+  color: #fff !important;
+}
+
+#pb-sec-buy .game_purchase_action {
+  position: static !important;
+  display: flex !important;
+  justify-content: flex-end;
+  margin-top: 12px !important;
+}
+
+#pb-sec-buy .game_purchase_action_bg {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: none !important;
+  height: auto !important;
+}
+
+#pb-sec-buy .discount_block {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  background: none !important;
+  height: auto !important;
+}
+
+#pb-sec-buy .discount_pct {
+  padding: 4px 9px !important;
+  border-radius: 9px !important;
+  background: #4ade80 !important;
+  color: #0b1f12 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  height: auto !important;
+}
+
+#pb-sec-buy .discount_prices {
+  background: none !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+#pb-sec-buy :is(.discount_final_price, .game_purchase_price) {
+  background: none !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+  height: auto !important;
+}
+
+#pb-sec-buy :is(.btn_addtocart, .btn_packageinfo) > :is(a, span),
+#pb-sec-buy .btn_green_steamui,
+#pb-app .btn_green_steamui {
+  display: inline-flex !important;
+  align-items: center;
+  height: 38px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: var(--pb-accent) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+#pb-sec-buy :is(.btn_addtocart, .btn_packageinfo) span,
+#pb-app .btn_green_steamui span {
+  padding: 0 16px !important;
+  line-height: 38px !important;
+  background: none !important;
+  color: inherit !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+
+#pb-sec-buy :is(.game_purchase_discount_countdown, .game_purchase_discount_quantity) {
+  color: color-mix(in srgb, var(--pb-accent) 65%, #fff) !important;
+  font-size: 12px !important;
+}
+
+#pb-sec-buy .steamdb_prices,
+#pb-sec-buy .game_purchase_area_owned_by_family {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  font-size: 12.5px !important;
+}
+
+#pb-app :is(.btnv6_blue_hoverfade, .btn_blue_steamui) {
+  border-radius: var(--pb-r-ui)!important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+#pb-app :is(.btnv6_blue_hoverfade, .btn_blue_steamui) span {
+  background: none !important;
+  border-radius: var(--pb-r-ui)!important;
+}
+
+/* Right column natives */
+#pb-app .glance_details,
+#pb-app .details_block {
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 12.5px !important;
+}
+
+#pb-app .game_area_features_list_ctn {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+#pb-app .game_area_details_specs_ctn {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: none !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+#pb-app .game_area_details_specs_ctn:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+#pb-app .game_area_details_specs_ctn .label {
+  color: inherit !important;
+  font-size: 12.5px !important;
+}
+
+#pb-app .game_language_options {
+  width: 100% !important;
+  border-collapse: collapse;
+  font-size: 12px !important;
+}
+
+#pb-app .game_language_options :is(th, td) {
+  padding: 6px 4px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: none !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+#pb-app .game_language_options th {
+  color: var(--pb-muted) !important;
+  font-weight: 600 !important;
+}
+
+#pb-app .recommendation_reasons :is(p.reason, hr) {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+#pb-app .communitylink_points_shop_item,
+#pb-app .similar_recent_apps_container img,
+#pb-app #achievement_block img {
+  border-radius: var(--pb-r-ui)!important;
+}
+
+#pb-app .sysreq_contents {
+  font-size: 12.5px !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+#pb-app .sysreq_contents .game_area_sys_req_leftCol,
+#pb-app .sysreq_contents .game_area_sys_req_rightCol {
+  width: 49% !important;
+}
+
+#pb-app .sysreq_contents strong {
+  color: var(--pb-muted) !important;
+  font-weight: 500 !important;
+}
+
+#pb-sec-hltb #hltb-store-data {
+  position: static !important;
+  margin: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* ---------- Below the grid: related + reviews on the same column ---------- */
+html.pb-ready .page_content_ctn > :is(.related_items_ctn, .review_ctn) {
+  width: var(--pb-w) !important;
+  max-width: none !important;
+  margin: 18px auto 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  scroll-margin-top: 112px;
+}
+
+html.pb-ready .page_content_ctn > :is(.related_items_ctn, .review_ctn) > .page_content {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border-radius: var(--pb-r) !important;
+  background: var(--pb-card) !important;
+  box-shadow: var(--pb-shadow) !important;
+  float: none !important;
+}
+
+@media (max-width: 1180px) {
+  .pb-grid { grid-template-columns: minmax(0, 1fr); }
+  .pb-id { grid-template-columns: 132px minmax(0, 1fr); }
+  .pb-cap { width: 132px; }
+  .pb-buy, .pb-buycol { grid-column: 1 / -1; }
+}
+
+.pb-slot:empty,
+#pb-sec-hltb:not(:has(#hltb-store-data)) {
+  display: none !important;
+}
+
+#pb-app .game_area_details_specs_ctn > *,
+#pb-app .game_area_details_specs_ctn .icon {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.pb-crumbs .breadcrumbs {
+  display: inline-flex !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(10, 12, 18, 0.7) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.pb-crumbs #hltb-store-data { display: none !important; }
+
+.pb-nums {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+#pb-sec-glance .glance_tags {
+  display: flex !important;
+  flex-wrap: wrap;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+#pb-sec-glance .glance_tags .app_tag.add_button {
+  width: 26px;
+  justify-content: center;
+  padding: 0 !important;
+  font-size: 14px !important;
+}
+
+#pb-sec-glance .dev_row .more_btn,
+#pb-sec-glance .dev_row + .more_btn,
+#pb-sec-glance a.more_btn {
+  display: inline-flex !important;
+  width: auto !important;
+  height: 22px;
+  align-items: center;
+  padding: 0 10px !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+}
+
+#pb-sec-buy .game_area_purchase_game :is(h1, h2.title) {
+  margin: 0 120px 6px 0 !important;
+}
+
+#pb-sec-buy .package_in_library_flag {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--pb-accent) 22%, transparent) !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+#pb-sec-buy .package_in_library_flag .icon {
+  width: 14px;
+  height: auto;
+}
+
+#pb-sec-buy .game_area_purchase_platform {
+  position: absolute !important;
+  top: 16px;
+  right: 18px;
+  opacity: 0.7;
+}
+
+#pb-sec-buy .game_purchase_action {
+  align-items: center;
+  gap: 10px;
+}
+
+#pb-sec-buy .steamdb_link {
+  margin-right: auto !important;
+  height: 26px;
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0 10px !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--pb-muted) !important;
+  font-size: 11px !important;
+}
+
+#pb-sec-buy .steamdb_link span {
+  background: none !important;
+  padding: 0 !important;
+}
+
+#pb-sec-buy .discount_prices {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+#pb-sec-buy .discount_original_price {
+  position: static !important;
+  font-size: 11.5px !important;
+  color: var(--pb-muted) !important;
+}
+
+#pb-sec-buy .discount_final_price {
+  position: static !important;
+}
+
+#pb-app .DRM_notice {
+  margin: 8px 0 0 !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 0 !important;
+  color: var(--pb-muted) !important;
+  font-size: 12px !important;
+}
+
+#pb-app #category_block :is(a, div):not(.DRM_notice):not(.game_area_features_list_ctn) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#pb-app #category_block :is(a, div)[class]:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+#pb-app .game_area_details_specs_ctn .icon {
+  width: 22px !important;
+  min-width: 22px;
+  display: flex !important;
+  justify-content: center;
+}
+
+#pb-app .game_page_autocollapse_ctn:not(.collapsed) .game_page_autocollapse_fade {
+  display: none !important;
+}
+
+#pb-app .game_page_autocollapse_ctn.collapsed .game_page_autocollapse_fade {
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px !important;
+}
+
+#pb-app .game_page_autocollapse_readmore {
+  width: auto !important;
+  margin: 0 auto !important;
+  cursor: pointer;
+}
+
+#pb-app #game_area_legal {
+  font-size: 11px !important;
+  color: var(--pb-muted) !important;
+}
+
+#pb-app .pb-sec:has(#game_area_legal) {
+  padding: 12px 18px;
+  background: none;
+  box-shadow: none;
+}
+
+html.pb-ready .related_items_ctn :is(a, button)[class*="btn"],
+html.pb-ready .related_items_ctn .btnv6_blue_hoverfade {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+#pb-sec-buy .steamdb_link {
+  position: static !important;
+  order: -1;
+}
+
+#pb-app .game_area_details_specs_ctn .label {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#pb-sec-owned :is(.game_area_already_owned, .already_owned_actions, .hours_played) {
+  display: none !important;
+}
+
+#pb-sec-owned :is(.game_area_play_stats, .myactivity_block, .details_block, #review_container, #recommendation_success, .review_box, .review_create, .review_container) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#pb-sec-owned .details_block:not(.hours_played) {
+  display: flex !important;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px !important;
+}
+
+#pb-sec-owned .details_block a {
+  display: inline-flex;
+  height: 30px;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: var(--pb-r-ui);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#pb-sec-owned :is(h1, h2, .review_title, .owner_review_title, a.review_title) {
+  font: 600 14px/1.4 var(--aura-font-sans, "Poppins", sans-serif) !important;
+  color: #fff !important;
+}
+
+#pb-sec-owned :is(p, .review_info, .review_text_short, div) {
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+#pb-app a[class*="btnv6_"],
+#pb-app a[class*="btn_"]:not(.btn_green_steamui):not(.steamdb_link) {
+  display: inline-flex !important;
+  align-items: center;
+  height: 34px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--pb-r-ui)!important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+#pb-app a[class*="btnv6_"] > span,
+#pb-app a[class*="btn_"]:not(.btn_green_steamui):not(.steamdb_link) > span {
+  padding: 0 16px !important;
+  background: none !important;
+  border: 0 !important;
+  font: 600 12.5px/34px var(--aura-font-sans, "Poppins", sans-serif) !important;
+  color: inherit !important;
+}
+
+#pb-app a[class*="btnv6_"]:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+#pb-sec-owned :is(.owned_review_title, .review_ctn_title, .ownerReview h2) {
+  font-size: 14px !important;
+}
+
+/* ---------- Hero trailer background ---------- */
+.pb-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.pb-bg.has-video .pb-bg-video {
+  opacity: 1;
+}
+
+.pb-vid-ctl {
+  position: absolute !important;
+  top: 96px;
+  right: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.pb-vid-btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(10, 12, 18, 0.66);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.pb-vid-btn:hover { background: rgba(10, 12, 18, 0.72); }
+.pb-vid-btn:active { transform: scale(0.94); }
+
+/* ---------- Stats inside the pill nav ---------- */
+.pb-nav {
+  align-items: center;
+}
+
+.pb-nav-stats {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: auto;
+  padding: 0 14px 0 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pb-nav-stats .pb-num {
+  gap: 2px;
+}
+
+.pb-nav-stats .pb-num b {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.pb-nav-stats .pb-num span {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1500px) {
+  .pb-nav-stats .pb-num:nth-child(n + 4) { display: none; }
+}
+
+/* ---------- Nav stats: one line each ---------- */
+.pb-nav-stats { gap: 22px; }
+.pb-nav-stats .pb-num {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+}
+.pb-nav-stats .pb-num b { font-size: 15px; }
+.pb-nav-stats .pb-num span { font-size: 12px; }
+.pb-nav-stats .pb-num + .pb-num {
+  padding-left: 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 1500px) {
+  .pb-nav-stats .pb-num:nth-child(n + 3) { display: none; }
+}
+
+/* ---------- Queue buttons + Ignore flyout ---------- */
+.pb-queue .queue_btn_menu { position: relative !important; }
+.pb-queue .queue_menu_arrow {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center;
+  border: 0 !important;
+  border-radius: var(--pb-r-ui) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+}
+.pb-queue .queue_menu_arrow span {
+  padding: 0 !important;
+  background: none !important;
+  display: grid !important;
+  place-items: center;
+}
+.pb-queue .queue_menu_arrow img { filter: grayscale(1) brightness(2.2); width: 12px !important; height: auto !important; }
+.pb-id:has(.pb-queue :is(:hover, :focus-within)) { z-index: 40 !important; }
+.pb-queue .queue_menu_flyout {
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 60 !important;
+  min-width: 260px;
+  padding: 6px !important;
+  border: 0 !important;
+  border-radius: var(--pb-r-ui) !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #181b26) 97%, #000) !important;
+  box-shadow: inset 0 0 0 1px var(--pb-rim), 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
+}
+.pb-queue .queue_menu_flyout_content { background: none !important; padding: 0 !important; border: 0 !important; }
+.pb-queue .queue_menu_option {
+  width: 100%;
+  padding: 9px 10px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: none !important;
+  text-align: left;
+  color: #fff !important;
+}
+.pb-queue .queue_menu_option:hover { background: rgba(255, 255, 255, 0.07) !important; }
+.pb-queue .queue_menu_option :is(.option_title, a.option_title) { color: #fff !important; font-size: 13px !important; font-weight: 600; }
+.pb-queue .queue_menu_option .option_subtitle { color: var(--pb-muted) !important; font-size: 11.5px !important; }
+
+/* ---------- Media gallery (screenshots + trailers) ---------- */
+.pb-gal { display: flex; flex-direction: column; gap: 18px; }
+.pb-gal-wait { min-height: 220px; }
+.pb-gal-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font: 600 13px/1 var(--aura-font-sans, "Poppins", sans-serif) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.pb-gal-h em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+}
+.pb-gal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pb-gal-it {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pb-r-ui);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--pb-rim);
+}
+.pb-gal-it img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, filter 0.2s ease;
+}
+.pb-gal-it:hover img { transform: scale(1.03); filter: brightness(1.08); }
+.is-movies .pb-gal-it { cursor: pointer; }
+.is-movies .pb-gal-it::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.75));
+}
+.pb-gal-play {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(10, 12, 18, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+#pb-app .pb-gal-play svg { width: 15px; height: 15px; fill: currentColor; stroke: none; margin-left: 2px; }
+.pb-gal-name {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pb-gal-more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  background: rgba(8, 10, 14, 0.62);
+}
+
+/* Lightbox */
+.pb-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 7, 10, 0.92);
+  font-family: var(--aura-font-sans, "Poppins", sans-serif);
+}
+.pb-lb-stage { width: min(88vw, calc(80vh * 16 / 9)); aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.pb-lb-stage :is(img, video) {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--pb-r-ui);
+  background: #000;
+}
+.pb-lb-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+.pb-lb-n { font-weight: 700; color: #fff; }
+.pb-lb-btn {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--pb-r-ui);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+.pb-lb-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.pb-lb-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pb-lb-btn.is-close { top: 22px; right: 22px; }
+.pb-lb-btn.is-prev { left: 22px; top: 50%; margin-top: -23px; }
+.pb-lb-btn.is-next { right: 22px; top: 50%; margin-top: -23px; }
+
+/* ---------- Deal card ---------- */
+.pb-deal {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, #5a1636 70%, var(--aura-surface-card, #181b26)), color-mix(in srgb, #3a1446 60%, var(--aura-surface-card, #181b26)));
+}
+.pb-deal-top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; }
+.pb-deal-k { grid-column: 1; color: rgba(255, 255, 255, 0.72); font-size: 12.5px; font-weight: 600; }
+.pb-deal-save { grid-column: 1; font-size: 34px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+.pb-deal-top .pb-deal-pct { grid-column: 2; grid-row: 1 / 3; }
+.pb-gal-it:has(.pb-gal-more) :is(.pb-gal-play, .pb-gal-name) { display: none; }
+.pb-deal-pct {
+  align-self: center;
+  padding: 4px 10px;
+  border-radius: var(--pb-r-ui);
+  color: #052e16;
+  background: #4ade80;
+  font-size: 18px;
+  font-weight: 800;
+}
+.pb-deal-rows { margin: 14px 0 0; display: flex; flex-direction: column; }
+.pb-deal-rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pb-deal-rows > div[hidden] { display: none; }
+.pb-deal-rows dt { color: rgba(255, 255, 255, 0.66); font-size: 12.5px; }
+.pb-deal-rows dd { margin: 0; text-align: right; font-size: 13px; font-weight: 700; color: #fff; }
+.pb-deal-rows dd small { display: block; font-size: 11px; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
+.pb-deal-low.is-at dd b { color: #4ade80; }
+
+/* ---------- Right column cards: content off the card edge ---------- */
+#pb-app#pb-app .recommendation_reasons { padding: 0 6px 0 24px !important; }
+#pb-app .recommendation_reasons hr { margin-left: -24px; border-color: rgba(255, 255, 255, 0.07) !important; background: rgba(255, 255, 255, 0.07) !important; }
+#pb-app .similar_recent_apps_container img { border-radius: var(--pb-r-ui); }
+
+/* ---------- Related rows: no card inside the card ---------- */
+html.pb-ready .related_items_ctn .page_content > div > div > .Panel {
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 0 6px !important;
+}
+html.pb-ready .related_items_ctn .page_content > div > div > .Panel > div:has(> canvas) { display: none !important; }
+html.pb-ready .related_items_ctn .page_content > div + div { margin-top: 14px; }
+html.pb-ready .related_items_ctn :is(h2, .Panel a:not([class])) {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+}
+html.pb-ready .related_items_ctn [class*="FollowButton"],
+html.pb-ready .related_items_ctn .Panel > .Panel a[class] {
+  border-radius: var(--pb-r-ui) !important;
+}
+html.pb-ready .related_items_ctn .Panel > .Panel > div:last-child > a[class] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+html.pb-ready .related_items_ctn .SliderBody img,
+html.pb-ready .related_items_ctn .SliderBody a { border-radius: var(--pb-r-ui); }
+html.pb-ready .related_items_ctn .steam_curators_block .no_curators_followed {
+  border-radius: var(--pb-r-ui) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+html.pb-ready .related_items_ctn .steam_curators_block h2 { border: 0 !important; background: none !important; font-size: 15px !important; }
+
+html.pb-ready .related_items_ctn .page_content > div > div > .Panel > div:not(.Panel):not(:has(canvas)) > div:first-child {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  color: #fff !important;
+}
+html.pb-ready .related_items_ctn .page_content > div > div > .Panel :is(.Panel > div > a[class], .Panel > div > div > a[class]):not(.Focusable:only-child) {
+  border-radius: var(--pb-r-ui) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+}
+html.pb-ready .related_items_ctn .steam_curators_block .block_header { position: relative; }
+html.pb-ready .related_items_ctn .steam_curators_block .block_header > .right { position: absolute; top: 0; right: 0; width: auto !important; }
+html.pb-ready .related_items_ctn .steam_curators_block .block_header > .right a {
+  border-radius: var(--pb-r-ui) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  padding: 6px 12px !important;
+}
+html.pb-app #app_reviews_hash > div > div > .Panel:first-child { margin-top: 0 !important; }
+
+/* ---------- Buy card: queue row as wide as the CTA ---------- */
+.pb-queue #queueActionsCtn {
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: calc(100% - 50px);
+}
+.pb-queue #queueActionsCtn > *,
+.pb-queue #ignoreBtn > * { flex: 1 1 0; min-width: 0; }
+.pb-queue #ignoreBtn { display: contents !important; }
+.pb-queue #ignoreBtn > .queue_btn_menu { flex: 0 0 42px; }
+.pb-queue :is(.queue_control_button, #ignoreBtn) :is(a, button, .btnv6_blue_hoverfade):not([style*="none"]):not(.queue_menu_arrow) {
+  height: 36px !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px !important;
+}
+.pb-queue :is(.queue_control_button, #ignoreBtn) span { line-height: 36px !important; font-size: 13px !important; }
+.pb-queue .queue_menu_arrow { width: 42px !important; height: 36px !important; }
+
+/* ---------- Pill nav: stuck state becomes a full-width toolbar ---------- */
+html.pb-app body { overflow-x: clip; }
+.pb-nav-sen { height: 1px; margin-bottom: -1px; }
+.pb-nav { transition: box-shadow 0.18s ease; }
+.pb-nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-8px - var(--pb-stick, 0px));
+  bottom: -8px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--aura-surface-card, #181b26) 96%, #000);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 22px 34px -24px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.pb-nav.is-stuck { box-shadow: none; z-index: 9000 !important; }
+.pb-nav.is-stuck::before { opacity: 1; }
+.pb-nav-buy { display: none; align-items: center; gap: 14px; margin-left: auto; padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.pb-nav-buy .pb-final { font-size: 17px; }
+.pb-nav-buy .pb-cta { height: 36px; padding: 0 18px; border: 0; cursor: pointer; font-family: inherit; }
+.pb-nav.is-stuck .pb-nav-stats { display: none; }
+.pb-nav.is-stuck .pb-nav-buy { display: flex; }
+
+/* ---------- CTA carries the price ---------- */
+.pb-cta-price {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pb-price { min-height: 0; }
+
+/* ---------- Editions: one row (name, id, platforms, price, cart); extras wrap below ---------- */
+#pb-sec-buy .game_area_purchase_game {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 10px;
+  padding: 10px 10px 10px 18px !important;
+}
+#pb-sec-buy .game_area_purchase_game > * { order: 5; flex-basis: 100%; }
+#pb-sec-buy .game_area_purchase_game > form { display: none !important; }
+#pb-sec-buy .game_area_purchase_game > .package_in_library_flag { order: 0; flex-basis: auto; margin: 0 !important; }
+#pb-sec-buy .game_area_purchase_game > :is(h1, h2.title) {
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#pb-sec-buy .game_area_purchase_game > .game_purchase_action { display: contents !important; }
+#pb-sec-buy .game_purchase_action > * { order: 4; }
+#pb-sec-buy .game_purchase_action > .steamdb_link { order: 2; margin: 0 !important; }
+#pb-sec-buy .game_area_purchase_game > .game_area_purchase_platform {
+  order: 3;
+  flex-basis: auto;
+  position: static !important;
+  display: flex;
+  gap: 4px;
+}
+
+/* ---------- Discovery queue "Next": its own bar above the buy card ---------- */
+.pb-buycol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pb-buycol #nextInDiscoveryQueue {
+  position: static !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+}
+.pb-buycol .btn_next_in_queue {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between;
+  width: auto !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  border-radius: var(--pb-r-ui) !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #181b26) 92%, transparent) !important;
+  box-shadow: var(--pb-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.pb-buycol .btn_next_in_queue:hover { background: color-mix(in srgb, var(--pb-accent) 18%, var(--aura-surface-card, #181b26)) !important; }
+.pb-buycol .btn_next_in_queue::after {
+  content: "" !important;
+  position: static !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 4px 0 0 !important;
+  border: solid currentColor !important;
+  border-width: 2px 2px 0 0 !important;
+  background: none !important;
+  transform: rotate(45deg);
+  color: #fff;
+}
+.pb-buycol .next_in_queue_content {
+  position: static !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  align-items: center;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  height: auto !important;
+}
+.pb-buycol .btn_next_in_queue span {
+  display: flex !important;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 !important;
+  font: 700 14px/1 var(--aura-font-sans, "Poppins", sans-serif) !important;
+  color: #fff !important;
+  text-transform: none !important;
+}
+.pb-buycol .btn_next_in_queue br { display: none; }
+.pb-buycol .btn_next_in_queue .queue_sub_text { font-size: 12px !important; font-weight: 500 !important; color: var(--pb-muted) !important; }

@@ -1364,7 +1364,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   height: 18px !important;
   padding: 8px !important;
   margin: 0 0 6px !important;
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   background: rgba(255, 255, 255, 0.05) !important;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.075) !important;
   color: var(--aura-accent) !important;
@@ -1478,3 +1478,14 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   border-color: color-mix(in srgb, var(--aura-dynamic-accent) 55%, transparent) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-dynamic-accent) 16%, transparent) !important;
 }
+
+/* ---------- Penumbra: header buttons share the Gioca button curvature ---------- */
+html :is(._3Z7VQ1IMk4E3HsHvrkLNgo, ._3vCzSrrXZzZjVJFZNg9SGu, ._1_yS5UP7el0aN4vntx3dx) :is(._2Lu3d-5qLmW4i19ysTt2jT, ._2Szzh5sKyGgnLUR870zbDE, ._3yD46y5pd3zOGR7CzKs0mC, ._2foCkpRXhqq0UGVE50BWqj, ._2EQ7ghgqIdjKv9jsQC0Zq9, ._1TdaAqMFadi0UTqilrkelR),
+html body #aura-studio-hb.aura-header-studio-btn,
+html body .UkR3sY319PuaUNuUWks2K {
+  border-radius: 10px !important;
+}
+html body .UkR3sY319PuaUNuUWks2K :is(.extensions-bar, .extension-button) { border-radius: 8px !important; }
+._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 { border-radius: var(--pb-r-ui, 12px) !important; }
+._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 ._2Lu3d-5qLmW4i19ysTt2jT { border-radius: 9px !important; }
+._3Z7VQ1IMk4E3HsHvrkLNgo .title-area-icon { border-radius: 8px !important; }

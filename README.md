@@ -8,10 +8,13 @@ and a fully redesigned community profile.
 - **Floating islands shell** – header, sidebar and main pane float as rounded glass islands; the bottom bar
   controls (add game, downloads, friends) are lifted into the header as icon pills.
 - **Living Game Aura** (`js/aura-engine.js`) – samples the active game's artwork and tints accents and glow.
-- **Store** – full-bleed trailer hero on `/app/` pages, frosted sub-nav, bento cards below the fold, restyled wishlist.
+- **Store** – `/app/` pages rebuilt in the profile style (`js/penumbra-app.js`, `web/store/app.css`): trailer hero,
+  buy card with price in the CTA, sticky pill nav with review stats, screenshot/trailer gallery with lightbox,
+  deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled wishlist.
 - **Community** – redesigned profile (featured game card, stat blocks, Replay card, screenshot showcase),
   profile sub-pages, game hubs, workshop, discussions, market and inventory.
-- **Library** – Glass Dusk home dashboard and game list, Steam Enhanced game page (see credits).
+- **Library** – Glass Dusk home dashboard and game list; Steam Enhanced game page reworked by Penumbra
+  (`js/penumbra-library.js`, `css/penumbra-library.css`): identity header, sticky pill nav with stats, compact achievements.
 - **Friends & chat** – status rings, rich-presence chips, rounded message bubbles.
 - **Shift+Tab overlay** – capsule top bar, glass dock and rounded panels.
 - **Millennium settings** (labels in Italian): surface mode, signature accent, Living Game Aura, store hero,
@@ -29,7 +32,7 @@ Penumbra bundles and adapts work from other open-source Steam themes. Their lice
 | Part | Source | Author | License |
 |---|---|---|---|
 | Library home, game list and library styling (`vendor/glass-dusk/`, `css/dusk-library.css`) | [Glass Dusk](https://github.com/Yareli0i/glass-dusk) v2.0.12 | **Yareli** (Italian translation by MakinDay) | MIT – `vendor/glass-dusk/LICENSE` |
-| Library game page and store `/app/` page enhancements (`vendor/steam-enhanced/`) | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) v1.7.21 | **NVHT** | MIT – `vendor/steam-enhanced/LICENSE` |
+| Library game page base (`vendor/steam-enhanced/`); store review styles generated from it (`tools/build-store-reviews.mjs` → `web/store/reviews.css`) | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) v1.7.21 | **NVHT** | MIT – `vendor/steam-enhanced/LICENSE` |
 | Friends list card layout (inspiration, re-implemented) | [NEVKO-UI](https://github.com/dotFelixan/NEVKO-UI) | **dotFelixan** | – |
 | Store patch injection approach (reference) | [Material Theme](https://github.com/kuska1/Material-Theme) | **kuska1** | – |
 

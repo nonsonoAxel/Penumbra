@@ -178,6 +178,17 @@
   if (isMainWindow) {
     if (document.body) initMainObserver();
     else document.addEventListener("DOMContentLoaded", initMainObserver, { once: true });
+
+    // [Penumbra] Load library game-page enhancer in main Steam window
+    try {
+      const selfSrc = document.currentScript?.src || [...document.scripts].find((s) => /\/js\/aura-engine\.js(?:[?#]|$)/.test(s.src))?.src;
+      if (selfSrc) {
+        const s = document.createElement("script");
+        s.src = new URL("penumbra-library.js", selfSrc).href;
+        s.async = false;
+        (document.head || root).appendChild(s);
+      }
+    } catch {}
   }
 
   // Library home/game page/list belong to Glass Dusk (vendor/glass-dusk/js/dusk.js): ripple only on header tabs + dialog buttons

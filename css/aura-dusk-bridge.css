@@ -6,9 +6,10 @@ html:root {
   --gd-accent-2: var(--aura-play-bg);
   --gd-accent-ink: var(--aura-on-accent);
   --gd-num: var(--aura-font-sans);
-  --gd-r-xl: 24px;
-  --gd-r-md: 16px;
-  --gd-r-sm: 12px;
+  --gd-r-xl: 20px;
+  --gd-r-lg: var(--pb-r, 18px);
+  --gd-r-md: var(--pb-r-ui, 12px);
+  --gd-r-sm: 10px;
   /* Disable Glass Dusk's 5-min idle screensaver, video scan & vendor film grain */
   --gd-still: 0;
   --gd-blur: 18px;

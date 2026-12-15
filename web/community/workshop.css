@@ -542,7 +542,7 @@ html:not(#aura) #workshop_appsRows .app img.appLogo {
   max-width: 132px !important;
   height: 40px !important;
   padding: 0 !important;
-  border-radius: 9px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   object-fit: cover !important;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
 }
@@ -1029,7 +1029,7 @@ html:not(#aura) .panel .title::before {
 }
 
 html:not(#aura) .filterOption {
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   padding: 5px 8px !important;
   transition: background-color 0.14s ease !important;
 }
@@ -1106,7 +1106,7 @@ html:not(#aura) .workshopTags a:hover {
 }
 
 html:not(#aura) .highlight_strip_item {
-  border-radius: 10px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
   overflow: hidden !important;
   border: 1px solid var(--auc-rim) !important;
 }

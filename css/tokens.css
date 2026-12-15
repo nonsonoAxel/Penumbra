@@ -85,13 +85,15 @@
   --aura-font-sans: "Poppins", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
   --aura-font-display: "Poppins", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 
-  --aura-r-xs: 8px;
-  --aura-r-sm: 12px;
-  --aura-r-md: 16px;
-  --aura-r-lg: 20px;
-  --aura-r-xl: 24px;
-  --aura-r-island: 22px;
-  --aura-r-rail: 28px;
+  --pb-r-ui: 12px;
+  --pb-r: 18px;
+  --aura-r-xs: 10px;
+  --aura-r-sm: var(--pb-r-ui);
+  --aura-r-md: var(--pb-r-ui);
+  --aura-r-lg: var(--pb-r);
+  --aura-r-xl: 20px;
+  --aura-r-island: 20px;
+  --aura-r-rail: 26px;
   --aura-r-pill: 9999px;
 
   --aura-gap: 0px;
