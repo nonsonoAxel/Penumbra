@@ -1,0 +1,843 @@
+/* ==========================================================================
+   [Aura Expressive v2] Community Home & Game Hubs — North Star Redesign (hub.css)
+   Guided by assets/mockup-community-v2.jpg + verified apphub.js layout math:
+   - Unified wide fluid column (--auc-wide) for Hero, Tabs, Filters & Masonry Feed
+   - Community Home: Aura Wash + Halo-Rim Hero Command Island + Game Shortcut Pills
+   - Game Hubs: Atmospheric Game Hero Art + Emerald Live Players Pill + Stacked Friends
+   - Feed Cards: Edge-to-edge image-first 18px cards, frosted type badges, SVG-mask
+     counters, clean Review/News/Guide/Broadcast cards, zero 2012 blue/sprites
+   - Progressive 4-column CSS Grid masonry under html.aura-masonry (js/aura-community.js)
+     with exact 1px-border/5px-margin native Steam Level-A fallback when JS is absent
+   ========================================================================== */
+
+/* ---------- Wide Fluid Alignment (all sections share --auc-wide above 910px) ---------- */
+@media (min-width: 911px) {
+  html:not(#aura) .community_home_header,
+  html:not(#aura) .community_home_tabs,
+  html:not(#aura) .community_home_sort_options,
+  html:not(#aura) .apphub_Content,
+  html:not(#aura) #AppHubContent,
+  html:not(#aura) .apphub_SectionFilter,
+  html:not(#aura) .apphub_GetMoreContent,
+  html:not(#aura) .apphub_GetMoreContentWait,
+  html:not(#aura) .apphub_NoMoreContent,
+  html:not(#aura) .game_title_area:has(.apphub_HomeHeaderContent):not(:has(.apphub_HomeHeader)) {
+    width: var(--auc-wide) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  html:not(#aura) .apphub_HomeHeader,
+  html:not(#aura) .apphub_HomeHeaderContent,
+  html:not(#aura) #AppHubCards,
+  html:not(#aura) .apphub_Cards {
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  html:not(#aura) .apphub_HomeHeader {
+    width: var(--auc-wide) !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* ---------- Atmospheric Background Wash ---------- */
+/* Community Home & Broadcasts: transparent shell letting base.css unified wash shine seamlessly from y=0 */
+html:not(#aura) body:has(.community_home_header) .apphub_background {
+  position: relative !important;
+  padding-top: 20px !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Game Hubs (/app/<id>/): preserve Steam's inline game background art as a soft top fade! */
+html:not(#aura) body:not(:has(.community_home_header)) .apphub_background {
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+
+/* ---------- Kill 2012 Hub & Home Decorative Sprites / Bars ---------- */
+html:not(#aura) .community_home_header_bg,
+html:not(#aura) .community_home_search_divider,
+html:not(#aura) .apphub_HeaderBottomBG_ctn,
+html:not(#aura) .apphub_HeaderBottomBG,
+html:not(#aura) .apphub_HubDivider,
+html:not(#aura) .apphub_AppIcon .overlay,
+html:not(#aura) .apphub_WorkshopPiston,
+html:not(#aura) .apphub_BackTopTopShadow,
+html:not(#aura) .apphub_CardContentSpeechCorner,
+html:not(#aura) .apphub_CardBG,
+html:not(#aura) .apphub_CardAnnouncementBG,
+html:not(#aura) .apphub_CardContentNewsFade,
+html:not(#aura) .UserReviewCardContent_Footer {
+  display: none !important;
+}
+
+html:not(#aura) .apphub_HeaderBottom,
+html:not(#aura) .apphub_StoreInfoHeader,
+html:not(#aura) .apphub_HeaderTop.workshop,
+html:not(#aura) .apphub_NoMoreContent,
+html:not(#aura) .apphub_NormallyHiddenBanner,
+html:not(#aura) .apphub_SwitchSitesBtn .leftcap,
+html:not(#aura) .apphub_SwitchSitesBtn .middle,
+html:not(#aura) .apphub_SwitchSitesBtn .rightcap {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Community Home & Broadcasts: Hero Command Deck (Zero Dead Space) ---------- */
+html:not(#aura) .community_home_header {
+  position: relative !important;
+  z-index: 3 !important;
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+  padding: 22px 26px !important;
+  border-radius: var(--auc-r-xl) !important;
+  border: 1px solid transparent !important;
+  background:
+    radial-gradient(60% 90% at 50% -20%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%) padding-box,
+    var(--auc-card-solid) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 48%, rgba(255, 255, 255, 0.16)), rgba(255, 255, 255, 0.07) 52%, rgba(255, 255, 255, 0.09)) border-box !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+}
+
+@media (min-width: 911px) {
+  html:not(#aura) .community_home_header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 500px) !important;
+    grid-template-rows: auto auto auto !important;
+    column-gap: 28px !important;
+    row-gap: 4px !important;
+    align-items: center !important;
+  }
+
+  html:not(#aura) .community_home_header > .community_home_title {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: end !important;
+  }
+
+  html:not(#aura) .community_home_header > .community_home_subtitle {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+
+  html:not(#aura) .community_home_header > .community_home_search_box {
+    grid-column: 2 !important;
+    grid-row: 1 / 3 !important;
+    align-self: center !important;
+    padding: 0 !important;
+  }
+
+  html:not(#aura) .community_home_header > .community_home_app_shortcuts {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    margin-top: 16px !important;
+    padding-top: 16px !important;
+    border-top: 1px solid var(--auc-rim) !important;
+  }
+
+  html:not(#aura) .community_home_header > div[style*="clear"] {
+    display: none !important;
+  }
+}
+
+html:not(#aura) .community_home_title {
+  font-size: 30px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .community_home_subtitle {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  margin: 4px 0 0 0 !important;
+}
+
+/* Search Area: compact side-by-side pill inputs in top-right command cluster */
+html:not(#aura) .community_home_search_ctn,
+html:not(#aura) .community_home_search_box,
+html:not(#aura) .appHubSearchContainer {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+html:not(#aura) .community_home_search_box .community_home_shortcut_content {
+  display: block !important;
+  min-height: 0 !important;
+}
+
+html:not(#aura) .community_home_search_box .community_home_shortcut_content > div {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+html:not(#aura) .community_home_search_box .community_home_shortcut_content > div > div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) .community_home_search_apps,
+html:not(#aura) .community_home_search_players {
+  float: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .community_home_search_box .appHubSearchTextForm {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html:not(#aura) .community_home_search_box input[type="image"] {
+  position: absolute !important;
+  inset-inline-end: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 15px !important;
+  height: 15px !important;
+  opacity: 0.72 !important;
+}
+
+html:not(#aura) .community_home_search_title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  margin: 0 0 5px 4px !important;
+}
+
+html:not(#aura) .community_home_search_title::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--aura-accent, #c084fc) 70%, transparent);
+}
+
+html:not(#aura) .community_home_search_apps .community_home_search_app_input,
+html:not(#aura) .community_home_search_players .community_home_search_players_input,
+html:not(#aura) #appHubsSearchText,
+html:not(#aura) #SearchPlayers {
+  width: 100% !important;
+  height: 38px !important;
+  box-sizing: border-box !important;
+  padding: 0 36px 0 14px !important;
+  border-radius: var(--auc-pill) !important;
+  border: 1px solid var(--auc-rim) !important;
+  background: var(--auc-field) !important;
+  background-image: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) #appHubsSearchText:focus,
+html:not(#aura) #SearchPlayers:focus {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+  outline: none !important;
+}
+
+/* Full-Width Game Shortcut Bento Deck (2 side-by-side 2x2 groups, or 1 full 4-col row) */
+html:not(#aura) .community_home_app_shortcuts {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-top: 1px solid var(--auc-rim) !important;
+  padding: 16px 0 0 0 !important;
+  margin: 16px 0 0 0 !important;
+  float: none !important;
+  width: auto !important;
+}
+
+html:not(#aura) .community_home_app_shortcuts .community_home_shortcut_content {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important;
+  align-items: start !important;
+  min-height: 0 !important;
+  gap: 16px 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .community_home_app_shortcuts_list {
+  float: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px 10px !important;
+}
+
+@media (min-width: 911px) {
+  html:not(#aura) .community_home_app_shortcuts .community_home_shortcut_content:not(:has(.community_home_login)):not(:has(.community_home_app_shortcuts_list + .community_home_app_shortcuts_list)) .community_home_app_shortcuts_list {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html:not(#aura) .community_home_app_shortcuts_list,
+  html:not(#aura) .community_home_search_box .community_home_shortcut_content > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+html:not(#aura) .community_home_app_shortcuts_list_header {
+  display: flex !important;
+  align-items: center !important;
+  grid-column: 1 / -1 !important;
+  gap: 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  margin: 0 0 2px 2px !important;
+}
+
+html:not(#aura) .community_home_app_shortcuts_list_header::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--aura-accent, #c084fc) 75%, transparent);
+}
+
+html:not(#aura) .community_home_app_shortcuts .community_home_shortcut_content > div[style*="clear"],
+html:not(#aura) .community_home_app_shortcuts_list > div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) .community_home_login {
+  float: none !important;
+  width: auto !important;
+  padding: 14px 18px !important;
+  border-radius: var(--auc-r-md) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) .appHubShortcut {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 12px 7px 8px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.18s var(--aura-ease-spring, ease) !important;
+}
+
+html:not(#aura) .appHubShortcut:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot) !important;
+  transform: translateY(-2px);
+}
+
+html:not(#aura) .appHubShortcut_Icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  flex: 0 0 28px !important;
+}
+
+html:not(#aura) .appHubShortcutText {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11px !important;
+}
+
+html:not(#aura) a.appHubShortcut_Title {
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html:not(#aura) a.appHubShortcut_Title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+html:not(#aura) .appHubShortcut .new_items_text {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html:not(#aura) .appHubShortcut .new_items_num {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--auc-ingame) !important;
+}
+
+html:not(#aura) .appHubShortcut .new_items_num::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--auc-pill);
+  background: var(--auc-ingame);
+}
+
+/* ---------- Community Home Tabs + Sort Bar ---------- */
+html:not(#aura) .community_home_tabs {
+  margin-bottom: 12px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+html:not(#aura) .community_home_sort_options {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin-bottom: 16px !important;
+}
+
+html:not(#aura) .community_home_sort_buttons {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 6px 5px 18px !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-rail) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+/* ---------- Game Hub Hero (/app/<id>/) ---------- */
+/* NEVER overflow:hidden here — #statsselect_options ("View Stats" popup) lives inside .apphub_HomeHeader */
+html:not(#aura) .apphub_HomeHeader {
+  position: relative !important;
+  overflow: visible !important;
+  margin-top: 22px !important;
+  margin-bottom: 16px !important;
+  padding: 26px 28px 18px !important;
+  border-radius: var(--auc-r-xl) !important;
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-surface-card, #0e111b) 35%, transparent) 0%, color-mix(in srgb, var(--aura-surface-card, #0c0f18) 90%, transparent) 100%) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 44%, rgba(255, 255, 255, 0.14)), rgba(255, 255, 255, 0.08)) border-box !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+}
+
+/* Optional crisp library hero art injected by js/aura-community.js */
+html:not(#aura) .apphub_HomeHeader[data-aura-hub-art]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--aura-hub-art) center 25% / cover no-repeat;
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+html:not(#aura) .apphub_HomeHeader > * {
+  position: relative;
+  z-index: 1;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_HomeHeaderContent {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_HeaderStandardTop,
+html:not(#aura) .apphub_HomeHeader .apphub_HeaderTop {
+  padding: 0 0 16px 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+/* Keep icon + game title on the left and Store Page button on the right (Steam puts .apphub_OtherSiteInfo first in DOM) */
+html:not(#aura) .apphub_HomeHeader .apphub_AppDetails {
+  order: -1;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo {
+  float: none !important;
+  margin-inline-start: auto;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_HeaderTop > div[style*="clear"] {
+  flex-basis: 100%;
+  height: 0;
+}
+
+html:not(#aura) .apphub_AppIcon img {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_AppName {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65) !important;
+  padding: 0 !important;
+}
+
+/* Emerald Live Players Pill */
+html:not(#aura) .apphub_NumInApp {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 4px 12px !important;
+  border-radius: var(--auc-pill) !important;
+  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 14%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--auc-ingame, #2ef296) 32%, transparent) !important;
+  color: var(--auc-ingame) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) .apphub_NumInApp::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--auc-pill);
+  background: var(--auc-ingame);
+  box-shadow: 0 0 8px var(--auc-ingame);
+  animation: auc-live-pulse 2.2s ease-in-out infinite;
+}
+
+html:not(#aura) .apphub_recentFriendsArea .playerAvatar {
+  border-radius: var(--auc-pill) !important;
+  margin-left: -6px;
+  box-shadow: 0 0 0 2px var(--aura-surface-card, #2d3340) !important;
+}
+
+/* Hub Filter Bar: r16 rounded toolbar (NOT a deformed pill!) */
+html:not(#aura) .apphub_SectionFilter {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px 14px !important;
+  background: var(--auc-rail) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r-md) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  padding: 10px 16px !important;
+  margin-bottom: 16px !important;
+}
+
+html:not(#aura) .apphub_SectionFilterLabel {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+/* ---------- Feed Masonry Cards (Level A Native Fallback + Level B 4-Col Grid) ---------- */
+/* Level A (zero JS): preserve exact 1px border + 5px margin expected by Steam's apphub.js SizeCards */
+html:not(#aura) #AppHubCards .apphub_Card {
+  position: relative !important;
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  margin: 5px !important;
+  border-radius: 18px !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow-sm) !important;
+  overflow: hidden !important;
+  transition: transform 0.2s var(--aura-ease-spring, ease), border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_Card:hover {
+  transform: translateY(-3px);
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+}
+
+/* Level B (progressive enhancement via js/aura-community.js -> 4-column responsive Bento Masonry!) */
+html.aura-masonry:not(#aura) #AppHubCards {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)) !important;
+  grid-auto-rows: 4px !important;
+  grid-auto-flow: row dense !important;
+  column-gap: 16px !important;
+  align-items: start !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards > [id^="page"],
+html.aura-masonry:not(#aura) #AppHubCards .apphub_CardRow {
+  display: contents !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards .apphub_CardClear,
+html.aura-masonry:not(#aura) #AppHubCards form {
+  display: none !important;
+}
+
+/* Reserve exact bottom space for Steam's position:absolute meta/author footers (matches apphub.js math) */
+html.aura-masonry:not(#aura) #AppHubCards .apphub_Card {
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 0 16px 0 !important;
+  padding-bottom: 95px !important;
+  box-sizing: border-box !important;
+  grid-row-end: span var(--aura-span, 68) !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards .apphub_Card:not(:has(img.apphub_CardContentPreviewImage)) {
+  padding-bottom: 43px !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards .apphub_Card:not(:has(img.apphub_CardContentPreviewImage)):has(.apphub_CardContentAuthorBlock.tall) {
+  padding-bottom: 58px !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards .apphub_CardContentMain,
+html.aura-masonry:not(#aura) #AppHubCards .apphub_CardContentClickable {
+  height: auto !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards .apphub_CardTextContent {
+  max-height: 260px !important;
+  overflow: hidden !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards img.apphub_CardContentPreviewImage {
+  top: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  max-height: 460px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Image-First Card Media Framing & Hover Zoom */
+html:not(#aura) #AppHubCards .apphub_CardContentPreviewImageBorder {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) #AppHubCards img.apphub_CardContentPreviewImage {
+  transition: transform 0.32s var(--aura-ease-emphasized, ease) !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_Card:hover img.apphub_CardContentPreviewImage {
+  transform: scale(1.035);
+}
+
+html:not(#aura) .apphub_CardContentMain,
+html:not(#aura) .apphub_CardContentAuthorBlock,
+html:not(#aura) .apphub_CardTextContent,
+html:not(#aura) .apphub_UserReviewCardContent,
+html:not(#aura) .Broadcast_Card .apphub_CardContentMain {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+/* Frosted Category Corner Pill Badge (replaces 2012 sprite icon) */
+html:not(#aura) #AppHubCards .apphub_CardContentType {
+  background-image: none !important;
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 90%, #000000) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: var(--auc-pill) !important;
+  padding: 3px 10px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  height: auto !important;
+  width: fit-content !important;
+  line-height: 1.3 !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentTitle,
+html:not(#aura) #AppHubCards .apphub_CardContentNewsTitle,
+html:not(#aura) #AppHubCards .apphub_CardContentGuideTitle,
+html:not(#aura) #AppHubCards .apphub_CardContentDiscussionTitle {
+  color: #ffffff !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentNewsDate,
+html:not(#aura) #AppHubCards .apphub_CardContentNewsDesc {
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+/* Clean Review Card Badges (replaces #0d131b footer & old thumbs bar) */
+html:not(#aura) .apphub_UserReviewCardContent .vote_header {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-r-tile) !important;
+  padding: 8px 10px !important;
+  margin-bottom: 10px !important;
+}
+
+html:not(#aura) .apphub_UserReviewCardContent .vote_header:has(img[src*="icon_thumbsUp"]) {
+  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--auc-ingame, #2ef296) 28%, transparent) !important;
+}
+
+html:not(#aura) .apphub_UserReviewCardContent .vote_header:has(img[src*="icon_thumbsDown"]) {
+  background: rgba(251, 113, 133, 0.10) !important;
+  border-color: rgba(251, 113, 133, 0.28) !important;
+}
+
+html:not(#aura) .apphub_UserReviewCardContent .hours,
+html:not(#aura) .apphub_UserReviewCardContent .found_helpful {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11.5px !important;
+}
+
+/* Author Footer & Crisp SVG-Mask Counters (fits inside Steam's 47px footer slot without overlapping title/rating) */
+html:not(#aura) #AppHubCards .apphub_CardContentAuthorBlock {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border-top: 1px solid var(--auc-rim) !important;
+  padding: 5px 14px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #AppHubCards .appHubIconHolder {
+  border-radius: var(--auc-pill) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentAuthorName a {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentAuthorName a:hover {
+  color: #ffffff !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardRating.rateUp,
+html:not(#aura) #AppHubCards .apphub_CardCommentCount {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background-image: none !important;
+  padding-left: 0 !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardRating.rateUp::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v12'/%3E%3Cpath d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v12'/%3E%3Cpath d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardCommentCount::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Load More & Circular Glass Back-To-Top */
+html:not(#aura) .apphub_GetMoreContent {
+  margin-top: 18px !important;
+  padding: 12px 24px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-soft) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .apphub_GetMoreContent:hover {
+  background: var(--auc-tab-on) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .apphub_BackToTopButton {
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-rail) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-strong), var(--auc-shadow-sm) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}

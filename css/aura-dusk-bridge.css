@@ -1,0 +1,478 @@
+/* Aura Expressive Library Home & Sidebar Design System Bridge.
+   html:root outweighs base library defaults; dynamic game-art accent still wins when enabled. */
+html:root {
+  --gd-house: var(--aura-accent);
+  --gd-accent: var(--aura-accent);
+  --gd-accent-2: var(--aura-play-bg);
+  --gd-accent-ink: var(--aura-on-accent);
+  --gd-num: var(--aura-font-sans);
+  --gd-r-xl: 24px;
+  --gd-r-md: 16px;
+  --gd-r-sm: 12px;
+  /* Disable Glass Dusk's 5-min idle screensaver, video scan & vendor film grain */
+  --gd-still: 0;
+  --gd-blur: 18px;
+  --gd-grain: none;
+  --gd-glass: var(--aura-surface-low);
+  --gd-card: var(--aura-surface-card);
+  --gd-night: var(--aura-canvas);
+}
+
+/* Keep Poppins consistent everywhere across Library Home, stats, sidebar & StoreHover tooltips */
+.StoreHover,
+.StoreHover *,
+.GameListHomeAndSearch,
+.GameListHomeAndSearch *,
+.LeftListSizableContainer .SearchBar,
+.LeftListSizableContainer .SearchBar *,
+.LibraryHome,
+.LibraryHome *,
+.gd-home,
+.gd-home *,
+.gd-num,
+.gd-stats b {
+  font-family: var(--aura-font-sans) !important;
+}
+
+/* ---------- Aura Expressive Library Canvas & Floating Islands ----------
+   Replaces Glass Dusk's smeared full-window wallpaper, noisy film grain (--gd-grain),
+   and bright top-left glass bevel with Aura Expressive's clean Material 3 Floating Islands
+   over a deep Obsidian/Surface-Mode canvas with a subtle Signature Accent atmospheric bloom. */
+body.DesktopUI::before {
+  background:
+    radial-gradient(85% 46% at 50% -12%, color-mix(in srgb, var(--aura-accent) 16%, transparent), transparent 68%),
+    radial-gradient(50% 40% at 92% 100%, color-mix(in srgb, var(--aura-play-bg) 9%, transparent), transparent 72%),
+    var(--aura-canvas, #20242d) !important;
+}
+
+/* Override Glass Dusk hardcoded dark surfaces so Obsidian/Twilight stay cohesive */
+.Alert,
+.AppPortraitBanner,
+.FriendsBar .IconsRestCount {
+  background: color-mix(in srgb, var(--aura-surface-low, #262b36) 92%, transparent) !important;
+}
+
+.RecentGameFooter::after {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--aura-canvas, #20242d) 92%, transparent)) !important;
+}
+
+/* Keep game-art atmosphere as a delicate top-only ambient wash: 5x downscaled blur = 25x fewer GPU pixels */
+body.DesktopUI > #gd-art {
+  inset: -12.5vh auto auto -12.5vw !important;
+  width: 25vw !important;
+  height: 25vh !important;
+  transform: scale(5) translateZ(0) !important;
+  transform-origin: 0 0 !important;
+  filter: blur(21px) saturate(1.15) brightness(0.34) !important;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.2) 42%, transparent 78%) !important;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.2) 42%, transparent 78%) !important;
+}
+
+body.DesktopUI > #gd-art.on {
+  opacity: 0.24 !important;
+}
+
+/* Clean Material 3 Floating Islands: zero noisy grain, zero top-left bevel, crisp tonal depth + 144Hz GPU speed */
+.LeftListSizableContainer > .Container {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--aura-surface-low, #0f1115) 94%, var(--aura-accent) 6%),
+    color-mix(in srgb, var(--aura-surface-low, #0f1115) 98%, #000000 2%)
+  ) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px -16px rgba(0, 0, 0, 0.72) !important;
+  border-radius: var(--aura-r-island, 22px) !important;
+}
+
+.MainPanel > .AppDetailsTransitionGroup {
+  background:
+    radial-gradient(68% 36% at 18% 0%, color-mix(in srgb, var(--aura-accent) 13%, transparent), transparent 72%),
+    radial-gradient(48% 34% at 88% 4%, color-mix(in srgb, var(--aura-play-bg) 8%, transparent), transparent 70%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--aura-surface-card, #13161b) 94%, var(--aura-surface-high, #1a1e26) 6%),
+      color-mix(in srgb, var(--aura-surface-low, #0f1115) 96%, var(--aura-canvas, #0a0b0e) 4%)
+    ) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 18px 46px -18px rgba(0, 0, 0, 0.78) !important;
+  border-radius: var(--aura-r-island, 22px) !important;
+}
+
+/* ---------- Aura Expressive Library Home Identity ---------- */
+.gd-hello small {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, var(--aura-accent) 70%, #ffffff 30%) !important;
+  margin-bottom: 6px !important;
+}
+
+.gd-hello strong {
+  font-size: 44px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  background: linear-gradient(120deg, #ffffff 50%, color-mix(in srgb, var(--aura-accent) 70%, #ffffff 30%)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* Frosted Bento stat chips instead of bare text counters */
+.gd-stats {
+  gap: 10px !important;
+  padding-bottom: 2px !important;
+}
+
+.gd-stats > div {
+  padding: 10px 16px !important;
+  border-radius: var(--aura-r-md, 16px) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+  transition: background 0.16s var(--aura-ease-emphasized), box-shadow 0.16s var(--aura-ease-emphasized), transform 0.2s var(--aura-ease-spring) !important;
+}
+
+.gd-stats > div:hover {
+  background: rgba(255, 255, 255, 0.075) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 36%, rgba(255, 255, 255, 0.08)) !important;
+  transform: translateY(-2px) !important;
+}
+
+.gd-stats small {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--aura-text-muted) !important;
+}
+
+.gd-stats b {
+  margin-top: 4px !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+}
+
+/* Signature Aura Expressive "Continua a giocare" Hero Card */
+.gd-continue {
+  border-radius: var(--aura-r-xl, 24px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 24%, rgba(255, 255, 255, 0.09)), 0 22px 54px -20px rgba(0, 0, 0, 0.78) !important;
+}
+
+.gd-cont-body > small {
+  display: inline-flex !important;
+  align-items: center !important;
+  align-self: flex-start !important;
+  padding: 4px 12px !important;
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, var(--aura-accent) 20%, color-mix(in srgb, var(--aura-surface-low) 80%, transparent)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 42%, transparent) !important;
+  color: #ffffff !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.12em !important;
+}
+
+.gd-play {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg) 80%, #ffffff 20%), var(--aura-play-bg)) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  box-shadow: 0 8px 24px var(--aura-play-glow) !important;
+  transition: transform 0.2s var(--aura-ease-spring), filter 0.16s ease, box-shadow 0.18s ease !important;
+}
+
+.gd-play:hover {
+  transform: translateY(-1px) scale(1.03) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 12px 30px var(--aura-play-glow) !important;
+}
+
+/* Expressive spring lift + accent rim on shelf covers */
+.gd-cap img,
+.gd-cap-text {
+  border-radius: var(--aura-r-md, 16px) !important;
+  transition: transform 0.22s var(--aura-ease-spring), box-shadow 0.18s ease !important;
+}
+
+.gd-cap:hover img {
+  transform: translateY(-5px) scale(1.018) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--aura-accent) 65%, transparent), 0 16px 32px -12px rgba(0, 0, 0, 0.8) !important;
+}
+
+.gd-label {
+  color: var(--aura-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* ---------- Clear Installed vs Uninstalled Contrast in Library Game List ---------- */
+/* Uninstalled games: readable muted slate (>= 4.6:1 across Obsidian, OLED & Twilight) & softly dimmed icons so installed games stand out clearly */
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
+  color: color-mix(in srgb, var(--aura-text-muted) 86%, var(--aura-surface-low)) !important;
+  font-weight: 400 !important;
+}
+
+html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
+  color: color-mix(in srgb, var(--aura-text-muted) 88%, var(--aura-text, #f2f5fa)) !important;
+}
+
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph .ga1hyw11cdBVodrCAidPF {
+  opacity: 0.52 !important;
+  filter: grayscale(0.55) !important;
+  border-radius: 5px !important;
+}
+
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:hover,
+.LeftListSizableContainer ._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
+  color: rgba(240, 243, 249, 0.96) !important;
+}
+
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:hover .ga1hyw11cdBVodrCAidPF,
+.LeftListSizableContainer ._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph .ga1hyw11cdBVodrCAidPF {
+  opacity: 0.96 !important;
+  filter: none !important;
+}
+
+/* Installed games: crisp pure white, medium-semibold, vivid full-color rounded icon (no purple notification-like dot) */
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE,
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ.hmT7JC84x7x3iWYzUZjij {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE .ga1hyw11cdBVodrCAidPF,
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ.hmT7JC84x7x3iWYzUZjij .ga1hyw11cdBVodrCAidPF {
+  opacity: 1 !important;
+  filter: none !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Running games: vibrant emerald text + glowing dot */
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK {
+  color: #34d399 !important;
+  font-weight: 600 !important;
+}
+
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK ._1vO6BoiVslZgs1kqDGdUs8::after {
+  content: "" !important;
+  flex: 0 0 6px !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin-left: 8px !important;
+  margin-right: 4px !important;
+  border-radius: 9999px !important;
+  background: #34d399 !important;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85) !important;
+}
+
+/* Updating / downloading games: Signature Accent highlight */
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k,
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._1yaIZGJb4PvyjF3_SSQxFx,
+.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ.cMb2tLY-QjdRohM5U6Btp {
+  color: var(--aura-accent, #c084fc) !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Minimalist Borderless Glass Dusk Sidebar Header ----------
+   Zero hard outlines or stacked bubble frames: soft quiet surfaces that blend seamlessly into
+   the frosted Glass Dusk game list underneath. */
+.LeftListSizableContainer .GameListHomeAndSearch {
+  gap: 6px !important;
+  padding: 10px 10px 4px !important;
+  box-sizing: border-box !important;
+}
+
+.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 32px !important;
+  padding: 0 11px !important;
+  border-radius: var(--gd-r-sm, 10px) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text-muted) !important;
+  transition: background 0.14s var(--aura-ease-emphasized),
+              color 0.14s var(--aura-ease-emphasized) !important;
+}
+
+/* Remove Steam's diagonal grey logo watermark inside the Home bar */
+.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar svg {
+  display: none !important;
+}
+
+/* Crisp minimal Home icon */
+.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar::before {
+  content: "" !important;
+  flex: 0 0 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  background-color: currentColor !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5'/%3E%3Cpath d='M9.5 20.5V14h5v6.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5'/%3E%3Cpath d='M9.5 20.5V14h5v6.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+
+.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar:hover {
+  background: rgba(255, 255, 255, 0.095) !important;
+  color: var(--aura-text) !important;
+}
+
+.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar.Selected {
+  background: color-mix(in srgb, var(--aura-accent) 22%, rgba(255, 255, 255, 0.04)) !important;
+  color: #fff !important;
+}
+
+.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar.Selected::before {
+  background-color: var(--aura-accent) !important;
+}
+
+.LeftListSizableContainer .CollectionsButton .Bar.CollectionButton {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: var(--gd-r-sm, 10px) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  transition: background 0.14s var(--aura-ease-emphasized) !important;
+}
+
+.LeftListSizableContainer .CollectionsButton .Bar.CollectionButton:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+}
+
+.LeftListSizableContainer .CollectionsButton .Bar.CollectionButton.Selected {
+  background: color-mix(in srgb, var(--aura-accent) 22%, rgba(255, 255, 255, 0.04)) !important;
+}
+
+/* Row 2: Completely borderless quiet utility bar ("Giochi e Software ▾" + ghost icon toggles) */
+.LeftListSizableContainer .MenuHeader {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 6px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-xs, 8px) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text-muted) !important;
+  transition: background 0.14s var(--aura-ease-emphasized),
+              color 0.14s var(--aura-ease-emphasized) !important;
+}
+
+.LeftListSizableContainer .MenuHeader:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: var(--aura-text) !important;
+}
+
+.LeftListSizableContainer .ScrollToTop {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 2px !important;
+  padding: 0 !important;
+  border-radius: var(--aura-r-xs, 7px) !important;
+}
+
+.LeftListSizableContainer .ScrollToTop svg {
+  width: 24px !important;
+  height: 24px !important;
+  padding: 4px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-xs, 7px) !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.LeftListSizableContainer .ScrollToTop:hover svg {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+.LeftListSizableContainer .Filters {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 0 !important;
+  margin-left: 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.LeftListSizableContainer .Filters .CheckboxWithImage {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-xs, 8px) !important;
+  background: transparent !important;
+  border: 0 !important;
+  transition: background 0.14s var(--aura-ease-emphasized) !important;
+}
+
+.LeftListSizableContainer .Filters .CheckboxWithImage:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.LeftListSizableContainer .Filters .CheckboxWithImage.Active {
+  background: color-mix(in srgb, var(--aura-accent) 18%, transparent) !important;
+}
+
+.LeftListSizableContainer .Filters .CheckboxWithImage svg {
+  width: 15px !important;
+  height: 15px !important;
+  margin: 0 !important;
+}
+
+/* Row 3: Soft borderless search field + matching filter icon button */
+.LeftListSizableContainer .SearchInput .DialogInput {
+  height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: var(--gd-r-sm, 10px) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  box-sizing: border-box !important;
+  transition: background 0.14s var(--aura-ease-emphasized),
+              box-shadow 0.14s var(--aura-ease-emphasized) !important;
+}
+
+.LeftListSizableContainer .SearchInput .DialogInput:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 50%, transparent) !important;
+}
+
+.LeftListSizableContainer .AdvancedSearchButton {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: var(--gd-r-sm, 10px) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  transition: background 0.14s var(--aura-ease-emphasized) !important;
+}
+
+.LeftListSizableContainer .AdvancedSearchButton:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+}

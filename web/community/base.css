@@ -1,0 +1,860 @@
+/* ==========================================================================
+   [Aura Expressive v2] Steam Community — Shared Design System (base.css)
+   Scoped via html:not(#aura) to outrank webkit.css deterministically regardless
+   of Millennium <link> order. Zero flash, 100% Aura Expressive.
+   NOTE: Strictly preserves Profile pages (body.profile_page / profile.css).
+   ========================================================================== */
+
+html:not(#aura) {
+  --auc-card: color-mix(in srgb, var(--aura-surface-card, #2d3340) 68%, transparent);
+  --auc-card-dense: color-mix(in srgb, var(--aura-surface-card, #2d3340) 88%, var(--aura-canvas, #20242d));
+  --auc-card-solid: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--aura-surface-card, #2d3340) 94%, var(--aura-surface-high, #373e4d) 6%),
+    color-mix(in srgb, var(--aura-surface-low, #262b36) 97%, var(--aura-canvas, #20242d) 3%)
+  );
+  --auc-card-flat: var(--aura-surface-card, #2d3340);
+  --auc-rail: color-mix(in srgb, var(--aura-surface-low, #262b36) 90%, transparent);
+  --auc-field: color-mix(in srgb, var(--aura-canvas, #20242d) 76%, #000000);
+  --auc-soft: rgba(255, 255, 255, 0.055);
+  --auc-hover: rgba(255, 255, 255, 0.085);
+  --auc-rim: rgba(255, 255, 255, 0.085);
+  --auc-rim-strong: rgba(255, 255, 255, 0.14);
+  --auc-rim-hot: color-mix(in srgb, var(--aura-accent, #c084fc) 44%, transparent);
+  --auc-spec: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --auc-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.78);
+  --auc-shadow-sm: 0 10px 26px -14px rgba(0, 0, 0, 0.65);
+
+  --auc-r-xl: 26px;
+  --auc-r: 20px;
+  --auc-r-md: 16px;
+  --auc-r-tile: 12px;
+  --auc-pill: 9999px;
+  --auc-blur: blur(14px) saturate(1.25);
+
+  --auc-cta: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 80%, #ffffff 20%), var(--aura-play-bg, #a855f7));
+  --auc-cta-hover: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 68%, #ffffff 32%), color-mix(in srgb, var(--aura-play-bg, #a855f7) 88%, #ffffff 12%));
+  --auc-cta-glow: 0 10px 26px -8px var(--aura-play-glow, rgba(168, 85, 247, 0.48));
+  --auc-tab-on: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent);
+
+  --auc-ingame: #2ef296;
+  --auc-online: #5cc2ff;
+  --auc-away: #ff9f43;
+  --auc-offline: #687082;
+  --auc-danger: #fb7185;
+
+  --auc-w: var(--aura-page-w, min(1240px, calc(100vw - 48px)));
+  --auc-wide: min(calc(100vw - 56px), 1480px);
+  --auc-read: var(--auc-wide);
+}
+
+@keyframes auc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes auc-live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(#aura) * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Unified Community Atmospheric Canvas (identical across Home, Discussions, Workshop, Market, Broadcasts) ---------- */
+html:not(#aura) body.responsive_page:not(.profile_page),
+html:not(#aura) body.flat_page:not(.profile_page),
+html:not(#aura) body.apphub_blue,
+html.responsive.DesktopUI:not(#aura) body:not(.profile_page) {
+  background-color: var(--aura-canvas, #0a0b0e) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  color: var(--aura-text, #f0f3f9);
+}
+
+/* Single seamless top Hyper Violet atmospheric wash starting at y=0 (zero top strip seam, excludes Profile & Game Hubs) */
+html:not(#aura) body.responsive_page:not(.profile_page):not(:has(.apphub_HomeHeader)),
+html:not(#aura) body.flat_page:not(.profile_page):not(:has(.apphub_HomeHeader)),
+html:not(#aura) body.apphub_blue:not(:has(.apphub_HomeHeader)),
+html.responsive.DesktopUI:not(#aura) body:not(.profile_page):not(:has(.apphub_HomeHeader)) {
+  background-image:
+    radial-gradient(64% 480px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%),
+    radial-gradient(42% 380px at 84% 36px, color-mix(in srgb, var(--aura-play-bg, #a855f7) 10%, transparent), transparent 72%) !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-attachment: scroll !important;
+}
+
+html:not(#aura) body:not(.profile_page) .pagecontent,
+html:not(#aura) body:not(.profile_page) #BG_top,
+html:not(#aura) body:not(.profile_page) #BG_bottom,
+html:not(#aura) body:not(.profile_page) #mainContents,
+html:not(#aura) body:not(.profile_page) .mainContentsBG,
+html:not(#aura) body:not(.profile_page) .maincontent,
+html:not(#aura) body:not(.profile_page) #BG_top_workshop,
+html:not(#aura) body:not(.profile_page) #BG_top_workshop_small,
+html:not(#aura) body:not(.profile_page) #BG_top_workshop_medium,
+html:not(#aura) body:not(.profile_page) .grouppage_content_area,
+html:not(#aura) body:not(.profile_page) .profile_subpage_general .maincontent,
+html:not(#aura) body:not(.profile_page) .profile_subpage_column .maincontent,
+html:not(#aura) .responsive_page_menu_ctn .responsive_page_menu,
+html:not(#aura) .responsive_tab_ctn.sharedfiles_responsive_tab .responsive_tab_control,
+html:not(#aura) .rightbox_list_selection_background,
+html:not(#aura) .commentthread_header_and_count,
+html:not(#aura) .workshopBrowsePaging.withBG {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: var(--auc-rim) !important;
+  box-shadow: none !important;
+}
+
+/* Typography & Links */
+html:not(#aura) body.responsive_page,
+html:not(#aura) body.flat_page {
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  color: var(--aura-text, #f0f3f9);
+}
+
+html:not(#aura) body.responsive_page a {
+  transition: color 0.14s var(--aura-ease-emphasized, ease);
+}
+
+html:not(#aura) body.responsive_page a.whiteLink,
+html:not(#aura) body.responsive_page .bb_link {
+  color: var(--aura-accent, #c084fc);
+  text-decoration: none;
+}
+
+html:not(#aura) body.responsive_page a.whiteLink:hover,
+html:not(#aura) body.responsive_page .bb_link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Primary CTA Buttons (all sizes: small, medium, large) ---------- */
+html:not(#aura) [class*="btn_green_white_innerfade"],
+html:not(#aura) .item_market_action_button_green,
+html:not(#aura) .market_listing_buy_button a,
+html:not(#aura) #SubscribeItemBtn {
+  background: var(--auc-cta) !important;
+  background-image: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  box-shadow: var(--auc-spec), var(--auc-cta-glow) !important;
+  padding: 0 !important;
+  text-shadow: none !important;
+  transition: transform 0.18s var(--aura-ease-spring, ease), filter 0.14s ease, box-shadow 0.18s ease !important;
+}
+
+html:not(#aura) #SubscribeItemBtn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+html:not(#aura) [class*="btn_green_white_innerfade"] > span,
+html:not(#aura) .market_listing_buy_button a > span,
+html:not(#aura) #SubscribeItemBtn > span,
+html:not(#aura) .item_market_action_button_green .item_market_action_button_contents {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+  padding-inline: 16px !important;
+}
+
+html:not(#aura) .item_market_action_button_preload {
+  display: none !important;
+}
+
+html:not(#aura) [class*="btn_green_white_innerfade"]:not(.btn_disabled):hover,
+html:not(#aura) .item_market_action_button_green:not(.btn_disabled):hover,
+html:not(#aura) .market_listing_buy_button a:not(.btn_disabled):hover,
+html:not(#aura) #SubscribeItemBtn:not(.btn_disabled):hover {
+  background: var(--auc-cta-hover) !important;
+  transform: translateY(-1px) scale(1.025);
+  box-shadow: var(--auc-spec), 0 12px 30px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.56)) !important;
+}
+
+html:not(#aura) [class*="btn_green_white_innerfade"].toggled,
+html:not(#aura) #SubscribeItemBtn.toggled,
+html:not(#aura) #SubscribeItemBtn.btn_disabled,
+html:not(#aura) .market_listing_buy_button a.btn_disabled,
+html:not(#aura) [class*="btn_green_white_innerfade"].btn_disabled,
+html:not(#aura) .btn_disabled {
+  background: var(--aura-surface-high, #1a1e26) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  transform: none !important;
+}
+
+html:not(#aura) [class*="btn_green_white_innerfade"].toggled > span,
+html:not(#aura) #SubscribeItemBtn.toggled > span,
+html:not(#aura) [class*="btn_green_white_innerfade"].btn_disabled > span {
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+/* ---------- Secondary / Tonal Pill Buttons ---------- */
+html:not(#aura) .btn_grey_black,
+html:not(#aura) .btn_grey_white_innerfade,
+html:not(#aura) .btn_grey_grey_outer_bevel,
+html:not(#aura) .btnv6_blue_hoverfade,
+html:not(#aura) .btn_blue_steamui,
+html:not(#aura) .btn_profile_action,
+html:not(#aura) .general_btn,
+html:not(#aura) .discussion_button_ctn,
+html:not(#aura) .item_market_action_button:not(.item_market_action_button_green) {
+  background: var(--auc-soft) !important;
+  background-image: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  text-shadow: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.18s var(--aura-ease-spring, ease) !important;
+}
+
+/* Active sort/selected darkblue pill (e.g. Community Home "Most Popular" / "Most Recent" active toggle) */
+html:not(#aura) .btn_darkblue_white_innerfade {
+  background: var(--auc-tab-on) !important;
+  background-image: none !important;
+  color: var(--aura-accent, #c084fc) !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot) !important;
+  text-shadow: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .btn_grey_black > span,
+html:not(#aura) .btn_grey_white_innerfade > span,
+html:not(#aura) .btn_grey_grey_outer_bevel > span,
+html:not(#aura) .btn_darkblue_white_innerfade > span,
+html:not(#aura) .btnv6_blue_hoverfade > span,
+html:not(#aura) .btn_blue_steamui > span,
+html:not(#aura) .btn_profile_action > span,
+html:not(#aura) .discussion_button_ctn > span,
+html:not(#aura) .item_market_action_button:not(.item_market_action_button_green) > span,
+html:not(#aura) .item_market_action_button:not(.item_market_action_button_green) .item_market_action_button_contents {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  color: inherit !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+html:not(#aura) .btn_grey_black:hover,
+html:not(#aura) .btn_grey_white_innerfade:hover,
+html:not(#aura) .btn_grey_grey_outer_bevel:hover,
+html:not(#aura) .btn_darkblue_white_innerfade:hover,
+html:not(#aura) .btnv6_blue_hoverfade:hover,
+html:not(#aura) .btn_blue_steamui:hover,
+html:not(#aura) .btn_profile_action:hover,
+html:not(#aura) .general_btn:hover,
+html:not(#aura) .discussion_button_ctn:hover,
+html:not(#aura) .item_market_action_button:not(.item_market_action_button_green):hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 26%, rgba(255, 255, 255, 0.06)) !important;
+  color: #ffffff !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .general_btn.toggled,
+html:not(#aura) .general_btn.btn_active {
+  background: var(--auc-tab-on) !important;
+  color: var(--aura-accent, #c084fc) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .item_market_action_button_edge {
+  display: none !important;
+}
+
+/* ---------- Inputs, Search Boxes & Selects (never pill-shape multi-row wrapper blocks!) ---------- */
+html:not(#aura) .market_search_sidebar_search_box,
+html:not(#aura) .market_search_box_container,
+html:not(#aura) .searchTextContainer,
+html:not(#aura) .discussionSearchTextContainer,
+html:not(#aura) #filter_control,
+html:not(#aura) input.gray_bevel,
+html:not(#aura) input.filter_search_box {
+  background: var(--auc-field) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-pill) !important;
+  box-shadow: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+html:not(#aura) .market_search_sidebar_search_box:focus-within,
+html:not(#aura) .market_search_box_container:focus-within,
+html:not(#aura) .searchTextContainer:focus-within,
+html:not(#aura) .discussionSearchTextContainer:focus-within,
+html:not(#aura) #filter_control:focus,
+html:not(#aura) input.gray_bevel:focus,
+html:not(#aura) input.filter_search_box:focus {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+  outline: none !important;
+}
+
+html:not(#aura) .market_search_sidebar_search_box input,
+html:not(#aura) .market_search_box_container input,
+html:not(#aura) .searchTextContainer input,
+html:not(#aura) .discussionSearchTextContainer input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  outline: none !important;
+}
+
+html:not(#aura) .dselect_container a.trigger,
+html:not(#aura) .sharedfiles_filterselect {
+  background: var(--auc-soft) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-pill) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .dselect_container .dropcontainer ul,
+html:not(#aura) .sharedfiles_filterselect_options {
+  background: var(--aura-gd-pane, #282e3a) !important;
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: var(--auc-r-md) !important;
+  box-shadow: var(--auc-shadow) !important;
+  padding: 6px !important;
+}
+
+html:not(#aura) .dselect_container .dropcontainer li a,
+html:not(#aura) .sharedfiles_filterselect_options > div {
+  border-radius: 10px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .dselect_container .dropcontainer li a:hover,
+html:not(#aura) .sharedfiles_filterselect_options > div:hover,
+html:not(#aura) .sharedfiles_filterselect_activeoption {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Unified Aura Pill Tab Rail ---------- */
+html:not(#aura) #myMarketTabs,
+html:not(#aura) .market_large_tab_well {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .apphub_sectionTabs {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-rail) !important;
+  background-image: none !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  border: 0 !important;
+  height: auto !important;
+}
+
+html:not(#aura) .apphub_sectionTab,
+html:not(#aura) .market_tab_well_tab,
+html:not(#aura) .workshop_browse_tab,
+html:not(#aura) .group_tab {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 34px !important;
+  padding: 0 15px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .apphub_sectionTab > span,
+html:not(#aura) .market_tab_well_tab > span,
+html:not(#aura) .workshop_browse_tab > span,
+html:not(#aura) .group_tab > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
+  line-height: 1 !important;
+}
+
+html:not(#aura) .apphub_sectionTab:hover,
+html:not(#aura) .market_tab_well_tab:hover,
+html:not(#aura) .workshop_browse_tab:hover,
+html:not(#aura) .group_tab:hover {
+  background: var(--auc-hover) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .apphub_sectionTab.active,
+html:not(#aura) .market_tab_well_tab.market_tab_well_tab_active,
+html:not(#aura) .workshop_browse_tab.active,
+html:not(#aura) .group_tab.active {
+  padding: 0 16px !important;
+  height: 34px !important;
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  box-shadow: var(--auc-spec), 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.55)) !important;
+}
+
+html:not(#aura) .apphub_sectionTabsHR {
+  display: none !important;
+}
+
+@media (max-width: 910px) {
+  html.responsive:not(#aura) .apphub_sectionTabs.responsive_hidden {
+    display: none !important;
+  }
+}
+
+html.responsive.touch:not(#aura) .apphub_sectionTabs.responsive_hidden {
+  display: none !important;
+}
+
+/* ---------- Aura Section Eyebrow & Shared Sidebar Cards ---------- */
+html:not(#aura) .rightbox,
+html:not(#aura) .detailBox,
+html:not(#aura) .calendarBox {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  color: var(--aura-text, #f0f3f9);
+}
+
+html:not(#aura) .rightbox_header,
+html:not(#aura) .rightbox_footer,
+html:not(#aura) .rightbox .content,
+html:not(#aura) .rightbox .rule {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: var(--auc-rim) !important;
+}
+
+html:not(#aura) .rightbox_content_header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+html:not(#aura) .rightbox_content_header::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--aura-accent, #c084fc) 65%, transparent);
+}
+
+html:not(#aura) .rightbox_list_option {
+  border-radius: var(--auc-r-tile) !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html:not(#aura) .rightbox_list_option:hover,
+html:not(#aura) .rightbox_list_option_selected {
+  background: var(--auc-tab-on) !important;
+}
+
+/* ---------- Shared Small Subpage Header (Profile Subpages, Market, Inventory, Groups) ---------- */
+html:not(#aura) .profile_small_header_bg {
+  background: var(--auc-card-solid) !important;
+  background-image: var(--auc-card-solid) !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  max-width: var(--auc-read) !important;
+  margin: 18px auto 16px !important;
+  height: auto !important;
+  min-height: 76px !important;
+  padding: 12px 20px !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .profile_small_header_texture {
+  background: transparent !important;
+  background-image: none !important;
+  padding: 0 !important;
+  height: auto !important;
+  max-width: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+html:not(#aura) .profile_small_header_avatar {
+  position: static !important;
+  flex: 0 0 auto !important;
+}
+
+html:not(#aura) .profile_small_header_text {
+  position: static !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .profile_small_header_name a {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .profile_small_header_location a {
+  color: var(--aura-accent, #c084fc) !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Shared Comments Thread ---------- */
+html:not(#aura) .commentthread_area {
+  color: var(--aura-text, #f0f3f9);
+}
+
+html:not(#aura) .commentthread_entry {
+  background: color-mix(in srgb, var(--aura-surface-low, #262b36) 70%, transparent) !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-r-md) !important;
+  padding: 12px !important;
+}
+
+html:not(#aura) .commentthread_entry_quotebox {
+  background: var(--auc-field) !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-r-tile) !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .commentthread_entry_quotebox:focus-within {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 20%, transparent) !important;
+}
+
+html:not(#aura) .commentthread_textarea {
+  background: transparent !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .commentthread_comment {
+  background: var(--auc-soft) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: var(--auc-r-md) !important;
+  padding: 12px 14px !important;
+  margin-bottom: 10px !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+html:not(#aura) .commentthread_comment:hover {
+  background: var(--auc-hover) !important;
+  border-color: var(--auc-rim) !important;
+}
+
+html:not(#aura) .commentthread_comment_author a {
+  font-weight: 600;
+}
+
+html:not(#aura) .commentthread_comment_timestamp {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11.5px !important;
+}
+
+html:not(#aura) .commentthread_comment_text {
+  color: var(--aura-text, #f0f3f9) !important;
+  line-height: 1.55 !important;
+}
+
+html:not(#aura) .commentthread_comment_text .failed_content {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-radius: 10px !important;
+}
+
+/* ---------- Pagination & Legacy 9-Slice Popups / Tooltips ---------- */
+html:not(#aura) .pagebtn {
+  display: inline-flex;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: var(--auc-pill) !important;
+  border: 0 !important;
+  background: var(--auc-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .pagebtn.disabled {
+  opacity: 0.4 !important;
+  pointer-events: none;
+}
+
+html:not(#aura) .pagebtn:hover:not(.disabled) {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .commentthread_pagelink,
+html:not(#aura) .forum_paging_pagelink,
+html:not(#aura) .market_paging_pagelink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--auc-pill);
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .commentthread_pagelink:hover,
+html:not(#aura) .forum_paging_pagelink:hover,
+html:not(#aura) .market_paging_pagelink:hover {
+  background: var(--auc-hover);
+  color: #ffffff !important;
+}
+
+html:not(#aura) .commentthread_pagelink.active,
+html:not(#aura) .forum_paging_pagelink.active,
+html:not(#aura) .market_paging_pagelink.active {
+  background: var(--auc-tab-on);
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+/* Replace Steam's ancient 9-slice shadow popups & tooltips */
+html:not(#aura) .popup_block .shadow_ul,
+html:not(#aura) .popup_block .shadow_top,
+html:not(#aura) .popup_block .shadow_ur,
+html:not(#aura) .popup_block .shadow_left,
+html:not(#aura) .popup_block .shadow_right,
+html:not(#aura) .popup_block .shadow_bl,
+html:not(#aura) .popup_block .shadow_bottom,
+html:not(#aura) .popup_block .shadow_br {
+  display: none !important;
+}
+
+html:not(#aura) .popup_block > .shadow_content,
+html:not(#aura) .ugc_options_tooltip,
+html:not(#aura) .community_tooltip,
+html:not(#aura) .emoticon_popup,
+html:not(#aura) .emoticon_hover {
+  background: var(--aura-gd-pane, #282e3a) !important;
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: var(--auc-r-md) !important;
+  box-shadow: var(--auc-shadow) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .miniprofile_hover .miniprofile_container .miniprofile_backdrop {
+  background: color-mix(in srgb, var(--aura-gd-pane, #282e3a) 78%, transparent) !important;
+}
+
+/* ---------- Shared Guides (/sharedfiles/) & Groups (/groups/) Cards ---------- */
+html:not(#aura) .guideTop,
+html:not(#aura) .subSection,
+html:not(#aura) .group_content_header,
+html:not(#aura) .member_block {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .guideTopContent,
+html:not(#aura) .subSectionTitle {
+  background: transparent !important;
+  border-color: var(--auc-rim) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .guideSubSectionSelectionLink {
+  border-radius: 10px !important;
+  padding: 5px 10px !important;
+}
+
+html:not(#aura) .guideSubSectionSelectionLink:hover {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .review_award {
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-soft) !important;
+  border: 1px solid var(--auc-rim) !important;
+}
+
+/* ---------- Clean Centered Footer (fixes jammed sticky #footer.compact on Community & Broadcasts) ---------- */
+html:not(#aura) body:not(.profile_page) #footer_spacer,
+html:not(#aura) body:not(.profile_page) #footer_responsive_optin_spacer {
+  height: 12px !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer.compact {
+  position: static !important;
+  inset: auto !important;
+  width: var(--auc-wide) !important;
+  max-width: calc(100vw - 48px) !important;
+  height: auto !important;
+  margin: 36px auto 0 !important;
+  padding: 18px 0 28px !important;
+  border-top: 1px solid var(--auc-rim) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 24px !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer.compact .footer_content,
+html.responsive:not(#aura) body:not(.profile_page) div#footer.compact .footer_content,
+html.responsive:not(#aura) body:not(.profile_page) div#footer.compact .footer_content:hover {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  transition: none !important;
+}
+
+html.responsive:not(#aura) body:not(.profile_page) div#footer.compact .footer_content .copyIcon {
+  display: none !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText,
+html.responsive:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+  font-size: 12px !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText a,
+html:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText .link_ssa,
+html:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText .copyright,
+html.responsive:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText .link_ssa,
+html.responsive:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText .copyright {
+  display: inline-block !important;
+  margin: 0 !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText a:hover {
+  color: #ffffff !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer.compact .footer_content #footerText .copyright {
+  opacity: 0.72 !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer .responsive_optin_link {
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer .responsive_optin_link .btnv6_grey_black {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-soft) !important;
+  background-image: none !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer .responsive_optin_link .btnv6_grey_black:hover {
+  background: var(--auc-hover) !important;
+  color: #ffffff !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-strong) !important;
+}
+
+html:not(#aura) body:not(.profile_page) div#footer .responsive_optin_link .btnv6_grey_black > span {
+  background: transparent !important;
+  background-image: none !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}

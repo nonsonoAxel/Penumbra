@@ -1,0 +1,963 @@
+/* ==========================================================================
+   [Aura Expressive v2] Profile Subpages & Friend Activity (profile-sub.css)
+   Badges, Gamecards, Friends, Groups, Screenshots, Videos, Reviews, Activity.
+   ========================================================================== */
+
+html:not(#aura) .badges_sheet .badge_row,
+html:not(#aura) .blotter_block,
+html:not(#aura) .review_box,
+html:not(#aura) .group_block,
+html:not(#aura) .friend_block_v2 {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  transition: transform 0.18s var(--aura-ease-spring, ease), box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) .badges_sheet .badge_row,
+html:not(#aura) .review_box {
+  overflow: hidden !important;
+}
+
+html:not(#aura) .badges_sheet .badge_row:hover,
+html:not(#aura) .friend_block_v2:hover,
+html:not(#aura) .group_block:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot), var(--auc-shadow) !important;
+}
+
+/* ==========================================================================
+   Friend Activity (/id/.../home & /my/home) — Strictly scoped to #blotter_page
+   ========================================================================== */
+@media (min-width: 960px) {
+  html:not(#aura) #blotter_page {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 308px !important;
+    grid-template-areas:
+      "head head"
+      "feed side" !important;
+    align-items: start !important;
+    column-gap: 24px !important;
+    box-sizing: border-box !important;
+    width: min(calc(100vw - 56px), 1160px) !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 20px 0 64px !important;
+  }
+
+  html:not(#aura) #blotter_page > * {
+    float: none !important;
+    min-width: 0 !important;
+  }
+
+  html:not(#aura) #blotter_page > .friend_activity_header {
+    grid-area: head !important;
+  }
+
+  html:not(#aura) #blotter_page > #blotter_content {
+    grid-area: feed !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html:not(#aura) #blotter_page > #friendactivity_right_column {
+    grid-area: side !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html:not(#aura) #blotter_page .blotter_day,
+  html:not(#aura) #blotter_page .blotter_block,
+  html:not(#aura) #blotter_page .blotter_status_entry {
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+
+/* Header & Search */
+html:not(#aura) #blotter_page .friend_activity_header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  height: auto !important;
+  margin: 0 0 20px 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html:not(#aura) #blotter_page .friend_activity_header > div:empty {
+  display: none !important;
+}
+
+html:not(#aura) #blotter_page .blotter_page_title {
+  order: 1 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) #blotter_page .friend_activity_header h1 {
+  order: -1 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(24px, 2.4vw, 30px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) #blotter_page .blotter_page_title > span {
+  float: none !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+html:not(#aura) #blotter_page .blotter_page_title > span a {
+  color: var(--aura-text-muted, #b4bcd0) !important;
+  text-decoration: none !important;
+  transition: color 0.14s ease !important;
+}
+
+html:not(#aura) #blotter_page .blotter_page_title > span a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) #blotter_page #headerSearch.friend_activity_header_search {
+  order: 2 !important;
+  flex: 0 0 308px !important;
+  float: none !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 308px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 10px 0 14px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-field) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) #blotter_page #headerSearch.friend_activity_header_search:focus-within {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent) !important;
+}
+
+html:not(#aura) #blotter_page #headerSearchForm {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) #blotter_page #searchInputBoxNew {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 36px !important;
+  padding: 0 8px 0 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) #blotter_page #headerSearchSubmitImg {
+  flex: 0 0 auto !important;
+  position: static !important;
+  margin: 0 !important;
+  opacity: 0.78 !important;
+}
+
+/* Status Composer — Single Obsidian Bento Card (no nested double border) */
+html:not(#aura) #blotter_page .blotter_status_entry {
+  position: relative !important;
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  padding: 16px 18px !important;
+  margin: 0 0 18px 0 !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_entry .blotter_poststatus_ctn,
+html:not(#aura) #blotter_page .blotter_status_entry #blotter_statuspost_form,
+html:not(#aura) #blotter_page .blotter_status_entry .commentthread_entry {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_entry .commentthread_entry {
+  position: relative !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_entry .blotter_poststatus_avatar {
+  position: absolute !important;
+  inset-inline-start: 0 !important;
+  top: 2px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_entry .commentthread_entry_quotebox {
+  margin: 0 0 0 50px !important;
+  padding: 10px 14px !important;
+  background: var(--auc-field) !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-r-md) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_entry .commentthread_entry_quotebox:focus-within {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent) !important;
+}
+
+html:not(#aura) #blotter_page #blotter_statuspost_textarea,
+html:not(#aura) #blotter_page .blotter_status_entry .commentthread_textarea {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 13.5px !important;
+  font-style: normal !important;
+  line-height: 1.5 !important;
+  outline: none !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_submit_ctn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 12px 0 0 50px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_submit_ctn > * {
+  float: none !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_submit_ctn > .blotter_appselect {
+  order: 1 !important;
+  margin-right: auto !important;
+}
+
+html:not(#aura) #blotter_page .blotter_status_submit_ctn > .emoticon_container,
+html:not(#aura) #blotter_page .blotter_status_submit_ctn > .emoticon_button {
+  order: 2 !important;
+}
+
+html:not(#aura) #blotter_page #blotter_statuspost_submit {
+  order: 3 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 34px !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-cta) !important;
+  background-image: var(--auc-cta) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px var(--aura-play-glow, rgba(168, 85, 247, 0.36)) !important;
+  transition: transform 0.18s var(--aura-ease-spring, ease), filter 0.14s ease !important;
+}
+
+html:not(#aura) #blotter_page #blotter_statuspost_submit:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.08) !important;
+}
+
+html:not(#aura) #blotter_page #blotter_statuspost_submit > span {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 34px !important;
+}
+
+/* "ASSOCIA A UN GIOCO" tonal glass pill + popover menu */
+html:not(#aura) #blotter_page .blotter_appselect {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: 196px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) #blotter_page .blotter_appselect:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) #blotter_page .blotter_appselect_activeoption {
+  width: 100% !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  padding-inline-end: 20px !important;
+  background-position: right center !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) #blotter_page .blotter_appselect div.option {
+  height: 32px !important;
+  line-height: 32px !important;
+  padding-inline-start: 2px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .blotter_appselect_options,
+html:not(#aura) #blotter_appselect_app_filterable,
+html:not(#aura) #blotter_appselect_app_options {
+  background: var(--aura-gd-pane, #282e3a) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim-hot) !important;
+  border-radius: var(--auc-r-md) !important;
+  box-shadow: var(--auc-shadow) !important;
+  padding: 6px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  z-index: 40 !important;
+}
+
+html:not(#aura) #blotter_appselect_app_options input:not([type="image"]):not([type="submit"]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 32px !important;
+  margin: 0 0 6px 0 !important;
+  padding: 0 12px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-field) !important;
+  border: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12px !important;
+  outline: none !important;
+}
+
+html:not(#aura) .blotter_appselect_options div.option,
+html:not(#aura) #blotter_appselect_app_options div.option {
+  border-radius: 8px !important;
+  padding: 4px 10px !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+  color: var(--aura-text-muted, #b4bcd0) !important;
+}
+
+html:not(#aura) .blotter_appselect_options div.option:hover,
+html:not(#aura) #blotter_appselect_app_options div.option:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, rgba(255, 255, 255, 0.06)) !important;
+  color: #ffffff !important;
+}
+
+/* Feed Event Cards & Day Dividers */
+html:not(#aura) .blotter_block {
+  margin-bottom: 14px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) .blotter_author_block,
+html:not(#aura) .blotter_userstatus,
+html:not(#aura) .blotter_userstatus_content,
+html:not(#aura) .blotter_gamepurchase,
+html:not(#aura) .blotter_gamepurchase_content,
+html:not(#aura) .blotter_daily_rollup,
+html:not(#aura) .blotter_daily_rollup_line,
+html:not(#aura) .blotter_group_announcement,
+html:not(#aura) .blotter_group_announcement_content,
+html:not(#aura) .blotter_screenshot_gallery,
+html:not(#aura) .blotter_control_container,
+html:not(#aura) .blotter_voters_names,
+html:not(#aura) .blotter_viewallcomments_container,
+html:not(#aura) .blotter_status_text,
+html:not(#aura) .badge_row_inner,
+html:not(#aura) .badge_progress_info,
+html:not(#aura) .blotter_day_header,
+html:not(#aura) .review_box_content {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: var(--auc-rim) !important;
+  box-shadow: none !important;
+}
+
+/* Day Header ("11 DIC") — Aura Eyebrow Pill + Subtle Hairline */
+html:not(#aura) .blotter_day_header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  height: auto !important;
+  padding: 6px 2px 12px !important;
+  margin: 4px 0 0 !important;
+}
+
+html:not(#aura) .blotter_day_header_date {
+  position: static !important;
+  inset: auto !important;
+  float: none !important;
+  width: auto !important;
+  text-align: left !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 4px 12px !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .blotter_day_header_date::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--aura-accent, #c084fc) 65%, transparent);
+}
+
+html:not(#aura) .blotter_day_header_divider {
+  float: none !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: 1px !important;
+  margin: 0 !important;
+  background: linear-gradient(90deg, var(--auc-rim), transparent) !important;
+}
+
+/* Daily Rollup Block — Clean Relative Rows with Dedicated Avatar Gutter (Zero Overlap) */
+html:not(#aura) .blotter_block .blotter_daily_rollup {
+  padding: 10px 12px !important;
+  position: relative !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line {
+  position: relative !important;
+  display: block !important;
+  min-height: 44px !important;
+  padding: 10px 14px 10px 58px !important;
+  border-radius: 12px !important;
+  border-bottom: 0 !important;
+  line-height: 1.55 !important;
+  color: var(--aura-text-muted, #b4bcd0) !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line.blotter_daily_rollup_line_groups {
+  padding-inline-start: 88px !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line.blotter_daily_rollup_line_groups_ogg {
+  padding-inline-start: 204px !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line > .blotter_rollup_avatar {
+  position: absolute !important;
+  inset-inline-start: 12px !important;
+  top: 10px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line > span:not(.blotter_rollup_avatar) {
+  float: none !important;
+  clear: none !important;
+  display: block !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-top: 2px !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line > span:not(.blotter_rollup_avatar) + * {
+  margin-top: 8px !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line .game_info_achievement,
+html:not(#aura) .blotter_block .blotter_daily_rollup_line .blotter_playerAvatarSmall {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) .blotter_block .blotter_daily_rollup_line .game_info_achievement.plus_more,
+html:not(#aura) .blotter_block .blotter_daily_rollup_line .game_info_achievement:not(:has(img)) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+/* Standard Event Cards */
+html:not(#aura) .blotter_block .blotter_author_block {
+  padding: 14px 18px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 0 !important;
+}
+
+html:not(#aura) .blotter_block .blotter_gamepurchase_content,
+html:not(#aura) .blotter_block .blotter_userstatus_content,
+html:not(#aura) .blotter_block .blotter_group_announcement_content {
+  padding: 14px 18px !important;
+}
+
+html:not(#aura) .blotter_block .blotter_control_container {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  height: auto !important;
+  padding: 10px 18px 14px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+html:not(#aura) .blotter_block .blotter_control_container > * {
+  float: none !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .blotter_block .blotter_control_container .btn_grey_grey,
+html:not(#aura) .blotter_block .blotter_control_container .btn_grey_black {
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text-muted, #b4bcd0) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .blotter_block .blotter_control_container .btn_grey_grey:hover,
+html:not(#aura) .blotter_block .blotter_control_container .btn_grey_black:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 18%, rgba(255, 255, 255, 0.06)) !important;
+  border-color: var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .blotter_block .blotter_control_container .btn_grey_grey > span,
+html:not(#aura) .blotter_block .blotter_control_container .btn_grey_black > span {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Round Avatars & Scoped Media Tiles (never alters arbitrary BBCode images in status text) */
+html:not(#aura) .blotter_block .playerAvatar,
+html:not(#aura) .blotter_status_entry .playerAvatar,
+html:not(#aura) .blotter_daily_rollup_line .playerAvatar,
+html:not(#aura) #friendactivity_right_column .playerAvatar {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: 0 0 0 1px var(--auc-rim) !important;
+}
+
+/* /friends: anello stato Aura (online celeste, in gioco verde, offline vuoto) + cornice arrotondata */
+html:not(#aura) .friend_block_v2 .playerAvatar {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) .friend_block_v2 .playerAvatar.online { background: var(--auc-online, #5cc2ff) !important; }
+html:not(#aura) .friend_block_v2 .playerAvatar.in-game { background: var(--auc-ingame, #2ef296) !important; }
+html:not(#aura) .friend_block_v2 .playerAvatar.offline { background: transparent !important; box-shadow: inset 0 0 0 1px var(--auc-rim, rgba(255,255,255,.12)) !important; }
+
+html:not(#aura) .blotter_block .playerAvatar img,
+html:not(#aura) .blotter_status_entry .playerAvatar img,
+html:not(#aura) .friend_block_v2 .playerAvatar img,
+html:not(#aura) .blotter_daily_rollup_line .playerAvatar img,
+html:not(#aura) #friendactivity_right_column .playerAvatar img,
+html:not(#aura) .blotter_block .blotter_gamepurchase_logo img,
+html:not(#aura) .blotter_block .blotter_app_icon img,
+html:not(#aura) .blotter_block .blotter_achievement_icon img,
+html:not(#aura) .blotter_block .blotter_gamepurchase_details img,
+html:not(#aura) .blotter_block .blotter_workshopitem_preview img,
+html:not(#aura) .blotter_block .blotter_screenshot_image img,
+html:not(#aura) .badge_row img,
+html:not(#aura) .group_block img {
+  border-radius: 10px !important;
+}
+
+html:not(#aura) .blotter_block .blotter_gamepurchase_logo {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+/* ==========================================================================
+   Friend Activity Right Sidebar (#friendactivity_right_column) — Aura Bento
+   ========================================================================== */
+html:not(#aura) #friendactivity_right_column .friends_launch_area {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friends_launch_area > * {
+  float: none !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friends_launch_area > a.nohover {
+  display: block !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friends_link_block,
+html:not(#aura) #friendactivity_right_column .friends_add_block,
+html:not(#aura) #friendactivity_right_column .profile_link_block,
+html:not(#aura) #friendactivity_right_column .blotter_eventsblock,
+html:not(#aura) #friendactivity_right_column .profile_group_block {
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  transition: box-shadow 0.16s ease, transform 0.16s var(--aura-ease-spring, ease) !important;
+}
+
+/* "Mostra amici / X di Y Online" */
+html:not(#aura) #friendactivity_right_column .friends_link_block {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  row-gap: 2px !important;
+}
+
+html:not(#aura) #friendactivity_right_column a.nohover:hover .friends_link_block {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot), var(--auc-shadow) !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friends_link_block > * {
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friends_link_block > div:empty {
+  display: none !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friends_link_block .profile_button_icon,
+html:not(#aura) #friendactivity_right_column .friends_link_block img {
+  grid-row: span 2 !important;
+  margin: 0 !important;
+  width: 22px !important;
+  height: 22px !important;
+  opacity: 0.9 !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friends_link_block .profile_button_text {
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_link_block_text_friends {
+  color: var(--auc-online, #5cc2ff) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+/* "Aggiungi altri amici" */
+html:not(#aura) #friendactivity_right_column .profile_add_friends_title,
+html:not(#aura) #friendactivity_right_column .blotter_eventsblock > .blotter_eventsblock_title,
+html:not(#aura) #friendactivity_right_column .profile_friends_ingame {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 0 10px 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_add_friends_title::before,
+html:not(#aura) #friendactivity_right_column .blotter_eventsblock > .blotter_eventsblock_title::before,
+html:not(#aura) #friendactivity_right_column .profile_friends_ingame::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--aura-accent, #c084fc) 65%, transparent);
+}
+
+html:not(#aura) #friendactivity_right_column .profile_friends_ingame {
+  margin: 4px 0 -4px 4px !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profileFriendSearchBox {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 3px 36px 3px 14px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-field) !important;
+  border: 1px solid var(--auc-rim) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profileFriendSearchBox:focus-within {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent) !important;
+}
+
+html:not(#aura) #friendactivity_right_column #profileFriendSearchInputBox {
+  width: 100% !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12.5px !important;
+  font-style: normal !important;
+  outline: none !important;
+}
+
+html:not(#aura) #friendactivity_right_column #profileFriendSearchSubmitImg {
+  position: absolute !important;
+  top: 50% !important;
+  inset-inline-end: 8px !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  border: 0 !important;
+  opacity: 0.78 !important;
+}
+
+/* Profile Card & Shortcuts */
+html:not(#aura) #friendactivity_right_column #persona > a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 2px 0 4px !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) #friendactivity_right_column #persona .blotter_avatar_holder {
+  float: none !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #friendactivity_right_column #persona .friendName {
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_options_divider {
+  height: 1px !important;
+  margin: 10px 0 !important;
+  border: 0 !important;
+  background: var(--auc-rim) !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_menu_item {
+  height: auto !important;
+  margin: 2px -6px !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_menu_item a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 10px !important;
+  border-radius: 10px !important;
+  color: var(--aura-text-muted, #b4bcd0) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_menu_item a:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 14%, rgba(255, 255, 255, 0.05)) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_menu_item img {
+  position: static !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  opacity: 0.78 !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_menu_item a:hover img {
+  opacity: 1 !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_menu_text {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* "Amici in gioco" Rows */
+html:not(#aura) #friendactivity_right_column .friendBlock {
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 48px !important;
+  padding: 8px 10px !important;
+  margin: -4px 0 0 0 !important;
+  border-radius: 14px !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  transition: transform 0.16s var(--aura-ease-spring, ease), box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) #friendactivity_right_column .friendBlock:hover {
+  transform: translateY(-1px) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot), var(--auc-shadow-sm) !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_friends_ingame_viewall {
+  padding: 2px 4px !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_friends_ingame_viewall a,
+html:not(#aura) #friendactivity_right_column .blotter_eventsblock_sublinks a {
+  color: var(--aura-accent, #c084fc) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) #friendactivity_right_column .profile_friends_ingame_viewall a:hover,
+html:not(#aura) #friendactivity_right_column .blotter_eventsblock_sublinks a:hover {
+  color: #ffffff !important;
+}
+
+html:not(#aura) #friendactivity_right_column .blotter_eventsblock_content {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+
+/* Shared Subpage Typography */
+html:not(#aura) .badge_title,
+html:not(#aura) .blotter_author_block a,
+html:not(#aura) .blotter_daily_rollup_line a,
+html:not(#aura) .review_box .title a {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .blotter_author_block a:hover,
+html:not(#aura) .blotter_daily_rollup_line a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .badge_info_unlocked,
+html:not(#aura) .badge_progress_info,
+html:not(#aura) .blotter_time {
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+/* Screenshots & Artwork Wall */
+html:not(#aura) .imgWallItem {
+  border-radius: var(--auc-r-md) !important;
+  overflow: hidden !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  transition: transform 0.2s var(--aura-ease-spring, ease), box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) .imgWallItem:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1.5px var(--auc-rim-hot), var(--auc-shadow) !important;
+}
+
+/* Badges XP bar */
+html:not(#aura) .badge_progress_bar_ctn,
+html:not(#aura) .profile_xp_block_remaining {
+  border-radius: var(--auc-pill) !important;
+}

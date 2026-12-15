@@ -1,0 +1,169 @@
+/* Self-hosted Poppins (latin + latin-ext, 400-800) — zero network RTT / offline-safe */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/poppins-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/poppins-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/poppins-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/poppins-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/poppins-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/poppins-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/poppins-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/poppins-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/poppins-800-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/poppins-800-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Aura Expressive — Shape, Motion, Glass & Glow Tokens */
+:root {
+  --aura-font-sans: "Poppins", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --aura-font-display: "Poppins", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+
+  --aura-r-xs: 8px;
+  --aura-r-sm: 12px;
+  --aura-r-md: 16px;
+  --aura-r-lg: 20px;
+  --aura-r-xl: 24px;
+  --aura-r-island: 22px;
+  --aura-r-rail: 28px;
+  --aura-r-pill: 9999px;
+
+  --aura-gap: 0px;
+
+  --aura-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --aura-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --aura-t-fast: 150ms;
+  --aura-t-med: 260ms;
+
+  /* Dynamic Aura Glow (Living Game Aura can override --aura-dynamic-accent) */
+  --aura-dynamic-accent: var(--aura-accent);
+  --aura-dynamic-glow: color-mix(in srgb, var(--aura-accent) 28%, transparent);
+  --aura-play-glow: color-mix(in srgb, var(--aura-play-bg) 42%, transparent);
+  --aura-warning: #ffc82c;
+
+  /* Crisp Borders & Dark Frosted Glass (derived from --aura-surface-* so Millennium Live Color Picker follows automatically) */
+  --aura-border-subtle: rgba(255, 255, 255, 0.085);
+  --aura-border-strong: rgba(255, 255, 255, 0.14);
+  --aura-glass-bg: color-mix(in srgb, var(--aura-surface-low) 80%, transparent);
+  --aura-blur: blur(18px) saturate(140%);
+
+  /* Glass Dusk material (Yareli, MIT): smoked frosted glass + 1px rim. pane = opaque fill for menus in
+     their own popup window (nothing to blur there); glass/card = translucent fills over art/ground. */
+  --aura-gd-pane: color-mix(in srgb, var(--aura-surface-low) 65%, var(--aura-surface-card));
+  --aura-gd-glass: color-mix(in srgb, var(--aura-surface-low) 68%, transparent);
+  --aura-gd-glass-strong: color-mix(in srgb, var(--aura-surface-low) 86%, transparent);
+  --aura-gd-card: color-mix(in srgb, var(--aura-surface-card) 64%, transparent);
+  --aura-gd-soft: rgba(255, 255, 255, 0.055);
+  --aura-gd-hover: rgba(255, 255, 255, 0.09);
+  --aura-gd-rim: rgba(255, 255, 255, 0.09);
+  --aura-gd-rim-strong: rgba(255, 255, 255, 0.12);
+  --aura-gd-blur: blur(16px) saturate(1.25);
+  --aura-gd-pop-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.75);
+  --aura-gd-menu-hover: color-mix(in srgb, var(--aura-accent) 28%, transparent);
+  --aura-gd-ground:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--aura-accent) 10%, var(--aura-surface-card)), transparent 70%),
+    linear-gradient(180deg, var(--aura-surface-low), var(--aura-canvas) 60%, color-mix(in srgb, var(--aura-canvas) 90%, #000000));
+
+  /* Settings & Web Surface Helpers (overridden cleanly by OLED / Twilight) */
+  --aura-set-rail-wash: color-mix(in srgb, var(--aura-accent) 14%, transparent);
+  --aura-set-main-wash: color-mix(in srgb, var(--aura-accent) 8%, transparent);
+  --aura-row-fill: rgba(255, 255, 255, 0.042);
+  --aura-row-rim: rgba(255, 255, 255, 0.09);
+  --aura-well: rgba(0, 0, 0, 0.28);
+  --aura-web-glass: color-mix(in srgb, var(--aura-gd-pane) 86%, transparent);
+
+  --aura-shadow-island: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --aura-shadow-float: 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes aura-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes aura-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.32;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+.aura-ripple-dot {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background: currentColor;
+  pointer-events: none;
+  animation: aura-ripple 500ms var(--aura-ease-emphasized) forwards;
+}

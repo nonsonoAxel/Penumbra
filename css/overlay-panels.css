@@ -1,0 +1,480 @@
+/* ==========================================================================
+   AURA EXPRESSIVE — In-Game Overlay Floating Panels (css/overlay-panels.css)
+   Loaded EXCLUSIVELY on overlay panel popup windows via skin.json Patch
+   matching the real Steam body class ._1UJDmU3N-pkv7oTJ_Zf9nK (OverlayPopupBody).
+
+   - Flat, crisp r16 solid glass-strong shell (zero gradients, zero outer shadows,
+     zero backdrop-filter, transition: none everywhere for instant CEF response).
+   - Genuine Pinned View transparency: ._2OoAjT3o0Ieng7ycuy86vZ stays completely
+     see-through over gameplay (Notes, Achievements, Timer, Timeline, Browser).
+   - Native 36px title bar with 28px circular window controls.
+   - Reacts live to Aura Studio palette, OLED Pure / Twilight, and radii.
+   ========================================================================== */
+
+html:has(> body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody)) {
+  --aura-ov-glass: color-mix(in srgb, var(--aura-surface-low, #0f1115) 78%, transparent);
+  --aura-ov-glass-strong: color-mix(in srgb, var(--aura-surface-low, #0f1115) 92%, transparent);
+  --aura-ov-tile: var(--aura-gd-soft, rgba(255, 255, 255, 0.05));
+  --aura-ov-tile-hover: var(--aura-gd-hover, rgba(255, 255, 255, 0.09));
+  --aura-ov-line: var(--aura-gd-rim, rgba(255, 255, 255, 0.09));
+  --aura-ov-line-strong: var(--aura-border-strong, rgba(255, 255, 255, 0.14));
+  --aura-ov-accent: var(--aura-accent, #c084fc);
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-aura-ov-surface="oled"]:has(> body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody)) {
+  --aura-ov-glass: rgba(0, 0, 0, 0.84);
+  --aura-ov-glass-strong: rgba(0, 0, 0, 0.94);
+  --aura-ov-line: rgba(255, 255, 255, 0.10);
+  --aura-ov-line-strong: rgba(255, 255, 255, 0.18);
+}
+
+html[data-aura-ov-surface="twilight"]:has(> body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody)) {
+  --aura-ov-glass: rgba(18, 22, 63, 0.78);
+  --aura-ov-glass-strong: rgba(15, 19, 54, 0.92);
+  --aura-ov-line: rgba(165, 180, 252, 0.14);
+  --aura-ov-line-strong: rgba(165, 180, 252, 0.24);
+}
+
+/* ---------- 1. Transparent Window Shell, Zero Blur & Zero Transitions ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody),
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) #popup_target {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  font-family: var(--aura-font-sans) !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) *,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .contextMenuContents,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .contextMenu.DropDown:not(:has(> .contextMenuContents)) {
+  font-family: var(--aura-font-sans) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: none !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody)::before,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody)::after {
+  display: none !important;
+}
+
+/* Neutralize aura-client.css ModalDialogPopup / PagedSettingsDialog slabs */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .PopupFullWindow,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .DialogContent,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Native 36px title bar (beats aura-client.css global 56px) */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .title-area,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .title-area-children,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .title-bar-actions {
+  height: 36px !important;
+}
+
+/* ---------- 2. Flat r16 Floating Panel Shell (NOT Pinned View, NOT Timeline) ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup.PopupFullWindow):not(.OverlayTimeline):not(._2OoAjT3o0Ieng7ycuy86vZ):not(.PinnedView) {
+  background: var(--aura-ov-glass-strong) !important;
+  background-image: none !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-md, 16px) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Resizable panels use padding-bottom:24px under content-box in sp.css; with border-box keep 100% height */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .C9tvuqqEXGcrkcAtHrQ_R._290hvyptb3mP0rOSaapjgZ {
+  height: 100% !important;
+}
+
+/* Explicit Pinned View transparency: pinned widgets stay see-through over live gameplay */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup):is(._2OoAjT3o0Ieng7ycuy86vZ, .PinnedView) {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Title bar chrome + 28px circular window controls (4px inset inside 36px bar) */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-area {
+  background: transparent !important;
+  border-bottom: 1px solid var(--aura-ov-line) !important;
+  align-items: center !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-area-children {
+  padding-inline-start: 14px !important;
+  font-family: var(--aura-font-display) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-bar-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  margin-inline-end: 0 !important;
+  padding-inline-end: 4px !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-bar-actions > .title-area-icon {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-bar-actions > .title-area-icon:hover {
+  background: var(--aura-ov-tile-hover) !important;
+}
+
+/* Active Pin & Flip indicators use Aura accent instead of Steam cyan #0bf */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) ._3EcEdRFCaMHk3xQ16qirtm._1dJ6yrpvLYTTBOt2IhFPua,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .EMpALkio49OZ9ttf0_k55._34zIwYKgEUJFl89eBq-bJh {
+  color: var(--aura-ov-accent) !important;
+}
+
+/* ---------- 3. Game Overview Bento Tiles (no overflow:hidden clip on tiles; round images directly) ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6 {
+  margin: 6px !important;
+  padding: 4px 4px 8px !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-md, 16px) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6.P46KVvNDqOUONCIHBwKgU {
+  background: var(--aura-ov-glass) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .-AETeIlbutpdtPQANmNIa ._2wBK7MqJSrj6QCxf3357yL {
+  background: transparent !important;
+  padding: 8px 10px 6px !important;
+  border-radius: var(--aura-r-sm, 12px) var(--aura-r-sm, 12px) 0 0 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL > svg {
+  color: var(--aura-ov-accent) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .nzZlhFJAzKTdsKCWil0F9,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2OwqXw1nhBL430bsYTeEr-,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .GuideListItem,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._3eNE5TKtDTnfNBAsCqfcP0 {
+  margin: 4px 6px !important;
+  padding: 8px 10px !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2OwqXw1nhBL430bsYTeEr-:hover,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._3eNE5TKtDTnfNBAsCqfcP0:hover,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .nzZlhFJAzKTdsKCWil0F9:hover {
+  background: var(--aura-ov-tile-hover) !important;
+  border-color: var(--aura-ov-line-strong) !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .gK1HBk7JSxeVVDT4FEdOj {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .I0sr90EArZw2mvxW7WgVV,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2rTQlAsCnpUODQMvTAV8iY {
+  font-size: 11.5px !important;
+  color: var(--aura-text-muted) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .VZWVj0PFTfCLZ7elpjmJV {
+  padding: 2px 9px !important;
+  border: 1.5px solid var(--aura-ov-accent) !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  color: var(--aura-ov-accent) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .nzZlhFJAzKTdsKCWil0F9 img,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .f99W0tT-JFL_k2wpg5n07 img {
+  border-radius: var(--aura-r-sm, 12px) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .sMY6BbvT7tiP-Q20sENcS img,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._25VX4NLpxzjUIBWJzQ3RG4 img {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  border: 1.5px solid var(--aura-ov-accent) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) button,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2NLwfYHr9KUJZ7LD9nkyva {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+}
+
+/* ---------- 4. Achievements Window ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2mPtyDP1yjUKVnxTOMC1D ._gDkIgrqhJq-FtbuR9wJi {
+  border-radius: var(--aura-r-sm, 12px) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2mPtyDP1yjUKVnxTOMC1D ._2Kmn7fJOkLT4KyWl467a9M {
+  border-radius: var(--aura-r-md, 16px) !important;
+}
+
+/* ---------- 5. Overlay Browser (Tabs, URL Capsule & Bookmarks) ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .aqvbkhC1ejt4s8QvWA-c5 {
+  background: transparent !important;
+  gap: 4px !important;
+  padding: 6px 8px 0 !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8- {
+  border: 1px solid transparent !important;
+  border-radius: var(--aura-r-sm, 12px) var(--aura-r-sm, 12px) 0 0 !important;
+  background: var(--aura-ov-tile) !important;
+  color: var(--aura-text-muted) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-._1W4bbifjEN3KdqKEhpmies {
+  background: var(--aura-ov-tile-hover) !important;
+  border-color: var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-:has(._3j1xDQwp3Lvcn7_5RTTBYk) {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  margin-left: 4px !important;
+  padding-inline: 10px !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._26Gmfe09NRsnF7eprTZYdY {
+  background: var(--aura-ov-tile) !important;
+  border-bottom: 1px solid var(--aura-ov-line) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._26Gmfe09NRsnF7eprTZYdY ._1d2NZ4Jt0wrdapfvDFhpVS {
+  background: var(--aura-ov-tile-hover) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._26Gmfe09NRsnF7eprTZYdY ._1d2NZ4Jt0wrdapfvDFhpVS::after {
+  display: none !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._26Gmfe09NRsnF7eprTZYdY ._1oXr_GpvIgjHasLyU3tBn {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2q7nbQP9JNdtqFAxP5RHNZ,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .ckvJIz6ynXtCLWpvm2InS {
+  background: var(--aura-ov-glass) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  color: var(--aura-text) !important;
+}
+
+/* ---------- 6. Game Notes ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3Sf_ShCtdfWp5P04k2cIgp .gdKTXjvFuMeVN2qa6o8EL {
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  padding: 4px 6px !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3Sf_ShCtdfWp5P04k2cIgp ._1Ve4VFO2EEkeNZdel_Asky {
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3Sf_ShCtdfWp5P04k2cIgp ._3Sjbkvk647UKKVLX6J7gsW {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-ov-accent) !important;
+  color: var(--aura-play-text) !important;
+  font-weight: 600 !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3LLH_F43MTu6UtG4Z3kudv,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._1cWmu5TUWFAVHlv1EVaF8e {
+  border-radius: var(--aura-r-sm, 12px) var(--aura-r-sm, 12px) 0 0 !important;
+}
+
+/* ---------- 7. Clock & Timer ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .jSQQl34mj8a4NOKubD6AT {
+  background: transparent !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .jSQQl34mj8a4NOKubD6AT ._1JTFbdOLNdh4RmamEfRS39 {
+  gap: 6px !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  padding: 4px !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .jSQQl34mj8a4NOKubD6AT ._2D1tcGPLKu8RiLRMcVDaQB {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  color: var(--aura-text-muted) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .jSQQl34mj8a4NOKubD6AT ._2j-W28YC1xAizcE7x9KkDT button {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2fICi3Sa-9RSsaGQXtgYxE ._1BfvGliHSf2eWZCE__10m1 .kjBAvLwkb1RetQQxFsPjM {
+  border-radius: var(--aura-r-sm, 12px) !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ---------- 8. Guides, Recent Players, Screenshot Manager & Broadcast ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3PT17XBYzLmc69ZIRZL1JX ._3p2SRI_6Rzc0L-pOB8YxtU {
+  gap: 8px !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3PT17XBYzLmc69ZIRZL1JX ._5M5Lie39nD-dFXuQVd96I {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3PT17XBYzLmc69ZIRZL1JX ._5M5Lie39nD-dFXuQVd96I:hover {
+  background: var(--aura-ov-tile-hover) !important;
+  border-color: var(--aura-ov-line-strong) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._1JPjnwLgO6lAXUVDPO7PYE ._3kjELHPFlI9SV9QYNi_TaH {
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  padding: 6px !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2PHQwIscEa7Yndfspwck_R,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .ScreenshotManager {
+  background: transparent !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2PHQwIscEa7Yndfspwck_R ._162CJAH8jPwIYGGg5Q2YIc {
+  background: var(--aura-ov-glass-strong) !important;
+  border-top: 1px solid var(--aura-ov-line) !important;
+  border-radius: 0 0 var(--aura-r-md, 16px) var(--aura-r-md, 16px) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._261QWxD_M8BWs5NmrMGWOa,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2kcasJ0MSot3FaPkbInlt3 {
+  background: transparent !important;
+  color: var(--aura-text) !important;
+}
+
+/* ---------- 9. Game Recording Timeline (Module 58752 — always hosted in OverlayTimeline popup) ---------- */
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2_v1BiFUpGfxhBQ1QIIJfB {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._16TMUpH1mBB-W9-O8DLyCO {
+  border-radius: var(--aura-r-md, 16px) !important;
+  overflow: hidden !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .UgQp-NQIbjw2dbLYF77Cw {
+  background: var(--aura-ov-glass-strong) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-md, 16px) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  padding: 10px 14px !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .UgQp-NQIbjw2dbLYF77Cw ._2mxOP83pEM0_VV774kShWG {
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._1J8umaxlHnD4poewN6r8wp {
+  box-shadow: none !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .II0EI3Ol8DvWt7FQfsNbx {
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3ckxIZyeOrSrQ775apezh2 {
+  background: var(--aura-ov-accent) !important;
+  box-shadow: none !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) .U5rUz_v__RNtvgBIfzYPx,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3bk92dZGNJnqwTR47byuLO {
+  gap: 6px !important;
+  align-items: center !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3YE9qDw2ZPiAlb6miHPQvg,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2DuZoSVxD0l6CMoZyqFe0Z,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._1WryVm1DlYttGAGgSp4BF4,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3QLt_cnTY9p8pNOj9jxTxR,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2AtQdZFU-mOGE-_3SuQKkw {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  box-shadow: none !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3YE9qDw2ZPiAlb6miHPQvg:hover,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2DuZoSVxD0l6CMoZyqFe0Z:hover,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._1WryVm1DlYttGAGgSp4BF4:hover,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3QLt_cnTY9p8pNOj9jxTxR:hover,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._2AtQdZFU-mOGE-_3SuQKkw:hover {
+  background: var(--aura-ov-tile-hover) !important;
+  border-color: var(--aura-ov-line-strong) !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3V5eWxUcrYGCYGr-ZHfGG9,
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3UI9EIWIqDQG-6XzDUWOry {
+  padding: 4px 12px !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-ov-glass) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+body:is(._1UJDmU3N-pkv7oTJ_Zf9nK, .OverlayPopupBody) ._3wsYp4D6zoNQnYzoF5uAK {
+  background: var(--aura-danger, #ff6b81) !important;
+  box-shadow: none !important;
+}

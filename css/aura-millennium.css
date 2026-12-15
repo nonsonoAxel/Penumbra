@@ -1,0 +1,311 @@
+/* ==========================================================================
+   [Aura Expressive] Millennium Settings UI — Zero-Grain Obsidian Bento
+   Loaded LAST in libraryroot.custom.css. Uses html .MillenniumSettings (0,2,1+)
+   to cleanly beat Glass Dusk's grainy glass (steam.css:1248-1270) and §8 hash rules.
+   ========================================================================== */
+
+html .MillenniumSettings {
+  --MillenniumText-Font: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif);
+  --MillenniumTextColor-Normal: var(--aura-text, #f0f3f9);
+  --MillenniumTextColor-Muted: var(--aura-text-muted, #8b94a6);
+  --MillenniumControls-BorderRadius: 12px;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  border-top: 0 !important;
+}
+
+html .MillenniumSettings,
+html .MillenniumSettings *:not(code):not(pre):not(.cm-editor):not(.cm-editor *) {
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html .MillenniumSettings.PagedSettingsDialog,
+html .MillenniumSettings .PagedSettingsDialog_PageContent,
+html .MillenniumSettings .DialogContent,
+html .MillenniumSettings .DialogContent_InnerWidth {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Flush full-height Aura Studio layout — zero grain.png, zero heavy backdrop-filter */
+html .MillenniumSettings .PagedSettingsDialog_PageListColumn {
+  background:
+    radial-gradient(130% 42% at 18% 0%, var(--aura-set-rail-wash), transparent 72%),
+    var(--aura-surface-low, #1c2027) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-clip: border-box !important;
+  border: 0 !important;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 18px 14px 14px !important;
+  overflow: hidden !important;
+}
+
+html .MillenniumSettings .PagedSettingDialog_ContentColumn {
+  background:
+    radial-gradient(60% 34% at 15% 0%, var(--aura-set-main-wash), transparent 72%),
+    linear-gradient(180deg, var(--aura-surface-card, #21262e), var(--aura-canvas, #171a20)) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-clip: border-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Sidebar header & navigation tabs (= .aura-studio-brand-title & .aura-studio-tab) */
+html .MillenniumSettings .PagedSettingsDialog_Title {
+  color: #ffffff !important;
+  font-family: var(--aura-font-display, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  padding: 4px 8px 14px !important;
+}
+
+html .MillenniumSettings .PageListSeparator {
+  background: rgba(255, 255, 255, 0.07) !important;
+  margin: 8px 12px !important;
+}
+
+html .MillenniumSettings .PagedSettingsDialog_PageListItem {
+  border-radius: 12px !important;
+  margin: 2px 6px !important;
+  padding: 9px 12px !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-weight: 500 !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html .MillenniumSettings .PagedSettingsDialog_PageListItem:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html .MillenniumSettings .PagedSettingsDialog_PageListItem.Active {
+  background: color-mix(in srgb, var(--aura-accent-container, #3b1e6d) 82%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 36%, transparent) !important;
+  color: var(--aura-on-accent-container, #f3e8ff) !important;
+  font-weight: 600 !important;
+}
+
+/* Section headers & author/info links (= .aura-studio-head h2) */
+html .MillenniumSettings .DialogHeader {
+  color: #ffffff !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  padding-bottom: 14px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065) !important;
+}
+
+html .MillenniumSettings a,
+html .MillenniumSettings .MillenniumThemes_Author a {
+  color: var(--aura-accent, #c084fc) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: color 0.14s ease !important;
+}
+
+html .MillenniumSettings a:hover,
+html .MillenniumSettings .MillenniumThemes_Author a:hover {
+  color: color-mix(in srgb, var(--aura-accent, #c084fc) 72%, #ffffff 28%) !important;
+  text-decoration: underline !important;
+}
+
+/* Compact Aura Studio r12 Cards for Themes, Plugins, Updates & Settings Fields */
+html .MillenniumSettings .Field,
+html .MillenniumSettings .MillenniumThemes_ThemeItem,
+html .MillenniumSettings .MillenniumPlugins_PluginField,
+html .MillenniumSettings .MillenniumUpdates_Field,
+html .MillenniumSettings .millenniumPluginField {
+  background: var(--aura-row-fill, rgba(255, 255, 255, 0.028)) !important;
+  background-image: none !important;
+  border: 1px solid var(--aura-row-rim, rgba(255, 255, 255, 0.075)) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  box-shadow: none !important;
+  padding: 13px 16px !important;
+  margin-bottom: 8px !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+html .MillenniumSettings .MillenniumThemes_ThemeItem:hover,
+html .MillenniumSettings .MillenniumPlugins_PluginField:hover,
+html .MillenniumSettings .MillenniumUpdates_Field:hover {
+  border-color: rgba(255, 255, 255, 0.13) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+/* Active Aura Expressive card highlight */
+html .MillenniumSettings .MillenniumThemes_ThemeItem[data-theme-folder-name-on-disk^="Aura-Expressive"] {
+  background:
+    linear-gradient(
+      95deg,
+      color-mix(in srgb, var(--aura-accent, #c084fc) 14%, transparent) 0%,
+      color-mix(in srgb, var(--aura-surface-card, #13161b) 94%, var(--aura-surface-high, #1a1e26) 6%) 55%
+    ) !important;
+  border-color: color-mix(in srgb, var(--aura-accent, #c084fc) 42%, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 10px 26px -16px color-mix(in srgb, var(--aura-accent, #c084fc) 40%, transparent) !important;
+}
+
+html .MillenniumSettings .MillenniumThemes_ThemeLabel {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 14.5px !important;
+}
+
+html .MillenniumSettings .MillenniumItem_Version {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 8px !important;
+  margin-left: 6px !important;
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 16%, rgba(255, 255, 255, 0.05)) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-accent, #c084fc) 32%, transparent) !important;
+  color: color-mix(in srgb, var(--aura-accent, #c084fc) 75%, #ffffff 25%) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Action buttons & top bar buttons (Installa un tema / Sfoglia i file locali) */
+html .MillenniumSettings .MillenniumButton,
+html .MillenniumSettings button.SettingsDialogButton,
+html .MillenniumSettings button.DialogButton {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 600 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease !important;
+}
+
+html .MillenniumSettings .MillenniumButton:hover,
+html .MillenniumSettings button.SettingsDialogButton:hover,
+html .MillenniumSettings button.DialogButton:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, rgba(255, 255, 255, 0.08)) !important;
+  border-color: color-mix(in srgb, var(--aura-accent, #c084fc) 45%, transparent) !important;
+  color: #ffffff !important;
+}
+
+/* Injected "Personalizza Aura" CTA pill inside Millennium > Temi & Quick-Access Sidebar */
+html .aura-studio-trigger {
+  all: unset;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  margin-right: 8px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--aura-play-bg, #a855f7) 84%, #ffffff 16%),
+    var(--aura-play-bg, #a855f7)
+  ) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 18px -4px var(--aura-play-glow, rgba(168, 85, 247, 0.45)), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease, box-shadow 0.16s ease !important;
+}
+
+html .aura-studio-trigger:hover {
+  transform: translateY(-1px) scale(1.02) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 8px 22px -4px var(--aura-play-glow, rgba(168, 85, 247, 0.6)), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+html .aura-studio-trigger:active {
+  transform: scale(0.98) !important;
+}
+
+html .aura-studio-trigger svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex: none !important;
+}
+
+html .aura-studio-sidebar-banner {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 14px !important;
+  margin: 0 0 14px 0 !important;
+  border-radius: var(--aura-r-md, 16px) !important;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, var(--aura-surface-card, #13161b)), var(--aura-surface-low, #0f1115)) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-accent, #c084fc) 38%, rgba(255, 255, 255, 0.08)) !important;
+}
+
+html .aura-studio-sidebar-banner .aura-studio-trigger {
+  width: 100% !important;
+  height: 36px !important;
+  margin: 0 !important;
+}
+
+html .aura-studio-sidebar-hint {
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+/* Millennium quick-access drawer (opened via ▾ > Modifica tema) — clean Obsidian without grain */
+html .MillenniumDesktopSidebar,
+html .MillenniumDesktopSidebar_Content {
+  background: var(--aura-surface-low, #0f1115) !important;
+  background-image: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+/* Subtle monochrome glass Aura Studio button immediately to the right of the STEAM pill */
+html #aura-studio-hb.aura-header-studio-btn {
+  all: unset;
+  position: relative !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin-left: 8px !important;
+  border-radius: 9999px !important;
+  background: var(--aura-gd-soft, rgba(255, 255, 255, 0.05)) !important;
+  border: 1px solid var(--aura-gd-rim, rgba(255, 255, 255, 0.09)) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+  flex: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+
+html #aura-studio-hb.aura-header-studio-btn:hover {
+  background: var(--aura-gd-hover, rgba(255, 255, 255, 0.09)) !important;
+  border-color: var(--aura-gd-rim-strong, rgba(255, 255, 255, 0.16)) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html #aura-studio-hb.aura-header-studio-btn:active {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+html #aura-studio-hb.aura-header-studio-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--aura-gd-rim-strong, rgba(255, 255, 255, 0.28)) !important;
+}
+
+html #aura-studio-hb.aura-header-studio-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+}

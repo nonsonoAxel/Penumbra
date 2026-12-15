@@ -1,0 +1,8 @@
+/* Aura Expressive Web Option — Ultra Fast (Hub/Workshop): repeated chips are already blur-free by default;
+   this also drops the remaining sticky/floating backdrop blurs for the lightest possible scrolling. */
+html:not(#aura):not(#aura-perf) .community_home_header,
+html:not(#aura):not(#aura-perf) .apphub_BackToTopButton {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #2d3340) 94%, #000000) !important;
+}

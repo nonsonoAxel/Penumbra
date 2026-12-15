@@ -1,0 +1,5 @@
+STATUS.md
+*.bak
+*.log
+Thumbs.db
+.DS_Store

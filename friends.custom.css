@@ -1,0 +1,1965 @@
+@import url("css/root-colors.css");
+@import url("css/tokens.css");
+@import url("css/glass-menus.css");
+@import url("css/aura-prefs.css");
+
+/* ==========================================================================
+   AURA EXPRESSIVE — Friends & Chat (Unified Single-View Card Redesign)
+   - NEVKO-inspired card layout adapted to Aura's smoked glass + Signature Accent
+   - Single unified view (no Amici/Chat split tabs): Profile header, Favorites grid,
+     full-width search pill, collapsible friend groups, rounded status-tinted friend cards
+     with quick Chat & Join buttons, and Group Chats in the same list
+   - Fully compatible with both standalone Friends window and docked single-window Chat
+   ========================================================================== */
+
+:root {
+  --aura-fr-ingame: #2ef296;
+  --aura-fr-online: #5cc2ff;
+  --aura-fr-away: #ff9f43;
+  --aura-fr-offline: #8d96a8;
+
+  --aura-fr-ingame-tint: color-mix(in srgb, var(--aura-fr-ingame) 16%, rgba(255, 255, 255, 0.03));
+  --aura-fr-online-tint: color-mix(in srgb, var(--aura-fr-online) 14%, rgba(255, 255, 255, 0.03));
+  --aura-fr-away-tint: color-mix(in srgb, var(--aura-fr-away) 14%, rgba(255, 255, 255, 0.03));
+  --aura-fr-offline-tint: rgba(255, 255, 255, 0.09);
+
+  --aura-fr-chip-bg: color-mix(in srgb, var(--aura-accent) 12%, transparent);
+  --aura-fr-chip-line: color-mix(in srgb, var(--aura-accent) 36%, transparent);
+  --aura-fr-bubble: rgba(255, 255, 255, 0.06);
+  --aura-fr-bubble-own: color-mix(in srgb, var(--aura-accent) 18%, rgba(255, 255, 255, 0.03));
+  --aura-fr-bubble-own-line: color-mix(in srgb, var(--aura-accent) 38%, transparent);
+}
+
+/* ---------- Canvas, Glass Dusk Ground & Typography ---------- */
+html:not(.aura-ov):not(:has(> body._1UJDmU3N-pkv7oTJ_Zf9nK)):not(:has(> body.OverlayPopupBody)):not(:has(> body.ContextMenuPopupBody)):not(:has(> body.DesktopToastContainer)) {
+  background: var(--aura-canvas) !important;
+}
+
+body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) {
+  background: var(--aura-gd-ground) !important;
+  background-color: var(--aura-canvas) !important;
+  color: var(--aura-text) !important;
+  font-family: var(--aura-font-sans) !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+.friendsui-container,
+.friendsui-container *,
+.chatWindow,
+.chatWindow * {
+  font-family: var(--aura-font-sans) !important;
+}
+
+.friendsui-container,
+.chatWindow,
+.ChatRoomGroupDialog_contents,
+.multiChatDialog,
+.chatTabSetContainer,
+.ChatTabs,
+.titleBarContainer.ChatTabs,
+.chatWindow .chatHistoryScroll,
+.chatWindow .chatHistory,
+.chatDialogs {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+::-webkit-scrollbar { width: 5px !important; height: 5px !important; background: transparent !important; }
+::-webkit-scrollbar-track { background: transparent !important; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12) !important; border-radius: 9999px !important; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--aura-accent) 55%, transparent) !important; }
+
+/* Remove Steam's inset scroll shadows & focus glow bars */
+.statusHeaderGlow,
+.singleWindowFocusBar,
+.title-area-highlight,
+.FriendsListInsetShadowCtn,
+.FriendListInsetShadowTop,
+.FriendListInsetShadowBottom {
+  display: none !important;
+  background: none !important;
+}
+
+/* ---------- Friends List Column & Single-Window Divider ---------- */
+.friendsListContainer {
+  background: var(--aura-gd-glass) !important;
+  border-right: 1px solid var(--aura-gd-rim) !important;
+}
+
+.friendsui-container .friendlist,
+.friendlistListContainer,
+.friendlistListContainer .listContentContainer,
+.FriendsListContent {
+  background: transparent !important;
+}
+
+.singleWindowDivider {
+  background: var(--aura-gd-rim) !important;
+  width: 2px !important;
+}
+
+.singleWindowDivider:hover {
+  background: color-mix(in srgb, var(--aura-accent) 55%, transparent) !important;
+}
+
+/* ---------- Top Header: User Profile Pill + Mirrored Actions + Window Controls ---------- */
+.friendsui-container .title-area,
+.titleBarContainer {
+  background: transparent !important;
+}
+
+.friendListHeaderContainer {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+.currentUserContainer {
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Compact Aura pill for current user (status-tinted: Online celeste, In-Game verde, Away arancione, DND corallo, Offline/Invisibile neutro) */
+.currentUserContainer .AvatarAndUser {
+  --aura-st: transparent;
+  --aura-st-a: 0%;
+  --aura-st-b: 0%;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: fit-content !important;
+  max-width: calc(100% - 140px) !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 10px 0 5px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-pill) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  cursor: pointer !important;
+  -webkit-app-region: no-drag !important;
+  transform: none !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.currentUserContainer .AvatarAndUser:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 42%, transparent) !important;
+}
+
+.currentUserContainer:is(.online, .watchingbroadcast) .AvatarAndUser {
+  --aura-st: var(--aura-fr-online);
+  --aura-st-a: 22%;
+  --aura-st-b: 56%;
+}
+
+.currentUserContainer.ingame .AvatarAndUser {
+  --aura-st: #2ef296;
+  --aura-st-a: 28%;
+  --aura-st-b: 66%;
+}
+
+.currentUserContainer.awayOrSnooze .AvatarAndUser {
+  --aura-st: #ff9f43;
+  --aura-st-a: 24%;
+  --aura-st-b: 58%;
+}
+
+.currentUserContainer.userDoNotDisturb .AvatarAndUser,
+.currentUserContainer:not(.offline):has(.SVGIcon_DoNotDisturb) .AvatarAndUser {
+  --aura-st: #fb7185;
+  --aura-st-a: 24%;
+  --aura-st-b: 60%;
+}
+
+.currentUserContainer:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze, .userDoNotDisturb) .AvatarAndUser,
+.currentUserContainer:not(.offline):has(.SVGIcon_DoNotDisturb) .AvatarAndUser {
+  background: color-mix(in srgb, var(--aura-st) var(--aura-st-a), var(--aura-surface-low, #262b36)) !important;
+  border-color: color-mix(in srgb, var(--aura-st) var(--aura-st-b), transparent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--aura-st) 16%, transparent) !important;
+}
+
+.currentUserContainer:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze, .userDoNotDisturb) .AvatarAndUser:hover,
+.currentUserContainer:not(.offline):has(.SVGIcon_DoNotDisturb) .AvatarAndUser:hover {
+  background: color-mix(in srgb, var(--aura-st) calc(var(--aura-st-a) + 8%), var(--aura-surface-low, #262b36)) !important;
+  border-color: color-mix(in srgb, var(--aura-st) calc(var(--aura-st-b) + 14%), transparent) !important;
+}
+
+.currentUserContainer .AvatarAndUser .labelHolder .richPresenceContainer,
+.currentUserContainer ._3sxE7F1LV2IcSX68YsH9dI {
+  display: none !important;
+}
+
+.currentUserAvatar {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.currentUserAvatar .avatarHolder,
+.currentUserAvatar .avatarHolder.Medium {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+}
+
+.currentUserAvatar .avatarHolder img.avatar,
+.currentUserAvatar img.avatar {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: none !important;
+}
+
+.currentUserContainer:is(.online, .watchingbroadcast) .currentUserAvatar img.avatar {
+  border-color: var(--aura-fr-online) !important;
+}
+
+.currentUserContainer.ingame .currentUserAvatar img.avatar,
+.currentUserAvatar .ingame img.avatar {
+  border-color: #2ef296 !important;
+}
+
+.currentUserContainer.awayOrSnooze .currentUserAvatar img.avatar {
+  border-color: #ff9f43 !important;
+}
+
+.currentUserContainer.userDoNotDisturb .currentUserAvatar img.avatar,
+.currentUserContainer:not(.offline):has(.SVGIcon_DoNotDisturb) .currentUserAvatar img.avatar {
+  border-color: #fb7185 !important;
+}
+
+.currentUserContainer.offline .currentUserAvatar img.avatar {
+  border-color: transparent !important;
+}
+
+.currentUserAvatar .avatarFrame {
+  display: none !important;
+}
+
+/* Dead-straight vertical centering inside user pill (kills sp.css margin-bottom:-4px on name & ContextMenuButton) */
+.currentUserContainer .labelHolder {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  height: 100% !important;
+}
+
+.currentUserContainer ._4ZTzGZ5TTgFyfw1DcXLXS {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+.currentUserContainer .personaName,
+.currentUserContainer .labelHolder .playerName,
+.currentUserContainer .nOdcT-MoOaXGePXLyPe0H {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--aura-text) !important;
+  max-width: 120px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.currentUserContainer .SVGIcon_DoNotDisturb {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  margin: 0 !important;
+}
+
+.currentUserContainer .SVGIcon_DoNotDisturb circle,
+.currentUserContainer .SVGIcon_DoNotDisturb line {
+  stroke: #fb7185 !important;
+}
+
+.titleBarContainer .currentUserContainer .ContextMenuButton,
+.currentUserContainer .ContextMenuButton {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 0 2px !important;
+  width: 14px !important;
+  height: 14px !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.78 !important;
+}
+
+/* Mirrored Friend Requests & Add Friend pill buttons next to user pill (js/aura-friends.js) */
+#aura-friends-header-actions {
+  position: absolute !important;
+  z-index: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+}
+
+#aura-friends-header-actions > button {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-pill) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  color: var(--aura-text-muted) !important;
+  cursor: pointer !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+#aura-friends-header-actions > button:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+  color: var(--aura-text) !important;
+}
+
+#aura-friends-header-actions > button svg {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+#aura-friends-header-actions .friendRequestButton:not(:has(*)) {
+  display: none !important;
+}
+
+#aura-friends-header-actions .requestsNumber {
+  position: absolute !important;
+  top: -3px !important;
+  right: -3px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  padding: 0 4px !important;
+  box-sizing: border-box !important;
+  border-radius: 9999px !important;
+  background: var(--aura-accent) !important;
+  color: var(--aura-on-accent) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 16px !important;
+  text-align: center !important;
+}
+
+/* Hide originals only when js/aura-friends.js is active and mirroring them into the top header */
+html.aura-friends-js .friendListHeaderContainer .friendRequestButton:not(#aura-friends-header-actions *),
+html.aura-friends-js .friendListHeaderContainer .addFriendButton:not(#aura-friends-header-actions *),
+html.aura-friends-js .friendListHeaderContainer a:has(.addFriendButton):not(#aura-friends-header-actions *) {
+  display: none !important;
+}
+
+/* Window min/max/close controls in Friends window */
+.friendsui-container .title-area .title-bar-actions.window-controls {
+  margin-top: 9px !important;
+  margin-inline-end: 12px !important;
+  gap: 4px !important;
+}
+
+.friendsui-container .title-area-icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: var(--aura-r-pill) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.friendsui-container .title-area-icon:hover {
+  background: var(--aura-gd-hover) !important;
+}
+
+.friendsui-container .title-area-icon.closeButton:hover {
+  background: rgba(255, 92, 110, 0.25) !important;
+}
+
+/* ---------- Favorites / Quick Access Cards ---------- */
+.quickAccessFriends {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)) !important;
+  gap: 8px !important;
+  padding: 4px 12px 6px !important;
+  margin: 0 !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  -webkit-app-region: no-drag !important;
+}
+
+.quickAccessFriends > .favoriteElement {
+  position: relative !important;
+  width: 100% !important;
+  height: 92px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-md, 14px) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  overflow: hidden !important;
+  transform: none !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.quickAccessFriends > .favoriteElement:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+}
+
+.quickAccessFriends > .favoriteElement:has(.friend.ingame):hover {
+  background: var(--aura-fr-ingame-tint) !important;
+  border-color: color-mix(in srgb, var(--aura-fr-ingame) 38%, transparent) !important;
+}
+
+.quickAccessFriends > .favoriteElement:has(.friend.online):hover {
+  background: var(--aura-fr-online-tint) !important;
+  border-color: color-mix(in srgb, var(--aura-fr-online) 38%, transparent) !important;
+}
+
+.favoriteElement .friend.quickAccessFriend {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.favoriteElement .avatarHolder {
+  position: absolute !important;
+  top: 38% !important;
+  left: 50% !important;
+  width: 46px !important;
+  height: 46px !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+}
+
+.favoriteElement .avatarHolder img.avatar {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  object-fit: cover !important;
+}
+
+.favoriteElement .avatarHolder .avatarStatus {
+  position: absolute !important;
+  right: -2px !important;
+  bottom: -2px !important;
+  top: auto !important;
+  left: auto !important;
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 50% !important;
+  outline: 2.5px solid var(--aura-surface-card, #131620) !important;
+  z-index: 3 !important;
+  display: block !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+.favoriteElement .friend.ingame .avatarStatus { background: var(--aura-fr-ingame) !important; }
+.favoriteElement .friend.online .avatarStatus { background: var(--aura-fr-online) !important; }
+.favoriteElement .friend.awayOrSnooze .avatarStatus { background: var(--aura-fr-away) !important; }
+.favoriteElement .friend.offline .avatarStatus { background: var(--aura-surface-card, #131620) !important; box-shadow: inset 0 0 0 1.5px var(--aura-fr-offline) !important; }
+
+.favoriteElement .playerNameQuickAccessContainer {
+  position: absolute !important;
+  left: 6px !important;
+  right: 6px !important;
+  bottom: 8px !important;
+  width: auto !important;
+  margin: 0 !important;
+  text-align: center !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.favoriteElement .playerNameQuickAccessContainer .playerName {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text) !important;
+}
+
+.favoriteElement .friend.ingame .playerNameQuickAccessContainer .playerName { color: var(--aura-fr-ingame) !important; }
+.favoriteElement .friend.online .playerNameQuickAccessContainer .playerName { color: var(--aura-fr-online) !important; }
+.favoriteElement .friend.awayOrSnooze .playerNameQuickAccessContainer .playerName { color: var(--aura-fr-away) !important; }
+.favoriteElement .friend.offline .playerNameQuickAccessContainer .playerName { color: var(--aura-text-muted) !important; }
+
+.quickAccessFriends.emptyQuickAccess.hintDismissed {
+  display: none !important;
+}
+
+body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
+  display: grid !important;
+  min-height: 72px !important;
+}
+
+/* ---------- Single Unified Header Row: Full-Width Search Pill (NO Amici / Chat Tabs) ---------- */
+.friendListHeaderContainer .socialTabSearchContainer {
+  height: auto !important;
+  min-height: 0 !important;
+  -webkit-app-region: no-drag !important;
+  background: transparent !important;
+}
+
+.socialTabSearchContainer .socialTabContainer {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 6px 12px 8px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Split Steam's friendTab so we hide the redundant "AMICI" tab label and keep the search bar full-width */
+.socialTabContainer > .friendTab {
+  display: contents !important;
+}
+
+.socialTabContainer > .friendTab > .tabLabel,
+.socialTabContainer > #recent-chats-tab-host,
+.socialTabContainer > #nk-chats-tab {
+  display: none !important;
+}
+
+.socialTabContainer .friendsTabButtonsContainer {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.socialTabContainer .TabSearchButton {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 12px 0 14px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border-radius: var(--aura-r-pill) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  cursor: text !important;
+  transition: border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              background var(--aura-t-fast) var(--aura-ease-emphasized),
+              box-shadow var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.socialTabContainer .TabSearchButton:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+}
+
+.socialTabContainer .TabSearchButton:focus-within {
+  background: rgba(0, 0, 0, 0.28) !important;
+  border-color: var(--aura-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent) 18%, transparent) !important;
+}
+
+.socialTabContainer .TabSearchButton::before {
+  content: var(--aura-search-text, "Cerca");
+  position: absolute !important;
+  left: 14px !important;
+  color: var(--aura-text-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  pointer-events: none !important;
+}
+
+.socialTabContainer .TabSearchButton:has(input)::before {
+  content: none !important;
+}
+
+.socialTabContainer .tabSearchTransitionGroup {
+  flex: 1 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+}
+
+.socialTabContainer .socialSearchContainer {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+.socialTabContainer .socialSearchContainer :is(form, .inputContainer) {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.socialTabContainer input.friendSearchInput {
+  flex: 1 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--aura-text) !important;
+  font-size: 12.5px !important;
+  outline: none !important;
+}
+
+.socialTabContainer input.friendSearchInput::placeholder {
+  color: var(--aura-text-muted) !important;
+  font-style: normal !important;
+}
+
+.socialTabContainer .friendSearchClear {
+  position: static !important;
+  flex-shrink: 0 !important;
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+}
+
+.socialTabContainer .searchIconButton {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 18px !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  cursor: text !important;
+}
+
+.socialTabContainer .searchIconButton svg,
+.socialTabContainer .searchIconButton svg * {
+  fill: var(--aura-text-muted) !important;
+}
+
+/* ---------- Collapsible Group Headers ("In gioco · 5  ^") ---------- */
+.friendlistListContainer .friendGroup {
+  background: transparent !important;
+  margin-top: 2px !important;
+  border: 0 !important;
+}
+
+.friendlistListContainer .groupHeaderContainer {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.friendlistListContainer .groupHeaderContainer > .groupName {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+
+.friendlistListContainer .groupName {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--aura-text-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+}
+
+.friendlistListContainer .groupName:hover {
+  color: var(--aura-text) !important;
+}
+
+.friendlistListContainer .groupName > .groupCount,
+.friendlistListContainer .groupName > .groupCount.collapsed {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font: inherit !important;
+  opacity: 0.85 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.friendlistListContainer .groupName > .groupCount[data-aura-count] {
+  font-size: 0 !important;
+}
+
+.friendlistListContainer .groupName > .groupCount[data-aura-count]::after {
+  content: "\00B7  " attr(data-aura-count);
+  font-size: 12.5px !important;
+}
+
+/* Remove Steam's divider line & +/- icons */
+.friendlistListContainer .groupName > hr,
+.friendlistListContainer .groupName .ExpandPlusMinus {
+  display: none !important;
+}
+
+/* Sleek rotating chevron on right */
+.friendlistListContainer .groupName::after {
+  content: "" !important;
+  flex-shrink: 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin-left: auto !important;
+  background-color: var(--aura-text-muted) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  transition: background-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              transform 200ms var(--aura-ease-emphasized) !important;
+}
+
+.friendlistListContainer .groupHeaderContainer > .groupName::after {
+  margin-left: auto !important;
+}
+
+.friendlistListContainer .groupName:hover::after {
+  background-color: var(--aura-text) !important;
+}
+
+.friendlistListContainer .groupName.Collapsed::after {
+  transform: rotate(180deg) !important;
+}
+
+.friendlistListContainer .groupHeaderContainer > .SortByRecent {
+  order: 2 !important;
+  margin: 0 0 0 6px !important;
+  padding: 0 !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+
+.friendlistListContainer .groupHeaderContainer > .SortByRecent svg * {
+  fill: var(--aura-text-muted) !important;
+}
+
+.friendlistListContainer .groupHeaderContainer > .SortByRecent:hover svg * {
+  fill: var(--aura-text) !important;
+}
+
+/* Grouped-by-game glass card */
+.friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) {
+  margin: 2px 12px 8px !important;
+  padding: 2px 0 6px !important;
+  border-radius: var(--aura-r-md, 16px) !important;
+  background: var(--aura-gd-card) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) > .groupName {
+  height: 36px !important;
+  padding: 0 12px !important;
+  color: var(--aura-fr-ingame) !important;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) > .groupName .gameGroupContainer {
+  width: auto !important;
+  height: 24px !important;
+  margin-inline-end: 2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) > .groupName .groupIcon {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  border-radius: var(--aura-r-xs, 6px) !important;
+  box-shadow: none !important;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) .friend {
+  margin: 0 6px !important;
+  padding: 6px 8px !important;
+  min-height: 48px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) .friend > .FriendInGameIcon {
+  display: none !important;
+}
+
+/* ---------- NEVKO-Style Rounded Friend Cards (Aura Smoked Glass) ---------- */
+.friendlistListContainer .friend,
+.FriendsListContent .friend {
+  --aura-status: var(--aura-fr-offline);
+  --aura-row-tint: var(--aura-fr-offline-tint);
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 54px !important;
+  margin: 0 12px 6px !important;
+  padding: 8px 10px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-md, 14px) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  box-shadow: none !important;
+  contain: layout style !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.friendlistListContainer .friend.online {
+  --aura-status: var(--aura-fr-online);
+  --aura-row-tint: var(--aura-fr-online-tint);
+}
+
+.friendlistListContainer .friend.ingame {
+  --aura-status: var(--aura-fr-ingame);
+  --aura-row-tint: var(--aura-fr-ingame-tint);
+}
+
+.friendlistListContainer .friend.awayOrSnooze {
+  --aura-status: var(--aura-fr-away);
+  --aura-row-tint: var(--aura-fr-away-tint);
+}
+
+.friendlistListContainer .friend.ingame.awayOrSnooze {
+  --aura-status: color-mix(in srgb, var(--aura-fr-ingame) 75%, var(--aura-fr-away));
+  --aura-row-tint: var(--aura-fr-ingame-tint);
+}
+
+/* Status-tinted hover (just like Variancliff in NEVKO reference!) */
+.friendlistListContainer .friend:hover,
+.friendlistListContainer .friend.gpfocus,
+.friendlistListContainer .friend.Friend_ContextMenuActive,
+.FriendsListContent .friend:hover {
+  background: var(--aura-row-tint) !important;
+  border-color: color-mix(in srgb, var(--aura-status) 36%, transparent) !important;
+}
+
+/* Hide Steam's empty spans / legacy party brackets (prevents phantom 10px flex gap shifting in-group friends right) */
+.friendlistListContainer .friend > span:empty,
+.friendlistListContainer .friend > div:empty,
+.friendlistListContainer .friend > .SteamPlayerGroupLines,
+.friendlistListContainer .SteamPlayerGroupFooter {
+  display: none !important;
+}
+
+/* 1. Avatar (circular, crisp corner status dot, clickable for profile — zero :has() for fast scroll) */
+.friendlistListContainer .friend > .avatarHolder,
+.friendlistListContainer .friend > div:first-child:not(:empty):not(.labelHolder):not(.FriendInGameIcon):not(.SteamPlayerGroupLines) {
+  position: relative !important;
+  order: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.friendlistListContainer .friend .avatarHolder {
+  position: relative !important;
+  inset: auto !important;
+  flex-shrink: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+}
+
+.friendlistListContainer .friend .avatarHolder img.avatar {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: var(--aura-surface-low) !important;
+  box-shadow: none !important;
+}
+
+.friendlistListContainer .friend.offline .avatarHolder img.avatar {
+  filter: saturate(0.45) brightness(0.82) !important;
+}
+
+.friendlistListContainer .friend .avatarHolder .avatarFrame,
+.friendlistListContainer .friend .avatarHolder .avatarStatus,
+.CompactFriendsList .friend .avatarHolder .avatarStatus {
+  display: none !important;
+}
+
+/* Corner status dot */
+.friendlistListContainer .friend .avatarHolder::after {
+  content: "" !important;
+  position: absolute !important;
+  right: -1px !important;
+  bottom: -1px !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  border: 2px solid var(--aura-surface-low, #141722) !important;
+  background: var(--aura-status) !important;
+  z-index: 2 !important;
+}
+
+/* Offline/Invisibile: pallino vuoto (solo contorno) */
+.friendlistListContainer .friend.offline .avatarHolder::after {
+  background: var(--aura-surface-low, #141722) !important;
+  box-shadow: inset 0 0 0 1.5px var(--aura-fr-offline) !important;
+}
+
+
+/* 2. Game Icon (cleanly placed between avatar and name, zero overlap!) */
+.friendlistListContainer .friend > .FriendInGameIcon {
+  position: static !important;
+  order: 2 !important;
+  flex-shrink: 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+
+.friendlistListContainer .friend > .FriendInGameIcon .gameIcon,
+.friendlistListContainer .friend > .FriendInGameIcon img {
+  position: static !important;
+  display: block !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  border-radius: var(--aura-r-xs, 6px) !important;
+  box-shadow: none !important;
+  object-fit: cover !important;
+}
+
+/* 3. Name + Status / Game Info */
+.friendlistListContainer .friend > .labelHolder {
+  position: static !important;
+  order: 3 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.friendlistListContainer .friend .statusAndName {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  height: auto !important;
+}
+
+.friendlistListContainer .friend .playerName {
+  color: var(--aura-status) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.friendlistListContainer .friend.offline .playerName {
+  color: var(--aura-text-muted) !important;
+}
+
+.friendlistListContainer .friend .playerNicknameBracket {
+  color: var(--aura-text-muted) !important;
+  font-weight: 400 !important;
+  opacity: 0.78 !important;
+}
+
+.friendlistListContainer .friend .richPresenceContainer {
+  position: static !important;
+  height: auto !important;
+  margin: 1px 0 0 !important;
+}
+
+.friendlistListContainer .friend .richPresenceLabel,
+.friendlistListContainer .friend .gameName {
+  display: block !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: color-mix(in srgb, var(--aura-status) 74%, var(--aura-text-muted)) !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.32 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.friendlistListContainer .friend.offline .richPresenceLabel,
+.friendlistListContainer .friend.offline .gameName {
+  color: var(--aura-text-muted) !important;
+  opacity: 0.9 !important;
+}
+
+/* 4. Quick Action Buttons on the right (Chat & Join Game, injected by js/aura-friends.js) */
+.aura-friend-actions {
+  order: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  gap: 6px !important;
+  margin-left: auto !important;
+}
+
+.aura-friend-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  border-radius: var(--aura-r-sm, 10px) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  color: var(--aura-text-muted) !important;
+  cursor: pointer !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized),
+              transform var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.aura-friend-btn[hidden] {
+  display: none !important;
+}
+
+.aura-friend-btn::before {
+  content: "" !important;
+  width: 15px !important;
+  height: 15px !important;
+  background-color: currentColor !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-size: 15px 15px !important;
+  mask-size: 15px 15px !important;
+}
+
+.aura-friend-chat::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 3.5c-4.97 0-9 3.63-9 8.1 0 1.85.7 3.55 1.86 4.92-.22 1.3-1.42 3.16-1.94 3.92-.19.28.08.64.41.55 1.72-.46 4.18-1.26 5.42-1.73 1.02.28 2.11.44 3.25.44 4.97 0 9-3.63 9-8.1S16.97 3.5 12 3.5Z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 3.5c-4.97 0-9 3.63-9 8.1 0 1.85.7 3.55 1.86 4.92-.22 1.3-1.42 3.16-1.94 3.92-.19.28.08.64.41.55 1.72-.46 4.18-1.26 5.42-1.73 1.02.28 2.11.44 3.25.44 4.97 0 9-3.63 9-8.1S16.97 3.5 12 3.5Z'/%3E%3C/svg%3E") !important;
+}
+
+.aura-friend-join::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7.5 5.4c0-1.05 1.15-1.69 2.04-1.13l10.2 6.6c.81.52.81 1.74 0 2.26l-10.2 6.6c-.89.56-2.04-.08-2.04-1.13V5.4Z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7.5 5.4c0-1.05 1.15-1.69 2.04-1.13l10.2 6.6c.81.52.81 1.74 0 2.26l-10.2 6.6c-.89.56-2.04-.08-2.04-1.13V5.4Z'/%3E%3C/svg%3E") !important;
+}
+
+.aura-friend-btn:hover {
+  background: color-mix(in srgb, var(--aura-accent) 24%, rgba(255, 255, 255, 0.08)) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 46%, transparent) !important;
+  color: var(--aura-text) !important;
+  transform: scale(1.05) !important;
+}
+
+.aura-friend-join:hover {
+  background: color-mix(in srgb, var(--aura-fr-ingame) 22%, rgba(255, 255, 255, 0.08)) !important;
+  border-color: color-mix(in srgb, var(--aura-fr-ingame) 46%, transparent) !important;
+  color: var(--aura-fr-ingame) !important;
+}
+
+/* Unread count pill on chat button */
+.aura-friend-chat[data-aura-unread]::after {
+  content: attr(data-aura-unread) !important;
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  padding: 0 4px !important;
+  box-sizing: border-box !important;
+  border-radius: 9999px !important;
+  background: var(--aura-accent) !important;
+  color: var(--aura-on-accent) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+.friendlistListContainer .unreadFriend {
+  display: block !important;
+}
+
+.friendlistListContainer .FriendMessageCount {
+  display: none !important;
+}
+
+/* Unread messages banner */
+.friendlist .unreadMessageViolator {
+  border-radius: var(--aura-r-pill) !important;
+  background: var(--aura-accent) !important;
+  color: var(--aura-on-accent) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 16px var(--aura-dynamic-glow) !important;
+}
+
+/* ---------- Group Chats Section (in the same unified list) ---------- */
+.FriendsListChatSection {
+  background: transparent !important;
+  border-top: 1px solid var(--aura-gd-rim) !important;
+}
+
+.FriendsListChatSection .chatSectionTitle {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 14px !important;
+}
+
+.FriendsListChatSection .groupChatSectionTitle {
+  color: var(--aura-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.FriendsListChatSection .chatRoomListContainer {
+  background: transparent !important;
+}
+
+.FriendsListChatSection .ChatRoomListGroupItem_header {
+  margin: 0 12px 6px !important;
+  padding: 8px 10px !important;
+  border-radius: var(--aura-r-md, 14px) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.FriendsListChatSection .ChatRoomListGroupItem_header:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+}
+
+.FriendsListChatSection .ChatRoomGroupAvatar {
+  border-radius: var(--aura-r-sm, 10px) !important;
+}
+
+.friendListFooter,
+.socialListTab {
+  background: var(--aura-gd-glass-strong) !important;
+  border-top: 1px solid var(--aura-gd-rim) !important;
+}
+
+/* ---------- Chat Tabs (Real Steam CSS-Module ChatTab _2XZq-_f6npaQdAgeRzKIkz + Active Yd-DsWkYiFiYwpci--Yk_) ---------- */
+.chatTabSetContainer,
+.ChatTabs,
+.titleBarContainer.ChatTabs {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--aura-gd-rim) !important;
+  box-shadow: none !important;
+}
+
+.titleBarContainer.ChatTabs {
+  padding: 6px 8px !important;
+  min-height: 46px !important;
+  box-sizing: border-box !important;
+}
+
+.chatTabList {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+._3f1rJf0BU79ub9YR2KihaT {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz {
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 8px 0 8px !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  box-shadow: none !important;
+  color: var(--aura-text-muted) !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz::before,
+._2XZq-_f6npaQdAgeRzKIkz::after {
+  display: none !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz:hover:not(.Yd-DsWkYiFiYwpci--Yk_) {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+  color: var(--aura-text) !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_ {
+  background: color-mix(in srgb, var(--aura-accent) 22%, var(--aura-surface-low, #262b36)) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
+  color: var(--aura-text) !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz .vs5AhAWHJLa_eDOBkDcMy {
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY,
+._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY > *,
+._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY .labelHolder {
+  min-width: 0 !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY .nOdcT-MoOaXGePXLyPe0H,
+._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY ._2Ri005Wg_uXDTa71kdRbcN {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz .avatarHolder img.avatar,
+.ChatTabContent .avatarHolder img.avatar {
+  border-radius: 50% !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY .friend .avatarHolder .avatarStatus {
+  display: none !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz ._1JXI4j2_xSpVK1YjyEuebr {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+._2XZq-_f6npaQdAgeRzKIkz ._1JXI4j2_xSpVK1YjyEuebr:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.chatTabSelector {
+  height: 34px !important;
+  width: 34px !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  box-shadow: none !important;
+}
+
+.chatTabSelector:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+}
+
+/* ---------- Chat Pane (Docked or Separate) ---------- */
+/* 1-on-1 chat has an empty .chatHeader (only group chats have .titleBarContainer) — keep it flush so no empty bar appears */
+.chatWindow .chatHeader:not(.titleBarContainer) {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Group Chat Header Card (only when .titleBarContainer is present) */
+.chatWindow .chatHeader.titleBarContainer {
+  position: relative !important;
+  margin: 10px 14px 4px !important;
+  padding: 8px 12px !important;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.05), transparent 60%), var(--aura-gd-glass) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border-radius: var(--aura-r-lg, 18px) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
+  backdrop-filter: var(--aura-gd-blur) !important;
+}
+
+.chatWindow .chatHeader .chatHeaderGradient {
+  display: none !important;
+}
+
+.chatWindow .chatHeader.titleBarContainer .avatarHolder img.avatar {
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  padding: 2px !important;
+  background: var(--aura-surface-low) !important;
+  border: 2px solid var(--aura-gd-rim-strong, rgba(255,255,255,.14)) !important;
+}
+
+.chatWindow .chatHeader .playerName,
+.chatWindow .chatHeader .speakerName {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text) !important;
+}
+
+.chatWindow .chatHeader button,
+.chatWindow .chatHeader .DialogButton,
+.VoiceToggle {
+  border-radius: 9999px !important;
+}
+
+/* Floating Invite-to-Chat button (+👤) — Aura circular glass pill, clear of message hover addons */
+.chatWindow .inviteAnotherFriendButton {
+  top: 12px !important;
+  inset-inline-end: 14px !important;
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: var(--aura-gd-pane) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36) !important;
+  z-index: 6 !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              transform var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.chatWindow .inviteAnotherFriendButton:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Message stream spacing: 16px top room for first-message hover pill; 54px right room ONLY when +👤 is present */
+.chatWindow .chatHistoryScroll {
+  padding: 16px 14px 14px !important;
+}
+
+.chatWindow:has(.inviteAnotherFriendButton) .chatHistoryScroll {
+  padding: 16px 54px 14px 14px !important;
+}
+
+/* Clean message hover & floating Aura Addons pill (never set display — Steam toggles it on hover / .Gri0tNPNOm28kF5SK9qGd) */
+._3qYm9oxf8MdyvQDJgbfCrF {
+  border-radius: var(--aura-r-sm, 12px) !important;
+  transition: background-color 0.12s ease !important;
+}
+
+._3qYm9oxf8MdyvQDJgbfCrF:hover {
+  background-color: rgba(255, 255, 255, 0.025) !important;
+}
+
+._3qYm9oxf8MdyvQDJgbfCrF ._10OzYaCdn7cgVMec9ozEJG {
+  top: -12px !important;
+  inset-inline-end: 8px !important;
+  right: auto !important;
+  margin-right: 0 !important;
+  padding: 3px 6px !important;
+  gap: 4px !important;
+  align-items: center !important;
+  border-radius: 9999px !important;
+  background: var(--aura-gd-pane) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45) !important;
+  z-index: 1600 !important;
+}
+
+._3qYm9oxf8MdyvQDJgbfCrF ._10OzYaCdn7cgVMec9ozEJG ._2ovvDFSsxzUoYuqzJsxecQ {
+  width: 24px !important;
+  height: 24px !important;
+  padding: 3px !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  margin-left: 0 !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+._3qYm9oxf8MdyvQDJgbfCrF ._10OzYaCdn7cgVMec9ozEJG ._2ovvDFSsxzUoYuqzJsxecQ:hover {
+  background-color: var(--aura-gd-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+.VoiceToggle {
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+}
+
+.VoiceToggle.Inactive:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+}
+
+.VoiceToggle.Active {
+  background: var(--aura-play-bg) !important;
+  color: var(--aura-play-text) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 16px var(--aura-play-glow) !important;
+}
+
+/* Speakers & timestamps */
+.ChatSpeaker .speakerName,
+.speaker .speakerName {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.speakerTimeStamp,
+.FriendChatTimeStamp,
+.timeDivision {
+  color: var(--aura-text-muted) !important;
+  font-size: 11px !important;
+}
+
+.ChatSpeaker .avatarHolder img.avatar,
+.speakerAvatar img {
+  border-radius: 50% !important;
+}
+
+.ChatSpeaker .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right,
+.ChatSpeaker .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
+.ChatSpeaker .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe,
+.ChatSpeaker .avatarHolder .avatarStatus.right,
+.ChatSpeaker .avatarHolder .avatarStatus.bottom,
+.ChatSpeaker .avatarHolder .avatarStatus,
+.ChatSpeaker .avatarHolder ._1YdpXFoH7P9pEEXDMITSHu {
+  display: none !important;
+}
+
+.timeDivision .preHorizDivider,
+.timeDivision .horizDivider {
+  border-color: var(--aura-gd-rim) !important;
+  background: var(--aura-gd-rim) !important;
+}
+
+/* Clean, balanced Aura Message Bubbles (uniform 14px radius — never lopsided on left-aligned messages) */
+.chatWindow .msg:not(.serverMsg, .ChatMsgSlashEmote) .msgText:not(:has(.chatImageContainer, .ChatMessageInvite, .BBCodeImageWrapper, .ChatMessageOpenGraph)) {
+  display: inline-block !important;
+  max-width: min(560px, 100%) !important;
+  box-sizing: border-box !important;
+  margin-block: 3px !important;
+  padding: 8px 13px !important;
+  background: var(--aura-fr-bubble) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  border-radius: 14px !important;
+  color: var(--aura-text) !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+
+.chatWindow .isCurrentUser .msg:not(.serverMsg, .ChatMsgSlashEmote) .msgText:not(:has(.chatImageContainer, .ChatMessageInvite, .BBCodeImageWrapper, .ChatMessageOpenGraph)),
+.chatWindow .msg.isCurrentUser:not(.serverMsg, .ChatMsgSlashEmote) .msgText:not(:has(.chatImageContainer, .ChatMessageInvite, .BBCodeImageWrapper, .ChatMessageOpenGraph)) {
+  background: var(--aura-fr-bubble-own) !important;
+  border-color: var(--aura-fr-bubble-own-line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--aura-accent) 10%, transparent) !important;
+}
+
+.chatWindow .msgText a {
+  color: var(--aura-accent) !important;
+}
+
+.chatImageContainer img,
+.BBCodeImageWrapper img {
+  border-radius: var(--aura-r-md, 14px) !important;
+}
+
+/* Game / group invite cards */
+.ChatMessageInvite {
+  max-width: 380px !important;
+  padding: 12px !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 8%, transparent), transparent 60%), var(--aura-gd-card) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  border-radius: var(--aura-r-lg, 18px) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4) !important;
+}
+
+.ChatMessageInvite .groupName {
+  color: var(--aura-text) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+.ChatMessageInvite .inviteLabel,
+.ChatMessageInvite .Inviter,
+.ChatMessageInvite .groupTagline {
+  color: var(--aura-text-muted) !important;
+  font-size: 12px !important;
+}
+
+.ChatMessageInvite img,
+.ChatMessageInvite .ChatRoomGroupAvatar {
+  border-radius: var(--aura-r-sm, 12px) !important;
+}
+
+.ChatMessageInvite .inviteButton,
+.ChatMessageInvite .DialogButton {
+  border: 0 !important;
+  border-radius: 9999px !important;
+  background: var(--aura-play-bg) !important;
+  color: var(--aura-play-text) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 16px var(--aura-play-glow) !important;
+}
+
+.ChatMessageInvite.InviteExpired {
+  border-color: var(--aura-border-subtle) !important;
+  opacity: 0.7 !important;
+}
+
+/* ---------- Unified Aura Composer Bar (kills Steam's 3 nested #1b1c20 square boxes & .chatEntry>* margin-bottom:8px) ---------- */
+.chatWindow .chatEntry {
+  background: var(--aura-gd-glass) !important;
+  border-top: 1px solid var(--aura-gd-rim) !important;
+  padding: 10px 20px 12px 14px !important;
+  gap: 8px !important;
+  align-items: flex-end !important;
+}
+
+/* Kill Steam's sp.css .chatWindow .chatEntry>* { margin-bottom: 8px } which pushed the form 8px above the action buttons! */
+.chatWindow .chatEntry > * {
+  margin-bottom: 0 !important;
+}
+
+/* Unified input + send capsule (_3Ule3rolhZJiBN4yNNtk1s = chatEntryControls; exact 46px single-line height) */
+.chatEntry ._3Ule3rolhZJiBN4yNNtk1s {
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 6px !important;
+  min-height: 46px !important;
+  margin-bottom: 0 !important;
+  padding: 4px 5px 4px 14px !important;
+  box-sizing: border-box !important;
+  background: rgba(0, 0, 0, 0.24) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  transition: border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              box-shadow var(--aura-t-fast) var(--aura-ease-emphasized),
+              background-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.chatEntry ._3Ule3rolhZJiBN4yNNtk1s:focus-within {
+  background: rgba(0, 0, 0, 0.30) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 62%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent) 14%, transparent) !important;
+}
+
+.chatEntry ._113iuw_HlE_qSgt9cGWCSv,
+.chatEntry textarea,
+textarea.chatTextarea,
+textarea[class*="chatTextarea"] {
+  box-sizing: content-box !important;
+  height: 20px;
+  min-height: 20px !important;
+  padding: 8px 4px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--aura-text) !important;
+  font-family: var(--aura-font-sans) !important;
+  font-size: 13.5px !important;
+  line-height: 20px !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.chatEntry textarea::placeholder {
+  color: var(--aura-text-muted) !important;
+}
+
+/* Unified Submit button inside the capsule */
+.chatEntry ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc:not(.Aupswi7-c-w3XwNO5cp2i):not(._3zOBeq5W4cNK3lRz_7aroW) {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  margin: 0 0 1px 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--aura-play-bg) !important;
+  color: var(--aura-play-text) !important;
+  box-shadow: 0 0 14px var(--aura-play-glow) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: transform var(--aura-t-med) var(--aura-ease-spring),
+              opacity var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.chatEntry ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc.jaQN2IyN4P8LZXJ6P11qy:not(.Aupswi7-c-w3XwNO5cp2i):not(._3zOBeq5W4cNK3lRz_7aroW) {
+  background: var(--aura-gd-soft) !important;
+  color: var(--aura-text-muted) !important;
+  box-shadow: none !important;
+  opacity: 0.72 !important;
+}
+
+.chatEntry ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc:not(.jaQN2IyN4P8LZXJ6P11qy):not(.Aupswi7-c-w3XwNO5cp2i):not(._3zOBeq5W4cNK3lRz_7aroW):hover {
+  transform: scale(1.06) !important;
+}
+
+.chatEntry ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc:not(.Aupswi7-c-w3XwNO5cp2i):not(._3zOBeq5W4cNK3lRz_7aroW) svg {
+  width: 17px !important;
+  height: 17px !important;
+  fill: currentColor !important;
+}
+
+/* Strip Steam's nested square #1b1c20 wrappers around Emoji, Attachment & Voice */
+.chatEntry .W0OhkJtz8zMUW8Mhu0BMO,
+.chatEntry ._2WfNoLBdfKwyutA6ho4aSH {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 6px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+.chatEntry .W0OhkJtz8zMUW8Mhu0BMO {
+  height: 46px !important;
+  max-height: 46px !important;
+  align-self: flex-end !important;
+  margin-bottom: 0 !important;
+}
+
+.chatEntry ._2WfNoLBdfKwyutA6ho4aSH {
+  height: 36px !important;
+}
+
+/* Clean circular Aura icon buttons for Emoticon & Attachment */
+.chatEntry .RVIs84dAE6wHcjH9tkinc.Aupswi7-c-w3XwNO5cp2i,
+.chatEntry .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  color: var(--aura-text-muted) !important;
+  box-shadow: none !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.chatEntry .RVIs84dAE6wHcjH9tkinc.Aupswi7-c-w3XwNO5cp2i:hover,
+.chatEntry .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+  color: var(--aura-text) !important;
+}
+
+.chatEntry .RVIs84dAE6wHcjH9tkinc.Aupswi7-c-w3XwNO5cp2i svg,
+.chatEntry .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW svg {
+  width: 18px !important;
+  height: 18px !important;
+  color: currentColor !important;
+}
+
+/* Voice container: strip square inset box & center mic icon while preserving .Active 136px expansion */
+.chatEntry .ChatMessageEntryVoice {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 36px !important;
+  border-radius: 9999px !important;
+}
+
+.chatEntry .ChatMessageEntryVoice:not(.Active) {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+}
+
+.chatEntry .ChatMessageEntryVoice .VoiceToggle {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.chatEntry .ChatMessageEntryVoice .VoiceToggleIconCtn {
+  position: static !important;
+  top: auto !important;
+  inset-inline-start: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.chatEntry .ChatMessageEntryVoice .VoiceToggleIconCtn svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+
+.chatEntry .ChatMessageEntryVoice.Active {
+  background: color-mix(in srgb, var(--aura-play-bg) 16%, var(--aura-surface-low, #262b36)) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-play-bg) 42%, transparent) !important;
+  padding: 2px !important;
+}
+
+.ScrollToBottomButton {
+  border-radius: 9999px !important;
+  background: var(--aura-gd-hover) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+}
+
+/* Group chat member list */
+.MemberListColumn,
+.chatRoomGroupNavColumn {
+  background: var(--aura-gd-glass) !important;
+  border-color: var(--aura-gd-rim) !important;
+}
+
+/* ---------- Chat Emoticon / Sticker / Effect Picker (Aura Smoked Glass + Pill Controls) ---------- */
+.contextMenu .Picker {
+  color: var(--aura-text) !important;
+  padding: 6px !important;
+  gap: 8px !important;
+}
+
+body:not(.ContextMenuPopupBody) .contextMenu .Picker {
+  font-family: var(--aura-font-sans) !important;
+}
+
+.contextMenu .Picker > .Tabs {
+  border: 0 !important;
+  box-shadow: none !important;
+  gap: 6px !important;
+}
+
+.contextMenu .Picker .Tab::before,
+.contextMenu .Picker .Tab::after {
+  display: none !important;
+}
+
+.contextMenu .Picker .TabContent {
+  opacity: 1 !important;
+  border: 1px solid transparent !important;
+  border-radius: 9999px !important;
+  background: var(--aura-gd-soft) !important;
+  box-shadow: none !important;
+  transition: background 0.14s var(--aura-ease-emphasized),
+              border-color 0.14s var(--aura-ease-emphasized),
+              color 0.14s var(--aura-ease-emphasized) !important;
+}
+
+.contextMenu .Picker .Tab:hover .TabContent {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim) !important;
+}
+
+.contextMenu .Picker .Tab.Active .TabContent {
+  background: var(--aura-gd-menu-hover) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
+}
+
+.contextMenu .Picker .PickerTab {
+  color: var(--aura-text-muted) !important;
+}
+
+.contextMenu .Picker .Tab:hover .PickerTab {
+  color: var(--aura-text) !important;
+}
+
+.contextMenu .Picker .Tab.Active .PickerTab {
+  color: var(--aura-accent) !important;
+}
+
+.contextMenu .Picker .PickerTab svg,
+.contextMenu .Picker .PickerTab svg * {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+
+.contextMenu .Picker .FilterInputContainer input {
+  height: 32px !important;
+  padding: 0 14px !important;
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  border-radius: 9999px !important;
+  color: var(--aura-text) !important;
+  font-family: var(--aura-font-sans) !important;
+  font-size: 12.5px !important;
+  font-style: normal !important;
+  box-shadow: none !important;
+}
+
+.contextMenu .Picker .FilterInputContainer input:focus {
+  border-color: color-mix(in srgb, var(--aura-accent) 60%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent) 14%, transparent) !important;
+  outline: none !important;
+}
+
+.contextMenu .Picker .FilterInputContainer input::placeholder {
+  color: var(--aura-text-muted) !important;
+}
+
+.contextMenu .Picker .SectionTitle {
+  color: var(--aura-text-muted) !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+}
+
+body:not(.ContextMenuPopupBody) .contextMenu .Picker .SectionTitle {
+  font-family: var(--aura-font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+}
+
+.contextMenu .Picker .ItemList > .Item {
+  border-radius: var(--aura-r-sm, 10px) !important;
+  transition: background 0.12s var(--aura-ease-emphasized) !important;
+}
+
+.contextMenu .Picker .ItemList > .Item:hover {
+  background: var(--aura-gd-menu-hover) !important;
+}

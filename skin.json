@@ -1,0 +1,181 @@
+{
+  "name": "Penumbra",
+  "author": "nonsonoAxel",
+  "version": "0.9.0",
+  "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
+  "github": {
+    "owner": "nonsonoAxel",
+    "repo_name": "Penumbra"
+  },
+  "tags": [
+    "Dark",
+    "Glass",
+    "OLED",
+    "Violet",
+    "Modern",
+    "Dynamic"
+  ],
+  "Steam-WebKit": "webkit.css",
+  "RootColors": "css/root-colors.css",
+  "UseDefaultPatches": true,
+  "Patches": [
+    {
+      "MatchRegexString": "^(?!https?://)",
+      "TargetJs": "js/aura-studio.js"
+    },
+    {
+      "MatchRegexString": "^Steam(?: Games List)?$",
+      "TargetJs": "js/aura-shell.js"
+    },
+    {
+      "MatchRegexString": "^(?!https?://)",
+      "TargetJs": "js/aura-friends.js"
+    },
+    {
+      "MatchRegexString": "^(?!https?://)",
+      "TargetJs": "js/aura-engine.js"
+    },
+    {
+      "MatchRegexString": "^Steam(?: Games List)?$",
+      "TargetJs": "vendor/glass-dusk/js/dusk.js"
+    },
+    {
+      "MatchRegexString": "^Steam(?: Games List)?$",
+      "TargetJs": "vendor/steam-enhanced/aura-loader.js"
+    },
+    {
+      "MatchRegexString": "^SP Overlay:",
+      "TargetCss": "css/overlay.css"
+    },
+    {
+      "MatchRegexString": "._1UJDmU3N-pkv7oTJ_Zf9nK",
+      "TargetCss": "css/overlay-panels.css"
+    },
+    {
+      "MatchRegexString": "^https://store\\.steampowered\\.com/app/\\d+.*$",
+      "TargetCss": "vendor/steam-enhanced/aura/app-prepaint.css"
+    },
+    {
+      "MatchRegexString": "^https://store\\.steampowered\\.com/app/\\d+.*$",
+      "TargetJs": "vendor/steam-enhanced/aura-app-loader.js"
+    },
+    {
+      "MatchRegexString": "^https://store\\.steampowered\\.com/wishlist(?:[/?#].*)?$",
+      "TargetCss": "web/store/wishlist.css"
+    },
+    {
+      "MatchRegexString": "^https://(?:store\\.steampowered\\.com|steamcommunity\\.com)(?:[/?#].*)?$",
+      "TargetJs": "js/aura-web-live.js"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:id|profiles|app|groups|stats|search|my|tradingcards|tradeoffer|games|ogg|gid)/.*|(?:discussions|workshop|sharedfiles|market|guides|broadcast|linkfilter)(?:[/?#].*)?|[?#].*)?$",
+      "TargetCss": "web/community/base.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:id|profiles)/[^/?#]+/?(?:[?#].*)?$",
+      "TargetCss": "web/community/profile.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:id|profiles)/[^/?#]+/?(?:[?#].*)?$",
+      "TargetJs": "js/aura-profile.js"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:id|profiles)/[^/?#]+/(?:badges|gamecards|friends|groups|following|followedgames|screenshots|images|videos|myworkshopfiles|recommended|reviews|stats|home|myactivity|allcomments)|my/(?:home|myactivity))(?:[/?#].*)?$",
+      "TargetCss": "web/community/profile-sub.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:app/\\d+(?:/[^?#]*)?)?/?(?:[?#].*)?$",
+      "TargetCss": "web/community/hub.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:app/\\d+(?:/[^?#]*)?)?/?(?:[?#].*)?$",
+      "TargetJs": "js/aura-community.js"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:workshop|sharedfiles)(?:[/?#].*)?|app/\\d+/workshop.*|(?:id|profiles)/[^/?#]+/myworkshopfiles.*)$",
+      "TargetCss": "web/community/workshop.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:discussions(?:[/?#].*)?|(?:app/\\d+|groups/[^/?#]+)/(?:discussions|tradingforum|eventcomments).*)$",
+      "TargetCss": "web/community/discussions.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/market(?:[/?#].*)?$",
+      "TargetCss": "web/community/market.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:id|profiles)/[^/?#]+/inventory(?:[/?#].*)?$",
+      "TargetCss": "web/community/inventory.css"
+    }
+  ],
+  "Conditions": {
+    "Video Hero esteso (/app/)": {
+      "description": "Estende il video e l'hero art dietro Panoramica, Screenshot e Trailer nelle pagine gioco dello Store.",
+      "tab": "Negozio & Community",
+      "section": "Negozio",
+      "default": "Esteso",
+      "values": {
+        "Esteso": {},
+        "Classico": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com/app/\\d+.*$"
+            ],
+            "src": "css/options/web-hero-classic.css"
+          }
+        }
+      }
+    },
+    "Trailer autoplay (/app/)": {
+      "description": "Riproduce automaticamente il trailer mutato in background nelle pagine gioco dello Store.",
+      "tab": "Negozio & Community",
+      "section": "Negozio",
+      "default": "Attivo",
+      "values": {
+        "Attivo": {},
+        "Solo copertina": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com/app/\\d+.*$"
+            ],
+            "src": "css/options/web-autoplay-off.css"
+          }
+        }
+      }
+    },
+    "Masonry Community Hub": {
+      "description": "Usa la griglia Bento a 4 colonne nell'Hub Community.",
+      "tab": "Negozio & Community",
+      "section": "Community",
+      "default": "Bento 4 colonne",
+      "values": {
+        "Bento 4 colonne": {},
+        "Griglia Steam": {
+          "TargetCss": {
+            "affects": [
+              "^https://steamcommunity\\.com/(?:app/\\d+(?:/[^?#]*)?)?/?(?:[?#].*)?$"
+            ],
+            "src": "css/options/web-masonry-off.css"
+          }
+        }
+      }
+    },
+    "Performance chip Community": {
+      "description": "In modalità Ultra Fast rimuove anche le ultime sfocature (header Hub, pulsante torna su) di Hub e Workshop per lo scroll più leggero possibile. I chip ripetuti sono già senza blur.",
+      "tab": "Negozio & Community",
+      "section": "Community",
+      "default": "Bilanciato",
+      "values": {
+        "Bilanciato": {},
+        "Ultra Fast (no blur)": {
+          "TargetCss": {
+            "affects": [
+              "^https://steamcommunity\\.com/(?:(?:app/\\d+|workshop|sharedfiles).*|/?(?:[?#].*)?)$"
+            ],
+            "src": "css/options/web-perf-fast.css"
+          }
+        }
+      }
+    }
+  }
+}

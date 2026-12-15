@@ -1,0 +1,81 @@
+/* ==========================================================================
+   [Aura Expressive] Store /app/<id>/ Pre-Paint Render-Blocking Stylesheet
+   Injected by Millennium Patches as <link rel="stylesheet"> in <head> before
+   first paint (unlike TargetJs which runs as deferred type="module").
+   - Holds raw Steam /app/ content invisible from Frame 0 until site-loader.js
+     sets html[data-se-styled], with a pure-CSS 3s auto-release fail-safe
+   - Paints final canvas & transparent Store v7 nav immediately (zero swap)
+   - Pre-sets --se-title-logo: logo so hero.js never races against @import
+   ========================================================================== */
+
+@keyframes aura-app-hold {
+  from,
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes aura-app-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Frame 0 hold — NO !important so the animation clock always releases at 3s even if JS fails */
+html:not([data-se-styled]) body.app .page_content_ctn,
+html:not([data-se-styled]) body.app #footer {
+  animation: aura-app-hold 0s 3s backwards;
+}
+
+/* Smooth single-frame fade-in once styled (skipped if the 3s CSS fail-safe already released the page) */
+html[data-se-styled]:not([data-aura-late-reveal]) body.app .page_content_ctn,
+html[data-se-styled]:not([data-aura-late-reveal]) body.app #footer {
+  animation: aura-app-reveal 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Gentle fade-in ONLY for a logo that finishes loading after the page is already visible */
+html[data-se-styled] .se-app-hero[data-se-logo="ready"] .se-app-hero__logo[data-aura-late] {
+  animation: aura-app-reveal 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Pre-decoded hero art starts at full opacity before reveal (never mid-fade) */
+html:not([data-se-styled]) .se-app-hero__art {
+  transition: none !important;
+}
+
+/* Keep Steam's raw background layer hidden from Frame 0 (hero.js still reads its img.src) */
+html body.app .page_top_area > .game_page_background_ctn {
+  display: none !important;
+}
+
+/* Final Aura canvas & transparent Store v7 sub-nav from Frame 0 (higher specificity than webkit.css) */
+html body.v6.app {
+  background: var(--aura-gd-ground, #20242d) no-repeat !important;
+  background-color: var(--aura-canvas, #20242d) !important;
+}
+
+html body.app .responsive_page_frame,
+html body.app .responsive_page_content,
+html body.app .page_content_ctn,
+html body.app .game_page_background.game,
+html body.app .responsive_page_template_content {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html body.app #store_header,
+html body.app .store_header_out,
+html body.app [data-featuretarget="store-menu-v7"] {
+  background: transparent !important;
+  background-image: none !important;
+  z-index: 402 !important;
+}
+
+/* Deterministic logo mode available at Frame 0 (eliminates askLogo() vs @import race) */
+.se-app-hero {
+  --se-title-logo: logo;
+}

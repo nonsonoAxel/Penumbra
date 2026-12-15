@@ -1,0 +1,2211 @@
+/* ==========================================================================
+   [Aura Expressive v2] Steam Profile — 1:1 Mockup Bento Overhaul (profile.css)
+   Loaded only on steamcommunity.com/(id|profiles)/<user>/.
+   - Open vibrant hero over static/animated Steam background + smooth fade
+   - Floating ● Online / ● In gioco badge on avatar + full-width purple CTA
+   - 7-item frosted horizontal nav bar + "···" overflow dropdown (zero clip)
+   - Left (652px): Favorite Game portrait bento, full-bleed Replay, Screenshots, Comments
+   - Right (340–368px): 3 crisp glass cards (Attività recente, Medaglie & Gruppo, Amici)
+   ========================================================================== */
+
+/* ---------- 1. Profile Ground, Custom/Animated Background & Vibrant Top Fade ---------- */
+/* NEVER use background shorthand on div.profile_page — static bg is an inline style */
+html:not(#aura) body.profile_page {
+  background-color: var(--aura-canvas, #20242d) !important;
+}
+
+html:not(#aura) div.no_header.profile_page {
+  position: relative;
+  background-color: var(--aura-canvas, #20242d);
+  min-height: 100vh;
+  padding-bottom: 56px;
+}
+
+/* Unthemed profiles (no custom background): atmospheric violet wash fading into Obsidian */
+html:not(#aura) div.no_header.profile_page:not(.has_profile_background)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 540px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(64% 84% at 20% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 28%, transparent), transparent 72%),
+    radial-gradient(48% 66% at 84% 8%, color-mix(in srgb, var(--aura-play-bg, #9333ea) 20%, transparent), transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 60%, transparent 100%);
+}
+
+/* Custom/animated background profiles: keep top vivid & fade cleanly into Obsidian below nav */
+html:not(#aura) div.no_header.profile_page.has_profile_background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 420px,
+    color-mix(in srgb, var(--aura-canvas, #20242d) 30%, transparent) 680px,
+    color-mix(in srgb, var(--aura-canvas, #20242d) 72%, transparent) 920px,
+    var(--aura-canvas, #20242d) 1080px
+  );
+}
+
+/* .full_width_background scales to 100% width above 1920px: the image gets taller than 1080px (16:9) */
+html:not(#aura) div.no_header.profile_page.has_profile_background.full_width_background::after {
+  background: linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent max(420px, 21.875vw),
+    color-mix(in srgb, var(--aura-canvas, #20242d) 30%, transparent) max(680px, 35.4vw),
+    color-mix(in srgb, var(--aura-canvas, #20242d) 72%, transparent) max(920px, 47.9vw),
+    var(--aura-canvas, #20242d) max(1080px, 56.25vw)
+  );
+}
+
+html:not(#aura) div.no_header.profile_page > .profile_animated_background {
+  z-index: 0 !important;
+}
+
+html:not(#aura) div.no_header.profile_page > :not(.profile_animated_background) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Harmonize with Steam Points Shop Themes */
+html:not(#aura) body.profile_page:not(.DefaultTheme) {
+  --auc-rim-hot: color-mix(in srgb, var(--btn-background, var(--aura-accent, #c084fc)) 50%, transparent);
+  --auc-tab-on: color-mix(in srgb, var(--btn-background, var(--aura-accent, #c084fc)) 24%, transparent);
+}
+
+/* ---------- 2. Material & Blur Budget (Zero Blur over Animated Video Backgrounds) ---------- */
+html:not(#aura) div.profile_page {
+  --auc-prof-card-bg: color-mix(in srgb, var(--aura-surface-card, #2d3340) 88%, var(--aura-canvas, #20242d));
+  --auc-prof-nav-bg: color-mix(in srgb, var(--aura-surface-card, #2d3340) 76%, transparent);
+  --auc-prof-blur: blur(16px) saturate(1.25);
+}
+
+html:not(#aura) div.profile_page:not(.has_profile_background) {
+  --auc-prof-card-bg: var(--auc-card-solid);
+  --auc-prof-nav-bg: color-mix(in srgb, var(--aura-surface-card, #2d3340) 84%, transparent);
+  --auc-prof-blur: none;
+}
+
+html:not(#aura) div.profile_page.has_profile_background {
+  --auc-prof-card-bg: color-mix(in srgb, var(--aura-surface-card, #181b26) 84%, transparent);
+  --auc-prof-nav-bg: color-mix(in srgb, var(--aura-surface-card, #181b26) 80%, transparent);
+  --auc-prof-blur: var(--auc-blur);
+}
+
+html:not(#aura) div.profile_page:has(> .profile_animated_background) {
+  --auc-prof-card-bg: color-mix(in srgb, var(--aura-surface-card, #181b26) 88%, transparent);
+  --auc-prof-nav-bg: color-mix(in srgb, var(--aura-surface-card, #181b26) 80%, transparent);
+  --auc-prof-blur: none;
+}
+
+/* Steam blurs whole columns/cards (blur(20px)): columns never blur, cards follow the blur budget */
+html:not(#aura) .profile_rightcol,
+html:not(#aura) .profile_leftcol,
+html:not(#aura) .profile_leftcol .recent_game {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Cards are 84-88% opaque: a per-card backdrop blur is invisible but re-rasterises on every scroll frame */
+html:not(#aura) .profile_customization,
+html:not(#aura) .profile_comment_area,
+html:not(#aura) .profile_rightcol > .aura-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------- 3. Open Frameless Hero Header (.profile_header_bg) ---------- */
+html:not(#aura) .profile_header_bg {
+  position: relative !important;
+  z-index: 5 !important;
+  max-width: 1140px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) .profile_header_bg_texture {
+  max-width: none !important;
+  min-height: 204px !important;
+  background: transparent !important;
+  background-image: none !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) .profile_header {
+  max-width: none !important;
+  padding: 30px 12px 18px !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) .profile_header_content {
+  color: var(--aura-text, #f0f3f9) !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) div.profile_page.has_profile_background .profile_header_centered_persona,
+html:not(#aura) div.profile_page.has_profile_background .profile_header_summary {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 1px 3px rgba(0, 0, 0, 0.70);
+}
+
+/* Avatar (164px) & Floating Status Pill */
+html:not(#aura) .profile_header .playerAvatar.profile_header_size {
+  background: transparent !important;
+  background-image: none !important;
+  overflow: visible !important;
+  position: relative !important;
+}
+
+html:not(#aura) .profile_header .playerAvatar.profile_header_size .playerAvatarAutoSizeInner {
+  background: transparent !important;
+  background-image: none !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) .profile_header .playerAvatar.profile_header_size .playerAvatarAutoSizeInner > img:not(.profile_avatar_frame img),
+html:not(#aura) .profile_header .playerAvatar.profile_header_size .playerAvatarAutoSizeInner > picture > img {
+  border-radius: 18px !important;
+  border: 0 !important;
+  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+html:not(#aura) .profile_header .playerAvatar.profile_header_size:has(.profile_avatar_frame) .playerAvatarAutoSizeInner > img:not(.profile_avatar_frame img),
+html:not(#aura) .profile_header .playerAvatar.profile_header_size:has(.profile_avatar_frame) .playerAvatarAutoSizeInner > picture > img {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .aura-avatar-status {
+  position: absolute !important;
+  right: -6px !important;
+  bottom: -6px !important;
+  z-index: 8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 11px !important;
+  border-radius: var(--auc-pill, 9999px) !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #10141e) 92%, transparent) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+
+html:not(#aura) .aura-avatar-status-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: var(--aura-text-muted, #8d96a8) !important;
+  flex-shrink: 0 !important;
+}
+
+html:not(#aura) .aura-avatar-status.is-online {
+  background: color-mix(in srgb, #5cc2ff 24%, color-mix(in srgb, var(--aura-surface-card, #10141e) 94%, transparent)) !important;
+  border-color: color-mix(in srgb, #5cc2ff 68%, transparent) !important;
+  color: #d6f0ff !important;
+}
+
+html:not(#aura) .aura-avatar-status.is-online .aura-avatar-status-dot {
+  background: #5cc2ff !important;
+  box-shadow: 0 0 8px #5cc2ff !important;
+}
+
+html:not(#aura) .aura-avatar-status.is-in-game {
+  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 26%, color-mix(in srgb, var(--aura-surface-card, #10141e) 94%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--auc-ingame, #2ef296) 72%, transparent) !important;
+  color: #d1fae5 !important;
+}
+
+html:not(#aura) .aura-avatar-status.is-in-game .aura-avatar-status-dot {
+  background: var(--auc-ingame, #2ef296) !important;
+  box-shadow: 0 0 8px var(--auc-ingame, #2ef296) !important;
+}
+
+html:not(#aura) .aura-avatar-status.is-offline .aura-avatar-status-dot {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1.5px var(--aura-text-muted, #8d96a8) !important;
+}
+
+/* Persona Name, Real Name & Bio */
+html:not(#aura) .profile_header .actual_persona_name {
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  line-height: 1.15 !important;
+}
+
+html:not(#aura) .profile_header .header_real_name {
+  color: color-mix(in srgb, var(--aura-text, #f0f3f9) 85%, transparent) !important;
+  font-size: 13px !important;
+  margin-top: 3px !important;
+}
+
+html:not(#aura) .profile_header .profile_summary {
+  color: color-mix(in srgb, var(--aura-text, #f0f3f9) 90%, transparent) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+
+/* One baseline grid on the 166px avatar box: name & "Livello" start at its top edge, "Modifica profilo" ends at its bottom edge */
+@media screen and (min-width: 771px) {
+  html:not(#aura) .profile_header {
+    padding-top: 26px !important;
+    padding-bottom: 16px !important;
+  }
+
+  html:not(#aura) .profile_header_content {
+    align-items: stretch !important;
+  }
+
+  html:not(#aura) .profile_header .playerAvatar.profile_header_size {
+    align-self: start !important;
+    margin-block: 0 !important;
+  }
+
+  html:not(#aura) .profile_header_centered_col {
+    align-self: start !important;
+  }
+
+  html:not(#aura) .profile_header_centered_persona .persona_name {
+    line-height: 38px !important;
+    margin-top: 0 !important;
+  }
+
+  html:not(#aura) .profile_header_badgeinfo {
+    align-self: start !important;
+    height: 166px !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+  }
+
+  html:not(#aura) .profile_header_badgeinfo_badge_area {
+    display: contents !important;
+  }
+
+  html:not(#aura) .profile_header_badgeinfo .persona_level {
+    line-height: 28px !important;
+    margin: 0 !important;
+  }
+
+  html:not(#aura) .profile_header_badgeinfo .profile_header_badge {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html:not(#aura) .profile_header_badgeinfo .profile_header_badge .favorite_badge {
+    height: 100% !important;
+    box-sizing: border-box !important;
+    padding: 7px 12px !important;
+  }
+}
+
+/* Right Side of Hero: Level + Featured Badge + Full-Width Action Bar */
+html:not(#aura) .profile_header_badgeinfo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+
+/* VAC / game ban: discreet single-line chip under the bio (wraps only if several bans) */
+html:not(#aura) .profile_header .aura-ban-hero {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 2px 10px !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 5px 12px 5px 10px !important;
+  border-radius: 9999px !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  border: 1px solid rgba(248, 113, 113, 0.30) !important;
+  color: color-mix(in srgb, #fecaca 80%, var(--aura-text-muted, #adb6c7)) !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  text-shadow: none !important;
+}
+
+html:not(#aura) .profile_header .aura-ban-hero::before {
+  content: "" !important;
+  flex: 0 0 auto !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #f87171 !important;
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.8) !important;
+}
+
+html:not(#aura) .profile_header .profile_summary {
+  height: auto !important;
+  max-height: 76px !important;
+}
+
+html:not(#aura) .profile_header .aura-ban-hero .profile_ban {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: #fecaca !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .profile_header .aura-ban-hero a {
+  color: color-mix(in srgb, #fecaca 60%, var(--aura-text-muted, #adb6c7)) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+/* Ban links -> 16px icon-only buttons (info = "i" circle, history = clock); text kept as title/aria-label */
+html:not(#aura) .profile_header .aura-ban-hero a {
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  vertical-align: middle !important;
+  background-color: color-mix(in srgb, #fecaca 62%, var(--aura-text-muted, #adb6c7)) !important;
+  -webkit-mask: var(--aura-ban-ico) center / 14px 14px no-repeat !important;
+  mask: var(--aura-ban-ico) center / 14px 14px no-repeat !important;
+  --aura-ban-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Cpath d='M12 8v4l2.5 2.5'/%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E");
+}
+
+html:not(#aura) .profile_header .aura-ban-hero .profile_ban_info a {
+  --aura-ban-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6'/%3E%3Cpath d='M12 7.5h.01'/%3E%3C/svg%3E");
+}
+
+html:not(#aura) .profile_header .aura-ban-hero a:hover {
+  background-color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .profile_header .persona_name.persona_level {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 1px 3px rgba(0, 0, 0, 0.70);
+}
+
+html:not(#aura) .friendPlayerLevel {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+html:not(#aura) .friendPlayerLevelNum {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .profile_header_badge {
+  box-sizing: border-box !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #141824) 80%, transparent) !important;
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: var(--auc-r-md) !important;
+  box-shadow: var(--auc-spec), 0 10px 24px -12px rgba(0, 0, 0, 0.65) !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) .profile_header_badge:hover {
+  background: color-mix(in srgb, var(--aura-surface-high, #1c2130) 82%, transparent) !important;
+  border-color: var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .profile_header_badge .favorite_badge_description .name {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) .profile_header_badge .favorite_badge_description .xp {
+  color: var(--aura-text-muted, #adb6c7) !important;
+}
+
+html:not(#aura) .profile_header_actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Primary CTA ("Modifica profilo" / "Aggiungi amico"): full-width Hyper Violet pill */
+html:not(#aura) .profile_header_actions > .btn_profile_action:first-child {
+  flex: 1 1 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--auc-cta) !important;
+  background-image: var(--auc-cta) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: var(--auc-cta-glow) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  text-align: center !important;
+}
+
+html:not(#aura) .profile_header_actions > .btn_profile_action:first-child > span {
+  background: transparent !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .profile_header_actions > .btn_profile_action:first-child:hover {
+  background: var(--auc-cta-hover) !important;
+  background-image: var(--auc-cta-hover) !important;
+}
+
+html:not(#aura) .profile_header_actions > .btn_profile_action:not(:first-child) {
+  flex: 0 0 auto !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #141824) 72%, transparent) !important;
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: 12px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .profile_header_actions > .btn_profile_action:not(:first-child) > span {
+  background: transparent !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) .profile_header_actions > .btn_profile_action:not(:first-child):hover {
+  background: color-mix(in srgb, var(--aura-surface-high, #222838) 86%, transparent) !important;
+  border-color: var(--auc-rim-hot) !important;
+}
+
+/* ---------- 4. Horizontal Frosted Nav Bar (7 Core Items + "···" Dropdown, Zero Truncation) ---------- */
+html:not(#aura) .aura-profile-nav {
+  position: relative !important;
+  z-index: 3 !important;
+  max-width: 1116px !important;
+  width: calc(100% - 24px) !important;
+  margin: 4px auto 20px !important;
+  padding: 6px 10px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  overflow: visible !important;
+  border-radius: var(--auc-pill, 9999px) !important;
+  background: var(--auc-prof-nav-bg) !important;
+  -webkit-backdrop-filter: var(--auc-prof-blur) !important;
+  backdrop-filter: var(--auc-prof-blur) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-strong), 0 12px 30px -14px rgba(0, 0, 0, 0.65) !important;
+}
+
+html:not(#aura) .aura-profile-nav-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: var(--auc-pill, 9999px) !important;
+  color: color-mix(in srgb, var(--aura-text, #f0f3f9) 88%, transparent) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .aura-profile-nav-item:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 18%, rgba(255, 255, 255, 0.06)) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .aura-profile-nav-label {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+
+html:not(#aura) .aura-profile-nav-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  flex-shrink: 0 !important;
+}
+
+html:not(#aura) .aura-profile-nav-item:hover .aura-profile-nav-icon,
+html:not(#aura) .aura-profile-nav-menu-item:hover .aura-profile-nav-icon {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .aura-profile-nav-icon svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+}
+
+html:not(#aura) .aura-profile-nav-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  min-width: 22px !important;
+  height: 20px !important;
+  padding: 0 7px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--auc-pill, 9999px) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) .aura-profile-nav-item:hover .aura-profile-nav-count,
+html:not(#aura) .aura-profile-nav-menu-item:hover .aura-profile-nav-count {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 26%, transparent) !important;
+  color: #ffffff !important;
+}
+
+/* "···" Overflow Button & Opaque Smoked-Glass Dropdown */
+html:not(#aura) .aura-profile-nav-more-wrap {
+  position: relative !important;
+  flex: 0 0 auto !important;
+}
+
+html:not(#aura) .aura-profile-nav-more {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  cursor: pointer !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .aura-profile-nav-more:hover,
+html:not(#aura) .aura-profile-nav-more-wrap.is-open .aura-profile-nav-more {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, rgba(255, 255, 255, 0.06)) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .aura-profile-nav-more svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html:not(#aura) .aura-profile-nav-menu {
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  right: 0 !important;
+  z-index: 50 !important;
+  min-width: 210px !important;
+  padding: 6px !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #141822) 97%, transparent) !important;
+  border: 1px solid var(--auc-rim-strong) !important;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.78) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+html:not(#aura) .aura-profile-nav-menu[hidden] {
+  display: none !important;
+}
+
+html:not(#aura) .aura-profile-nav-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  border-radius: 9px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.12s ease !important;
+}
+
+html:not(#aura) .aura-profile-nav-menu-item:hover {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .aura-profile-nav-menu-item .aura-profile-nav-count {
+  margin-left: auto !important;
+}
+
+/* Hide legacy .profile_item_links & emptied .responsive_count_link_area once nav bar is mounted */
+html.aura-profile-v2:not(#aura) .profile_rightcol .profile_item_links,
+html.aura-profile-v2:not(#aura) .profile_rightcol > .responsive_count_link_area {
+  display: none !important;
+}
+
+/* Hide redundant .profile_in_game ONLY when NOT in-game (keeps Join Game button when playing!) */
+html.aura-profile-v2:not(#aura) .profile_rightcol .profile_in_game:not(.in-game) {
+  display: none !important;
+}
+
+/* ---------- 5. Two-Column Bento Content Shell (1140px Stage: 652px Native Showcases + 444px Right Stack) ---------- */
+html:not(#aura) .profile_content,
+html:not(#aura) .profile_content.has_profile_background {
+  max-width: 1140px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  padding: 0 12px !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html:not(#aura) .profile_content_inner {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove Steam's trailing <div style="clear: both;"> & clearfix pseudos so they don't become order:0 flex items adding a 20px left gap */
+html:not(#aura) .profile_content_inner::before,
+html:not(#aura) .profile_content_inner::after,
+html:not(#aura) .profile_content_inner > div[style*="clear"],
+html:not(#aura) .profile_content_inner > :not(.profile_leftcol):not(.profile_rightcol):empty {
+  display: none !important;
+  content: none !important;
+}
+
+html:not(#aura) .profile_leftcol {
+  order: 1 !important;
+  flex: 0 0 652px !important;
+  width: 652px !important;
+  max-width: 652px !important;
+  min-width: 0 !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .profile_leftcol > div:empty,
+html:not(#aura) .profile_leftcol > .recent_games:empty {
+  display: none !important;
+}
+
+html:not(#aura) .profile_rightcol {
+  order: 2 !important;
+  flex: 1 1 380px !important;
+  width: auto !important;
+  min-width: 320px !important;
+  max-width: 444px !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  top: auto !important;
+  align-self: flex-start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html.aura-profile-no-left:not(#aura) .profile_leftcol {
+  display: none !important;
+}
+
+html.aura-profile-no-left:not(#aura) .profile_rightcol {
+  flex: 1 1 100% !important;
+  max-width: 680px !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 1079px) {
+  html:not(#aura) .aura-profile-nav {
+    flex-wrap: wrap !important;
+    border-radius: 18px !important;
+  }
+
+  html:not(#aura) .aura-profile-nav-item {
+    flex: 0 1 auto !important;
+  }
+
+  html:not(#aura) .profile_content_inner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    max-width: 688px !important;
+    margin: 0 auto !important;
+  }
+
+  html:not(#aura) .profile_leftcol {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html:not(#aura) .profile_rightcol {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important;
+    align-items: start !important;
+  }
+}
+
+/* ---------- 6. Shared Smoked-Glass Card Surface (Zero Double Box on VAC Ban / Status) ---------- */
+html:not(#aura) .profile_customization,
+html:not(#aura) .profile_comment_area,
+html:not(#aura) .profile_rightcol > .aura-card,
+html:not(#aura) .profile_rightcol > :not(.aura-card):not(.profile_item_links):not(.responsive_count_link_area):not(.responsive_status_info):not(.profile_in_game):not(.profile_ban_status):not(.profile_private_info):not(:has(> .profile_ban_status, > .profile_in_game)):not(:empty) {
+  background: var(--auc-prof-card-bg) !important;
+  border-radius: var(--auc-r, 20px) !important;
+  border: 0 !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .profile_rightcol > .aura-card,
+html:not(#aura) .profile_rightcol > :not(.aura-card):not(.profile_item_links):not(.responsive_count_link_area):not(.responsive_status_info):not(.profile_in_game):not(.profile_ban_status):not(.profile_private_info):not(:has(> .profile_ban_status, > .profile_in_game)):not(:empty) {
+  padding: 16px !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .profile_rightcol > .responsive_status_info {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+html:not(#aura) .profile_rightcol > .responsive_status_info:empty,
+html:not(#aura) .profile_rightcol > .responsive_status_info[hidden],
+html.aura-profile-v2:not(#aura) .profile_rightcol > .responsive_status_info:not(:has(> :not(.profile_in_game:not(.in-game)))) {
+  display: none !important;
+}
+
+/* ---------- 7. Left Column: Showcases (Favorite Game Portrait, Replay Full-Bleed, Screenshots) & Comments ---------- */
+html:not(#aura) .profile_customization {
+  background-image: none !important;
+  padding: 18px !important;
+  margin-bottom: 18px !important;
+  animation: auc-fade-up 240ms var(--aura-ease-emphasized, ease) backwards;
+}
+
+html:not(#aura) .profile_customization:nth-child(2) { animation-delay: 35ms; }
+html:not(#aura) .profile_customization:nth-child(3) { animation-delay: 70ms; }
+html:not(#aura) .profile_customization:nth-child(4) { animation-delay: 105ms; }
+
+html:not(#aura) .profile_customization_header:not(.profile_recentgame_header) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  padding: 0 0 8px 0 !important;
+  margin: 0 0 10px 0 !important;
+  line-height: 1.3 !important;
+  border-bottom: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .profile_customization_header:not(.profile_recentgame_header)::before {
+  display: none !important;
+}
+
+html:not(#aura) .profile_customization_block {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Use background-color (NOT background shorthand!) so Steam Replay & custom showcase artwork stay intact */
+/* Flat cards: no inner boxes. background-color only (never the shorthand) so showcase artwork (e.g. Replay) survives */
+html:not(#aura) .showcase_content_bg {
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .profile_customization .showcase_stats_row .showcase_stat .value {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) .profile_customization .showcase_stats_row .showcase_stat .label {
+  color: var(--aura-text-muted, #adb6c7) !important;
+}
+
+html:not(#aura) .showcase_slot,
+html:not(#aura) .screenshot_showcase_screenshot,
+html:not(#aura) .workshop_showcase_item_image,
+html:not(#aura) .item_showcase_item,
+html:not(#aura) .favoritegame_showcase .game_capsule {
+  border-radius: var(--auc-r-tile) !important;
+  overflow: hidden !important;
+}
+
+/* --- Favorite Game Showcase: Mockup 2-Column Vertical Portrait Card (when 600x900 loads) --- */
+html:not(#aura) .profile_customization[data-aura-showcase="favorite"] .showcase_content_bg {
+  background-color: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-showcase="favorite"] .showcase_item_detail_title,
+html:not(#aura) .profile_customization[data-aura-showcase="favorite"] .showcase_item_detail_title a {
+  color: #ffffff !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-showcase="favorite"] .showcase_stat .value {
+  font-size: 22px !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.15 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-showcase="favorite"] .showcase_stat .label {
+  font-size: 11.5px !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+}
+
+/* When 600x900 portrait cover loaded cleanly: exact mockup left-portrait + right-info grid (flush top & bottom) */
+html:not(#aura) .profile_customization[data-aura-portrait="1"] {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 150px minmax(0, 1fr) !important;
+  grid-template-rows: auto 1fr !important;
+  column-gap: 18px !important;
+  row-gap: 8px !important;
+  align-items: stretch !important;
+  padding: 16px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] > div[style*="clear"] {
+  display: none !important;
+}
+
+/* Steam's hover "edit showcase" link -> 28px icon-only circle (never covers card controls) */
+html:not(#aura) .profile_customization {
+  position: relative !important;
+}
+
+html:not(#aura) .profile_customization .aura-showcase-edit {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 6 !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--auc-rim-strong) !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #10141e) 88%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0f3f9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E") center / 14px 14px no-repeat !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5) !important;
+  filter: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  display: block !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.14s ease, background-color 0.14s ease !important;
+  cursor: pointer !important;
+}
+
+html:not(#aura) .profile_customization:hover .aura-showcase-edit,
+html:not(#aura) .profile_customization .aura-showcase-edit:focus-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+html:not(#aura) .profile_customization .aura-showcase-edit:hover {
+  background-color: color-mix(in srgb, var(--aura-accent, #c084fc) 34%, color-mix(in srgb, var(--aura-surface-card, #10141e) 92%, transparent)) !important;
+  border-color: var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .profile_customization .aura-showcase-edit > * {
+  display: none !important;
+}
+
+
+html:not(#aura) .aura-hide {
+  display: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] > .aura-fav-portrait-link {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  position: relative !important;
+  align-self: stretch !important;
+  display: block !important;
+  width: 150px !important;
+  min-height: 225px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-portrait {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] > .profile_customization_header {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  align-self: center !important;
+  width: auto !important;
+  gap: 6px !important;
+  border: 1px solid color-mix(in srgb, var(--aura-accent, #c084fc) 38%, transparent) !important;
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  border-radius: 6px !important;
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 30%, #171327) !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] > .profile_customization_header::before {
+  content: "★" !important;
+  display: inline !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+}
+
+/* Compact Screenshot / Review micro-links tucked into top-right of Favorite Game card */
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-counts {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  margin: 0 0 0 auto !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-counts .published_file_count_ctn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 3px 8px !important;
+  border-radius: var(--auc-pill, 9999px) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  line-height: 1.2 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-counts .published_file_count_ctn:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 18%, rgba(255, 255, 255, 0.05)) !important;
+  border-color: var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] > .profile_customization_block {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase,
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase > .showcase_content_bg {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_capsule_ctn,
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .favorite_game_cap {
+  display: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .favoritegame_showcase_game {
+  padding: 0 !important;
+  margin: 2px 0 0 0 !important;
+  min-height: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_item_detail_title {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase {
+  container-type: inline-size !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_stats_row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px clamp(10px, 3.2cqi, 16px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_stats_row > div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_stats_row .showcase_stat {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  gap: 2px !important;
+  float: none !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_stat .value {
+  font-size: clamp(20px, 7.4cqi, 30px) !important;
+  line-height: 1.05 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_stat .label {
+  font-size: clamp(11px, 3.2cqi, 13px) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-weight: 500 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-counts .published_file_count_ctn {
+  justify-content: flex-start !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-counts .published_file_link {
+  margin-inline-end: 0 !important;
+}
+
+/* No achievement "rosette" in the mockup: keep only summary (label + bar) and the icon strip */
+html:not(#aura) .profile_customization[data-aura-showcase="favorite"] .game_info_achievements > :not(.game_info_achievements_summary_area):not(.achievement_icons):not(.game_info_achievement) {
+  display: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-fav-hero="1"] :is(.showcase_item_detail_title, .showcase_stat .value, .showcase_stat .label, .game_info_achievement_summary) {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 2px 12px rgba(0, 0, 0, 0.6) !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-fav-hero="1"] .showcase_stat .label {
+  color: #d3d9e4 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-fav-hero="1"] .game_info_achievement_summary,
+html:not(#aura) .profile_customization[data-aura-fav-hero="1"] .game_info_achievement_summary a {
+  color: color-mix(in srgb, var(--aura-accent, #c084fc) 55%, #ffffff) !important;
+  font-weight: 600 !important;
+}
+
+/* Favorite with badge + achievements (e.g. CS2): one flat row = badge (icon + name/XP) | label+bar | 3 icons */
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_achievements_badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge_border,
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 44% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge {
+  max-width: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge_border {
+  width: auto !important;
+  min-height: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_achievements_badge .game_info_achievement_summary {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge_icon {
+  position: static !important;
+  float: none !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge_icon img {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge_description {
+  position: static !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge_description .name {
+  display: block !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_badge_description .xp {
+  display: block !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  font-size: 11px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_achievements_badge .game_info_achievements {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_achievements_badge .achievement_icons {
+  flex: 0 0 auto !important;
+  flex-basis: auto !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .game_info_achievements_badge .game_info_achievement:nth-child(n+4 of .game_info_achievement:not(.plus_more)) {
+  display: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .aura-fav-pct .value {
+  color: color-mix(in srgb, var(--aura-accent, #c084fc) 80%, #ffffff) !important;
+}
+
+/* Faded game hero artwork behind the info column (library_hero.jpg, only when it loads) */
+html:not(#aura) .profile_customization[data-aura-fav-hero="1"]::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  border-radius: inherit !important;
+  background: var(--aura-fav-hero) center 30% / cover no-repeat !important;
+  opacity: 0.14 !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 62%) !important;
+  mask-image: linear-gradient(90deg, transparent 22%, #000 62%) !important;
+  pointer-events: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-fav-hero="1"] > :not(.profile_customization_editlink):not(.aura-showcase-edit):not(.aura-fav-portrait-link) {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-fav-hero="1"] > .aura-fav-portrait-link {
+  z-index: 1 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_stats {
+  margin: 0 !important;
+  padding: 12px 0 0 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_stats :is(.game_info_achievements_only_ctn, .game_info_achievements_badge) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_achievements_summary_area {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  float: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_achievement_summary {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  width: auto !important;
+  font-size: 11.5px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_achievements {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_achievement {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 7px !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .game_info_achievement img {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+/* --- Steam Replay Showcase: Clean Edge-to-Edge Banner Framing & Centered Hero Stat --- */
+html:not(#aura) .profile_customization[data-aura-showcase="replay"] {
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-showcase="replay"] > .profile_customization_header {
+  position: absolute !important;
+  top: 12px !important;
+  left: 16px !important;
+  z-index: 3 !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72) !important;
+  pointer-events: none !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-showcase="replay"] .showcase_content_bg {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-showcase="replay"] .showcase_content_bg > *,
+html:not(#aura) .profile_customization[data-aura-showcase="replay"] .profile_customization_block > * {
+  margin-inline: auto !important;
+  max-width: 100% !important;
+}
+
+html:not(#aura) .profile_customization[data-aura-showcase="replay"] .aura-replay-hero-stat {
+  align-self: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Screenshot showcase: thumbnails column = primary screenshot height (JS sets --aura-ss-h), tiles share it equally */
+html:not(#aura) .screenshot_showcase_rightcol.aura-ss-fit {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  height: var(--aura-ss-h, auto) !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) .screenshot_showcase_rightcol.aura-ss-fit > * {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  display: flex !important;
+  float: none !important;
+}
+
+html:not(#aura) .screenshot_showcase_rightcol.aura-ss-fit .screenshot_showcase_screenshot {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .screenshot_showcase_rightcol.aura-ss-fit img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+html:not(#aura) .screenshot_showcase_rightcol.aura-ss-fit > .screenshot_count,
+html:not(#aura) .screenshot_showcase_rightcol.aura-ss-fit > .screenshot_count > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: normal !important;
+}
+
+html:not(#aura) .screenshot_showcase_rightcol.aura-ss-fit > .screenshot_count > * {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Comments Card */
+html:not(#aura) .profile_comment_area {
+  padding: 18px !important;
+  margin-top: 0 !important;
+}
+
+html:not(#aura) .profile_comment_area .commentthread_header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--auc-rim) !important;
+  padding: 0 0 12px 0 !important;
+  margin-bottom: 14px !important;
+}
+
+html:not(#aura) .profile_comment_area .commentthread_entry_submitlink .btn_green_white_innerfade,
+html:not(#aura) .profile_comment_area .commentthread_entry_submitlink .btn_green_steamui {
+  background: var(--auc-cta) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: var(--auc-cta-glow) !important;
+}
+
+html:not(#aura) .profile_comment_area .commentthread_entry_submitlink .btn_green_white_innerfade > span,
+html:not(#aura) .profile_comment_area .commentthread_entry_submitlink .btn_green_steamui > span {
+  background: transparent !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- 8. Right Column Card 1: Attività Recente (.aura-card-recent) ---------- */
+html:not(#aura) .profile_recentgame_header {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  background: transparent !important;
+  padding: 0 0 10px 0 !important;
+  margin: 0 0 10px 0 !important;
+  border-bottom: 1px solid var(--auc-rim) !important;
+}
+
+html:not(#aura) .profile_recentgame_header > div:empty,
+html:not(#aura) .profile_recentgame_header::before {
+  display: none !important;
+}
+
+html:not(#aura) .profile_recentgame_header > .recentgame_quicklinks h2 {
+  margin: 0 !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  letter-spacing: normal !important;
+}
+
+html:not(#aura) .profile_recentgame_header > h2 {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .profile_recentgame_header > .recentgame_quicklinks {
+  margin-left: auto !important;
+  float: none !important;
+  color: color-mix(in srgb, var(--aura-text, #f0f3f9) 82%, var(--aura-text-muted, #adb6c7)) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_games {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Flat borderless rows inside Attività recente (single outer card, zero nested boxes) */
+html:not(#aura) .aura-card-recent .recent_game {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game:first-child {
+  padding-top: 2px !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game:last-child {
+  padding-bottom: 2px !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game + .recent_game {
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game:hover .game_name a {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game_content {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_info {
+  display: grid !important;
+  grid-template-columns: 160px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  height: auto !important;
+  align-content: center !important;
+  column-gap: 14px !important;
+  row-gap: 3px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_info > * {
+  min-width: 0 !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_info_cap {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  float: none !important;
+  width: 160px !important;
+  height: 60px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_info_cap img {
+  display: block !important;
+  width: 160px !important;
+  height: 60px !important;
+  object-fit: cover !important;
+  border-radius: 9px !important;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.55) !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_name {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: end !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_name a {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  line-height: 1.25 !important;
+  transition: color 0.14s ease !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_info_details {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  position: static !important;
+  inset: auto !important;
+  float: none !important;
+  align-self: start !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
+}
+
+/* Recent rows: no badges/achievements; screenshot/review counts = tiny icon-only buttons stacked on the right */
+html:not(#aura) .aura-card-recent .recent_game_content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game_content > .game_info {
+  grid-column: 1 !important;
+}
+
+html:not(#aura) .aura-card-recent .game_info_achievements_badge,
+html:not(#aura) .aura-card-recent .game_info_achievements_only_ctn,
+html:not(#aura) .aura-card-recent .game_info_badge_border,
+html:not(#aura) .aura-card-recent .game_info_achievements_summary_area,
+html:not(#aura) .aura-card-recent .game_info_achievements,
+html:not(#aura) .aura-card-recent .game_info_stats_rule,
+html:not(#aura) .aura-card-recent .game_info_stats > div[style*="clear"],
+html:not(#aura) .aura-card-recent .recent_game_content > div[style*="clear"],
+html:not(#aura) .aura-card-recent .game_info_stats:not(:has(.published_file_count_ctn)) {
+  display: none !important;
+}
+
+html:not(#aura) .aura-card-recent .recent_game .game_info_stats {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  float: none !important;
+  position: static !important;
+  width: auto !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .aura-card-recent .game_info_stats_publishedfilecounts {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 5px !important;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html:not(#aura) .aura-card-recent .published_file_count_ctn {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 26px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid var(--auc-rim) !important;
+  box-sizing: border-box !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) .aura-card-recent .published_file_count_ctn:hover {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .aura-card-recent .published_file_count_ctn a {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+html:not(#aura) .aura-card-recent .published_file_icon {
+  flex: 0 0 auto !important;
+  float: none !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  opacity: 0.78 !important;
+}
+
+html:not(#aura) .aura-card-recent .published_file_count_ctn:hover .published_file_icon {
+  opacity: 1 !important;
+}
+
+
+/* Bottom quicklinks pills inside Attività recente card ("Prodotti avviati di recente", "Lista dei desideri", "Recensioni") */
+html:not(#aura) .aura-card-recent .aura-recent-footer-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid var(--auc-rim) !important;
+  float: none !important;
+}
+
+html:not(#aura) .aura-card-recent .aura-recent-footer-links a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 1 1 auto !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) .aura-card-recent .aura-recent-footer-links a:hover {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+/* Fallback recent_game styling if JS didn't move recent games */
+html:not(#aura) .profile_leftcol .recent_game {
+  background: var(--auc-prof-card-bg) !important;
+  background-image: none !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  padding: 14px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+html:not(#aura) .achievement_progress_bar_ctn {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  overflow: hidden !important;
+  height: 7px !important;
+}
+
+html:not(#aura) .achievement_progress_bar_ctn .progress_bar {
+  background: var(--auc-cta) !important;
+  border-radius: var(--auc-pill) !important;
+  height: 100% !important;
+}
+
+html:not(#aura) .achievement_progress_bar_ctn .achievement_segmented_bar {
+  height: 7px !important;
+  border-radius: var(--auc-pill) !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) .achievement_segmented_bar .segment {
+  background-image: none !important;
+}
+
+html:not(#aura) .achievement_segmented_bar .segment.base {
+  background-color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .achievement_segmented_bar .segment.dlc {
+  background-color: color-mix(in srgb, var(--aura-accent, #c084fc) 50%, #ffffff) !important;
+}
+
+html:not(#aura) .achievement_segmented_bar .segment:not(.base):not(.dlc) {
+  background-color: transparent !important;
+}
+
+html:not(#aura) .recent_game .game_info_achievement {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 0 1px var(--auc-rim) !important;
+  vertical-align: middle !important;
+}
+
+html:not(#aura) .recent_game .game_info_achievement img {
+  display: block !important;
+  border-radius: 0 !important;
+}
+
+html:not(#aura) .recent_game .game_info_achievement.plus_more,
+html:not(#aura) .recent_game .game_info_achievement:not(:has(img)) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .recent_game .game_info_achievement.plus_more:hover,
+html:not(#aura) .recent_game .game_info_achievement:not(:has(img)):hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: 0 0 0 1px var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 9. Right Column Card 2: Medaglie & Gruppo (.aura-card-badges-groups) ---------- */
+html:not(#aura) .aura-card-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 0 12px 0 !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid var(--auc-rim) !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+html:not(#aura) .aura-card-title-count {
+  color: var(--aura-text-muted, #adb6c7) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) .aura-card-sublabel {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+  margin: 0 0 2px 0 !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges,
+html:not(#aura) .aura-card-badges-groups .profile_group_links {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html:not(#aura) .aura-card-badges-groups[data-aura-both="1"] .profile_group_links {
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--auc-rim) !important;
+}
+
+/* Put real original "Medaglie (N)" link as full-width bottom button (handles both direct & .profile_count_link_preview_ctn) */
+html:not(#aura) .aura-card-badges-groups .profile_badges,
+html:not(#aura) .aura-card-badges-groups .profile_badges > .profile_count_link_preview_ctn {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges > .aura-card-sublabel {
+  order: 0 !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges > :not(.profile_count_link):not(.aura-card-sublabel),
+html:not(#aura) .aura-card-badges-groups .profile_badges > .profile_count_link_preview_ctn > :not(.profile_count_link) {
+  order: 1 !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges > .profile_count_link,
+html:not(#aura) .aura-card-badges-groups .profile_badges > .profile_count_link_preview_ctn > .profile_count_link {
+  order: 2 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_count_link_preview {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_count_link_preview > div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_badges_badge {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025) 70%) !important;
+  border: 1px solid var(--auc-rim) !important;
+  transition: transform 0.16s var(--aura-ease-emphasized, ease), border-color 0.16s ease, background-color 0.16s ease !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_badges_badge:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--auc-rim-hot) !important;
+  background-color: color-mix(in srgb, var(--aura-accent, #c084fc) 10%, transparent) !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_badges_badge a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_badges_badge img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 52px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)) !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_count_link > a,
+html:not(#aura) .aura-card-friends .profile_friend_links .profile_count_link > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  height: 34px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_count_link > a:hover,
+html:not(#aura) .aura-card-friends .profile_friend_links .profile_count_link > a:hover {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_count_link .count_link_label,
+html:not(#aura) .aura-card-friends .profile_friend_links .profile_count_link .count_link_label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_badges .profile_count_link .profile_count_link_total,
+html:not(#aura) .aura-card-friends .profile_friend_links .profile_count_link .profile_count_link_total {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+}
+
+/* Groups sub-header & clean 2-col Grid row */
+html:not(#aura) .aura-card-badges-groups .profile_group_links .profile_count_link {
+  margin: 0 0 8px 0 !important;
+  min-height: 0 !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_group_links .count_link_label {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text-muted, #adb6c7) !important;
+}
+
+html:not(#aura) .aura-card-badges-groups .profile_group_links .profile_count_link_total {
+  display: none !important;
+}
+
+html:not(#aura) .profile_topfriends .friendBlock,
+html:not(#aura) .profile_group {
+  border-radius: var(--auc-r-tile) !important;
+  padding: 6px 8px !important;
+  background: transparent !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html:not(#aura) .profile_group {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  column-gap: 12px !important;
+  row-gap: 2px !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+html:not(#aura) .profile_group > .profile_group_avatar {
+  grid-column: 1 !important;
+  grid-row: 1 / span 3 !important;
+  float: none !important;
+  position: static !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+html:not(#aura) .profile_group > .profile_group_avatar img {
+  display: block !important;
+  border-radius: 10px !important;
+}
+
+html:not(#aura) .profile_group > :not(.profile_group_avatar) {
+  grid-column: 2 !important;
+  position: static !important;
+  float: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  left: auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .profile_topfriends .friendBlock:hover,
+html:not(#aura) .profile_group:hover {
+  background: var(--auc-hover) !important;
+}
+
+/* ---------- 10. Right Column Card 3: Amici (.aura-card-friends) ---------- */
+html:not(#aura) .aura-card-friends .profile_friend_links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html:not(#aura) .aura-card-friends .profile_topfriends {
+  order: 1 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .aura-card-friends .profile_friend_links > .profile_count_link {
+  order: 2 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+
+html:not(#aura) .profile_topfriends .friendBlock .playerAvatar,
+html:not(#aura) .profile_topfriends .friendBlock .playerAvatar img:not(.profile_avatar_frame img) {
+  border-radius: 10px !important;
+  overflow: visible !important;
+}
+
+/* ---------- 11. In-Game Status Card & Single Clean Ban / Private Box ---------- */
+html:not(#aura) .profile_in_game {
+  padding: 12px 14px !important;
+  border-radius: var(--auc-r-md) !important;
+  background: var(--auc-prof-card-bg) !important;
+  border: 1px solid var(--auc-rim) !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .profile_in_game.persona.in-game {
+  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 14%, var(--auc-card-dense)) !important;
+  border-color: color-mix(in srgb, var(--auc-ingame, #2ef296) 38%, transparent) !important;
+}
+
+html:not(#aura) .profile_in_game.persona.in-game .profile_in_game_header {
+  color: var(--auc-ingame) !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .profile_in_game.persona.online .profile_in_game_header {
+  color: var(--auc-online) !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .profile_in_game.persona.offline .profile_in_game_header {
+  color: var(--aura-text-muted, #adb6c7) !important;
+  font-weight: 600 !important;
+}
+
+/* Slim upper VAC / Game Ban / Private strip above the 2-column grid (keeps both columns top-aligned) */
+html:not(#aura) .aura-ban-strip {
+  position: relative !important;
+  z-index: 2 !important;
+  max-width: 1116px !important;
+  width: calc(100% - 24px) !important;
+  margin: -6px auto 16px !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .profile_ban_status,
+html:not(#aura) .profile_private_info {
+  background: rgba(239, 68, 68, 0.11) !important;
+  border: 1px solid rgba(239, 68, 68, 0.28) !important;
+  border-radius: 14px !important;
+  padding: 9px 16px !important;
+  margin: 0 !important;
+  color: #fecaca !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .aura-ban-strip .profile_ban_status,
+html:not(#aura) .aura-ban-strip .profile_private_info {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 14px !important;
+}
+
+html:not(#aura) .profile_ban_status .profile_ban {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ---------- 12. No-JS Fallback for .profile_item_links ---------- */
+html:not(.aura-profile-v2):not(#aura) .profile_item_links {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 16px !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-prof-card-bg) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+html:not(.aura-profile-v2):not(#aura) .profile_item_links .profile_count_link > a {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  min-height: 54px !important;
+  padding: 9px 10px !important;
+  border-radius: var(--auc-r-md) !important;
+  background: var(--auc-soft) !important;
+  text-decoration: none !important;
+}
+
+@container (max-width: 340px) {
+  html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_stats_row {
+    flex-wrap: wrap !important;
+  }
+}

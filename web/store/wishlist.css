@@ -1,0 +1,350 @@
+/* ==========================================================================
+   [Aura Expressive v2] Steam Store Wishlist — Obsidian & Hyper Violet Redesign
+   Targets Store SSR Wishlist (D35A8Zzn.css + Store SSR tokens)
+   ========================================================================== */
+
+/* Unified Obsidian + Hyper Violet Atmospheric Canvas */
+html:not(#aura) body.r0DFA3TwTH8-,
+html.responsive:not(#aura) body.r0DFA3TwTH8- {
+  --color-greyneutral-1: #1a1e26 !important;
+  --color-greyneutral-2: #20242d !important;
+  --color-greyneutral-3: #262b36 !important;
+  --color-greyneutral-4: #2d3340 !important;
+  --color-greyneutral-5: #323947 !important;
+  --color-greyneutral-6: #363e4d !important;
+  --color-greyneutral-7: #3f4859 !important;
+  --color-greyneutral-8: #475164 !important;
+  --color-greyneutral-9: #546076 !important;
+  --color-greyneutral-11: #adb6c8 !important;
+  --color-greyneutral-12: #f2f5fa !important;
+
+  --color-dull-4: #2d3340 !important;
+  --color-dull-6: #363e4d !important;
+  --color-dull-7: #3f4859 !important;
+  --color-dull-8: #475164 !important;
+  --color-dull-9: #546076 !important;
+  --color-accent-8: var(--aura-accent, #c084fc) !important;
+
+  background-color: var(--aura-canvas, #20242d) !important;
+  background-image:
+    radial-gradient(64% 480px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%),
+    radial-gradient(42% 380px at 84% 36px, color-mix(in srgb, var(--aura-play-bg, #a855f7) 10%, transparent), transparent 72%) !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) #StoreTemplate,
+html:not(#aura) .BvATwcUCrt0- {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Wide Centered Rail */
+html:not(#aura) .awGgT3ZKumU- {
+  max-width: min(calc(100vw - 56px), 1320px) !important;
+  margin: 0 auto !important;
+  padding-top: 10px !important;
+  padding-bottom: 48px !important;
+}
+
+/* Wishlist Header Card ("LISTA DEI DESIDERI DI AXEL") */
+html:not(#aura) .KFyvA5BJClc- {
+  margin: 14px 0 18px !important;
+  padding: 18px 24px !important;
+  border-radius: 24px !important;
+  border: 1px solid transparent !important;
+  background:
+    radial-gradient(58% 90% at 50% -25%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-surface-card, #2d3340) 92%, transparent), color-mix(in srgb, var(--aura-surface-low, #262b36) 96%, transparent)) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 46%, rgba(255, 255, 255, 0.15)), rgba(255, 255, 255, 0.07) 52%, rgba(255, 255, 255, 0.09)) border-box !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 20px 44px -20px rgba(0, 0, 0, 0.76) !important;
+}
+
+html:not(#aura) .ZWQjvnaQOxI- {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+html:not(#aura) .ZWQjvnaQOxI- img {
+  border-radius: 14px !important;
+}
+
+html:not(#aura) .KFyvA5BJClc- h2 {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+}
+
+/* Search, Options & Sort Pill Bar */
+html:not(#aura) .DFhzzTUhoEs- {
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 14px !important;
+}
+
+html:not(#aura) .DFhzzTUhoEs- .QoJP0e0vzFA- {
+  height: 40px !important;
+  box-sizing: border-box !important;
+  margin-inline-end: 0 !important;
+  padding: 0 18px !important;
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #0e111a) 84%, transparent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .DFhzzTUhoEs- .QoJP0e0vzFA-:focus {
+  border-color: color-mix(in srgb, var(--aura-accent, #c084fc) 50%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+  outline: none !important;
+}
+
+html:not(#aura) .smdxg72XyCE- {
+  gap: 8px !important;
+}
+
+html:not(#aura) .PzuczM6OUSY- {
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .PzuczM6OUSY-:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, rgba(255, 255, 255, 0.06)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 45%, transparent) !important;
+}
+
+html:not(#aura) .ne-yAo3NTUE- {
+  color: var(--aura-accent, #c084fc) !important;
+  font-weight: 700 !important;
+}
+
+/* Sort/Options Dropdown Popover */
+html:not(#aura) ._8SeGvT1Jess- {
+  background: var(--aura-gd-pane, #282e3a) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 16px !important;
+  padding: 6px !important;
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.82) !important;
+}
+
+html:not(#aura) ._8SeGvT1Jess- button {
+  border-radius: 10px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 500 !important;
+}
+
+html:not(#aura) ._8SeGvT1Jess- button:hover,
+html:not(#aura) ._8SeGvT1Jess- button.pGjJvIOjeeU- {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 24%, transparent) !important;
+  color: #ffffff !important;
+}
+
+/* Active Filter Chips */
+html:not(#aura) .cDJOlrqyRq8- {
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 18%, rgba(255, 255, 255, 0.05)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 42%, transparent) !important;
+  padding: 4px 12px !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Obsidian Bento Wishlist Game Cards (replaces 2012 blue gradient rows!) ---------- */
+html:not(#aura) .PE-3oq-yIvg- {
+  background: var(--aura-surface-card, #2d3340) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.085),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.085),
+    0 12px 28px -16px rgba(0, 0, 0, 0.72) !important;
+  padding-inline: 8px 18px !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+  transition: transform 0.18s var(--aura-ease-spring, ease), box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+html:not(#aura) .PE-3oq-yIvg-:hover {
+  background: var(--aura-surface-high, #363e4d) !important;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 46%, transparent),
+    0 18px 36px -16px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Rounded Game Capsule Artwork */
+html:not(#aura) .PE-3oq-yIvg- a img {
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Game Title & Metadata */
+html:not(#aura) .P-zVPa2bdmQ- a {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+
+html:not(#aura) .P-zVPa2bdmQ- a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) ._0uIJq8Pia8Q-.ojEsJSejN5U- {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+/* Tag Pills & Demo / Early Access Chips */
+html:not(#aura) .U3ndjc3qoW8- {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+  color: #b4bece !important;
+  font-weight: 500 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .U3ndjc3qoW8-:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aura-accent, #c084fc) 45%, transparent) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .u-paMv-Fe0U- .kkZ9PsIE60o- {
+  background: color-mix(in srgb, var(--aura-play-bg, #a855f7) 20%, transparent) !important;
+  color: var(--aura-accent, #c084fc) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-play-bg, #a855f7) 42%, transparent) !important;
+  border-radius: 9999px !important;
+  padding: 2px 9px !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .u-paMv-Fe0U- .O7UR3Sc3EmM- {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, transparent) !important;
+  color: var(--aura-accent, #c084fc) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-accent, #c084fc) 42%, transparent) !important;
+  border-radius: 9999px !important;
+  padding: 2px 9px !important;
+  font-weight: 700 !important;
+}
+
+/* Remove Pill Button */
+html:not(#aura) ._7RIfZsoAbnY- button.p0Gsr94HawQ- {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  padding: 4px 10px !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) ._7RIfZsoAbnY- button.p0Gsr94HawQ-:hover {
+  background: rgba(251, 113, 133, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.38) !important;
+  color: #ffffff !important;
+}
+
+/* Purchase / Price Pill & Hyper Violet "Aggiungi al carrello" CTA */
+html:not(#aura) ._6QzykeEsckc- {
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 78%, #000000) !important;
+  border-radius: 9999px !important;
+  padding: 4px 4px 4px 12px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+}
+
+html:not(#aura) .mV3U0inG54s-,
+html:not(#aura) .OgxPLTiqRYA-,
+html:not(#aura) ._6QzykeEsckc- .X3eWtXr50WY-,
+html:not(#aura) ._6QzykeEsckc- .LrqeL6o22aQ-,
+html:not(#aura) ._6QzykeEsckc- .LrqeL6o22aQ- > span,
+html:not(#aura) ._6QzykeEsckc- [class*="btn_green"] {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 80%, #ffffff 20%), var(--aura-play-bg, #a855f7)) !important;
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 80%, #ffffff 20%), var(--aura-play-bg, #a855f7)) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.55)) !important;
+  transition: transform 0.16s var(--aura-ease-spring, ease), filter 0.14s ease !important;
+}
+
+html:not(#aura) ._6QzykeEsckc- .LrqeL6o22aQ- {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) ._6QzykeEsckc- .LrqeL6o22aQ- > span {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  padding: 6px 18px !important;
+}
+
+html:not(#aura) .mV3U0inG54s-,
+html:not(#aura) .OgxPLTiqRYA-,
+html:not(#aura) ._6QzykeEsckc- .X3eWtXr50WY- {
+  padding: 5px 18px !important;
+}
+
+html:not(#aura) .mV3U0inG54s-:hover,
+html:not(#aura) .OgxPLTiqRYA-:hover,
+html:not(#aura) ._6QzykeEsckc- .X3eWtXr50WY-:hover,
+html:not(#aura) ._6QzykeEsckc- .LrqeL6o22aQ-:hover,
+html:not(#aura) ._6QzykeEsckc- [class*="btn_green"]:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  color: #ffffff !important;
+}
+
+/* Discount Badge inside Purchase Pill */
+html:not(#aura) ._6QzykeEsckc- .KY4Cd9W1L6Q-,
+html:not(#aura) ._6QzykeEsckc- .P3M5ws5efuQ-,
+html:not(#aura) ._6QzykeEsckc- .rsMD9WnTopA-.OaA5Hz-VGBw-,
+html:not(#aura) ._6QzykeEsckc- .hPiY1A-1izA-,
+html:not(#aura) ._6QzykeEsckc- .ALhnUBj871c-,
+html:not(#aura) ._6QzykeEsckc- [class*="DiscountPct"],
+html:not(#aura) ._6QzykeEsckc- [class*="discount_pct"] {
+  border-radius: 9999px !important;
+  background: var(--aura-play-bg, #a855f7) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-weight: 700 !important;
+  padding: 3px 10px !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+}
+
+/* Store Filter Modal Dialog */
+html:not(#aura) .rFPyDezD-xE- :where(.cdNyC6dv2kE-) {
+  background: var(--aura-gd-pane, #282e3a) !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 64px rgba(0, 0, 0, 0.85) !important;
+}
+
+html:not(#aura) .rFPyDezD-xE- :where(.cdNyC6dv2kE-)::before {
+  background: linear-gradient(90deg, var(--aura-accent, #c084fc), var(--aura-play-bg, #a855f7)) !important;
+}
+
+html:not(#aura) .IShbIXSFzbI- h3 {
+  color: var(--aura-accent, #c084fc) !important;
+}

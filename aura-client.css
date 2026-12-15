@@ -1,0 +1,1480 @@
+@import url("css/root-colors.css");
+@import url("css/tokens.css");
+@import url("css/glass-menus.css");
+
+/* ==========================================================================
+   AURA EXPRESSIVE v0.3 — Architectural Steam Redesign
+   - Single-row 56px Unified Header with Centered Floating Capsule SuperNav
+   - Full-Bleed Rounded Cinema Hero (Zero Clipping)
+   - Detached Frosted-Glass Play Bar (Zero Plugin/HLTB Collisions)
+   - Obsidian Command Drawer + Ctrl+K Quick Search + Neon Active Pill
+   - Matte Bento Cards + Floating Bottom Pill Dock
+   ========================================================================== */
+
+body:not(.ContextMenuPopupBody),
+body:not(.ContextMenuPopupBody) :is(button, input, textarea, select),
+._1ENHEsrSLcTRtPQFl1F-wL,
+._7AlhCx3XGzBeIrQaCneUD,
+.ModalDialogPopup,
+.PagedSettingsDialog {
+  font-family: var(--aura-font-sans) !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+::selection {
+  background: var(--aura-dynamic-accent) !important;
+  color: var(--aura-on-accent) !important;
+  text-shadow: none !important;
+}
+
+/* Ultra-thin Scrollbars */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-radius: var(--aura-r-pill) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--aura-dynamic-accent) !important;
+}
+
+/* ==========================================================================
+   1. SINGLE-ROW 56px UNIFIED HEADER + DEAD-CENTER FLOATING CAPSULE NAV
+   ========================================================================== */
+
+._1ENHEsrSLcTRtPQFl1F-wL,
+._1ENHEsrSLcTRtPQFl1F-wL._1DvwQt0JN-Ogp_4tVZdkzX,
+._2YwTwqFtU04JgwfzXSAcSV,
+._1rDh5rXSFZJOqCa4UpnI4z {
+  background: var(--aura-canvas) !important;
+  background-image: none !important;
+  color: var(--aura-text) !important;
+  border: none !important;
+}
+
+/* Collapse Steam's 2-row 90px TopBar into ONE sleek 56px unified smoked-glass bar
+   (calibrated to match the Store v7 sub-nav's deep neutral obsidian glass ~rgb(25,26,32) without blue/white haze) */
+._3Z7VQ1IMk4E3HsHvrkLNgo {
+  height: 56px !important;
+  min-height: 56px !important;
+  background: color-mix(in srgb, var(--aura-canvas) 68%, transparent) !important;
+  background-image: none !important;
+  box-shadow: inset 0 -1px 0 var(--aura-gd-rim) !important;
+  border-bottom: 0 !important;
+  position: relative !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.2) !important;
+  backdrop-filter: blur(26px) saturate(1.2) !important;
+}
+
+/* Glass Dusk active (#gd-art in body): Steam's opaque wrappers step aside so the art/ground bleeds under
+   the glass header, sidebar, home/game page and bottom bar. Without Glass Dusk they keep --aura-canvas. */
+body:has(> #gd-art) :is(._1ENHEsrSLcTRtPQFl1F-wL, ._1ENHEsrSLcTRtPQFl1F-wL._1DvwQt0JN-Ogp_4tVZdkzX, ._2YwTwqFtU04JgwfzXSAcSV, ._1rDh5rXSFZJOqCa4UpnI4z) {
+  background: transparent !important;
+}
+
+/* Bottom bar lifted cleanly into the 56px top header (no bar at bottom of Steam) */
+body.DesktopUI .BottomBarContainer,
+body.DesktopUI ._1_yS5UP7el0aN4vntx3dx,
+._1_yS5UP7el0aN4vntx3dx {
+  position: fixed !important;
+  top: 12px !important;
+  right: var(--aura-bottombar-right, 336px) !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  z-index: 50 !important;
+  pointer-events: none !important;
+}
+
+body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
+._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu {
+  display: flex !important;
+  align-items: center !important;
+  width: fit-content !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  gap: 6px !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+  -webkit-app-region: drag !important;
+}
+
+._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu > * {
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+}
+
+/* Order inside lifted header controls: [+] -> [↓ Gestisci i download] -> [👥] */
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj {
+  order: 1 !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 {
+  order: 2 !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR {
+  order: 3 !important;
+}
+
+/* Shared Aura Expressive pill surface for lifted buttons */
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9,
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: var(--aura-r-pill) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  color: var(--aura-text-muted) !important;
+  cursor: pointer !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9,
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR {
+  width: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 {
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  -webkit-app-region: no-drag !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj:hover,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9:hover,
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+  color: var(--aura-text) !important;
+}
+
+/* Downloads icon-only pill internals (keeps mini progress indicator during active downloads) */
+/* Wrappers stay static so the icon and progress bar anchor to the pill itself
+   (the old 32px inner box overflowed the 30px content box and pushed the icon off-centre) */
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2VtAqT03BpBsVdmxwptn9D,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 .ip-YZhijAMZcuRoXBGiye {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2iJsgdTIX9Tj23rWnB7Q-c,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2VtAqT03BpBsVdmxwptn9D ._21vPQjHoo0uwud5lfCD_x-,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2VtAqT03BpBsVdmxwptn9D .IconBevel,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1xCcFYWIrJ7W8WRDmGvR3y {
+  display: none !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2_FomluqqgQ2Hx8ON3AVep {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA {
+  position: absolute !important;
+  left: 6px !important;
+  right: 6px !important;
+  bottom: 4px !important;
+  width: auto !important;
+  height: 2.5px !important;
+  margin: 0 !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+}
+
+.ip-YZhijAMZcuRoXBGiye ._1KrJ3sFAqPBN9mfpaNTU5F {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* Crisp unified SVG masks for lifted [+], [↓], [👥] icons */
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj svg,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F > svg,
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F > svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  background-color: currentColor !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-size: 15px 15px !important;
+  mask-size: 15px 15px !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj svg > *,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F > svg > *,
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F > svg > * {
+  display: none !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj svg {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F > svg {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F > svg {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='9' cy='8.5' r='3.2'/%3E%3Cpath d='M3.2 19c0-2.9 2.6-5 5.8-5s5.8 2.1 5.8 5v.8H3.2V19Z'/%3E%3Ccircle cx='16.5' cy='9.5' r='2.5'/%3E%3Cpath d='M15.8 14.3c2.5.3 4.8 1.9 4.8 4.7v.8h-4.4v-.8c0-1.9-.7-3.5-1.9-4.6.5-.1 1-.1 1.5-.1Z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='9' cy='8.5' r='3.2'/%3E%3Cpath d='M3.2 19c0-2.9 2.6-5 5.8-5s5.8 2.1 5.8 5v.8H3.2V19Z'/%3E%3Ccircle cx='16.5' cy='9.5' r='2.5'/%3E%3Cpath d='M15.8 14.3c2.5.3 4.8 1.9 4.8 4.7v.8h-4.4v-.8c0-1.9-.7-3.5-1.9-4.6.5-.1 1-.1 1.5-.1Z'/%3E%3C/svg%3E") !important;
+}
+
+/* Floating glass hover tooltips for icon-only [+], [↓], and [👥] buttons */
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj ._3OhUxFVlQYr9W5ThxstR8k,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._3wJnTtcTLEp0R7eQj_mK8Y,
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._3OhUxFVlQYr9W5ThxstR8k {
+  position: absolute !important;
+  top: 40px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: fit-content !important;
+  max-width: 260px !important;
+  padding: 5px 10px !important;
+  border-radius: var(--aura-r-sm, 10px) !important;
+  background: var(--aura-gd-pane) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  box-shadow: var(--aura-gd-pop-shadow) !important;
+  color: var(--aura-text) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  z-index: 99 !important;
+  opacity: 0 !important;
+  transition: opacity var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj:hover ._3OhUxFVlQYr9W5ThxstR8k,
+._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9:hover ._3wJnTtcTLEp0R7eQj_mK8Y,
+._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR:hover ._3OhUxFVlQYr9W5ThxstR8k {
+  opacity: 1 !important;
+}
+
+/* Only the glass fill above: no extra translucent/glow layers on the bar or its row */
+._3Z7VQ1IMk4E3HsHvrkLNgo::before,
+._3Z7VQ1IMk4E3HsHvrkLNgo::after,
+._39oUCO1OuizVPwcnnv88no::before,
+._39oUCO1OuizVPwcnnv88no::after {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+._39oUCO1OuizVPwcnnv88no {
+  height: 56px !important;
+  background: transparent !important;
+  align-items: center !important;
+}
+
+.RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
+  min-height: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Clean Left Menu: Slim STEAM Pill matching center capsule height */
+._2UyOBeiSdBayaFdRa39N2O:not(:first-of-type) {
+  display: none !important;
+}
+
+._39oUCO1OuizVPwcnnv88no ._3s0lkohH8wU2do0K1il28Y {
+  margin: 0 !important;
+  padding: 0 0 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 56px !important;
+}
+
+._2UyOBeiSdBayaFdRa39N2O:first-of-type {
+  height: 32px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted) !important;
+  border-radius: var(--aura-r-pill) !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+._2UyOBeiSdBayaFdRa39N2O:first-of-type:hover {
+  color: var(--aura-text) !important;
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+}
+
+/* URL bar lifted into the 56px header row (fixed = out of flow, so the web view starts right under
+   the header). Centered in the free left gap between the STEAM pill and the dead-center nav capsule:
+   js/aura-shell.js measures both and sets --aura-url-mid / --aura-url-gap on <html>. */
+.UkR3sY319PuaUNuUWks2K {
+  --aura-url-room: var(--aura-url-gap, calc(50vw - 270px));
+  position: fixed !important;
+  top: 12px !important;
+  left: var(--aura-url-mid, calc(25vw - 21px)) !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  width: max(120px, min(var(--aura-url-room), clamp(180px, calc(var(--aura-url-room) * 0.8), 460px))) !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px 0 10px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  opacity: 0.88 !important;
+  font-size: 12px !important;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  border-radius: var(--aura-r-pill) !important;
+  box-shadow: none !important;
+  transition: width var(--aura-t-med) var(--aura-ease-emphasized),
+              opacity var(--aura-t-med) var(--aura-ease-emphasized),
+              background var(--aura-t-med) var(--aura-ease-emphasized),
+              border-color var(--aura-t-med) var(--aura-ease-emphasized),
+              box-shadow var(--aura-t-med) var(--aura-ease-emphasized) !important;
+}
+
+.UkR3sY319PuaUNuUWks2K:focus-within,
+.UkR3sY319PuaUNuUWks2K:hover {
+  width: max(120px, min(var(--aura-url-room), 560px)) !important;
+  opacity: 1 !important;
+  color: #fff !important;
+  background: var(--aura-glass-bg) !important;
+  backdrop-filter: var(--aura-blur) !important;
+  border-color: color-mix(in srgb, var(--aura-dynamic-accent) 45%, transparent) !important;
+  box-shadow: 0 0 0 3px var(--aura-dynamic-glow), 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+._1bGewp3tfzqAF6fVTFFUOz {
+  background: transparent !important;
+}
+
+html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-gd-glass) !important;
+  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
+  backdrop-filter: var(--aura-gd-blur) !important;
+}
+
+/* DEAD-CENTER Floating Capsule SuperNav — Aura Expressive signature identity */
+._3Z3ohQ8-1NKnCZkbS6fvy {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 25 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  pointer-events: auto !important;
+}
+
+/* Hide clunky back/forward arrows next to centered capsule for pure minimalism */
+._3Z3ohQ8-1NKnCZkbS6fvy ._25lBLzuVeYAUG279up4xP8 {
+  display: none !important;
+}
+
+._2D64jIEK7wpUR_NlObDW76 {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  gap: 4px !important;
+  background: color-mix(in srgb, var(--aura-surface-low) 45%, transparent) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border-radius: var(--aura-r-pill) !important;
+  padding: 3px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+._7AlhCx3XGzBeIrQaCneUD,
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:first-child,
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:last-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 14px 0 12px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  font-family: var(--aura-font-sans) !important;
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+  border-radius: var(--aura-r-pill) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  cursor: pointer !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              box-shadow var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+._7AlhCx3XGzBeIrQaCneUD ._19axKcqYRuaJ8vdYKYmtTQ {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 100% !important;
+  color: var(--aura-text-muted) !important;
+  font-family: var(--aura-font-sans) !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: capitalize !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(4) ._19axKcqYRuaJ8vdYKYmtTQ {
+  text-transform: none !important;
+}
+
+/* Crisp pixel-centered icons inside SuperNav pills (exact 14x14 optical grid) */
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(-n + 5) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+  content: "" !important;
+  display: block !important;
+  flex: 0 0 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  transform: translateY(-0.5px) !important;
+  background-color: currentColor !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-size: 14px 14px !important;
+  mask-size: 14px 14px !important;
+}
+
+/* 1: Store (Tag, optically centered at 12,12) */
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(1) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M4 11.4V5.5C4 4.67 4.67 4 5.5 4h5.9c.53 0 1.04.21 1.41.59l7 7a2 2 0 0 1 0 2.82l-5.4 5.4a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 4 11.4Zm4.75-4.15a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M4 11.4V5.5C4 4.67 4.67 4 5.5 4h5.9c.53 0 1.04.21 1.41.59l7 7a2 2 0 0 1 0 2.82l-5.4 5.4a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 4 11.4Zm4.75-4.15a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z'/%3E%3C/svg%3E") !important;
+}
+
+/* 2: Library (2x2 Rounded Grid, optically centered at 12,12) */
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(2) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.8'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.8'/%3E%3C/svg%3E") !important;
+}
+
+/* 3: Community (People, optically centered at 12,12) */
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(3) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3'/%3E%3Cpath d='M7.2 18.2c0-2.6 2.1-4.5 4.8-4.5s4.8 1.9 4.8 4.5v.8H7.2v-.8Z'/%3E%3Ccircle cx='5.8' cy='9.5' r='2.1'/%3E%3Cpath d='M2 18.2c0-1.9 1.5-3.4 3.6-3.5-.6 1-.9 2.2-.9 3.5v.8H2v-.8Z'/%3E%3Ccircle cx='18.2' cy='9.5' r='2.1'/%3E%3Cpath d='M18.4 14.7c2.1.1 3.6 1.6 3.6 3.5v.8h-2.7v-.8c0-1.3-.3-2.5-.9-3.5Z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3'/%3E%3Cpath d='M7.2 18.2c0-2.6 2.1-4.5 4.8-4.5s4.8 1.9 4.8 4.5v.8H7.2v-.8Z'/%3E%3Ccircle cx='5.8' cy='9.5' r='2.1'/%3E%3Cpath d='M2 18.2c0-1.9 1.5-3.4 3.6-3.5-.6 1-.9 2.2-.9 3.5v.8H2v-.8Z'/%3E%3Ccircle cx='18.2' cy='9.5' r='2.1'/%3E%3Cpath d='M18.4 14.7c2.1.1 3.6 1.6 3.6 3.5v.8h-2.7v-.8c0-1.3-.3-2.5-.9-3.5Z'/%3E%3C/svg%3E") !important;
+}
+
+/* 4: Profile (User, optically centered at 12,12) */
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(4) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3.6'/%3E%3Cpath d='M5 18.8c0-3.3 3.1-5.6 7-5.6s7 2.3 7 5.6v.7H5v-.7Z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3.6'/%3E%3Cpath d='M5 18.8c0-3.3 3.1-5.6 7-5.6s7 2.3 7 5.6v.7H5v-.7Z'/%3E%3C/svg%3E") !important;
+}
+
+/* 5: Console (Terminal, optically centered at 12,12) */
+._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(5) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Cpath d='m7.5 10 2.5 2-2.5 2M12.5 14h4'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Cpath d='m7.5 10 2.5 2-2.5 2M12.5 14h4'/%3E%3C/svg%3E") !important;
+}
+
+._7AlhCx3XGzBeIrQaCneUD:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: transparent !important;
+}
+
+._7AlhCx3XGzBeIrQaCneUD:hover ._19axKcqYRuaJ8vdYKYmtTQ {
+  color: var(--aura-text) !important;
+}
+
+/* Active SuperNav Pill inside the centered capsule with Aura Tonal Accent Glow */
+._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--aura-dynamic-accent) 16%, transparent), color-mix(in srgb, var(--aura-dynamic-accent) 26%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--aura-dynamic-accent) 42%, transparent) !important;
+  box-shadow: 0 4px 16px var(--aura-dynamic-glow) !important;
+}
+
+._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ {
+  color: var(--aura-text) !important;
+}
+
+._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ::before {
+  background-color: var(--aura-dynamic-accent) !important;
+}
+
+._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ::after,
+._7AlhCx3XGzBeIrQaCneUD ._19axKcqYRuaJ8vdYKYmtTQ::after {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* Right Side Controls — Dead-Straight Vertical Center Alignment! */
+._1-9sir4j_KQiMqdkZjQN0u,
+._3cykd-VfN_xBxf3Qxriccm,
+.title-area,
+.title-area-children,
+.title-bar-actions,
+._39oUCO1OuizVPwcnnv88no .qP17eBPXkfezFfexZ4hC3 {
+  display: flex !important;
+  align-items: center !important;
+  height: 56px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+._3cykd-VfN_xBxf3Qxriccm {
+  gap: 6px !important;
+  margin-right: 6px !important;
+}
+
+/* Clear Steam's per-button margin-right: 8px so gap: 6px gives uniform spacing across the right cluster */
+._3cykd-VfN_xBxf3Qxriccm > *,
+._3cykd-VfN_xBxf3Qxriccm ._5wILZhsLODVwGfcJ0hKmJ,
+._3cykd-VfN_xBxf3Qxriccm .RtSv39ZoBOySnb8XQ5hJf,
+._3cykd-VfN_xBxf3Qxriccm ._3yD46y5pd3zOGR7CzKs0mC,
+._3cykd-VfN_xBxf3Qxriccm ._13vrqU6oOqmmxrsZSW5O39,
+._3cykd-VfN_xBxf3Qxriccm ._3arz-hc3FJ0QKXLPRUSaah {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC {
+  --aura-st: transparent;
+  --aura-st-a: 0%;
+  --aura-st-b: 0%;
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border-radius: var(--aura-r-pill) !important;
+  padding: 0 12px 0 6px !important;
+  color: var(--aura-text) !important;
+  height: 32px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              box-shadow var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+/* Status-tinted Account pill (Online celeste, In-Game verde, Away arancione, Offline/Invisibile neutro) */
+._3yD46y5pd3zOGR7CzKs0mC:is(.online, .watchingbroadcast) {
+  --aura-st: #5cc2ff;
+  --aura-st-a: 22%;
+  --aura-st-b: 56%;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC.ingame {
+  --aura-st: #2ef296;
+  --aura-st-a: 28%;
+  --aura-st-b: 66%;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast).awayOrSnooze,
+._3yD46y5pd3zOGR7CzKs0mC.awayOrSnooze {
+  --aura-st: #ff9f43;
+  --aura-st-a: 24%;
+  --aura-st-b: 58%;
+}
+
+html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) {
+  --aura-st: #fb7185;
+  --aura-st-a: 24%;
+  --aura-st-b: 60%;
+}
+
+html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) > ._3x51wbt5DYyWC8JKwQ51ir { order: 2; }
+html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) > ._3x51wbt5DYyWC8JKwQ51ir ~ * { order: 3; }
+
+html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze)::after {
+  content: "";
+  order: 1;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-inline: -1px;
+  background: #fb7185;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.5 12h9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.5 12h9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) {
+  background: color-mix(in srgb, var(--aura-st) var(--aura-st-a), var(--aura-surface-low, #262b36)) !important;
+  border-color: color-mix(in srgb, var(--aura-st) var(--aura-st-b), transparent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--aura-st) 16%, transparent) !important;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze):hover {
+  background: color-mix(in srgb, var(--aura-st) calc(var(--aura-st-a) + 8%), var(--aura-surface-low, #262b36)) !important;
+  border-color: color-mix(in srgb, var(--aura-st) calc(var(--aura-st-b) + 14%), transparent) !important;
+}
+
+/* Remove Steam's legacy vertical blue/green/dotted bar right beside the avatar inside AccountMenu
+   (must beat sp.css .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right { display: block !important } = 0,3,0) */
+._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right,
+._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
+._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe,
+._3yD46y5pd3zOGR7CzKs0mC .avatarHolder .avatarStatus.right,
+._3yD46y5pd3zOGR7CzKs0mC .avatarHolder .avatarStatus.bottom,
+._3yD46y5pd3zOGR7CzKs0mC .avatarHolder .avatarStatus,
+._3yD46y5pd3zOGR7CzKs0mC ._3pbKzT087jaL2EeQO1qsaR,
+._3yD46y5pd3zOGR7CzKs0mC ._1iutOH026zK2dbpsMFDmMm,
+._3yD46y5pd3zOGR7CzKs0mC ._1YdpXFoH7P9pEEXDMITSHu {
+  display: none !important;
+  width: 0 !important;
+  opacity: 0 !important;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC {
+  gap: 7px !important;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC img {
+  border-radius: var(--aura-r-pill) !important;
+}
+
+.RtSv39ZoBOySnb8XQ5hJf,
+._5wILZhsLODVwGfcJ0hKmJ {
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  border-radius: var(--aura-r-pill) !important;
+  color: var(--aura-text-muted) !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  padding: 0 9px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+._5wILZhsLODVwGfcJ0hKmJ {
+  width: 32px !important;
+  padding: 0 !important;
+}
+
+.RtSv39ZoBOySnb8XQ5hJf:hover,
+._5wILZhsLODVwGfcJ0hKmJ:hover,
+._3yD46y5pd3zOGR7CzKs0mC:hover {
+  background: var(--aura-gd-hover) !important;
+  border-color: var(--aura-gd-rim-strong) !important;
+  color: var(--aura-text) !important;
+}
+
+/* Fix Big Picture & Window Min/Max/Close Icons — Dead-Straight Centerline! */
+.DesktopUI .title-area .title-bar-actions,
+.title-bar-actions > *,
+._3cykd-VfN_xBxf3Qxriccm > *,
+._3cykd-VfN_xBxf3Qxriccm .tool-tip-source {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  height: 32px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  transform: none !important;
+}
+
+._3LKQ3S_yqrebeNLF6aeiog,
+.DesktopUI .title-area-icon,
+.title-area-icon {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  border-radius: var(--aura-r-pill) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+._3LKQ3S_yqrebeNLF6aeiog svg,
+.title-area-icon svg {
+  display: block !important;
+  margin: auto !important;
+}
+
+/* sp.css: GamepadUIToggle(_3LKQ3S) > Icon(_34bQcTH) is position:absolute;top:10px against the 56px
+   TopBar (button is unpositioned) -> TV glyph sat ~10px above the centerline. Keep it in flow. */
+._3LKQ3S_yqrebeNLF6aeiog {
+  position: relative !important;
+  height: 28px !important;
+}
+
+._3LKQ3S_yqrebeNLF6aeiog ._34bQcTHo5QKzuujoEyU1tm {
+  position: static !important;
+  top: auto !important;
+  margin: auto !important;
+}
+
+/* AccountMenu (_3yD46) sits in tooltip > menu-wrapper (block) and Steam caps it at max-height:24px,
+   so the 32px pill rode ~4px high. Flex-center every wrapper down to the pill. */
+._3cykd-VfN_xBxf3Qxriccm *:has(> ._3yD46y5pd3zOGR7CzKs0mC) {
+  display: flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC {
+  max-height: none !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  align-self: center !important;
+}
+
+._3LKQ3S_yqrebeNLF6aeiog:hover,
+.DesktopUI .title-area-icon:hover,
+.title-area-icon:hover {
+  background: var(--aura-surface-high) !important;
+}
+
+.DesktopUI .title-area-icon.closeButton:hover {
+  background: rgba(255, 92, 110, 0.25) !important;
+}
+
+/* Match left STEAM pill 12px edge inset on right window controls (3×28 + 12 = 96px ≤ 99px fixed slot) */
+.title-area > .title-bar-actions.window-controls {
+  margin-inline-end: 12px !important;
+  gap: 0 !important;
+}
+
+/* §2–§6 (dock, sidebar, game hub, bento, home) → css/legacy/aura-library-pre-dusk.css: the library is Glass Dusk (css/dusk-library.css). */
+
+/* ==========================================================================
+   7. DOWNLOADS & MODAL DIALOGS
+   ========================================================================== */
+
+/* Glass Dusk ground: smoked gradient + faint Signature Accent glow (a dialog window is opaque: nothing to blur) */
+body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody),
+body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) * {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html.ModalDialogPopup:not(.aura-studio-popup) > body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) .PopupFullWindow {
+  background: var(--aura-gd-ground) !important;
+  color: var(--aura-text) !important;
+}
+
+/* Kill Steam's grey #25282e (library.css) on popup dialog layers; the Settings content column is painted in §8 */
+html.ModalDialogPopup:not(.aura-studio-popup) > body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) :is(.DialogContent, .DialogContentTransition):not(.OX7USkJ5dDP_icD00Gal6) {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Nested modals opened inside Settings / main window (e.g. Move Content, Confirmations) */
+body.DesktopUI .FullModalOverlay .ModalPosition .ModalPosition_Content {
+  background: var(--aura-gd-pane) !important;
+  border-radius: var(--aura-r-lg, 20px) !important;
+  box-shadow: 0 0 0 1px var(--aura-gd-rim-strong), var(--aura-gd-pop-shadow) !important;
+  overflow: hidden !important;
+}
+
+body.DesktopUI .FullModalOverlay .ModalPosition .DialogContent {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Accent top hairline on modal windows (replaces Steam default blue bar) */
+body.DesktopUI .FullModalOverlay .ModalPosition_TopBar,
+body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) .ModalPosition_TopBar {
+  background: linear-gradient(to right, var(--aura-accent), transparent 85%) !important;
+}
+
+.CFTLX2wIKOK3hNV-fS7_V {
+  background: transparent !important;
+}
+
+button.DialogButton {
+  background: var(--aura-gd-hover) !important;
+  color: var(--aura-text) !important;
+  border-radius: var(--aura-r-pill) !important;
+  border: 1px solid var(--aura-gd-rim-strong) !important;
+  font-weight: 600 !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+button.DialogButton:hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+}
+
+button.DialogButton.Primary {
+  background: var(--aura-play-bg) !important;
+  color: var(--aura-play-text) !important;
+  border-color: transparent !important;
+  font-weight: 700 !important;
+}
+
+/* Shared Steam dialog controls: replace Steam blue (#1a9fff) with Aura Signature Accent */
+.DialogDropDown > div {
+  background: none !important;
+}
+
+.DialogDropDown_Arrow svg,
+.DialogDropDown_Arrow svg * {
+  fill: var(--aura-text-muted) !important;
+}
+
+body.DesktopUI .DialogCheckbox.Active svg,
+body.DesktopUI .DialogCheckbox.Active svg *,
+body.ModalDialogBody .DialogCheckbox.Active svg,
+body.ModalDialogBody .DialogCheckbox.Active svg * {
+  fill: var(--aura-accent) !important;
+}
+
+body.DesktopUI .SliderTrack::before,
+body.DesktopUI .Pip.ActivePip,
+body.ModalDialogBody .SliderTrack::before,
+body.ModalDialogBody .Pip.ActivePip {
+  background: var(--aura-accent) !important;
+}
+
+body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group {
+  background: var(--aura-well) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 9999px !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  overflow: hidden !important;
+}
+
+body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group .RadioButton {
+  background: transparent !important;
+  border-radius: 9999px !important;
+  padding: 6px 13px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text-muted) !important;
+}
+
+body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group .RadioButton::before {
+  background: transparent !important;
+}
+
+body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group .RadioButton:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--aura-text) !important;
+}
+
+body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group .RadioButton.Active,
+body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group .RadioButton.Active:hover {
+  background: var(--aura-play-bg) !important;
+  background-image: none !important;
+  color: var(--aura-play-text) !important;
+  box-shadow: 0 4px 12px -4px var(--aura-play-glow) !important;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--aura-accent);
+}
+
+/* Game Properties (Betas / DLC), Add Non-Steam Game, Players, Game Servers & Launch Option dialogs */
+.ModalDialogBody .GameList,
+.ModalDialogBody .PlayersListBody,
+.ModalDialogBody .ServerList {
+  background: var(--aura-gd-soft) !important;
+  border-color: var(--aura-gd-rim) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  overflow: hidden !important;
+}
+
+body.ModalDialogBody .BetaHeaderRow,
+body.ModalDialogBody .DlcHeader {
+  background: var(--aura-gd-hover) !important;
+}
+
+body.ModalDialogBody .BetaRow {
+  background: var(--aura-gd-soft) !important;
+}
+
+body.ModalDialogBody .BetaRow.Selected {
+  background: color-mix(in srgb, var(--aura-accent) 22%, transparent) !important;
+  border-color: var(--aura-accent) !important;
+}
+
+body.ModalDialogBody .BetaRow .BetaRadioButton {
+  border-left-color: var(--aura-accent) !important;
+}
+
+.LaunchOptionDialog {
+  background: var(--aura-gd-pane) !important;
+}
+
+.LaunchOptionDialog .OptionList,
+.LaunchOptionDialog .ListContainer {
+  background: var(--aura-gd-soft) !important;
+  border: 1px solid var(--aura-gd-rim) !important;
+  border-radius: var(--aura-r-md, 14px) !important;
+}
+
+.LaunchOptionDialog .ListItem {
+  background: var(--aura-gd-hover) !important;
+  border-radius: var(--aura-r-sm, 10px) !important;
+}
+
+.LaunchOptionDialog .ListItem:hover {
+  background: var(--aura-gd-menu-hover) !important;
+}
+
+.LaunchOptionDialog .PlayButton {
+  background: var(--aura-play-bg) !important;
+  color: var(--aura-play-text) !important;
+  border-radius: var(--aura-r-pill) !important;
+}
+
+.LaunchOptionDialog .CancelButton {
+  border-radius: var(--aura-r-pill) !important;
+}
+
+/* ==========================================================================
+   8. STEAM SETTINGS & GAME PROPERTIES — Aura Studio 1:1 Design System
+   PagedSettingsDialog map (sp.js): Dialog _2sssIwe…, PageListColumn _2kwFFHck…,
+   ContentColumn OX7USkJ5…, PageList _18QCu…, Item _1-vlriAt… (+Active _2DpXjzK3…,
+   Disabled oUzYn48N…), Icon _1rD8X96F…, Separator _1Hye7o1w…, Title _2rjVTGz8…,
+   PageContent CFTLX2wI…. Field eKmEXJCm…, Label _3jMlJm4P…, Description _1W1to_az….
+   Account FatButtons: Row onPxgvGK…, Button TEWmsM70… / JA6JIY08…, Label _3wadwgMy…,
+   Details _3Wb9yDmY…, Focus _2rd6kyE9…, Profile row .lqhIkQ_w… / bg .UAXd_ILv….
+   Toggles: gamepaddialog Toggle _9Ql-… / Rail _2bl0iQ9x… / On yLrDAetG… / Switch _1PQppcgk…;
+   legacy Toggle _3Sl0QHQ6… / Rail _2Fw7gGOS… / On _317lekDG… / Switch _3IWp5Bnn….
+   Strictly excludes Overlay Panels (_1UJDmU3N… / OverlayPopupBody) & MillenniumSettings.
+   ========================================================================== */
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) {
+  background: var(--aura-canvas) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .DialogBody {
+  background: transparent !important;
+}
+
+/* Flush full-height left rail (matches .aura-studio-rail; scrollbar hugs right divider with 10px gap to active tab) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) > ._2kwFFHckg8jvnwJfg9-la8 {
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(130% 42% at 18% 0%, var(--aura-set-rail-wash), transparent 72%),
+    var(--aura-surface-low) !important;
+  background-clip: border-box !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+  padding-bottom: 14px !important;
+  overflow: hidden !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) > ._2kwFFHckg8jvnwJfg9-la8 ._18QCu-7MTzd51UpVbYysDy {
+  padding: 0 10px 10px 14px !important;
+  gap: 3px;
+}
+
+/* Sidebar brand title (= .aura-studio-brand-title) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._2rjVTGz8aLvqOdz5v2gq5C {
+  font-family: var(--aura-font-display) !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  padding: 4px 16px 14px 22px !important;
+}
+
+/* Sidebar nav tabs (= .aura-studio-tab, r12) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO {
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: var(--aura-text-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color var(--aura-t-fast) ease,
+              color var(--aura-t-fast) ease,
+              box-shadow var(--aura-t-fast) ease !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR {
+  width: 18px !important;
+  height: 18px !important;
+  margin-inline-end: 10px !important;
+  color: inherit !important;
+  opacity: 0.76;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR svg {
+  fill: currentColor !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._2PPbMrzl8PKBwpkjYs9b0i {
+  text-decoration: none !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO:not(._2DpXjzK3WWsOtUWUrcuOG7):hover {
+  background: rgba(255, 255, 255, 0.055) !important;
+  color: #ffffff !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO:not(._2DpXjzK3WWsOtUWUrcuOG7):hover ._1rD8X96FdnksZLvRRlEiCR {
+  color: inherit !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7,
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7:hover {
+  background: color-mix(in srgb, var(--aura-accent-container) 82%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px color-mix(in srgb, var(--aura-dynamic-accent) 42%, transparent) !important;
+  color: var(--aura-on-accent-container) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._1rD8X96FdnksZLvRRlEiCR {
+  color: var(--aura-dynamic-accent) !important;
+  opacity: 1;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO.oUzYn48NLkHPRjiT8W86M {
+  opacity: 0.45;
+  background: transparent !important;
+  cursor: default;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1Hye7o1wYIfc9TE9QKRW4T:not(._1ahzMoQaAT-POqYjqcQSCt) {
+  height: 1px !important;
+  border: 0 !important;
+  margin: 10px 8px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Unified right content column (= .aura-studio-dialog + .aura-studio-main wash) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) > .OX7USkJ5dDP_icD00Gal6 {
+  background:
+    radial-gradient(60% 34% at 15% 0%, var(--aura-set-main-wash), transparent 72%),
+    linear-gradient(180deg, var(--aura-surface-card), var(--aura-canvas)) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V {
+  background: transparent !important;
+  color: var(--aura-text) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V:not(.qvR0K8KWLMDelFmwQJ7tr) {
+  padding: 0 0 0 28px !important;
+}
+
+/* Page title (= .aura-studio-head h2 + full-bleed hairline) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V > .DialogContent_InnerWidth > .DialogHeader {
+  margin: 0 0 0 -28px !important;
+  padding: 28px 28px 16px !important;
+  font-family: var(--aura-font-display) !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V:not(.qvR0K8KWLMDelFmwQJ7tr) .DialogBody:not(._1vcjarzcrA5za-1hznjful) {
+  padding: 20px 28px 32px 0 !important;
+}
+
+/* Section kickers (= .aura-studio-section-label: 11px uppercase + accent dot) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 24px 0 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--aura-font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader)::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--aura-accent);
+  box-shadow: 0 0 8px var(--aura-play-glow);
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader):first-child {
+  margin-top: 4px !important;
+}
+
+/* Compact r12 setting rows */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  margin: 0 0 6px !important;
+  padding: 12px 16px !important;
+  padding-inline-start: calc(16px + var(--indent-level, 0) * 20px) !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  transition: border-color var(--aura-t-fast) ease, background-color var(--aura-t-fast) ease !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt:is(:hover, .gpfocus) {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt .eKmEXJCm_lgme24Fp_HWt {
+  background: transparent !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt:is(.GxgIyq8R5xTOeu4ftGrgX, ._39x36zDuDr8Z0Z_UnJkY4S, ._3YKpU6T7dSIjGegCiQgg3h)::after,
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V ._1vcky98a3hG0ulFCdee4kd {
+  display: none !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .FieldLabel {
+  gap: 10px !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .FieldLabel .EntryValue {
+  color: var(--aura-text-muted) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V ._3jMlJm4PQCA8SfNlUR99Fo {
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V ._1W1to_azoBRG95oNAFpf9Q {
+  color: var(--aura-text-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin-top: 2px !important;
+}
+
+/* Action buttons (= .aura-action-btn; excludes Primary, FatButtons & icon-only buttons) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V button.DialogButton:not(.Primary):not(.TEWmsM70ZLEOxLAjDMpcv):not(.JA6JIY08WWMEfWP-sZkZ2):not(:has(> svg:only-child)) {
+  padding: 0 15px !important;
+  line-height: 32px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V button.DialogButton:not(.Primary):not(.TEWmsM70ZLEOxLAjDMpcv):not(.JA6JIY08WWMEfWP-sZkZ2):not(:has(> svg:only-child)):hover {
+  background: color-mix(in srgb, var(--aura-accent) 22%, rgba(255, 255, 255, 0.08)) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 48%, transparent) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V button.DialogButton.Primary {
+  padding: 0 16px !important;
+  line-height: 32px !important;
+  font-size: 12px !important;
+  background: var(--aura-play-bg) !important;
+  color: var(--aura-play-text) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px -6px var(--aura-play-glow) !important;
+}
+
+/* Account tab: Profile hero card & FatButton icon-tile cards */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .eKmEXJCm_lgme24Fp_HWt:has(.lqhIkQ_wpSeJd6Y8bYFCo) {
+  overflow: hidden !important;
+  isolation: isolate;
+  padding: 16px 18px !important;
+  border-radius: var(--aura-r-md, 16px) !important;
+  background:
+    linear-gradient(95deg, color-mix(in srgb, var(--aura-accent) 12%, transparent), transparent 60%),
+    var(--aura-row-fill) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 30%, var(--aura-row-rim)) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .UAXd_ILv8DiAqTaw64RUG {
+  opacity: 0.55 !important;
+}
+
+/* FatButton row: auto-column CSS Grid overrides .DialogThreeColLayout max-width:calc(33.33% - 9px) + justify-content:flex-end (7px left gap) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .onPxgvGKxGbKdE7dDWrMx {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+  margin: 8px 0 !important;
+  padding: 0 !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(.TEWmsM70ZLEOxLAjDMpcv, .JA6JIY08WWMEfWP-sZkZ2) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 16px 14px !important;
+  line-height: 1.3 !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  white-space: normal !important;
+  box-shadow: none !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(.TEWmsM70ZLEOxLAjDMpcv, .JA6JIY08WWMEfWP-sZkZ2) svg {
+  box-sizing: content-box !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 8px !important;
+  margin: 0 0 6px !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.075) !important;
+  color: var(--aura-accent) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv ._3wadwgMy2-9k8uOKh3iSdT {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  line-height: 1.3 !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv ._3Wb9yDmYPUJksCr7HmaT9H {
+  font-size: 11.5px !important;
+  color: var(--aura-text-muted) !important;
+  line-height: 1.35 !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(.TEWmsM70ZLEOxLAjDMpcv, .JA6JIY08WWMEfWP-sZkZ2):is(:hover, ._2rd6kyE9QIMeIPPOJ19fOq) {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 42%, transparent) !important;
+}
+
+/* Override Steam's dark FatButtonFocus text (#0e141b in sp.css) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv._2rd6kyE9QIMeIPPOJ19fOq :is(._3wadwgMy2-9k8uOKh3iSdT, ._35ztZulp_gETT1gOElpfvK) {
+  color: #ffffff !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv._2rd6kyE9QIMeIPPOJ19fOq ._3Wb9yDmYPUJksCr7HmaT9H {
+  color: var(--aura-text-muted) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv._2rd6kyE9QIMeIPPOJ19fOq svg {
+  color: var(--aura-accent) !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv.Disabled {
+  opacity: 0.45;
+}
+
+/* Shared Material 3 pill toggles across Steam dialogs, Settings & overlay settings (preserves native thumb travel) */
+._2bl0iQ9xigbq4Zd1NI6NZl,
+._2Fw7gGOSCr7y9elv8iszxw {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              box-shadow var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl,
+._2bl0iQ9xigbq4Zd1NI6NZl.yLrDAetGoWx0GYqA6ShfS,
+._317lekDG36odwSaDLtFQgd ._2Fw7gGOSCr7y9elv8iszxw,
+._2Fw7gGOSCr7y9elv8iszxw._317lekDG36odwSaDLtFQgd {
+  background: var(--aura-play-bg) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px -4px var(--aura-play-glow) !important;
+}
+
+._1PQppcgkuXQAiFPar9AGi-,
+._3IWp5BnnsY_aMKCxhCjShP {
+  background: #d4dae6 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-,
+._317lekDG36odwSaDLtFQgd ._3IWp5BnnsY_aMKCxhCjShP {
+  background: var(--aura-play-text) !important;
+}
+
+/* Pill dropdowns & inputs (= .aura-studio-search well) */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr),
+.millenniumPluginField :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr) {
+  min-height: 34px !important;
+  padding: 0 12px 0 14px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--aura-text) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr):hover,
+.millenniumPluginField :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: color-mix(in srgb, var(--aura-dynamic-accent) 45%, transparent) !important;
+}
+
+/* Drop-down list popup: css/glass-menus.css */
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogInput, .DialogTextInputBase, ._3ZR32BdxJUNwAA6Fu6n00p, input[type="text"], input[type="password"], input[type="url"]),
+.millenniumPluginField :is(input[type="text"], input[type="password"], input[type="url"]) {
+  box-sizing: border-box !important;
+  min-height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 9999px !important;
+  background: var(--aura-well) !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  color: var(--aura-text) !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogInput, .DialogTextInputBase, ._3ZR32BdxJUNwAA6Fu6n00p, input[type="text"], input[type="password"], input[type="url"]):focus,
+.millenniumPluginField :is(input[type="text"], input[type="password"], input[type="url"]):focus {
+  border-color: color-mix(in srgb, var(--aura-dynamic-accent) 55%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-dynamic-accent) 16%, transparent) !important;
+}

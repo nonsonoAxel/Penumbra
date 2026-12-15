@@ -1,0 +1,595 @@
+/* ==========================================================================
+   [Aura Expressive v2] Steam Community Market — Dark Fintech Redesign
+   - Wide fluid 2-column layout (#BG_bottom grid above 910px)
+   - Kills 3-piece .market_tab_well_tab sprites cleanly
+   - Single surface table cards with hairline-separated listing rows (no card noise)
+   - Strictly preserves jqPlot canvas stack (#pricehistory / .jqplot-target / canvas)
+   ========================================================================== */
+
+@media (min-width: 911px) {
+  html:not(#aura) .market_header,
+  html:not(#aura) #BG_bottom {
+    width: var(--auc-wide) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 340px !important;
+    gap: 20px !important;
+    align-items: start !important;
+  }
+
+  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > #mainContents,
+  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > #sideBar {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > #sideBar {
+    position: sticky !important;
+    top: 20px !important;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+
+  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > :not(#mainContents, #sideBar) {
+    grid-column: 1 / -1;
+  }
+}
+
+html:not(#aura) .market_header_bg {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Market Hero Header + Wallet Pill */
+html:not(#aura) .market_header {
+  margin-top: 22px !important;
+  margin-bottom: 18px !important;
+  padding: 24px 28px !important;
+  border-radius: var(--auc-r-xl) !important;
+  border: 1px solid transparent !important;
+  background:
+    radial-gradient(55% 90% at 18% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 16%, transparent), transparent 72%) padding-box,
+    var(--auc-card-flat) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 40%, rgba(255, 255, 255, 0.14)), rgba(255, 255, 255, 0.08)) border-box !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+}
+
+html:not(#aura) .market_header_text h1,
+html:not(#aura) .market_header_text a {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+}
+
+html:not(#aura) #marketWalletBalance {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-pill) !important;
+  padding: 7px 16px !important;
+}
+
+html:not(#aura) #marketWalletBalanceAmount {
+  color: var(--aura-accent, #c084fc) !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Kill 3-piece Legacy Tab Sprites -> Clean Segmented Pill Rail */
+html:not(#aura) .market_tab_well_tab_left,
+html:not(#aura) .market_tab_well_tab_right,
+html:not(#aura) .market_tab_well_tab_preload {
+  display: none !important;
+}
+
+html:not(#aura) .market_tab_well_tab_contents {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+}
+
+html:not(#aura) body #myMarketTabs {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-rail) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  margin-bottom: 14px !important;
+}
+
+/* Unified Table Cards with Hairline-Separated Listing Rows */
+html:not(#aura) .my_listing_section,
+html:not(#aura) .market_home_listing_table,
+html:not(#aura) .market_content_block,
+html:not(#aura) #popularItemsTable,
+html:not(#aura) .market_search_sidebar_contents {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  padding: 16px 18px !important;
+  margin-bottom: 16px !important;
+}
+
+html:not(#aura) .market_listing_table_header {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 0 !important;
+  border-radius: var(--auc-r-tile) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 4px !important;
+}
+
+html:not(#aura) .market_listing_row {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
+  border-radius: 10px !important;
+  margin: 0 !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html:not(#aura) .market_listing_row:hover,
+html:not(#aura) .market_listing_row_link:hover .market_listing_row {
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+html:not(#aura) .market_listing_item_img {
+  border-radius: 10px !important;
+  background-color: var(--auc-field) !important;
+}
+
+html:not(#aura) .market_listing_price,
+html:not(#aura) .market_listing_their_price,
+html:not(#aura) .market_listing_my_price,
+html:not(#aura) .market_listing_num_listings {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+html:not(#aura) .market_listing_price_with_fee {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .game_button {
+  background: var(--auc-soft) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: var(--auc-r-tile) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) .game_button:hover {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) #marketBetaNoteCtn {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 12%, var(--aura-surface-low, #262b36)) !important;
+  border: 1px solid var(--auc-rim-hot) !important;
+  border-radius: var(--auc-r-md) !important;
+  padding: 10px 16px !important;
+  margin-bottom: 14px !important;
+}
+
+html:not(#aura) .market_paging_controls {
+  margin-top: 12px;
+}
+
+/* jqPlot Price History Chart: NEVER touch #pricehistory/.jqplot-target/canvas geometry, only ticks & tooltip */
+html:not(#aura) .jqplot-xaxis-tick,
+html:not(#aura) .jqplot-yaxis-tick {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 11px !important;
+}
+
+html:not(#aura) .jqplot-highlighter-tooltip {
+  background: var(--aura-gd-pane, #282e3a) !important;
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: var(--auc-r-tile) !important;
+  box-shadow: var(--auc-shadow) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  padding: 8px 12px !important;
+}
+
+html:not(#aura) .pricehistory_zoom_controls a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--auc-pill);
+  background: var(--auc-soft);
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .pricehistory_zoom_controls a:hover {
+  background: var(--auc-tab-on);
+  color: #ffffff !important;
+}
+
+/* ---------- React SSR Steam Community Market — Complete Aura Expressive v2 Reinvention ---------- */
+/* Remaps Valve SSR design tokens (CmrGrrhs.css / AMPMXhUc.css / BQKbHf2N.css) to unified 1480px Obsidian + Violet */
+html.responsive.DesktopUI:not(#aura),
+html.responsive.DesktopUI:not(#aura) #CommunityTemplate {
+  --store-page-width: var(--auc-wide) !important;
+  --font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+
+  /* Expressive rounded geometry across all SSR cards, controls and pills */
+  --radius-sm: 10px !important;
+  --radius-md: 14px !important;
+  --radius-lg: 20px !important;
+  --control-radius: 9999px !important;
+
+  /* True Aura Obsidian neutral scale (matches root-colors.css #20242d ramp) */
+  --color-greyneutral-1: #1a1e26 !important;
+  --color-greyneutral-2: #20242d !important;
+  --color-greyneutral-3: #262b36 !important;
+  --color-greyneutral-4: #2d3340 !important;
+  --color-greyneutral-5: #323947 !important;
+  --color-greyneutral-6: #363e4d !important;
+  --color-greyneutral-7: #3f4859 !important;
+  --color-greyneutral-8: #475164 !important;
+  --color-greyneutral-9: #546076 !important;
+  --color-greyneutral-10: #727d93 !important;
+  --color-greyneutral-11: #adb6c8 !important;
+  --color-greyneutral-12: #f2f5fa !important;
+
+  --color-dull-1: #1a1e26 !important;
+  --color-dull-2: #20242d !important;
+  --color-dull-3: #262b36 !important;
+  --color-dull-4: #2d3340 !important;
+  --color-dull-5: #323947 !important;
+  --color-dull-6: #363e4d !important;
+  --color-dull-7: #3f4859 !important;
+  --color-dull-8: #475164 !important;
+  --color-dull-9: #546076 !important;
+  --color-dull-10: #727d93 !important;
+  --color-dull-11: #adb6c8 !important;
+  --color-dull-12: #f2f5fa !important;
+
+  /* Map Valve Market green CTAs ("Vendi un oggetto") + accent highlights to Aura Hyper Violet */
+  --color-green-3: color-mix(in srgb, var(--aura-play-bg, #9333ea) 22%, var(--aura-surface-card, #2d3340)) !important;
+  --color-green-4: color-mix(in srgb, var(--aura-play-bg, #9333ea) 35%, var(--aura-surface-card, #2d3340)) !important;
+  --color-green-5: color-mix(in srgb, var(--aura-play-bg, #9333ea) 55%, var(--aura-surface-card, #2d3340)) !important;
+  --color-green-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
+  --color-green-8: var(--aura-play-bg, #a855f7) !important;
+  --color-green-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-green-10: var(--aura-accent, #c084fc) !important;
+  --color-green-11: var(--aura-accent, #c084fc) !important;
+  --color-green-12: #ffffff !important;
+
+  --color-accent-8: var(--aura-play-bg, #a855f7) !important;
+  --color-accent-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-accent-10: var(--aura-accent, #c084fc) !important;
+  --color-accent-11: var(--aura-accent, #c084fc) !important;
+
+  --color-blue-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
+  --color-blue-8: var(--aura-play-bg, #a855f7) !important;
+  --color-blue-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-blue-10: var(--aura-accent, #c084fc) !important;
+  --color-blue-11: var(--aura-accent, #c084fc) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) [data-accent-color="blue"] {
+  --color-accent-8: var(--aura-play-bg, #a855f7) !important;
+  --color-accent-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-accent-10: var(--aura-accent, #c084fc) !important;
+  --color-accent-11: var(--aura-accent, #c084fc) !important;
+}
+
+/* Flush 1480px rail alignment on desktop (removes 24px inner padding offset under the Hero Card) */
+@media (min-width: 911px) {
+  html.responsive.DesktopUI:not(#aura) .CDvHbFA-ong- {
+    padding-inline: 0 !important;
+  }
+}
+
+/* Aura Primary Violet Gradient CTA ("Vendi un oggetto") & Tonal Obsidian Glass Pills */
+html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="green"],
+html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="success"] {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-weight: 700 !important;
+  box-shadow: var(--auc-spec), 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.52)) !important;
+  transition: transform 0.16s var(--aura-ease-spring, ease), filter 0.14s ease, box-shadow 0.16s ease !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="green"]:hover,
+html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="success"]:hover {
+  background: var(--auc-cta-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--auc-spec), 0 10px 24px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.6)) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="dull"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="dull"]:hover {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+/* Kill SSR navy-blue/slate background layers so base.css unified Obsidian + Violet wash shines identically */
+html.responsive.DesktopUI:not(#aura) body:not(.profile_page),
+html.responsive.DesktopUI:not(#aura) body:has(.USJRJRk8bXM-),
+html.responsive.DesktopUI:not(#aura) body:has(._2gvutDCyWnY-) {
+  background-color: var(--aura-canvas, #0a0b0e) !important;
+  background-image:
+    radial-gradient(64% 480px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%),
+    radial-gradient(42% 380px at 84% 36px, color-mix(in srgb, var(--aura-play-bg, #a855f7) 10%, transparent), transparent 72%) !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-attachment: scroll !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .MCrEfjh4wsk-,
+html.responsive.DesktopUI:not(#aura) .MCrEfjh4wsk-:has(.USJRJRk8bXM-),
+html.responsive.DesktopUI:not(#aura) .MCrEfjh4wsk-:has(._2gvutDCyWnY-),
+html.responsive.DesktopUI:not(#aura) .BvATwcUCrt0-,
+html.responsive.DesktopUI:not(#aura) #CommunityTemplate {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Replace Olive-Green Market Top Banner with Aura Obsidian Glass Hero Command Card (1480px) */
+html.responsive.DesktopUI:not(#aura) .FNhAUA3fabk- {
+  background: transparent !important;
+  background-image: none !important;
+  padding-top: 20px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .oezn6J72GJQ- {
+  width: var(--auc-wide) !important;
+  max-width: calc(100vw - 56px) !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: var(--auc-r-xl) !important;
+  border: 1px solid transparent !important;
+  background:
+    radial-gradient(60% 90% at 50% -20%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%) padding-box,
+    var(--auc-card-solid) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 48%, rgba(255, 255, 255, 0.16)), rgba(255, 255, 255, 0.07) 52%, rgba(255, 255, 255, 0.09)) border-box !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .oezn6J72GJQ-::before,
+html.responsive.DesktopUI:not(#aura) .oezn6J72GJQ-::after,
+html.responsive.DesktopUI:not(#aura) .vPhrHDFfH0U-,
+html.responsive.DesktopUI:not(#aura) .iWbDyHn7DNA-::before,
+html.responsive.DesktopUI:not(#aura) .ZIwL9PunOoE-,
+html.responsive.DesktopUI:not(#aura) .L-Af45tZ0Rk-,
+html.responsive.DesktopUI:not(#aura) .hLI207Lqnws- {
+  display: none !important;
+  content: none !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .gXydmc2EKLk- {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 22px 26px !important;
+  box-sizing: border-box !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .f4-Ngdme-HE- {
+  font-size: 30px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .ycVqcJP-LMc- {
+  --text-color: var(--aura-text-muted, #8b94a6) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+/* Search Input Pill + Fixed Vertical Alignment for Animated Ticker Placeholder + "Ricerca avanzata" Pill */
+html.responsive.DesktopUI:not(#aura) .uvMq4Z5tbyE-,
+html.responsive.DesktopUI:not(#aura) .wADIJe9yvFU- {
+  --bg-color: var(--auc-field) !important;
+  background-color: var(--auc-field) !important;
+  border-radius: var(--auc-pill) !important;
+  border: 1px solid var(--auc-rim) !important;
+  box-shadow: none !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding-inline: 16px !important;
+  box-sizing: border-box !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .uvMq4Z5tbyE-:focus-within,
+html.responsive.DesktopUI:not(#aura) .wADIJe9yvFU-:focus-within {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .DyB5VtrQWWM- {
+  height: 40px !important;
+  padding-inline: 16px 36px !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-style: normal !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .TtXIbdmbdA8- {
+  line-height: 1.4 !important;
+  padding-block: 2px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .gXydmc2EKLk- [role="button"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .gXydmc2EKLk- [role="button"]:hover {
+  background: var(--auc-tab-on) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+/* Compact spacing between Hero, Feedback bar, and Upper Bento Dashboard (eliminates dead vertical air!) */
+html.responsive.DesktopUI:not(#aura) .MCrEfjh4wsk- > .CDvHbFA-ong- .KHOD4K-lWWs- {
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
+}
+
+html.responsive.DesktopUI:not(#aura) ._4BshMU0n9Pg- a {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding-inline: 12px !important;
+  font-size: 11.5px !important;
+  opacity: 0.78 !important;
+}
+
+html.responsive.DesktopUI:not(#aura) ._4BshMU0n9Pg- a:hover {
+  opacity: 1 !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .USJRJRk8bXM- {
+  margin-top: 10px !important;
+}
+
+/* Kill inline green radial glow & cyan dot-pattern bands; frame upper sections into cohesive Obsidian Bento Cards */
+html.responsive.DesktopUI:not(#aura) .MPozSm4qVFY-,
+html.responsive.DesktopUI:not(#aura) .e9eHQqbgdvE- {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .MPozSm4qVFY- {
+  gap: 14px !important;
+  padding-bottom: 24px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .MPozSm4qVFY- > div:not(.ZIwL9PunOoE-) {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  padding: 16px 22px !important;
+  box-sizing: border-box !important;
+}
+
+/* "Mostra tutti i giochi..." violet accent link inside Filter by Game card */
+html.responsive.DesktopUI:not(#aura) .MPozSm4qVFY- [role="combobox"] {
+  color: var(--aura-accent, #c084fc) !important;
+  font-weight: 600 !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .MPozSm4qVFY- [role="combobox"]:hover {
+  color: #ffffff !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .e9eHQqbgdvE-::before,
+html.responsive.DesktopUI:not(#aura) .e9eHQqbgdvE-::after {
+  display: none !important;
+  content: none !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .h0EPNbvCrYo-,
+html.responsive.DesktopUI:not(#aura) .OgDYXMWZYMY-,
+html.responsive.DesktopUI:not(#aura) .RzhwUBJyXOs- {
+  background-color: var(--auc-card-flat) !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+/* Game Filter Poster Cards ("Filtra per gioco") */
+html.responsive.DesktopUI:not(#aura) .wndUV--fKkc- img,
+html.responsive.DesktopUI:not(#aura) img[src*="library_600x900"] {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Market Item Cards (preserve Valve rarity --item-color border glow on Obsidian rounded-18px surface!) */
+html.responsive.DesktopUI:not(#aura) .iKQ8iZU8-LI-,
+html.responsive.DesktopUI:not(#aura) ._2kqXkcIx-zE- {
+  border-radius: 18px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .Qv1YbBl8g5E-,
+html.responsive.DesktopUI:not(#aura) .uH-UDcHgcz8-,
+html.responsive.DesktopUI:not(#aura) .Q3HN9tuzIkg- {
+  background: var(--auc-card-flat) !important;
+}
+
+/* Tabs & Listing Links */
+html.responsive.DesktopUI:not(#aura) [role="tablist"] {
+  background: var(--auc-rail) !important;
+  border-radius: var(--auc-pill) !important;
+  padding: 4px !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) [role="tab"] {
+  border-radius: var(--auc-pill) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-weight: 600 !important;
+}
+
+html.responsive.DesktopUI:not(#aura) [role="tab"][aria-selected="true"] {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) a[href*="/market/listings/"] {
+  border-radius: 16px !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html.responsive.DesktopUI:not(#aura) a[href*="/market/listings/"]:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* SSR Footer on Market */
+html.responsive.DesktopUI:not(#aura) footer,
+html.responsive.DesktopUI:not(#aura) #footer {
+  --footer-bg-color: transparent !important;
+  background: transparent !important;
+}

@@ -1,0 +1,24 @@
+/* Web defaults at zero specificity: Millennium-injected <style id="RootColors"> (synced from Aura Studio) always wins, whatever the injection order. Keep in sync with root-colors.css. */
+:where(:root) {
+  --aura-canvas: #20242d;
+  --aura-surface: #20242d;
+  --aura-surface-low: #262b36;
+  --aura-surface-card: #2d3340;
+  --aura-surface-high: #363e4d;
+  --aura-surface-highest: #434c5e;
+
+  --aura-text: #f2f5fa;
+  --aura-text-muted: #adb6c8;
+  --aura-outline: #4b566b;
+
+  --aura-accent: #c084fc;
+  --aura-on-accent: #2a0a4f;
+  --aura-accent-container: #3b1e6d;
+  --aura-on-accent-container: #f3e8ff;
+
+  --aura-play-bg: #9333ea;
+  --aura-play-text: #ffffff;
+  --aura-secondary: #f0abfc;
+  --aura-on-secondary: #3b0a45;
+  --aura-danger: #ff7b8a;
+}

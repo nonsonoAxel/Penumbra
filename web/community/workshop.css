@@ -1,0 +1,1139 @@
+/* ==========================================================================
+   [Aura Expressive v2] Steam Workshop & Sharedfiles — Wide Bento Redesign
+   - Wide fluid browse grid (auto-fill minmax 220px) above 910px
+   - Image-first square cover cards + hover zoom + preserved status rim colors
+   - Item detail page: clean media gallery, 48px full-width Hyper Violet Subscribe CTA
+   ========================================================================== */
+
+@media (min-width: 911px) {
+  html:not(#aura) .workshopBrowseItems {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 16px !important;
+    background: transparent !important;
+  }
+
+  html:not(#aura) .workshopBrowseItems .workshopItem {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  html:not(#aura) .workshopBrowseItems > div[style*="clear"] {
+    display: none !important;
+  }
+}
+
+/* ---------- Workshop Home (/workshop/) — Aura Expressive v2 Complete Reinvention ---------- */
+/* Guided by assets/mockup-workshop-v2.jpg (strictly scoped to Workshop Home via :has(.browseApps)) */
+html:not(#aura) #BG_top_workshop:empty,
+html:not(#aura) #BG_top_workshop_small:empty,
+html:not(#aura) #BG_top_workshop_medium:empty {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Uses unified Aura atmospheric wash from base.css (zero duplicate top gradient) */
+html:not(#aura) #ig_bottom.smallheader {
+  position: relative !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  background-image: none !important;
+  padding-top: 20px !important;
+}
+
+@media (min-width: 911px) {
+  html:not(#aura) #ig_bottom:has(> #mainContents > .browseApps),
+  html.responsive:not(#aura) #ig_bottom:has(> #mainContents > .browseApps) {
+    width: var(--auc-wide) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html:not(#aura) #mainContents:has(> .browseApps) {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 380px !important;
+    grid-auto-flow: row dense !important;
+    column-gap: 24px !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+  }
+
+  html:not(#aura) #mainContents:has(> .browseApps) > :not(#profileBlock):not(#rightContents) {
+    grid-column: 1 / -1 !important;
+  }
+
+  html:not(#aura) #mainContents:has(> .browseApps) > #profileBlock {
+    grid-column: 1 !important;
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Exact top-edge alignment with .announcement.detailBox (matches .mainSectionHeader 14px height + 12px margin-bottom = 26px) */
+  html:not(#aura) #mainContents:has(> .browseApps) > #rightContents {
+    grid-column: 2 !important;
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 26px 0 0 0 !important;
+    padding: 0 !important;
+    position: sticky !important;
+    top: 20px !important;
+  }
+
+  html:not(#aura) #mainContents:has(> .browseApps) > div[style*="clear"],
+  html:not(#aura) #mainContents:has(> .browseApps) > br {
+    display: none !important;
+  }
+}
+
+html:not(#aura) #ig_bottom #mainContents {
+  padding-top: 0 !important;
+}
+
+/* Top Pill Tab Rail + Hero Display Typography */
+html:not(#aura) .homeTabSpacer {
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 0 18px 0 !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTabs {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  height: auto !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-rail) !important;
+  background-image: none !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 34px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: auto !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  line-height: 1 !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab:hover {
+  background: var(--auc-hover) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab.active {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  box-shadow: var(--auc-spec), 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.55)) !important;
+}
+
+@media (max-width: 910px) {
+  html.responsive:not(#aura) .sharedfiles_tabs_ctn .sectionTabs.responsive_hidden {
+    display: none !important;
+  }
+}
+
+html.responsive.touch:not(#aura) .sharedfiles_tabs_ctn .sectionTabs.responsive_hidden {
+  display: none !important;
+}
+
+html:not(#aura) #mainContents > .title {
+  color: #ffffff !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.028em !important;
+  line-height: 1.15 !important;
+  padding-top: 0 !important;
+  margin: 0 0 8px 0 !important;
+}
+
+html:not(#aura) #mainContents > .subtitle {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  max-width: 72ch;
+  margin: 0 0 22px 0 !important;
+}
+
+html:not(#aura) #mainContents > .subtitle a {
+  color: var(--aura-accent, #c084fc) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) #mainContents > .subtitle a:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+/* ---------- Main Bento Showcase Island (.browseApps) — Full Mockup Implementation ---------- */
+html:not(#aura) .browseApps {
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: var(--auc-r-xl) !important;
+  border: 1px solid transparent !important;
+  background:
+    radial-gradient(58% 72% at 50% -20%, color-mix(in srgb, var(--aura-accent, #c084fc) 14%, transparent), transparent 72%) padding-box,
+    var(--auc-card-solid) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 40%, rgba(255, 255, 255, 0.14)), rgba(255, 255, 255, 0.07) 52%, rgba(255, 255, 255, 0.09)) border-box !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+  margin: 0 0 28px 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+html:not(#aura) .browseApps > div[style*="clear"] {
+  display: none !important;
+}
+
+/* Top Command Header inside Showcase Island */
+html:not(#aura) .browseAppsTitleContainer {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 20px 24px 16px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-bottom: 1px solid var(--auc-rim) !important;
+  border-radius: calc(var(--auc-r-xl) - 1px) calc(var(--auc-r-xl) - 1px) 0 0 !important;
+}
+
+html:not(#aura) .browseAppsTitleContainer > div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) .browseAppsTitle {
+  order: -1 !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+}
+
+html:not(#aura) .browseAppsTitle .highlight {
+  color: #ffffff !important;
+}
+
+html:not(#aura) .searchApps {
+  float: none !important;
+  position: relative !important;
+  width: min(100%, 310px) !important;
+  height: 38px !important;
+  background: var(--auc-field) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-pill) !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .searchApps:focus-within {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+}
+
+html:not(#aura) input.searchAppsInput {
+  position: relative !important;
+  top: 0 !important;
+  inset-inline-start: 0 !important;
+  width: 100% !important;
+  height: 36px !important;
+  padding: 0 40px 0 16px !important;
+  box-sizing: border-box !important;
+  font-style: normal !important;
+  font-size: 13px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .searchAppImage {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  inset-inline-end: 12px !important;
+  width: 16px !important;
+  height: 16px !important;
+  object-fit: contain !important;
+  opacity: 0.72 !important;
+  filter: grayscale(1) brightness(1.5) !important;
+}
+
+/* Horizontal Filter Chip Bar (transforms legacy right-floated sidebar into sleek horizontal pills!) */
+html:not(#aura) .workshopAppsSort {
+  float: none !important;
+  width: auto !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 16px 24px 6px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .workshopAppsSortTitle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  padding: 0 8px 0 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .workshopAppsSortTitle::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--aura-accent, #c084fc) 70%, transparent);
+}
+
+html:not(#aura) .workshopAppsSort .browseOption {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  cursor: pointer !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .workshopAppsSort .browseOption .rightbox_list_selection_background {
+  display: none !important;
+}
+
+html:not(#aura) .workshopAppsSort .browseOption .rightbox_list_option_content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .workshopAppsSort .browseOption a {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+}
+
+html:not(#aura) .workshopAppsSort .browseOption.notSelected:hover {
+  background: var(--auc-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .workshopAppsSort .browseOption.notSelected:hover a {
+  color: #ffffff !important;
+}
+
+html:not(#aura) .workshopAppsSort .browseOption.selected {
+  background: var(--auc-cta) !important;
+  box-shadow: var(--auc-spec), 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.55)) !important;
+}
+
+html:not(#aura) .workshopAppsSort .browseOption.selected a {
+  color: var(--aura-play-text, #ffffff) !important;
+  font-weight: 700 !important;
+}
+
+/* 4x2 Full-Bleed Mod Showcase Bento Grid (replaces 2012 cardboard folder PNGs across all sort tabs!) */
+html:not(#aura) .workshopApps {
+  float: none !important;
+  width: auto !important;
+  padding: 14px 24px 10px !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) #workshop_appsRows > div:has(.app),
+html:not(#aura) #publicBrowseHighlightedApps {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+@media (max-width: 960px) {
+  html:not(#aura) #workshop_appsRows > div:has(.app),
+  html:not(#aura) #publicBrowseHighlightedApps {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 540px) {
+  html:not(#aura) #workshop_appsRows > div:has(.app),
+  html:not(#aura) #publicBrowseHighlightedApps {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+html:not(#aura) .workshopAppsRow {
+  display: contents !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html:not(#aura) #workshop_appsRows > div > div[style*="clear"],
+html:not(#aura) .workshopAppsRow > div[style*="clear"] {
+  display: none !important;
+}
+
+/* Individual Full-Bleed Game Workshop Card */
+html:not(#aura) #workshop_appsRows .app {
+  position: relative !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10.5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: var(--aura-canvas, #0d1018) !important;
+  background-image: none !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  font-size: 0 !important;
+  transition: transform 0.22s var(--aura-ease-spring, ease), box-shadow 0.2s ease !important;
+}
+
+html:not(#aura) #workshop_appsRows .app:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    var(--auc-spec),
+    inset 0 0 0 1.5px var(--aura-accent, #c084fc),
+    0 18px 36px -14px color-mix(in srgb, var(--aura-play-bg, #a855f7) 48%, #000000) !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appItem {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appItem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 20, 0.08) 0%,
+    rgba(10, 12, 20, 0.24) 40%,
+    rgba(10, 12, 20, 0.92) 100%
+  );
+}
+
+html:not(#aura) #workshop_appsRows .app .itemPreviewHolder {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  transition: transform 0.34s var(--aura-ease-emphasized, ease) !important;
+}
+
+html:not(#aura) #workshop_appsRows .app:hover .itemPreviewHolder {
+  transform: scale(1.06);
+}
+
+html:not(#aura) #workshop_appsRows .app .appCover,
+html:not(#aura) #workshop_appsRows .app .appCoverHover {
+  position: absolute !important;
+  inset: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  background-image: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding: 12px 14px !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  transition: opacity 0.18s ease !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appCover {
+  opacity: 1 !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appCoverHover {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html:not(#aura) #workshop_appsRows .app:hover .appCover {
+  opacity: 0 !important;
+}
+
+html:not(#aura) #workshop_appsRows .app:hover .appCoverHover {
+  opacity: 1 !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appInfo,
+html:not(#aura) #workshop_appsRows .app:hover .appInfo {
+  position: static !important;
+  top: auto !important;
+  inset-inline-start: auto !important;
+  margin: 0 !important;
+  width: 100% !important;
+  text-align: start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 7px !important;
+}
+
+html:not(#aura) #workshop_appsRows .app img.appLogo {
+  display: block !important;
+  width: auto !important;
+  max-width: 132px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 9px !important;
+  object-fit: cover !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appTitle {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.25 !important;
+  padding: 0 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85) !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appNumItems {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 10px !important;
+  border-radius: var(--auc-pill) !important;
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 90%, #000000) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appCoverHover .appNumItems {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 4px 12px -4px var(--aura-play-glow, rgba(168, 85, 247, 0.6)) !important;
+}
+
+/* Replace 2012 orange corner ribbon PNG with sleek frosted "NEW" pill badge */
+html:not(#aura) #workshop_appsRows .app .appNew {
+  top: 10px !important;
+  inset-inline-start: 10px !important;
+  z-index: 3 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 3px 9px !important;
+  border-radius: var(--auc-pill) !important;
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 90%, #000000) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  pointer-events: none !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appNew img {
+  display: none !important;
+}
+
+html:not(#aura) #workshop_appsRows .app .appNew::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--auc-pill);
+  background: var(--auc-ingame);
+  box-shadow: 0 0 8px var(--auc-ingame);
+}
+
+html:not(#aura) #workshop_appsRows .app .appNew::after {
+  content: "NEW";
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* Showcase Island Footer Pagination Bar */
+html:not(#aura) .workshop_apps_paging {
+  width: auto !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  padding: 14px 24px 18px !important;
+  margin-top: 6px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+html:not(#aura) .workshop_apps_paging > div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) .workshop_apps_paging_summary {
+  order: -1 !important;
+  float: none !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) .workshop_apps_paging_controls {
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+html:not(#aura) .workshop_apps_paging_controls .pagebtn {
+  min-width: 28px !important;
+  height: 28px !important;
+  line-height: 1 !important;
+  padding: 0 9px !important;
+}
+
+html:not(#aura) .workshop_apps_paging_pagelink,
+html:not(#aura) .workshop_apps_paging_controls .commentthread_pagelink {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .workshop_apps_paging_pagelink:hover,
+html:not(#aura) .workshop_apps_paging_controls .commentthread_pagelink:hover {
+  background: var(--auc-hover) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .workshop_apps_paging_pagelink.active,
+html:not(#aura) .workshop_apps_paging_controls .commentthread_pagelink.active {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  box-shadow: var(--auc-spec), 0 4px 14px -4px var(--aura-play-glow, rgba(168, 85, 247, 0.55)) !important;
+}
+
+/* Workshop Home Announcements & Sidebar Cards (clean editorial spacing, zero Steam blue tint) */
+html:not(#aura) .mainSectionHeader {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 14px !important;
+  line-height: 14px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  text-shadow: none !important;
+  margin: 0 0 12px 2px !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .mainSectionHeader::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--aura-accent, #c084fc) 65%, transparent);
+}
+
+html:not(#aura) .announcement.detailBox {
+  padding: 24px 28px !important;
+  margin-bottom: 18px !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .announcement .headline a {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.015em !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .announcement .headline a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .announcement .byline {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  margin-top: 6px !important;
+}
+
+html:not(#aura) .announcement .byline a {
+  color: var(--aura-accent, #c084fc) !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .announcement .bodytext {
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  margin: 14px 0 18px !important;
+  padding-inline-end: 0 !important;
+}
+
+html:not(#aura) .announcement .bodytext a {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .announcement .commentsLink {
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 7px 14px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .announcement .commentsLink:hover {
+  background: var(--auc-tab-on) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .announcement .commentsLink a {
+  color: var(--aura-text, #f0f3f9) !important;
+  text-decoration: none !important;
+}
+
+/* Workshop Home Right Sidebar (.primary_panel_border / logged-in profile / About / RSS) */
+html:not(#aura) #rightContents .primary_panel_border {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  margin: 0 !important;
+  padding: 20px 22px !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) #rightContents .primary_panel,
+html:not(#aura) #rightContents .primary_panel > div,
+html:not(#aura) #rightContents .menu_panel,
+html:not(#aura) #rightContents .rightSectionHolder,
+html:not(#aura) #rightContents .yourWorkshopFiles,
+html:not(#aura) #rightContents .workshop_home_your_files {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Clean horizontal layout for logged-in "I tuoi file del Workshop" header (fixes clipped avatar & giant left gap) */
+html:not(#aura) #rightContents .primary_panel .menu_panel:has(.playerAvatar) .rightSectionHolder,
+html:not(#aura) #rightContents .primary_panel .yourWorkshopFiles,
+html:not(#aura) #rightContents .primary_panel .workshop_home_your_files,
+html:not(#aura) #rightContents .primary_panel > .menu_panel:has(.playerAvatar) > div:has(.playerAvatar) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: nowrap !important;
+  min-height: 48px !important;
+}
+
+html:not(#aura) #rightContents .primary_panel .menu_panel:has(.playerAvatar) div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) #rightContents .primary_panel .playerAvatar {
+  position: relative !important;
+  float: none !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) #rightContents .primary_panel .playerAvatar a,
+html:not(#aura) #rightContents .primary_panel .playerAvatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #rightContents .primary_panel .menu_panel:has(.playerAvatar) :not(.playerAvatar):not(.playerAvatar *) {
+  float: none !important;
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  text-align: start !important;
+}
+
+html:not(#aura) #rightContents .primary_panel a {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) #rightContents .primary_panel a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) #rightContents .primary_panel .menu_panel:not(:first-child) {
+  margin-top: 18px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid var(--auc-rim) !important;
+}
+
+html:not(#aura) #rightContents .rightSectionTopTitle {
+  margin-bottom: 10px !important;
+}
+
+html:not(#aura) #rightContents .rightDetailsBlock {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) #rightContents .rightDetailsBlock p {
+  margin: 10px 0 0 0 !important;
+}
+
+html:not(#aura) #rightContents > br {
+  display: none !important;
+}
+
+html:not(#aura) #mainContents:has(> .browseApps) #rightContents .panel {
+  margin-top: 14px !important;
+  padding: 12px 18px !important;
+  border-radius: var(--auc-r-md) !important;
+}
+
+html:not(#aura) .subscribeRSS {
+  padding: 0 !important;
+}
+
+html:not(#aura) .subscribeRSS a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .subscribeRSS a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+/* Workshop Hero Header */
+html:not(#aura) .workshop_header {
+  border-radius: var(--auc-r-xl) !important;
+  overflow: hidden !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow) !important;
+}
+
+html:not(#aura) .customBrowseTitle {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+}
+
+/* Image-First Workshop Item Cards */
+html:not(#aura) .workshopItem,
+html:not(#aura) .workshopItemCollection {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow-sm) !important;
+  overflow: hidden !important;
+  padding: 8px !important;
+  transition: transform 0.2s var(--aura-ease-spring, ease), border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) .workshopItem:hover,
+html:not(#aura) .workshopItemCollection:hover {
+  transform: translateY(-3px);
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+}
+
+/* Preserve status outlines cleanly as colored rims */
+html:not(#aura) .workshopItem.accepted {
+  border-color: color-mix(in srgb, var(--auc-ingame, #2ef296) 45%, transparent) !important;
+}
+
+html:not(#aura) .workshopItem.incompatible {
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+
+html:not(#aura) .workshopItem.banned {
+  border-color: rgba(251, 113, 133, 0.5) !important;
+}
+
+html:not(#aura) .workshopItemPreviewHolder {
+  border: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: color-mix(in srgb, var(--aura-canvas, #0a0c14) 65%, transparent) !important;
+  aspect-ratio: 1 / 1;
+}
+
+html:not(#aura) img.workshopItemPreviewImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.3s var(--aura-ease-emphasized, ease) !important;
+}
+
+html:not(#aura) .workshopItem:hover img.workshopItemPreviewImage {
+  transform: scale(1.04);
+}
+
+html:not(#aura) .workshopItemTitle {
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  margin-top: 8px !important;
+}
+
+html:not(#aura) .workshopItemAuthorName,
+html:not(#aura) .workshopItemAuthorName a {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12px !important;
+}
+
+html:not(#aura) .workshopItemAuthorName a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+/* Filter Sidebar (Single Unified Card) */
+html:not(#aura) #rightContents .panel,
+html:not(#aura) .sidebar .panel,
+html:not(#aura) .detailPanel {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  padding: 16px !important;
+}
+
+html:not(#aura) .rightSectionTopTitle,
+html:not(#aura) .panel .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+html:not(#aura) .rightSectionTopTitle::before,
+html:not(#aura) .panel .title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--auc-pill);
+  background: var(--aura-accent, #c084fc);
+}
+
+html:not(#aura) .filterOption {
+  border-radius: 10px !important;
+  padding: 5px 8px !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html:not(#aura) .filterOption:hover {
+  background: var(--auc-hover) !important;
+}
+
+html:not(#aura) .filterOption.checked {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .browseOption.notSelected {
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+/* Workshop Item Detail Page */
+html:not(#aura) .sharedfiles_item_page_header,
+html:not(#aura) .workshopItemDetailsHeader,
+html:not(#aura) .game_area_purchase_game {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+html:not(#aura) .workshopItemDetailsHeader .workshopItemTitle {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  margin-top: 0 !important;
+}
+
+html:not(#aura) .workshopItemPreviewImageEnlargeableContainer,
+html:not(#aura) .slideshow_item {
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+
+/* Prominent Full-Width 48px Subscribe CTA */
+html:not(#aura) .game_area_purchase_game #SubscribeItemBtn {
+  min-height: 46px !important;
+  padding-inline: 22px !important;
+  font-size: 14px !important;
+}
+
+html:not(#aura) .workshopItemControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+html:not(#aura) .workshopTags a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  margin: 2px 4px 2px 0;
+  border-radius: var(--auc-pill);
+  background: var(--auc-soft);
+  box-shadow: inset 0 0 0 1px var(--auc-rim);
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .workshopTags a:hover {
+  background: var(--auc-tab-on);
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot);
+}
+
+html:not(#aura) .highlight_strip_item {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--auc-rim) !important;
+}
+
+html:not(#aura) .highlight_strip_item.focus {
+  border-color: var(--aura-accent, #c084fc) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--aura-accent, #c084fc) 35%, transparent) !important;
+}
+
+html:not(#aura) .rightDetailsBlock {
+  background: transparent !important;
+  border-color: var(--auc-rim) !important;
+}
+
+html:not(#aura) .workshopBrowsePagingControls {
+  background: var(--auc-card-flat) !important;
+  border-radius: var(--auc-pill) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  padding: 8px 16px !important;
+}
+
+html:not(#aura) .workshopBrowsePagingInfo,
+html:not(#aura) .detailsStatsContainerLeft {
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+html:not(#aura) .detailsStatsContainerRight {
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 600 !important;
+}
