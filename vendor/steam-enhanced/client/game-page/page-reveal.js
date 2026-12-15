@@ -183,12 +183,14 @@
   // for their banner. Read from Steam's details store (SE.libraryArt): the play bar's row's props
   // don't carry them
   const ACH_SHOWN = '[data-se-sec="achievements"] .se-ach-banner, [data-se-sec="achievements"][data-se-ach-ready]';
+  // [Penumbra] its layout hides Steam's portrait, so the band is never measured: waiting for it held every page the full WAIT_MS
+  const PB_LAYOUT = () => document.documentElement.classList.contains('pb-lib');
 
   function ownBandWaitsFor(c) {
     const inner = c.querySelector(INNER);
     const text = run(() => SE.global('appDetailsStore').GetAppData(appIdOf(c)).descriptionsData.strSnippet);
     if (text && !(inner?.childElementCount > 1)) return 'description';
-    if (inner && !c.hasAttribute('data-se-no-cover') && !live.bandH.has(c)) return 'band size';
+    if (inner && !c.hasAttribute('data-se-no-cover') && !live.bandH.has(c) && !PB_LAYOUT()) return 'band size';
     const ach = c.querySelector('[data-se-sec="achievements"]')?.firstElementChild;
     return !ach || c.querySelector(ACH_SHOWN) ? '' : 'achievements';
   }
@@ -224,7 +226,7 @@
     // seen before keeps its card's room, a first visit's band grows as they land
     const inner = c.querySelector(INNER);
     if (memo && inner && !(inner.childElementCount > 1) && textComing(app)) keepRoom(inner, memo.infoH);
-    if (!live.bandH.has(c)) return 'band size';
+    if (!live.bandH.has(c) && !PB_LAYOUT()) return 'band size';
     const details = detailsOf(app);
     if (!(details ? details.achievements?.nTotal > 0 : memo?.ach) || sectionOff('achievements')) return '';
     return c.querySelector(ACH_SHOWN) ? '' : 'achievements';

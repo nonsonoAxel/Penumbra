@@ -14,7 +14,7 @@
  * window.__seGamePageParts (values parts reassign live on its `live`): util.js
  * (shared helpers), achievements.js, layout.js, facts.js, friends.js, activity.js, feed-groups.js,
  * news.js, feed-tools.js, shot-viewer.js, cards.js, page.js, summary.js, play-bar.js, play-bar-links.js, play-button.js,
- * page-reveal.js, logo-free.js, game-name.js, game-hero.js, game-colour.js, backdrop.js, and this one, main.js, which runs every part's
+ * page-reveal.js, logo-free.js, game-name.js, game-hero.js, and this one, main.js, which runs every part's
  * steps in one pass per frame and undoes them all in destroy().
  */
 ((SE) => {
@@ -24,7 +24,7 @@
     achRows, attachHltb, banners, cancelPass, clearFreeLogos, CONTAINER, layout, LEFT_CARDS, LINKED,
     LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onOptionsLoad, onResizeTop, ownClasses, placeAchBanner,
-    placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeBackdrop, placeGameColour,
+    placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot,
     onFriendOut, onFriendOver, onFriendsSignIn, onRowCapsule, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
     placeGameHero, placeGameName,
     placeHeadingLinks, placeLinks, placeCopy, onFeedMenu, sizeStatOpen, stopFeedTools,
@@ -86,8 +86,6 @@
     [placePlayButton],
     [placeMoreNames],
     [placeLabels],
-    [placeGameColour],
-    [placeBackdrop],
     [placeReveal],
     [placeGameHero], // after the art's hold, which it waits for
   ];

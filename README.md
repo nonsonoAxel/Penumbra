@@ -32,11 +32,12 @@ Penumbra bundles and adapts work from other open-source Steam themes. Their lice
 | Part | Source | Author | License |
 |---|---|---|---|
 | Library home, game list and library styling (`vendor/glass-dusk/`, `css/dusk-library.css`) | [Glass Dusk](https://github.com/Yareli0i/glass-dusk) v2.0.12 | **Yareli** (Italian translation by MakinDay) | MIT – `vendor/glass-dusk/LICENSE` |
-| Library game page base (`vendor/steam-enhanced/`); store review styles generated from it (`tools/build-store-reviews.mjs` → `web/store/reviews.css`) | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) v1.7.21 | **NVHT** | MIT – `vendor/steam-enhanced/LICENSE` |
+| Library game page base, trimmed to the modules Penumbra uses (`vendor/steam-enhanced/`); store review styles derived from it (`web/store/reviews.css`) | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) v1.7.21 | **NVHT** | MIT – `vendor/steam-enhanced/LICENSE` |
+| Store trailer streaming (`vendor/hls/hls.min.js`) | [hls.js](https://github.com/video-dev/hls.js) | **Dailymotion** and contributors | Apache 2.0 – `vendor/hls/LICENSE` |
 | Friends list card layout (inspiration, re-implemented) | [NEVKO-UI](https://github.com/dotFelixan/NEVKO-UI) | **dotFelixan** | – |
 | Store patch injection approach (reference) | [Material Theme](https://github.com/kuska1/Material-Theme) | **kuska1** | – |
 
-Files changed inside `vendor/` are marked with `[Aura Expressive]` comments (the project's former name).
+Files changed inside `vendor/` are marked with `[Aura Expressive]` or `[Penumbra]` comments.
 
 **Fonts**
 - [Poppins](https://fonts.google.com/specimen/Poppins) – Indian Type Foundry, SIL Open Font License 1.1 (`css/fonts/`).

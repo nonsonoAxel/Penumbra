@@ -43,7 +43,7 @@
       'activity.css', 'activity-feed.css', 'activity-comments.css', 'news.css', 'shot-viewer.css', 'spotlights.css', 'player-count.css',
       'logo-free.css', 'game-name.css', 'game-hero.css',
       'util.js', 'achievements.js',
-      'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-bar-copy.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-hero.js', 'game-colour.js', 'backdrop.js', 'main.js',
+      'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-bar-copy.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-hero.js', 'main.js',
     ]],
     ['client/achievements/', ['achievements-page.css', 'achievements-page.js']],
     // Steam-Enhanced's default option sheets for the game page (Section style Cards, Side cards Left, Logo Centred)

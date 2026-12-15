@@ -220,7 +220,7 @@
       if (window.Hls?.isSupported?.()) return resolve(window.Hls);
       if (!SELF) return resolve(null);
       const sc = document.createElement('script');
-      sc.src = new URL('../vendor/steam-enhanced/web/store/vendor/hls.min.js', SELF).href;
+      sc.src = new URL('../vendor/hls/hls.min.js', SELF).href;
       sc.onload = () => resolve(window.Hls?.isSupported?.() ? window.Hls : null);
       sc.onerror = () => resolve(null);
       document.head.append(sc);
