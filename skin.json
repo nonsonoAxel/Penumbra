@@ -1,7 +1,7 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
   "github": {
     "owner": "nonsonoAxel",
@@ -28,11 +28,11 @@
       "TargetJs": "js/aura-shell.js"
     },
     {
-      "MatchRegexString": "^(?!https?://)",
+      "MatchRegexString": "^(?!https?://)(?!.*(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_)$)",
       "TargetJs": "js/aura-friends.js"
     },
     {
-      "MatchRegexString": "^(?!https?://)",
+      "MatchRegexString": "^(?!https?://)(?!.*(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_)$)",
       "TargetJs": "js/aura-engine.js"
     },
     {
@@ -41,14 +41,14 @@
     },
     {
       "MatchRegexString": "^Steam(?: Games List)?$",
-      "TargetJs": "vendor/steam-enhanced/aura-loader.js"
+      "TargetJs": "js/penumbra-library.js"
     },
     {
       "MatchRegexString": "^SP Overlay:",
       "TargetCss": "css/overlay.css"
     },
     {
-      "MatchRegexString": "._1UJDmU3N-pkv7oTJ_Zf9nK",
+      "MatchRegexString": "\\._1UJDmU3N-pkv7oTJ_Zf9nK",
       "TargetCss": "css/overlay-panels.css"
     },
     {
@@ -64,7 +64,7 @@
       "TargetCss": "web/store/wishlist.css"
     },
     {
-      "MatchRegexString": "^https://(?:store\\.steampowered\\.com|steamcommunity\\.com)(?:[/?#].*)?$",
+      "MatchRegexString": "^https://(?:store\\.steampowered\\.com(?!/+(?:checkout|login|account|cart)(?:[/?#]|$))|steamcommunity\\.com(?!/+(?:login|openid|tradeoffer)(?:[/?#]|$)))(?:[/?#].*)?$",
       "TargetJs": "js/aura-web-live.js"
     },
     {
@@ -88,7 +88,7 @@
       "TargetCss": "web/community/hub.css"
     },
     {
-      "MatchRegexString": "^https://steamcommunity\\.com/(?:app/\\d+(?:/[^?#]*)?)?/?(?:[?#].*)?$",
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:app/\\d+|discussions|workshop|sharedfiles|market)(?:[/?#].*)?|groups/[^/?#]+/(?:discussions|tradingforum|eventcomments).*|[?#].*)?$",
       "TargetJs": "js/aura-community.js"
     },
     {

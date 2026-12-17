@@ -655,7 +655,7 @@ html.aura-studio-popup .aura-studio-head {
   align-items: center;
   gap: 3px;
   padding: 3px;
-  border-radius: 9999px;
+  border-radius: var(--pb-r-ui, 12px);
   background: rgba(0, 0, 0, 0.36);
   border: 1px solid rgba(255, 255, 255, 0.08);
   flex: none;
@@ -664,7 +664,7 @@ html.aura-studio-popup .aura-studio-head {
 .aura-seg button {
   all: unset;
   padding: 6px 13px;
-  border-radius: 9999px;
+  border-radius: var(--pb-r-btn, 9px);
   font-size: 12px;
   font-weight: 600;
   color: var(--aura-text-muted, #8b94a6);

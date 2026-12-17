@@ -15,28 +15,28 @@
     box-sizing: border-box !important;
   }
 
-  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) {
+  html:not(#aura) #BG_bottom.aura-mkt-2col {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) 340px !important;
     gap: 20px !important;
     align-items: start !important;
   }
 
-  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > #mainContents,
-  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > #sideBar {
+  html:not(#aura) #BG_bottom.aura-mkt-2col > #mainContents,
+  html:not(#aura) #BG_bottom.aura-mkt-2col > #sideBar {
     float: none !important;
     width: auto !important;
     margin: 0 !important;
   }
 
-  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > #sideBar {
+  html:not(#aura) #BG_bottom.aura-mkt-2col > #sideBar {
     position: sticky !important;
     top: 20px !important;
     max-height: calc(100vh - 40px);
     overflow-y: auto;
   }
 
-  html:not(#aura) #BG_bottom:has(> #mainContents):has(> #sideBar) > :not(#mainContents, #sideBar) {
+  html:not(#aura) #BG_bottom.aura-mkt-2col > :not(#mainContents, #sideBar) {
     grid-column: 1 / -1;
   }
 }
@@ -140,6 +140,8 @@ html:not(#aura) .market_listing_table_header {
 }
 
 html:not(#aura) .market_listing_row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
@@ -205,7 +207,7 @@ html:not(#aura) .jqplot-yaxis-tick {
 }
 
 html:not(#aura) .jqplot-highlighter-tooltip {
-  background: var(--aura-gd-pane, #282e3a) !important;
+  background: var(--aura-glass-pane, #282e3a) !important;
   border: 1px solid var(--auc-rim-strong) !important;
   border-radius: var(--auc-r-tile) !important;
   box-shadow: var(--auc-shadow) !important;
@@ -338,9 +340,7 @@ html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="dull"]:hov
 }
 
 /* Kill SSR navy-blue/slate background layers so base.css unified Obsidian + Violet wash shines identically */
-html.responsive.DesktopUI:not(#aura) body:not(.profile_page),
-html.responsive.DesktopUI:not(#aura) body:has(.USJRJRk8bXM-),
-html.responsive.DesktopUI:not(#aura) body:has(._2gvutDCyWnY-) {
+html.responsive.DesktopUI:not(#aura) body:not(.profile_page) {
   background-color: var(--aura-canvas, #0a0b0e) !important;
   background-image:
     radial-gradient(64% 480px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%),
@@ -353,8 +353,6 @@ html.responsive.DesktopUI:not(#aura) body:has(._2gvutDCyWnY-) {
 }
 
 html.responsive.DesktopUI:not(#aura) .MCrEfjh4wsk-,
-html.responsive.DesktopUI:not(#aura) .MCrEfjh4wsk-:has(.USJRJRk8bXM-),
-html.responsive.DesktopUI:not(#aura) .MCrEfjh4wsk-:has(._2gvutDCyWnY-),
 html.responsive.DesktopUI:not(#aura) .BvATwcUCrt0-,
 html.responsive.DesktopUI:not(#aura) #CommunityTemplate {
   background: transparent !important;
@@ -380,8 +378,6 @@ html.responsive.DesktopUI:not(#aura) .oezn6J72GJQ- {
     radial-gradient(60% 90% at 50% -20%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%) padding-box,
     var(--auc-card-solid) padding-box,
     linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 48%, rgba(255, 255, 255, 0.16)), rgba(255, 255, 255, 0.07) 52%, rgba(255, 255, 255, 0.09)) border-box !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
-  backdrop-filter: blur(18px) saturate(1.25) !important;
   box-shadow: var(--auc-spec), var(--auc-shadow) !important;
 }
 

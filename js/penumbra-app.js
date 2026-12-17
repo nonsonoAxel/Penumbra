@@ -9,11 +9,20 @@
 
   const root = document.documentElement;
   root.classList.add('pb-app');
-  const appid = location.pathname.split('/')[2];
+  const appid = location.pathname.split('/')[2] || '';
+  if (!/^\d+$/.test(appid)) return;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const txt = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const safeImgUrl = (u) => {
+    if (typeof u !== 'string' || !u) return '';
+    try {
+      const p = new URL(u, location.href);
+      if (p.protocol === 'https:' || (p.protocol === 'http:' && p.hostname === 'steamloopback.host')) return p.href;
+    } catch {}
+    return '';
+  };
   const h = (tag, cls, html) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -58,11 +67,9 @@
     pause: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',
     muted: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>',
     sound: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
-    star: '<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
     close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     left: '<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
     right: '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
-    down: '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
   };
 
   function reviewRow(row) {
@@ -87,7 +94,6 @@
     rows.forEach(reviewRow);
     const box = $$('#game_area_purchase .game_area_purchase_game').find((b) => !b.closest('.demo_above_purchase'));
     const ach = txt($('#achievement_block .block_title')).match(/\d[\d.]*/);
-    const hltb = $$('#hltb-store-data .hltb-store-row').map((r) => r.innerText.split('\n').map((s) => s.trim()).filter(Boolean));
     const headerImg = $('.game_header_image_full')?.src || '';
     return {
       name: txt($('#appHubAppName')) || document.title.replace(/ su Steam$| on Steam$/, ''),
@@ -98,7 +104,6 @@
       recent: rows.length > 1 && allRow !== rows[0] ? reviewRow(rows[0]) : null,
       meta: txt($('#game_area_metascore .score')),
       ach: ach ? ach[0] : '',
-      hltb: hltb.length ? hltb[0] : null,
       owned: Boolean($('.game_area_already_owned')),
       hours: (txt($('.hours_played')).match(/\d[\d.,]*/g) || []),
       final: box ? txt($('.discount_final_price', box)) || txt($('.game_purchase_price', box)) : '',
@@ -114,9 +119,10 @@
   function buildHeader(d) {
     const head = h('header', 'pb-id');
     const cap = h('div', 'pb-cap');
-    if (d.headerImg) cap.style.setProperty('--pb-cap-fallback', `url("${d.headerImg}")`);
+    const safeHeaderImg = safeImgUrl(d.headerImg);
+    if (safeHeaderImg) cap.style.setProperty('--pb-cap-fallback', `url(${JSON.stringify(safeHeaderImg)})`);
     const cdn = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/`;
-    const capUrls = [d.base, cdn].filter(Boolean).map((b) => b + 'library_600x900.jpg');
+    const capUrls = [d.base, cdn].filter(Boolean).map((b) => safeImgUrl(b + 'library_600x900.jpg')).filter(Boolean);
     firstOk([...new Set(capUrls)]).then((u) => {
       if (u) cap.append(Object.assign(new Image(), { src: u, alt: '' }));
       else cap.classList.add('is-wide');
@@ -248,7 +254,7 @@
           };
         })
         .filter((m) => m.hls || m.mp4);
-      const shots = (data.screenshots || []).map((x) => ({ thumb: x.path_thumbnail, full: x.path_full })).filter((x) => x.full);
+      const shots = (data.screenshots || []).map((x) => ({ thumb: safeImgUrl(x.path_thumbnail), full: safeImgUrl(x.path_full) })).filter((x) => x.full);
       return { movies, shots };
     })
     .catch(() => ({ movies: [], shots: [] }));
@@ -390,16 +396,17 @@
     const wrapEl = h('div', 'pb-gal');
     const group = (title, list, cls, max) => {
       if (!list.length) return;
-      const g = h('div', `pb-gal-g ${cls}`, `<h3 class="pb-gal-h">${esc(title)}<em>${list.length}</em></h3>`);
+      const g = h('div', `pb-gal-g ${cls}`, `<h3 class="pb-gal-h">${esc(title)}<em>${Number(list.length)}</em></h3>`);
       const grid = h('div', 'pb-gal-grid');
       list.slice(0, max).forEach((it, n) => {
         const more = n === max - 1 && list.length > max ? list.length - max + 1 : 0;
+        const thumbSrc = safeImgUrl(it.thumb || it.full);
         const a = h(
           'button',
           'pb-gal-it',
-          `<img src="${esc(it.thumb || it.full)}" alt="" loading="lazy">` +
+          (thumbSrc ? `<img src="${esc(thumbSrc)}" alt="" loading="lazy">` : '') +
             (it.full ? '' : `<i class="pb-gal-play">${ICON.play}</i><span class="pb-gal-name">${esc(it.name)}</span>`) +
-            (more ? `<b class="pb-gal-more">+${more}</b>` : '')
+            (more ? `<b class="pb-gal-more">+${Number(more)}</b>` : '')
         );
         a.type = 'button';
         a.addEventListener('click', () => lightbox(list, n));
@@ -480,10 +487,11 @@
     app.id = 'pb-app';
     const bg = h('div', 'pb-bg');
     app.append(bg);
-    const fallbackBg = $('.page_top_area .gameTexture')?.src || d.headerImg;
+    const fallbackBg = safeImgUrl($('.page_top_area .gameTexture')?.src || d.headerImg);
     const cdn = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/`;
-    firstOk([...new Set([d.base && d.base + 'library_hero.jpg', cdn + 'library_hero.jpg'].filter(Boolean))]).then((u) => {
-      bg.style.setProperty('--pb-hero', `url("${u || fallbackBg}")`);
+    firstOk([...new Set([d.base && safeImgUrl(d.base + 'library_hero.jpg'), cdn + 'library_hero.jpg'].filter(Boolean))]).then((u) => {
+      const heroUrl = safeImgUrl(u || fallbackBg);
+      if (heroUrl) bg.style.setProperty('--pb-hero', `url(${JSON.stringify(heroUrl)})`);
       if (!u) bg.classList.add('is-soft');
     });
 
@@ -606,53 +614,142 @@
       const cta = $('.pb-id .pb-cta');
       if (cta) {
         const mini = h('div', 'pb-nav-buy');
-        const b = h('button', 'pb-cta', cta.innerHTML);
+        const b = h('button', 'pb-cta');
         b.type = 'button';
+        b.append(...[...cta.childNodes].map((n) => n.cloneNode(true)));
         b.addEventListener('click', () => cta.click());
         mini.append(b);
         nav.append(mini);
       }
       const links = $$('.pb-nav-a', nav);
+      const targets = links.map((a) => ({ a, el: document.getElementById(a.dataset.for) }));
       let stick = -1;
-      const spy = () => {
-        let cur = links[0];
-        for (const a of links) {
-          const t = document.getElementById(a.dataset.for);
-          if (t && t.getBoundingClientRect().top < 160) cur = a;
-        }
-        links.forEach((a) => a.classList.toggle('is-on', a === cur));
+      let wasNearTop = null;
+      let cachedTop = 0;
+      let lastCur = null;
+      let lastStuck = null;
+      const measureMenuTop = () => {
         let top = 0;
-        if (sen.getBoundingClientRect().top < 120) {
-          let el = document.elementFromPoint(innerWidth / 2, 2);
-          const menu = el?.closest('[data-featuretarget="store-menu-v7"]');
-          for (; menu && el && menu.contains(el); el = el.parentElement) {
-            const r = el.getBoundingClientRect();
-            if (r.height < 90) top = Math.max(top, Math.round(r.bottom));
-          }
+        let el = document.elementFromPoint(innerWidth / 2, 2);
+        const menu = el?.closest('[data-featuretarget="store-menu-v7"]');
+        for (; menu && el && menu.contains(el); el = el.parentElement) {
+          const r = el.getBoundingClientRect();
+          if (r.height < 90) top = Math.max(top, Math.round(r.bottom));
+        }
+        return top;
+      };
+      const spy = (forceMenu = false) => {
+        // READS FIRST (batched before any DOM write)
+        let cur = links[0];
+        for (let i = 0; i < targets.length; i++) {
+          const { a, el } = targets[i];
+          if (el && el.getBoundingClientRect().top < 160) cur = a;
+        }
+        const senTop = sen.getBoundingClientRect().top;
+        const nearTop = senTop < 120;
+        if (forceMenu || nearTop !== wasNearTop) {
+          wasNearTop = nearTop;
+          cachedTop = nearTop ? measureMenuTop() : 0;
+        }
+        const top = cachedTop;
+        const stuck = senTop < top + 9;
+        // WRITES AFTER
+        if (cur !== lastCur) {
+          lastCur = cur;
+          for (let i = 0; i < links.length; i++) links[i].classList.toggle('is-on', links[i] === cur);
         }
         if (top !== stick) app.style.setProperty('--pb-stick', `${(stick = top)}px`);
-        nav.classList.toggle('is-stuck', sen.getBoundingClientRect().top < top + 9);
+        if (stuck !== lastStuck) nav.classList.toggle('is-stuck', (lastStuck = stuck));
       };
       let raf = 0;
-      addEventListener('scroll', () => (raf ||= requestAnimationFrame(() => ((raf = 0), spy()))), { passive: true });
-      spy();
+      const onScroll = () => (raf ||= requestAnimationFrame(() => ((raf = 0), spy(false))));
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', () => spy(true), { passive: true });
+      spy(true);
     });
 
     step(() => {
       const hltbSec = section('pb-sec-hltb', '', [h('div', 'pb-slot')]);
       right.prepend(hltbSec);
+      let lastHltbSig = '';
+      // Never reparent #hltb-store-data (plugin watches its own parent -> ping-pong storm!).
+      // Mirror its data into our own card and hide the original via CSS.
+      const syncHltb = () => {
+        const hl = $('#hltb-store-data');
+        if (!hl) return;
+        const rows = $$('.hltb-store-row', hl).map((r) => {
+          const span = r.querySelector('span');
+          const val = txt(span);
+          const lbl = txt(r).replace(val, '').trim();
+          return [lbl, val];
+        }).filter(([l, v]) => l || v);
+        const loading = !rows.length && txt($('.hltb-store-loading', hl));
+        const linkEl = $('.hltb-store-link', hl);
+        let href = '';
+        if (linkEl?.href) {
+          try {
+            const u = new URL(linkEl.href);
+            if (u.protocol === 'https:' && (u.hostname === 'howlongtobeat.com' || u.hostname.endsWith('.howlongtobeat.com'))) href = u.href;
+          } catch {}
+        }
+        const linkText = txt(linkEl);
+        const sig = JSON.stringify([rows, loading, href, linkText]);
+        if (sig === lastHltbSig) return;
+        lastHltbSig = sig;
+        if (!rows.length && !loading) {
+          hltbSec.classList.remove('has-hltb');
+          return;
+        }
+        const box = h('div', 'pb-hltb-mirror');
+        const title = h('p', 'hltb-store-title');
+        if (href) {
+          const a = document.createElement('a');
+          a.className = 'hltb-store-link';
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = linkText || 'How Long To Beat ↗';
+          title.append(a);
+        } else {
+          title.textContent = 'How Long To Beat';
+        }
+        box.append(title);
+        if (rows.length) {
+          const list = h('div', 'hltb-store-rows');
+          for (const [lbl, val] of rows) {
+            const rowEl = h('div', 'hltb-store-row');
+            rowEl.append(document.createTextNode(lbl));
+            const sp = document.createElement('span');
+            sp.textContent = val;
+            rowEl.append(sp);
+            list.append(rowEl);
+          }
+          box.append(list);
+        } else if (loading) {
+          const ld = h('span', 'hltb-store-loading');
+          ld.textContent = loading;
+          box.append(ld);
+        }
+        hltbSec.replaceChildren(box);
+        hltbSec.classList.add('has-hltb');
+      };
       const adopt = () => {
         const glance = $('.glance_ctn');
         if (glance && !right.contains(glance)) glanceSlot.replaceWith(section('pb-sec-glance', 'Panoramica', [glance]) || glanceSlot);
-        const hl = $('#hltb-store-data');
-        if (hl && !hltbSec.contains(hl)) hltbSec.replaceChildren(hl);
+        syncHltb();
         deal?._update();
         const nx = $('#nextInDiscoveryQueue');
         if (nx && !nx.parentElement.classList.contains('pb-buycol')) $('.pb-buycol')?.prepend(nx);
       };
       adopt();
       let queued = 0;
-      const mo = new MutationObserver(() => (queued ||= requestAnimationFrame(() => ((queued = 0), adopt()))));
+      const mo = new MutationObserver((muts) => {
+        for (const m of muts) {
+          if (m.target instanceof Element && m.target.closest('#pb-sec-hltb')) continue;
+          if (!queued) queued = requestAnimationFrame(() => ((queued = 0), adopt()));
+          return;
+        }
+      });
       mo.observe(document.body, { childList: true, subtree: true });
       setTimeout(() => mo.disconnect(), 15000);
     });

@@ -18,11 +18,11 @@ html:root[data-aura-surface="oled"] {
   --aura-surface-highest: #1a1a1a;
   --aura-outline: #262626;
   --aura-glass-bg: rgba(0, 0, 0, 0.88);
-  --aura-gd-pane: #000000;
-  --aura-gd-glass: rgba(0, 0, 0, 0.84);
-  --aura-gd-glass-strong: rgba(0, 0, 0, 0.92);
-  --aura-gd-card: #070707;
-  --aura-gd-ground: #000000;
+  --aura-glass-pane: #000000;
+  --aura-glass-glass: rgba(0, 0, 0, 0.84);
+  --aura-glass-glass-strong: rgba(0, 0, 0, 0.92);
+  --aura-glass-card: #070707;
+  --aura-glass-ground: #000000;
   --aura-set-rail-wash: transparent;
   --aura-set-main-wash: transparent;
   --aura-row-fill: rgba(255, 255, 255, 0.028);
@@ -45,8 +45,8 @@ html[data-aura-surface="oled"] body.DesktopUI > #gd-art {
   display: none !important;
 }
 
-html[data-aura-surface="oled"] .LeftListSizableContainer > .Container,
-html[data-aura-surface="oled"] .MainPanel > .AppDetailsTransitionGroup,
+html[data-aura-surface="oled"] .uht8-6ZJUF0- > .jsz9DAW75D8-,
+html[data-aura-surface="oled"] .OnJ8dHEJeWk- > ._5vCM-W9orgY-,
 html[data-aura-surface="oled"] .MillenniumSettings .PagedSettingsDialog_PageListColumn,
 html[data-aura-surface="oled"] .MillenniumSettings .PagedSettingDialog_ContentColumn {
   background: #000000 !important;
@@ -55,11 +55,11 @@ html[data-aura-surface="oled"] .MillenniumSettings .PagedSettingDialog_ContentCo
   box-shadow: none !important;
 }
 
-html[data-aura-surface="oled"] ._3Z7VQ1IMk4E3HsHvrkLNgo {
+html[data-aura-surface="oled"] .d6lC1DgobB8- {
   background: #000000 !important;
 }
 
-html[data-aura-surface="oled"] ._2D64jIEK7wpUR_NlObDW76 {
+html[data-aura-surface="oled"] .TeJUR2Ktcfk- {
   background: rgba(0, 0, 0, 0.86) !important;
 }
 
@@ -95,11 +95,11 @@ html:root[data-aura-surface="twilight"] {
   --aura-row-rim: rgba(255, 255, 255, 0.075);
   --aura-well: rgba(0, 0, 0, 0.34);
   --aura-glass-bg: rgba(18, 22, 63, 0.82);
-  --aura-gd-pane: #12163f;
-  --aura-gd-glass: rgba(18, 22, 63, 0.74);
-  --aura-gd-glass-strong: rgba(15, 19, 54, 0.86);
-  --aura-gd-card: rgba(27, 32, 84, 0.62);
-  --aura-gd-ground:
+  --aura-glass-pane: #12163f;
+  --aura-glass-glass: rgba(18, 22, 63, 0.74);
+  --aura-glass-glass-strong: rgba(15, 19, 54, 0.86);
+  --aura-glass-card: rgba(27, 32, 84, 0.62);
+  --aura-glass-ground:
     radial-gradient(85% 48% at 50% -10%, rgba(124, 138, 255, 0.24), transparent 68%),
     #0b0d26;
   --gd-glass: #12163f;
@@ -118,27 +118,12 @@ html[data-aura-surface="twilight"] body.DesktopUI::after {
   background: none !important;
 }
 
-html[data-aura-surface="twilight"] ._3Z7VQ1IMk4E3HsHvrkLNgo {
+html[data-aura-surface="twilight"] .d6lC1DgobB8- {
   background: rgba(11, 13, 38, 0.78) !important;
 }
 
-html[data-aura-surface="twilight"] ._2D64jIEK7wpUR_NlObDW76 {
+html[data-aura-surface="twilight"] .TeJUR2Ktcfk- {
   background: rgba(21, 25, 70, 0.62) !important;
-}
-
-/* ---------- Corner Radius Preset: Compact (Expressive is the default in tokens.css) ---------- */
-html:root[data-aura-radius="compact"] {
-  --aura-r-xs: 6px;
-  --aura-r-sm: 8px;
-  --aura-r-md: 10px;
-  --aura-r-lg: 12px;
-  --aura-r-xl: 14px;
-  --aura-r-island: 12px;
-  --aura-r-rail: calc(var(--aura-r-island) + 10px);
-  --gd-r-sm: 8px;
-  --gd-r-md: 10px;
-  --gd-r-lg: 12px;
-  --gd-r-xl: 14px;
 }
 
 /* ---------- Library Home: Steam Classic override ---------- */
@@ -151,7 +136,7 @@ html[data-aura-home="steam"] .gd-home {
 }
 
 /* ---------- Library What's New Shelf: Show override ---------- */
-html[data-aura-whatsnew="show"] .AppDetailsMain .Body.InnerContainer > div:has(.UpdatesContainer) {
+html[data-aura-whatsnew="show"] .Ts7QPz3pNsA- .Body.InnerContainer > div:has(.txLryFC2Jig-) {
   display: block !important;
 }
 

@@ -88,10 +88,10 @@ html.responsive.DesktopUI:not(#aura) body:not(.profile_page) {
 }
 
 /* Single seamless top Hyper Violet atmospheric wash starting at y=0 (zero top strip seam, excludes Profile & Game Hubs) */
-html:not(#aura) body.responsive_page:not(.profile_page):not(:has(.apphub_HomeHeader)),
-html:not(#aura) body.flat_page:not(.profile_page):not(:has(.apphub_HomeHeader)),
-html:not(#aura) body.apphub_blue:not(:has(.apphub_HomeHeader)),
-html.responsive.DesktopUI:not(#aura) body:not(.profile_page):not(:has(.apphub_HomeHeader)) {
+html:not(.aura-has-hub-header):not(#aura) body.responsive_page:not(.profile_page),
+html:not(.aura-has-hub-header):not(#aura) body.flat_page:not(.profile_page),
+html:not(.aura-has-hub-header):not(#aura) body.apphub_blue,
+html.responsive.DesktopUI:not(.aura-has-hub-header):not(#aura) body:not(.profile_page) {
   background-image:
     radial-gradient(64% 480px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%),
     radial-gradient(42% 380px at 84% 36px, color-mix(in srgb, var(--aura-play-bg, #a855f7) 10%, transparent), transparent 72%) !important;
@@ -345,7 +345,7 @@ html:not(#aura) .sharedfiles_filterselect {
 
 html:not(#aura) .dselect_container .dropcontainer ul,
 html:not(#aura) .sharedfiles_filterselect_options {
-  background: var(--aura-gd-pane, #282e3a) !important;
+  background: var(--aura-glass-pane, #282e3a) !important;
   border: 1px solid var(--auc-rim-strong) !important;
   border-radius: var(--auc-r-md) !important;
   box-shadow: var(--auc-shadow) !important;
@@ -697,7 +697,7 @@ html:not(#aura) .ugc_options_tooltip,
 html:not(#aura) .community_tooltip,
 html:not(#aura) .emoticon_popup,
 html:not(#aura) .emoticon_hover {
-  background: var(--aura-gd-pane, #282e3a) !important;
+  background: var(--aura-glass-pane, #282e3a) !important;
   border: 1px solid var(--auc-rim-strong) !important;
   border-radius: var(--auc-r-md) !important;
   box-shadow: var(--auc-shadow) !important;
@@ -705,7 +705,7 @@ html:not(#aura) .emoticon_hover {
 }
 
 html:not(#aura) .miniprofile_hover .miniprofile_container .miniprofile_backdrop {
-  background: color-mix(in srgb, var(--aura-gd-pane, #282e3a) 78%, transparent) !important;
+  background: color-mix(in srgb, var(--aura-glass-pane, #282e3a) 78%, transparent) !important;
 }
 
 /* ---------- Shared Guides (/sharedfiles/) & Groups (/groups/) Cards ---------- */

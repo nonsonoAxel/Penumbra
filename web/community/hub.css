@@ -21,7 +21,7 @@
   html:not(#aura) .apphub_GetMoreContent,
   html:not(#aura) .apphub_GetMoreContentWait,
   html:not(#aura) .apphub_NoMoreContent,
-  html:not(#aura) .game_title_area:has(.apphub_HomeHeaderContent):not(:has(.apphub_HomeHeader)) {
+  html:not(#aura) .game_title_area.aura-gta-wide {
     width: var(--auc-wide) !important;
     max-width: none !important;
     margin-inline: auto !important;
@@ -45,7 +45,7 @@
 
 /* ---------- Atmospheric Background Wash ---------- */
 /* Community Home & Broadcasts: transparent shell letting base.css unified wash shine seamlessly from y=0 */
-html:not(#aura) body:has(.community_home_header) .apphub_background {
+html.aura-has-comm-header:not(#aura) .apphub_background {
   position: relative !important;
   padding-top: 20px !important;
   background: transparent !important;
@@ -53,7 +53,7 @@ html:not(#aura) body:has(.community_home_header) .apphub_background {
 }
 
 /* Game Hubs (/app/<id>/): preserve Steam's inline game background art as a soft top fade! */
-html:not(#aura) body:not(:has(.community_home_header)) .apphub_background {
+html:not(.aura-has-comm-header):not(#aura) .apphub_background {
   background-position: center top !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
@@ -103,8 +103,6 @@ html:not(#aura) .community_home_header {
     radial-gradient(60% 90% at 50% -20%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%) padding-box,
     var(--auc-card-solid) padding-box,
     linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 48%, rgba(255, 255, 255, 0.16)), rgba(255, 255, 255, 0.07) 52%, rgba(255, 255, 255, 0.09)) border-box !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
-  backdrop-filter: blur(18px) saturate(1.25) !important;
   box-shadow: var(--auc-spec), var(--auc-shadow) !important;
 }
 
@@ -306,7 +304,7 @@ html:not(#aura) .community_home_app_shortcuts_list {
 }
 
 @media (min-width: 911px) {
-  html:not(#aura) .community_home_app_shortcuts .community_home_shortcut_content:not(:has(.community_home_login)):not(:has(.community_home_app_shortcuts_list + .community_home_app_shortcuts_list)) .community_home_app_shortcuts_list {
+  html:not(#aura) .community_home_app_shortcuts .community_home_shortcut_content.aura-sc-4col .community_home_app_shortcuts_list {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
@@ -608,6 +606,8 @@ html:not(#aura) #AppHubCards .apphub_Card {
   border-radius: 18px !important;
   box-shadow: var(--auc-spec), var(--auc-shadow-sm) !important;
   overflow: hidden !important;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
   transition: transform 0.2s var(--aura-ease-spring, ease), border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
@@ -648,11 +648,11 @@ html.aura-masonry:not(#aura) #AppHubCards .apphub_Card {
   grid-row-end: span var(--aura-span, 68) !important;
 }
 
-html.aura-masonry:not(#aura) #AppHubCards .apphub_Card:not(:has(img.apphub_CardContentPreviewImage)) {
+html.aura-masonry:not(#aura) #AppHubCards .apphub_Card[data-aura-has-img="0"] {
   padding-bottom: 43px !important;
 }
 
-html.aura-masonry:not(#aura) #AppHubCards .apphub_Card:not(:has(img.apphub_CardContentPreviewImage)):has(.apphub_CardContentAuthorBlock.tall) {
+html.aura-masonry:not(#aura) #AppHubCards .apphub_Card[data-aura-has-img="0"][data-aura-tall="1"] {
   padding-bottom: 58px !important;
 }
 
@@ -744,12 +744,12 @@ html:not(#aura) .apphub_UserReviewCardContent .vote_header {
   margin-bottom: 10px !important;
 }
 
-html:not(#aura) .apphub_UserReviewCardContent .vote_header:has(img[src*="icon_thumbsUp"]) {
+html:not(#aura) .apphub_UserReviewCardContent .vote_header[data-aura-vote="up"] {
   background: color-mix(in srgb, var(--auc-ingame, #2ef296) 10%, transparent) !important;
   border-color: color-mix(in srgb, var(--auc-ingame, #2ef296) 28%, transparent) !important;
 }
 
-html:not(#aura) .apphub_UserReviewCardContent .vote_header:has(img[src*="icon_thumbsDown"]) {
+html:not(#aura) .apphub_UserReviewCardContent .vote_header[data-aura-vote="down"] {
   background: rgba(251, 113, 133, 0.10) !important;
   border-color: rgba(251, 113, 133, 0.28) !important;
 }

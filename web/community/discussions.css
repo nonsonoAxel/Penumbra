@@ -6,7 +6,7 @@
    ========================================================================== */
 
 @media (min-width: 911px) {
-  html:not(#aura) body:not(.profile_page) .maincontent:has(> .leftcol ~ .rightcol),
+  html:not(#aura) body:not(.profile_page) .maincontent.aura-disc-2col,
   html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent,
   html:not(#aura) div.discussions_page > .maincontent,
   html:not(#aura) div.discussions_page #discussions_tab_contents .maincontent {
@@ -16,42 +16,42 @@
     box-sizing: border-box !important;
   }
 
-  html:not(#aura) body:not(.profile_page) .maincontent:has(> .leftcol ~ .rightcol):not(:has(.steam_discussions_intro)) {
+  html:not(#aura) body:not(.profile_page) .maincontent.aura-disc-2col:not(.aura-disc-intro) {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) 380px !important;
     gap: 24px !important;
     align-items: start !important;
   }
 
-  html:not(#aura) body:not(.profile_page) .maincontent:has(> .leftcol ~ .rightcol):not(:has(.steam_discussions_intro)) > .leftcol,
-  html:not(#aura) body:not(.profile_page) .maincontent:has(> .leftcol ~ .rightcol):not(:has(.steam_discussions_intro)) > .rightcol {
+  html:not(#aura) body:not(.profile_page) .maincontent.aura-disc-2col:not(.aura-disc-intro) > .leftcol,
+  html:not(#aura) body:not(.profile_page) .maincontent.aura-disc-2col:not(.aura-disc-intro) > .rightcol {
     float: none !important;
     width: auto !important;
     margin: 0 !important;
     min-width: 0 !important;
   }
 
-  html:not(#aura) body:not(.profile_page) .maincontent:has(> .leftcol ~ .rightcol):not(:has(.steam_discussions_intro)) > .rightcol {
+  html:not(#aura) body:not(.profile_page) .maincontent.aura-disc-2col:not(.aura-disc-intro) > .rightcol {
     position: sticky !important;
     top: 20px !important;
     max-height: calc(100vh - 40px);
     overflow-y: auto;
   }
 
-  html:not(#aura) body:not(.profile_page) .maincontent:has(> .leftcol ~ .rightcol):not(:has(.steam_discussions_intro)) > :not(.leftcol, .rightcol) {
+  html:not(#aura) body:not(.profile_page) .maincontent.aura-disc-2col:not(.aura-disc-intro) > :not(.leftcol, .rightcol) {
     grid-column: 1 / -1;
   }
 
-  html:not(#aura) body:not(.profile_page) .maincontent:has(> .leftcol ~ .rightcol) > div[style*="clear"] {
+  html:not(#aura) body:not(.profile_page) .maincontent.aura-disc-2col > div[style*="clear"] {
     display: none !important;
   }
 
   /* Discussions Home: Centered Aura Obsidian Glass Hero (exact 20px top offset & compact height matching Community Home) */
-  html:not(#aura) div.discussions_page > .grouppage_content_area:has(.steam_discussions_intro) {
+  html:not(#aura) div.discussions_page > .grouppage_content_area.aura-disc-intro {
     padding-top: 0 !important;
   }
 
-  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) {
+  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -69,8 +69,8 @@
     box-shadow: var(--auc-spec), var(--auc-shadow) !important;
   }
 
-  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) > .leftcol,
-  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) > .rightcol {
+  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro > .leftcol,
+  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro > .rightcol {
     float: none !important;
     width: 100% !important;
     max-width: none !important;
@@ -80,7 +80,7 @@
     overflow: visible !important;
   }
 
-  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) > .rightcol {
+  html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro > .rightcol {
     padding-top: 12px !important;
     border-top: 1px solid var(--auc-rim) !important;
   }
@@ -124,7 +124,7 @@ html:not(#aura) .discussions_frame_header {
   padding-top: 0 !important;
 }
 
-html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) h2.large_title,
+html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro h2.large_title,
 html:not(#aura) .discussions_frame_header h1,
 html:not(#aura) .discussion_tab_content_area h2,
 html:not(#aura) .discussion_tab_content_area h2.discussion_primary_header {
@@ -133,7 +133,7 @@ html:not(#aura) .discussion_tab_content_area h2.discussion_primary_header {
   letter-spacing: -0.025em !important;
 }
 
-html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) h2.large_title {
+html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro h2.large_title {
   font-size: 28px !important;
   line-height: 1.15 !important;
   margin: 0 0 12px 0 !important;
@@ -262,7 +262,7 @@ html:not(#aura) .discussionSearchTextSubmitImg:hover {
 }
 
 /* Centered Horizontal Resources Strip inside Discussions Home Hero */
-html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) .rightbox {
+html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro .rightbox {
   background: transparent !important;
   box-shadow: none !important;
   border-radius: 0 !important;
@@ -274,11 +274,11 @@ html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(
   gap: 10px 16px !important;
 }
 
-html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) .rightbox .rule {
+html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro .rightbox .rule {
   display: none !important;
 }
 
-html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) .rightbox .content.discussions_links {
+html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro .rightbox .content.discussions_links {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
@@ -287,7 +287,7 @@ html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(
   padding: 0 !important;
 }
 
-html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) .discussions_links .weblink {
+html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro .discussions_links .weblink {
   margin: 0 !important;
   padding: 4px 12px !important;
   border-radius: var(--auc-pill) !important;
@@ -296,7 +296,7 @@ html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(
   transition: background-color 0.14s ease, box-shadow 0.14s ease !important;
 }
 
-html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent:has(.steam_discussions_intro) .discussions_links .weblink:hover {
+html:not(#aura) div.discussions_page .grouppage_content_area > .maincontent.aura-disc-intro .discussions_links .weblink:hover {
   background: var(--auc-tab-on) !important;
   box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
 }
@@ -421,6 +421,8 @@ html:not(#aura) .forum_topics {
 
 html:not(#aura) .forum_topic {
   position: relative !important;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56px;
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
@@ -702,7 +704,7 @@ html:not(#aura) .forum_paging {
 }
 
 html:not(#aura) .forum_topic_tooltip {
-  background: var(--aura-gd-pane, #10131e) !important;
+  background: var(--aura-glass-pane, #10131e) !important;
   border: 1px solid var(--auc-rim-strong) !important;
   border-radius: var(--auc-r-md) !important;
   box-shadow: var(--auc-shadow) !important;

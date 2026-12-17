@@ -31,12 +31,12 @@
 }
 
 /* ---------- Canvas, Glass Dusk Ground & Typography ---------- */
-html:not(.aura-ov):not(:has(> body._1UJDmU3N-pkv7oTJ_Zf9nK)):not(:has(> body.OverlayPopupBody)):not(:has(> body.ContextMenuPopupBody)):not(:has(> body.DesktopToastContainer)) {
+html:not(.aura-ov):not(:has(> body._68Ebf3RFJvI-)):not(:has(> body.ContextMenuPopupBody)):not(:has(> body.DesktopToastContainer)) {
   background: var(--aura-canvas) !important;
 }
 
-body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) {
-  background: var(--aura-gd-ground) !important;
+body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._68Ebf3RFJvI-) {
+  background: var(--aura-glass-ground) !important;
   background-color: var(--aura-canvas) !important;
   color: var(--aura-text) !important;
   font-family: var(--aura-font-sans) !important;
@@ -82,8 +82,8 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7o
 
 /* ---------- Friends List Column & Single-Window Divider ---------- */
 .friendsListContainer {
-  background: var(--aura-gd-glass) !important;
-  border-right: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-glass) !important;
+  border-right: 1px solid var(--aura-glass-rim) !important;
 }
 
 .friendsui-container .friendlist,
@@ -94,7 +94,7 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7o
 }
 
 .singleWindowDivider {
-  background: var(--aura-gd-rim) !important;
+  background: var(--aura-glass-rim) !important;
   width: 2px !important;
 }
 
@@ -144,8 +144,8 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7o
   padding: 0 10px 0 5px !important;
   box-sizing: border-box !important;
   border-radius: var(--aura-r-pill) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   cursor: pointer !important;
   -webkit-app-region: no-drag !important;
   transform: none !important;
@@ -154,7 +154,7 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7o
 }
 
 .currentUserContainer .AvatarAndUser:hover {
-  background: var(--aura-gd-hover) !important;
+  background: var(--aura-glass-hover) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 42%, transparent) !important;
 }
 
@@ -277,7 +277,7 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7o
 
 .currentUserContainer .personaName,
 .currentUserContainer .labelHolder .playerName,
-.currentUserContainer .nOdcT-MoOaXGePXLyPe0H {
+.currentUserContainer .DiM-YEuAiRQ- {
   font-size: 13px !important;
   font-weight: 600 !important;
   line-height: 1.15 !important;
@@ -342,8 +342,8 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7o
   padding: 0 !important;
   box-sizing: border-box !important;
   border-radius: var(--aura-r-pill) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   color: var(--aura-text-muted) !important;
   cursor: pointer !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -352,8 +352,8 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._1UJDmU3N-pkv7o
 }
 
 #aura-friends-header-actions > button:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
 }
 
@@ -412,7 +412,7 @@ html.aura-friends-js .friendListHeaderContainer a:has(.addFriendButton):not(#aur
 }
 
 .friendsui-container .title-area-icon:hover {
-  background: var(--aura-gd-hover) !important;
+  background: var(--aura-glass-hover) !important;
 }
 
 .friendsui-container .title-area-icon.closeButton:hover {
@@ -441,8 +441,8 @@ html.aura-friends-js .friendListHeaderContainer a:has(.addFriendButton):not(#aur
   padding: 0 !important;
   box-sizing: border-box !important;
   border-radius: var(--aura-r-md, 14px) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   overflow: hidden !important;
   transform: none !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -450,8 +450,8 @@ html.aura-friends-js .friendListHeaderContainer a:has(.addFriendButton):not(#aur
 }
 
 .quickAccessFriends > .favoriteElement:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
 }
 
 .quickAccessFriends > .favoriteElement:has(.friend.ingame):hover {
@@ -603,8 +603,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   box-sizing: border-box !important;
   overflow: hidden !important;
   border-radius: var(--aura-r-pill) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   cursor: text !important;
   transition: border-color var(--aura-t-fast) var(--aura-ease-emphasized),
               background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -612,8 +612,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 }
 
 .socialTabContainer .TabSearchButton:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
 }
 
 .socialTabContainer .TabSearchButton:focus-within {
@@ -837,8 +837,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   margin: 2px 12px 8px !important;
   padding: 2px 0 6px !important;
   border-radius: var(--aura-r-md, 16px) !important;
-  background: var(--aura-gd-card) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-card) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
 }
 
 .friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) > .groupName {
@@ -891,8 +891,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   padding: 8px 10px !important;
   box-sizing: border-box !important;
   border-radius: var(--aura-r-md, 14px) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   box-shadow: none !important;
   contain: layout style !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -1118,7 +1118,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   padding: 0 !important;
   border-radius: var(--aura-r-sm, 10px) !important;
   background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   color: var(--aura-text-muted) !important;
   cursor: pointer !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -1208,7 +1208,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 /* ---------- Group Chats Section (in the same unified list) ---------- */
 .FriendsListChatSection {
   background: transparent !important;
-  border-top: 1px solid var(--aura-gd-rim) !important;
+  border-top: 1px solid var(--aura-glass-rim) !important;
 }
 
 .FriendsListChatSection .chatSectionTitle {
@@ -1233,15 +1233,15 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   margin: 0 12px 6px !important;
   padding: 8px 10px !important;
   border-radius: var(--aura-r-md, 14px) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
               border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
 .FriendsListChatSection .ChatRoomListGroupItem_header:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
 }
 
 .FriendsListChatSection .ChatRoomGroupAvatar {
@@ -1250,17 +1250,17 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 
 .friendListFooter,
 .socialListTab {
-  background: var(--aura-gd-glass-strong) !important;
-  border-top: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-glass-strong) !important;
+  border-top: 1px solid var(--aura-glass-rim) !important;
 }
 
-/* ---------- Chat Tabs (Real Steam CSS-Module ChatTab _2XZq-_f6npaQdAgeRzKIkz + Active Yd-DsWkYiFiYwpci--Yk_) ---------- */
+/* ---------- Chat Tabs (Real Steam CSS-Module ChatTab CKeTo7GUttw- + Active vkipGY2XbEk-) ---------- */
 .chatTabSetContainer,
 .ChatTabs,
 .titleBarContainer.ChatTabs {
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--aura-gd-rim) !important;
+  border-bottom: 1px solid var(--aura-glass-rim) !important;
   box-shadow: none !important;
 }
 
@@ -1276,19 +1276,19 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   gap: 6px !important;
 }
 
-._3f1rJf0BU79ub9YR2KihaT {
+._3FQwjlIgi7w- {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz {
+.CKeTo7GUttw- {
   height: 34px !important;
   margin: 0 !important;
   padding: 0 8px 0 8px !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   box-shadow: none !important;
   color: var(--aura-text-muted) !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -1296,51 +1296,51 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
               color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz::before,
-._2XZq-_f6npaQdAgeRzKIkz::after {
+.CKeTo7GUttw-::before,
+.CKeTo7GUttw-::after {
   display: none !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz:hover:not(.Yd-DsWkYiFiYwpci--Yk_) {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+.CKeTo7GUttw-:hover:not(.vkipGY2XbEk-) {
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_ {
+.CKeTo7GUttw-.vkipGY2XbEk- {
   background: color-mix(in srgb, var(--aura-accent) 22%, var(--aura-surface-low, #262b36)) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
   color: var(--aura-text) !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz .vs5AhAWHJLa_eDOBkDcMy {
+.CKeTo7GUttw- .IIEeOQ9-j-A- {
   gap: 6px !important;
   min-width: 0 !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY,
-._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY > *,
-._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY .labelHolder {
+.CKeTo7GUttw- ._21I8pyEfvklCsrYIcsBtYY,
+.CKeTo7GUttw- ._21I8pyEfvklCsrYIcsBtYY > *,
+.CKeTo7GUttw- ._21I8pyEfvklCsrYIcsBtYY .labelHolder {
   min-width: 0 !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY .nOdcT-MoOaXGePXLyPe0H,
-._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY ._2Ri005Wg_uXDTa71kdRbcN {
+.CKeTo7GUttw- ._21I8pyEfvklCsrYIcsBtYY .DiM-YEuAiRQ-,
+.CKeTo7GUttw- ._21I8pyEfvklCsrYIcsBtYY ._2Ri005Wg_uXDTa71kdRbcN {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz .avatarHolder img.avatar,
+.CKeTo7GUttw- .avatarHolder img.avatar,
 .ChatTabContent .avatarHolder img.avatar {
   border-radius: 50% !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz ._21I8pyEfvklCsrYIcsBtYY .friend .avatarHolder .avatarStatus {
+.CKeTo7GUttw- ._21I8pyEfvklCsrYIcsBtYY .friend .avatarHolder .avatarStatus {
   display: none !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz ._1JXI4j2_xSpVK1YjyEuebr {
+.CKeTo7GUttw- .f4-Y24cYh0c- {
   width: 20px !important;
   height: 20px !important;
   border-radius: 50% !important;
@@ -1351,7 +1351,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-._2XZq-_f6npaQdAgeRzKIkz ._1JXI4j2_xSpVK1YjyEuebr:hover {
+.CKeTo7GUttw- .f4-Y24cYh0c-:hover {
   background: rgba(255, 255, 255, 0.12) !important;
 }
 
@@ -1359,14 +1359,14 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   height: 34px !important;
   width: 34px !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   box-shadow: none !important;
 }
 
 .chatTabSelector:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
 }
 
 /* ---------- Chat Pane (Docked or Separate) ---------- */
@@ -1388,12 +1388,12 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   position: relative !important;
   margin: 10px 14px 4px !important;
   padding: 8px 12px !important;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0.05), transparent 60%), var(--aura-gd-glass) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.05), transparent 60%), var(--aura-glass-glass) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: var(--aura-r-lg, 18px) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
-  backdrop-filter: var(--aura-gd-blur) !important;
+  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
+  backdrop-filter: var(--aura-glass-blur) !important;
 }
 
 .chatWindow .chatHeader .chatHeaderGradient {
@@ -1405,7 +1405,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   box-sizing: border-box !important;
   padding: 2px !important;
   background: var(--aura-surface-low) !important;
-  border: 2px solid var(--aura-gd-rim-strong, rgba(255,255,255,.14)) !important;
+  border: 2px solid var(--aura-glass-rim-strong, rgba(255,255,255,.14)) !important;
 }
 
 .chatWindow .chatHeader .playerName,
@@ -1431,8 +1431,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   align-items: center !important;
   justify-content: center !important;
   border-radius: 50% !important;
-  background: var(--aura-gd-pane) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-pane) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36) !important;
   z-index: 6 !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -1441,7 +1441,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 }
 
 .chatWindow .inviteAnotherFriendButton:hover {
-  background: var(--aura-gd-hover) !important;
+  background: var(--aura-glass-hover) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
   transform: scale(1.05) !important;
 }
@@ -1455,7 +1455,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   padding: 16px 54px 14px 14px !important;
 }
 
-/* Clean message hover & floating Aura Addons pill (never set display — Steam toggles it on hover / .Gri0tNPNOm28kF5SK9qGd) */
+/* Clean message hover & floating Aura Addons pill (never set display — Steam toggles it on hover / .-LnWCROxTOE-) */
 ._3qYm9oxf8MdyvQDJgbfCrF {
   border-radius: var(--aura-r-sm, 12px) !important;
   transition: background-color 0.12s ease !important;
@@ -1474,8 +1474,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   gap: 4px !important;
   align-items: center !important;
   border-radius: 9999px !important;
-  background: var(--aura-gd-pane) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-pane) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45) !important;
   z-index: 1600 !important;
 }
@@ -1491,18 +1491,18 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 }
 
 ._3qYm9oxf8MdyvQDJgbfCrF ._10OzYaCdn7cgVMec9ozEJG ._2ovvDFSsxzUoYuqzJsxecQ:hover {
-  background-color: var(--aura-gd-hover) !important;
+  background-color: var(--aura-glass-hover) !important;
   color: var(--aura-text) !important;
 }
 
 .VoiceToggle {
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
 }
 
 .VoiceToggle.Inactive:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
 }
 
 .VoiceToggle.Active {
@@ -1531,9 +1531,9 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   border-radius: 50% !important;
 }
 
-.ChatSpeaker .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right,
-.ChatSpeaker .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.ChatSpeaker .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe,
+.ChatSpeaker .smhvevvCFp8- .EeWmhKXgAF8-.right,
+.ChatSpeaker .smhvevvCFp8- .EeWmhKXgAF8-.bottom,
+.ChatSpeaker .smhvevvCFp8- .EeWmhKXgAF8-,
 .ChatSpeaker .avatarHolder .avatarStatus.right,
 .ChatSpeaker .avatarHolder .avatarStatus.bottom,
 .ChatSpeaker .avatarHolder .avatarStatus,
@@ -1543,8 +1543,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 
 .timeDivision .preHorizDivider,
 .timeDivision .horizDivider {
-  border-color: var(--aura-gd-rim) !important;
-  background: var(--aura-gd-rim) !important;
+  border-color: var(--aura-glass-rim) !important;
+  background: var(--aura-glass-rim) !important;
 }
 
 /* Clean, balanced Aura Message Bubbles (uniform 14px radius — never lopsided on left-aligned messages) */
@@ -1555,7 +1555,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   margin-block: 3px !important;
   padding: 8px 13px !important;
   background: var(--aura-fr-bubble) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--pb-r-ui, 12px) !important;
   color: var(--aura-text) !important;
   font-size: 13.5px !important;
@@ -1583,8 +1583,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 .ChatMessageInvite {
   max-width: 380px !important;
   padding: 12px !important;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 8%, transparent), transparent 60%), var(--aura-gd-card) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 8%, transparent), transparent 60%), var(--aura-glass-card) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-lg, 18px) !important;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4) !important;
 }
@@ -1624,8 +1624,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 
 /* ---------- Unified Aura Composer Bar (kills Steam's 3 nested #1b1c20 square boxes & .chatEntry>* margin-bottom:8px) ---------- */
 .chatWindow .chatEntry {
-  background: var(--aura-gd-glass) !important;
-  border-top: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-glass) !important;
+  border-top: 1px solid var(--aura-glass-rim) !important;
   padding: 10px 20px 12px 14px !important;
   gap: 8px !important;
   align-items: flex-end !important;
@@ -1646,7 +1646,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   padding: 4px 5px 4px 14px !important;
   box-sizing: border-box !important;
   background: rgba(0, 0, 0, 0.24) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: 20px !important;
   box-shadow: none !important;
   transition: border-color var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -1660,7 +1660,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent) 14%, transparent) !important;
 }
 
-.chatEntry ._113iuw_HlE_qSgt9cGWCSv,
+.chatEntry .FcUxYTJ41iw-,
 .chatEntry textarea,
 textarea.chatTextarea,
 textarea[class*="chatTextarea"] {
@@ -1708,7 +1708,7 @@ textarea[class*="chatTextarea"] {
 }
 
 .chatEntry ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc.jaQN2IyN4P8LZXJ6P11qy:not(.Aupswi7-c-w3XwNO5cp2i):not(._3zOBeq5W4cNK3lRz_7aroW) {
-  background: var(--aura-gd-soft) !important;
+  background: var(--aura-glass-soft) !important;
   color: var(--aura-text-muted) !important;
   box-shadow: none !important;
   opacity: 0.72 !important;
@@ -1725,7 +1725,7 @@ textarea[class*="chatTextarea"] {
 }
 
 /* Strip Steam's nested square #1b1c20 wrappers around Emoji, Attachment & Voice */
-.chatEntry .W0OhkJtz8zMUW8Mhu0BMO,
+.chatEntry .-OdMBhmRPrM-,
 .chatEntry ._2WfNoLBdfKwyutA6ho4aSH {
   background: transparent !important;
   box-shadow: none !important;
@@ -1738,7 +1738,7 @@ textarea[class*="chatTextarea"] {
   align-items: center !important;
 }
 
-.chatEntry .W0OhkJtz8zMUW8Mhu0BMO {
+.chatEntry .-OdMBhmRPrM- {
   height: 46px !important;
   max-height: 46px !important;
   align-self: flex-end !important;
@@ -1762,8 +1762,8 @@ textarea[class*="chatTextarea"] {
   margin: 0 !important;
   padding: 0 !important;
   border-radius: 50% !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   color: var(--aura-text-muted) !important;
   box-shadow: none !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -1773,8 +1773,8 @@ textarea[class*="chatTextarea"] {
 
 .chatEntry .RVIs84dAE6wHcjH9tkinc.Aupswi7-c-w3XwNO5cp2i:hover,
 .chatEntry .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
 }
 
@@ -1848,15 +1848,15 @@ textarea[class*="chatTextarea"] {
 
 .ScrollToBottomButton {
   border-radius: 9999px !important;
-  background: var(--aura-gd-hover) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
 }
 
 /* Group chat member list */
 .MemberListColumn,
 .chatRoomGroupNavColumn {
-  background: var(--aura-gd-glass) !important;
-  border-color: var(--aura-gd-rim) !important;
+  background: var(--aura-glass-glass) !important;
+  border-color: var(--aura-glass-rim) !important;
 }
 
 /* ---------- Chat Emoticon / Sticker / Effect Picker (Aura Smoked Glass + Pill Controls) ---------- */
@@ -1885,7 +1885,7 @@ body:not(.ContextMenuPopupBody) .contextMenu .Picker {
   opacity: 1 !important;
   border: 1px solid transparent !important;
   border-radius: 9999px !important;
-  background: var(--aura-gd-soft) !important;
+  background: var(--aura-glass-soft) !important;
   box-shadow: none !important;
   transition: background 0.14s var(--aura-ease-emphasized),
               border-color 0.14s var(--aura-ease-emphasized),
@@ -1893,12 +1893,12 @@ body:not(.ContextMenuPopupBody) .contextMenu .Picker {
 }
 
 .contextMenu .Picker .Tab:hover .TabContent {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim) !important;
 }
 
 .contextMenu .Picker .Tab.Active .TabContent {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
 }
 
@@ -1924,7 +1924,7 @@ body:not(.ContextMenuPopupBody) .contextMenu .Picker {
   height: 32px !important;
   padding: 0 14px !important;
   background: rgba(0, 0, 0, 0.28) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: 9999px !important;
   color: var(--aura-text) !important;
   font-family: var(--aura-font-sans) !important;
@@ -1961,5 +1961,5 @@ body:not(.ContextMenuPopupBody) .contextMenu .Picker .SectionTitle {
 }
 
 .contextMenu .Picker .ItemList > .Item:hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
 }

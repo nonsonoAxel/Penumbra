@@ -20,10 +20,10 @@ body.ContextMenuPopupBody::after { display: none !important; }
 /* Popup menus: whole smoked fill + expressive rounded shell + inset rim (no outer border) */
 body.ContextMenuPopupBody .contextMenuContents,
 body.ContextMenuPopupBody .MenuPopup {
-  background: var(--aura-gd-pane) !important;
+  background: var(--aura-glass-pane) !important;
   border: 0 !important;
   border-radius: var(--aura-r-md, 16px) !important;
-  box-shadow: inset 0 0 0 1px var(--aura-gd-rim-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
   overflow: hidden !important;
 }
@@ -37,12 +37,12 @@ body:not(.ContextMenuPopupBody) .contextMenu:not(:has(> .cmdpal--hosted)) {
 }
 body:not(.ContextMenuPopupBody) .contextMenuContents,
 body:not(.ContextMenuPopupBody) .contextMenu.DropDown:not(:has(> .contextMenuContents)) {
-  background: var(--aura-gd-glass-strong) !important;
-  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
-  backdrop-filter: var(--aura-gd-blur) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-glass-strong) !important;
+  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
+  backdrop-filter: var(--aura-glass-blur) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: var(--aura-r-md, 16px) !important;
-  box-shadow: var(--aura-gd-pop-shadow) !important;
+  box-shadow: var(--aura-glass-pop-shadow) !important;
   color: var(--aura-text) !important;
   font-family: var(--aura-font-sans) !important;
 }
@@ -65,17 +65,17 @@ body:not(.ContextMenuPopupBody) :is(.contextMenuContents, .MenuPopup, .DialogDro
 .contextMenuItem.Focused,
 .MenuPopup .MenuItem.Item:hover,
 .MenuPopup .MenuItem.Item.Focus {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }
 .MenuItem.Separator,
 hr.MenuItem,
 .contextMenu.DropDown .Rule {
-  background: var(--aura-gd-rim) !important;
+  background: var(--aura-glass-rim) !important;
   border: none !important;
 }
 .ContextMenuSeparator + .contextMenuItem {
-  border-top-color: var(--aura-gd-rim) !important;
+  border-top-color: var(--aura-glass-rim) !important;
   border-top-left-radius: 0 !important;
   border-top-right-radius: 0 !important;
 }
@@ -97,7 +97,7 @@ hr.MenuItem,
   border-radius: 9999px !important;
 }
 .contextMenu.DropDown .DialogCheckbox_Container.Row:not(.Disabled):hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
 }
 
 /* Game menu action row (Play / Install…): Signature Accent pill */
@@ -122,11 +122,11 @@ body:not(.ContextMenuPopupBody) .contextMenuItem.Play {
 /* Notifications menu (same popup window kind) */
 body.ContextMenuPopupBody .contextMenuContents.NotificationsMenu,
 .contextMenu .contextMenuContents.NotificationsMenu {
-  background: var(--aura-gd-pane) !important;
+  background: var(--aura-glass-pane) !important;
   background-image: none !important;
   border: 0 !important;
   border-radius: var(--aura-r-md, 16px) !important;
-  box-shadow: inset 0 0 0 1px var(--aura-gd-rim-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
 }
 
 .NotificationsMenu .NotificationHeader .AllNotificationsTitle {
@@ -148,37 +148,37 @@ body.ContextMenuPopupBody .contextMenuContents.NotificationsMenu,
 }
 
 .NotificationsMenuEntriesContainer > div,
-.NotificationsMenu .NotificationMenuItem {
+.NotificationsMenu .pgLfQtIqMKk- {
   border-radius: var(--aura-r-sm, 12px) !important;
   overflow: hidden !important;
 }
 
 .NotificationsMenuEntriesContainer > div:hover,
-.NotificationsMenu .NotificationMenuItem:hover {
+.NotificationsMenu .pgLfQtIqMKk-:hover {
   background: transparent !important;
 }
 
-.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .PinnedTemplateDesktop) {
+.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .N-3dV6EGIb0-) {
   position: relative !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-sm, 12px) !important;
   transition: background 0.14s var(--aura-ease-emphasized),
               border-color 0.14s var(--aura-ease-emphasized) !important;
 }
 
-.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .PinnedTemplateDesktop):hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .N-3dV6EGIb0-):hover {
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
 }
 
-.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .PinnedTemplateDesktop).Unread,
-.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .PinnedTemplateDesktop).Unread:hover {
-  background: color-mix(in srgb, var(--aura-accent) 14%, var(--aura-gd-soft)) !important;
+.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .N-3dV6EGIb0-).Unread,
+.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .N-3dV6EGIb0-).Unread:hover {
+  background: color-mix(in srgb, var(--aura-accent) 14%, var(--aura-glass-soft)) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 38%, transparent) !important;
 }
 
-.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .PinnedTemplateDesktop).Unread::before {
+.NotificationsMenu :is(.AllNotificationsTemplate, .StandardTemplateDesktop, .N-3dV6EGIb0-).Unread::before {
   content: "" !important;
   position: absolute !important;
   left: 3px !important;
@@ -207,8 +207,8 @@ body.ContextMenuPopupBody .contextMenuContents.NotificationsMenu,
 }
 
 .AllNotificationsButton {
-  background: var(--aura-gd-hover) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-hover) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: 9999px !important;
   color: var(--aura-text) !important;
   font-weight: 600 !important;
@@ -217,7 +217,7 @@ body.ContextMenuPopupBody .contextMenuContents.NotificationsMenu,
 }
 
 .AllNotificationsButton:hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 42%, transparent) !important;
   color: #fff !important;
 }
@@ -237,10 +237,10 @@ body.DesktopToastContainer::after {
 }
 
 body.DesktopToastContainer .DesktopToastPopup {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 16%, var(--aura-gd-pane)), var(--aura-gd-pane) 68%) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 16%, var(--aura-glass-pane)), var(--aura-glass-pane) 68%) !important;
   border: 0 !important;
   border-radius: var(--aura-r-md, 16px) !important;
-  box-shadow: inset 0 0 0 1px var(--aura-gd-rim-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
   overflow: hidden !important;
 }
@@ -267,11 +267,11 @@ body.DesktopToastContainer .DesktopToastTemplate :is(.AppLogo, .StandardLogoDime
 
 /* Drop-down lists (settings, Millennium, dialogs). Steam's rule is !important and 4 classes deep. */
 .DialogDropDownMenu.DialogDropDownMenu.DialogDropDownMenu._DialogInputContainer,
-._30wJO3MC4x-I1OWpy1TAeE._30wJO3MC4x-I1OWpy1TAeE._30wJO3MC4x-I1OWpy1TAeE {
-  background: var(--aura-gd-pane) !important;
+.AWM2T-sfNd0-.AWM2T-sfNd0-.AWM2T-sfNd0- {
+  background: var(--aura-glass-pane) !important;
   border: 0 !important;
   border-radius: var(--aura-r-md, 16px) !important;
-  box-shadow: 0 0 0 1px var(--aura-gd-rim-strong), 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 0 0 1px var(--aura-glass-rim-strong), 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
   overflow: hidden !important;
 }
 .DialogDropDownMenu .DropDownItems {
@@ -279,7 +279,7 @@ body.DesktopToastContainer .DesktopToastTemplate :is(.AppLogo, .StandardLogoDime
   color: var(--aura-text-muted) !important;
 }
 .DialogDropDownMenu .DropDownItems:is(:hover, :focus) {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }
 .DialogDropDownMenu .DropDownItems.OptionsRule {
@@ -288,35 +288,35 @@ body.DesktopToastContainer .DesktopToastTemplate :is(.AppLogo, .StandardLogoDime
 }
 
 /* Tooltips & Friend Status / Mini-Profile Hover Cards */
-.TextToolTip {
-  background: var(--aura-gd-pane) !important;
+.sT2QLMTaLYc- {
+  background: var(--aura-glass-pane) !important;
   border-radius: var(--aura-r-sm, 12px) !important;
-  box-shadow: 0 0 0 1px var(--aura-gd-rim-strong), 0 14px 30px -10px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 0 0 1px var(--aura-glass-rim-strong), 0 14px 30px -10px rgba(0, 0, 0, 0.85) !important;
   color: var(--aura-text) !important;
   font-family: var(--aura-font-sans) !important;
 }
 
-.FriendStatusHover,
+.hIwvrdeTkyw-,
 .miniprofile_hover .miniprofile_container {
-  background: var(--aura-gd-pane) !important;
+  background: var(--aura-glass-pane) !important;
   border-radius: var(--aura-r-md, 16px) !important;
-  box-shadow: 0 0 0 1px var(--aura-gd-rim-strong), var(--aura-gd-pop-shadow) !important;
+  box-shadow: 0 0 0 1px var(--aura-glass-rim-strong), var(--aura-glass-pop-shadow) !important;
   color: var(--aura-text) !important;
   font-family: var(--aura-font-sans) !important;
   overflow: hidden !important;
 }
 
-.FriendStatusHover *,
+.hIwvrdeTkyw- *,
 .miniprofile_hover .miniprofile_container * {
   font-family: var(--aura-font-sans) !important;
 }
 
 .miniprofile_hover .miniprofile_container .miniprofile_background {
-  background: radial-gradient(ellipse farthest-corner at 20% 25%, color-mix(in srgb, var(--aura-accent) 20%, transparent), var(--aura-gd-pane) 72%) !important;
+  background: radial-gradient(ellipse farthest-corner at 20% 25%, color-mix(in srgb, var(--aura-accent) 20%, transparent), var(--aura-glass-pane) 72%) !important;
 }
 
 .miniprofile_hover .miniprofile_container .miniprofile_backdrop {
-  background: color-mix(in srgb, var(--aura-gd-pane) 78%, transparent) !important;
+  background: color-mix(in srgb, var(--aura-glass-pane) 78%, transparent) !important;
 }
 
 .miniprofile_hover .miniprofile_playersection .playersection_avatar,

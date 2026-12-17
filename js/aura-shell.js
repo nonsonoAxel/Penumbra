@@ -19,15 +19,15 @@
     !root.classList.contains("MillenniumWindow_MainSteamWindow") &&
     !/^Steam$/i.test((document.title || "").trim())
   ) return;
-  const TOPBAR = "._3Z7VQ1IMk4E3HsHvrkLNgo";
-  const STEAM_PILL = "._2UyOBeiSdBayaFdRa39N2O";
-  const NAV_CAPSULE = "._2D64jIEK7wpUR_NlObDW76";
-  const NAV_BTN = "._7AlhCx3XGzBeIrQaCneUD";
-  const NAV_LABEL = "._19axKcqYRuaJ8vdYKYmtTQ";
-  const RIGHT_AREA = "._1-9sir4j_KQiMqdkZjQN0u";
-  const ACCOUNT_BLOCK = "._3cykd-VfN_xBxf3Qxriccm";
-  const LIFTED_CONTAINER = "._1_yS5UP7el0aN4vntx3dx";
-  const LIFTED_BAR = "._3vCzSrrXZzZjVJFZNg9SGu";
+  const TOPBAR = ".d6lC1DgobB8-";
+  const STEAM_PILL = ".ytSNyYnMij4-";
+  const NAV_CAPSULE = ".TeJUR2Ktcfk-";
+  const NAV_BTN = "._9i6wly5eFP8-";
+  const NAV_LABEL = "._7Ncqx72nJZs-";
+  const RIGHT_AREA = ".vhl-71y9Fbg-";
+  const ACCOUNT_BLOCK = ".lTKivHuJlDM-";
+  const LIFTED_CONTAINER = ".DzHIT5Uwdts-";
+  const LIFTED_BAR = "._--1xTZwIX4E-";
   const STUDIO_BTN_ID = "aura-studio-hb";
   const STUDIO_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -54,7 +54,7 @@
       });
     }
     if (btn.previousElementSibling !== steam) {
-      steam.after(btn);
+      steam['after'](btn);
     }
     return btn;
   }
@@ -69,8 +69,12 @@
   let resizeObserver = null;
   let headerObserver = null;
   let bootObserver = null;
-  let intervalId = null;
   let rafId = null;
+  let cachedNavFullW = 0;
+  let cachedNavIconsW = 0;
+  let cachedNavCount = -1;
+  let lastNavIcons = null;
+  let lastNavShift = null;
 
   function setProp(name, value) {
     if (root.style.getPropertyValue(name) !== value) {
@@ -97,7 +101,7 @@
     const rightArea = document.querySelector(RIGHT_AREA);
     if (rightArea) {
       const buttons = rightArea.querySelectorAll(
-        "._5wILZhsLODVwGfcJ0hKmJ, .RtSv39ZoBOySnb8XQ5hJf, ._3yD46y5pd3zOGR7CzKs0mC, ._3LKQ3S_yqrebeNLF6aeiog, ._13vrqU6oOqmmxrsZSW5O39, ._3arz-hc3FJ0QKXLPRUSaah"
+        ".g6Q-3IUe2mE-, .NrXJnE7n0oc-, .VqBHOVNze5M-, ._-7-qiduVay0-, .alU3I0pZ40g-, .cxrjffWWxAE-"
       );
       for (const btn of buttons) inspect(btn);
     }
@@ -124,6 +128,62 @@
     }
   }
 
+  // Centred capsule: cached widths, toggle classes ONLY on state change (zero double reflow)
+  function fitNav(nav, steam, studioBtn, liftedBar, rightClusterLeft) {
+    if (!nav || !steam || rightClusterLeft === null) return;
+    const W = window.innerWidth;
+    const lAnchor = studioBtn && studioBtn.isConnected && studioBtn.offsetWidth > 0 ? studioBtn : steam;
+    const left = lAnchor.getBoundingClientRect().right + 10;
+    const right = rightClusterLeft - 6 - (liftedBar ? liftedBar.offsetWidth + 6 : 0) - 4;
+    const fits = (w) => W / 2 - w / 2 >= left && W / 2 + w / 2 <= right;
+    const forced = root.getAttribute("data-aura-header") === "icons";
+
+    const count = nav.childElementCount;
+    if (count !== cachedNavCount) {
+      cachedNavCount = count;
+      cachedNavFullW = 0;
+      cachedNavIconsW = 0;
+    }
+
+    const curIcons = root.classList.contains("aura-nav-icons");
+    const curW = nav.offsetWidth;
+    if (curW > 0) {
+      if (curIcons) cachedNavIconsW = curW;
+      else cachedNavFullW = curW;
+    }
+
+    let wantIcons = forced;
+    if (!wantIcons) {
+      if (!cachedNavFullW && curIcons) {
+        root.classList.remove("aura-nav-icons");
+        cachedNavFullW = nav.offsetWidth;
+      }
+      wantIcons = cachedNavFullW > 0 ? !fits(cachedNavFullW) : false;
+    }
+    if (lastNavIcons !== wantIcons || root.classList.contains("aura-nav-icons") !== wantIcons) {
+      root.classList.toggle("aura-nav-icons", wantIcons);
+      lastNavIcons = wantIcons;
+    }
+
+    let w = wantIcons ? cachedNavIconsW : cachedNavFullW;
+    if (!w) {
+      w = nav.offsetWidth;
+      if (w > 0) {
+        if (wantIcons) cachedNavIconsW = w;
+        else cachedNavFullW = w;
+      }
+    }
+
+    const wantShift = w > 0 && !fits(w);
+    if (lastNavShift !== wantShift || root.classList.contains("aura-nav-shift") !== wantShift) {
+      root.classList.toggle("aura-nav-shift", wantShift);
+      lastNavShift = wantShift;
+    }
+    if (wantShift) {
+      setProp("--aura-nav-cx", Math.round(Math.max(left + w / 2, Math.min(right - w / 2, (left + right) / 2))) + "px");
+    }
+  }
+
   function layoutHeader() {
     const topbar = document.querySelector(TOPBAR);
     if (!topbar) return;
@@ -142,6 +202,8 @@
     const leftAnchor = steam && nav ? ((studioBtn && studioBtn.isConnected && studioBtn.offsetWidth > 0) ? studioBtn : steam) : null;
     const s = leftAnchor?.getBoundingClientRect();
     const n = leftAnchor ? nav.getBoundingClientRect() : null;
+
+    fitNav(nav, steam, studioBtn, liftedBar, rightClusterLeft);
 
     // 1. Pin lifted BottomBar ([+], [↓], [👥]) exactly 6px left of the leftmost right-side button
     if (rightClusterLeft !== null) {
@@ -187,6 +249,7 @@
     }
   }
 
+  let attrObserver = null;
   let disposed = false;
   let bootTimerId = null;
   let dndTimerId = null;
@@ -220,11 +283,10 @@
       bootObserver.observe(document.body, { childList: true, subtree: true });
       bootTimerId = setTimeout(() => { bootTimerId = null; bootObserver?.disconnect(); bootObserver = null; }, 30000);
     }
+    attrObserver = new MutationObserver(schedule);
+    attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header"] });
     window.addEventListener("resize", schedule, { passive: true });
     window.addEventListener("load", schedule);
-    intervalId = setInterval(() => {
-      if (!disposed && !document.hidden) schedule();
-    }, 15000);
     schedule();
     settleTimerId = setTimeout(() => { settleTimerId = null; if (!disposed) schedule(); }, 600);
     syncDnd();
@@ -267,7 +329,6 @@
   window.__AURA_SHELL_CLEANUP__ = () => {
     disposed = true;
     if (rafId !== null) cancelAnimationFrame(rafId);
-    if (intervalId !== null) clearInterval(intervalId);
     if (dndTimerId !== null) clearInterval(dndTimerId);
     window.removeEventListener("focus", syncDnd);
     document.removeEventListener("visibilitychange", syncDnd);
@@ -277,6 +338,8 @@
     if (settleTimerId !== null) clearTimeout(settleTimerId);
     resizeObserver?.disconnect();
     headerObserver?.disconnect();
+    attrObserver?.disconnect();
+    root.classList.remove("aura-nav-icons", "aura-nav-shift");
     bootObserver?.disconnect();
     document.removeEventListener("DOMContentLoaded", start);
     document.removeEventListener("click", onNavClick);

@@ -137,7 +137,7 @@ html:not(#aura) .ne-yAo3NTUE- {
 
 /* Sort/Options Dropdown Popover */
 html:not(#aura) ._8SeGvT1Jess- {
-  background: var(--aura-gd-pane, #282e3a) !important;
+  background: var(--aura-glass-pane, #282e3a) !important;
   border: 1px solid rgba(255, 255, 255, 0.13) !important;
   border-radius: 16px !important;
   padding: 6px !important;
@@ -336,7 +336,7 @@ html:not(#aura) ._6QzykeEsckc- [class*="discount_pct"] {
 
 /* Store Filter Modal Dialog */
 html:not(#aura) .rFPyDezD-xE- :where(.cdNyC6dv2kE-) {
-  background: var(--aura-gd-pane, #282e3a) !important;
+  background: var(--aura-glass-pane, #282e3a) !important;
   border-radius: 20px !important;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 64px rgba(0, 0, 0, 0.85) !important;
 }

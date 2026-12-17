@@ -99,10 +99,26 @@
 
   /* ═════════════ the art layer, in every window ═════════════ */
 
+  const safeImgUrl = u => {
+    if (typeof u !== 'string' || !u) return '';
+    try {
+      const p = new URL(u, location.href);
+      if (p.protocol === 'https:' || (p.protocol === 'http:' && p.hostname === 'steamloopback.host')) return p.href;
+    } catch (e) { /* invalid */ }
+    return '';
+  };
+  const validAppId = v => {
+    const s = String(v == null ? '' : v);
+    return /^\d+$/.test(s) ? s : '';
+  };
+
   const layer = document.createElement('div');
   layer.id = 'gd-art';
   const mountLayer = () => {
-    if (document.body && !layer.isConnected) document.body.insertBefore(layer, document.body.firstChild);
+    if (document.body && !layer.isConnected) {
+      document.body.insertBefore(layer, document.body.firstChild);
+      root.classList.add('gd-has-art');
+    }
   };
 
   // [Aura Expressive] Cache CSS option reads for 1s so tick() never forces ~5 style recalcs per frame
@@ -168,18 +184,19 @@
   };
   let artShown = '';   // the picture on the layer
   const paint = (src, accent, ink, second) => {
-    if (src) {
+    const safeSrc = safeImgUrl(src);
+    if (safeSrc) {
       // The picture before this one stays over it and fades out (css/shared.css, #gd-art::after).
       // The two class names take turns, which starts the fade again without a forced layout.
-      if (artShown && artShown !== src && layer.classList.contains('on') && !calm() && !document.hidden) {
-        layer.style.setProperty('--gd-art-was', `url("${artShown}")`);
+      if (artShown && artShown !== safeSrc && layer.classList.contains('on') && !calm() && !document.hidden) {
+        layer.style.setProperty('--gd-art-was', `url(${JSON.stringify(artShown)})`);
         const a = layer.classList.contains('gd-turn-a');
         layer.classList.toggle('gd-turn-a', !a);
         layer.classList.toggle('gd-turn-b', a);
       }
-      if (artShown !== src) layer.style.backgroundImage = `url("${src}")`;
+      if (artShown !== safeSrc) layer.style.backgroundImage = `url(${JSON.stringify(safeSrc)})`;
       layer.classList.add('on');
-      artShown = src;
+      artShown = safeSrc;
     } else {
       layer.classList.remove('on');
       artShown = '';
@@ -201,7 +218,7 @@
     root.classList.add('gd-seen');
     const CLIENT_ONLY = /\/css\/(shared|plugins)\.css(\?|$)/;
     const dropClientSheets = () => {
-      for (const s of document.styleSheets) if (!s.disabled && CLIENT_ONLY.test(s.href || '')) s.disabled = true;
+      for (const s of document.styleSheets) if (!s['disabled'] && CLIENT_ONLY.test(s.href || '')) s['disabled'] = true;
     };
     dropClientSheets();
     document.addEventListener('DOMContentLoaded', dropClientSheets);
@@ -430,7 +447,8 @@
     const appid = appOfPage();
     if (appid) {
       const url = `https://shared.steamstatic.com/store_item_assets/steam/apps/${appid}/library_hero.jpg`;
-      root.style.setProperty('--gd-art', `url("${url}")`);
+      const safeUrl = safeImgUrl(url);
+      if (safeUrl) root.style.setProperty('--gd-art', `url(${JSON.stringify(safeUrl)})`);
       const flag = () => document.body && document.body.classList.add('gd-art');
       if (document.body) flag(); else addEventListener('DOMContentLoaded', flag);
       // the colour of a game's art holds only while the address is still that game's, should the
@@ -607,81 +625,7 @@
   // not working: it knows the main window by its title at the moment it looks (the body class
   // the script goes by is itself one of those names), looks on a timer of its own, and carries
   // its words and its look in itself (css/steam.css is the sheet with no effect there).
-  const namesMissing = req => {
-    let maps = 0, named = 0;
-    for (const k of Object.keys(req.m)) {
-      const src = String(req.m[k]);
-      const at = src.indexOf('.exports={');
-      if (at < 0) continue;
-      const m = /^\.exports=\{"?[A-Za-z_][\w-]*"?:"([\w-]{18,30})( [\w -]+)?"/.exec(src.slice(at, at + 200));
-      if (!m || !/\d|[A-Z]{2}/.test(m[1])) continue;   // not a map of class hashes
-      maps++;
-      if (m[2]) named++;
-      if (maps >= 24) break;
-    }
-    return maps >= 8 && named === 0;
-  };
-  const NAMES_HELP = 'https://github.com/Yareli0i/glass-dusk#the-store-is-themed-the-library-is-not';
-  const NAMES_WORDS = {
-    en: ['Aura Expressive cannot reach this window.', 'Steam\'s readable class names did not load. That part is Millennium\'s: exit Steam fully and start it again.',
-      'Troubleshooting', 'Dismiss'],
-    uk: ['Aura Expressive не дістає до цього вікна.', 'Не завантажилися читабельні назви класів Steam. Це частина Millennium: повністю вийдіть зі Steam і запустіть його знову.',
-      'Що ще спробувати', 'Закрити'],
-    fr: ['Aura Expressive n’atteint pas cette fenêtre.', 'Les noms de classes lisibles de Steam ne se sont pas chargés. C’est le rôle de Millennium : quittez Steam complètement, puis relancez-le.',
-      'Que tenter d’autre', 'Fermer'],
-    es: ['Aura Expressive no puede acceder a esta ventana.', 'Los nombres de clase legibles de Steam no se cargaron. Esa parte depende de Millennium: cierra Steam por completo y vuelve a iniciarlo.',
-      'Qué más probar', 'Descartar'],
-    it: ['Aura Expressive non può accedere a questa finestra.', 'I nomi di classe leggibili di Steam non si sono caricati. Questo dipende da Millennium: chiudi Steam completamente e riavvialo.',
-      'Aiuto', 'Chiudi'],
-  };
-  const namesNote = () => {
-    if (!document.body || document.getElementById('gd-names-note')) return;
-    // said once a fortnight at most: someone who cannot fix it today should not be told every day
-    try { if (Date.now() - Number(localStorage.getItem('gd-names-note') || 0) < 14 * 864e5) return; } catch (e) { /* said */ }
-    const [title, text, howText, shutText] = NAMES_WORDS[getComputedStyle(root).getPropertyValue('--gd-lang').trim()] || NAMES_WORDS.en;
-    const make = (tag, css, words) => {
-      const e = document.createElement(tag);
-      e.style.cssText = css;
-      if (words) e.textContent = words;
-      return e;
-    };
-    // One line in the window's foot bar, no taller than Steam's own: the store's page is drawn
-    // over everything above that bar, whatever the z-index, and the store is what such a user
-    // is looking at. Cut short in a narrow window, so the whole of it is the tooltip as well.
-    const note = make('div', 'position:fixed;left:50%;bottom:3px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:8px;'
-      + 'box-sizing:border-box;height:34px;max-width:calc(100vw - 16px);padding:0 4px 0 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;'
-      + 'background:#0c0d13;box-shadow:0 6px 22px -6px rgba(0,0,0,.8);color:#a7aec0;font:12.5px/1 "Motiva Sans",Arial,sans-serif;text-align:left');
-    note.id = 'gd-names-note';
-    note.setAttribute('role', 'status');
-    const say = make('span', 'flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap');
-    say.append(make('strong', 'color:#eef1f8;font-weight:700', title), ' ' + text);
-    say.title = `${title} ${text}`;
-    const button = 'flex:none;height:26px;padding:0 12px;border:0;border-radius:999px;font:600 12px/1 "Motiva Sans",Arial,sans-serif;white-space:nowrap;cursor:pointer;';
-    const how = make('button', button + 'background:var(--gd-accent,#b79cff);color:var(--gd-accent-ink,#10131a)', howText);
-    const shut = make('button', button + 'background:rgba(255,255,255,.08);color:#eef1f8', shutText);
-    how.type = shut.type = 'button';
-    how.addEventListener('click', () => {
-      try { (window.opener || window).SteamClient.System.OpenInSystemBrowser(NAMES_HELP); } catch (e) { window.open(NAMES_HELP); }
-    });
-    shut.addEventListener('click', () => {
-      try { localStorage.setItem('gd-names-note', String(Date.now())); } catch (e) { /* asked again next time */ }
-      note.remove();
-    });
-    note.append(say, how, shut);
-    document.body.appendChild(note);
-  };
-  let namesLooked = false;
-  const namesLook = () => {
-    if (namesLooked || isGamepad || !/^Steam$/.test(document.title || '')) return;
-    const W = window.opener && window.opener.webpackChunksteamui ? window.opener : window;
-    if (!W.webpackChunksteamui) return;
-    let req = null;
-    W.webpackChunksteamui.push([[Symbol('gd-names')], {}, r => { req = r; }]);
-    if (!req || !req.m) return;
-    namesLooked = true;
-    if (namesMissing(req)) namesNote();
-  };
-  for (const ms of [4000, 12000, 30000]) setTimeout(() => { try { namesLook(); } catch (e) { /* the window as it is */ } }, ms);
+  // [Penumbra] Upstream Glass Dusk GitHub banner removed
 
   /* ── windows other than the main one just follow what it published ── */
 
@@ -729,25 +673,24 @@
   // closed on the store, so the home's pick is kept apart: the picture, its game (Steam's own
   // copy stands in if the custom one is not served before sign-in) and its colour.
   let artFromHome = 0;
-  const rememberForSignIn = (src, appid, picked) => {
-    try { localStorage.setItem('gd-signin', JSON.stringify({ src, appid, accent: picked.accent, ink: picked.ink })); }
-    catch (e) { /* no storage: the sign-in window falls back to dusk */ }
-  };
+  // [Penumbra] Sign-in memory disabled for privacy
+  const rememberForSignIn = () => {};
 
   // every picture's colour once worked out, so a game seen before turns over at once
   const picks = new Map();
-  // and each game's colour from the last time its page was open, kept between sessions for the
-  // 400 most recent: the Play button takes it with the page, before the picture is in (#27)
+  // and each game's colour from the last time its page was open, capped at 50 entries
   let artForApp = '';
+  const APP_ACCENTS_CAP = 50;
   const appAccents = (() => {
-    try { return new Map(JSON.parse(localStorage.getItem('gd-app-accents') || '[]')); } catch (e) { return new Map(); }
+    try { return new Map(JSON.parse(localStorage.getItem('gd-app-accents') || '[]').slice(-APP_ACCENTS_CAP)); } catch (e) { return new Map(); }
   })();
   const keepAppAccent = (id, picked) => {
     const v = picked ? [picked.accent, picked.ink, picked.second] : null;
     if (JSON.stringify(appAccents.get(id)) === JSON.stringify(v)) return;
     appAccents.delete(id);
     appAccents.set(id, v);
-    try { localStorage.setItem('gd-app-accents', JSON.stringify([...appAccents].slice(-400))); } catch (e) { /* this session only */ }
+    while (appAccents.size > APP_ACCENTS_CAP) appAccents.delete(appAccents.keys().next().value);
+    try { localStorage.setItem('gd-app-accents', JSON.stringify([...appAccents].slice(-APP_ACCENTS_CAP))); } catch (e) { /* this session only */ }
   };
 
   /* ── no game in view: the picture goes, the colour stays ── */
@@ -907,7 +850,7 @@
   const gameIdOf = app => String(app.gameid || app.m_gameid || app.appid || '');
 
   const esc = s => String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
   /* ═════════════ which art belongs on screen ═════════════ */
 
@@ -972,7 +915,7 @@
   // shows the web view. Pages of the client's own with the library hidden, such as Millennium's
   // settings, hide the web view too.
   const onWebPage = () => {
-    const lc = document.querySelector('.LocalContentContainer');
+    const lc = document.querySelector('.HlxcAb-IEBU-');
     const web = document.querySelector('.BrowserWrapper');
     return !!lc && lc.style.display === 'none' && !!web && web.style.display !== 'none';
   };
@@ -1039,7 +982,7 @@
     if (mode === 'meadow' || mode === 'plain') return null;   // the options take over
 
     // Only the library home borrows the last game's art.
-    if (!document.querySelector('.LeftListSizableContainer')) return null;
+    if (!document.querySelector('.uht8-6ZJUF0-')) return null;
 
     const last = o ? lastPlayed(o) : null;
     if (!last) return null;
@@ -1079,21 +1022,7 @@
   // library to ask, so the main window keeps a list for it: up to 120 games, the ones played
   // last first, each with its cover's address on Steam's servers, since nothing local is
   // served before sign-in. The colour stays the last game's, as with Game art.
-  let gamesKept = '', gamesAt = 0;
-  const rememberGamesForSignIn = () => {
-    if (loginWanted() !== 'games') return;
-    if (Date.now() - gamesAt < 60000) return;
-    const o = shared();
-    if (!o || !o.appStore.allApps.length) return;
-    gamesAt = Date.now();
-    const games = libraryGames(o).filter(a => a.app_type === 1)   // no covers online for games from outside Steam
-      .sort((a, b) => (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0)).slice(0, 120);
-    const list = games.map(a => [a.appid, listFrom(o, 'GetVerticalCapsuleURLForApp', a).find(u => /^https:/.test(u)) || '']);
-    const json = JSON.stringify(list);
-    if (json === gamesKept) return;
-    gamesKept = json;
-    try { localStorage.setItem('gd-signin-games', json); } catch (e) { /* not kept: the screen stays dusk */ }
-  };
+  // [Penumbra] Sign-in games/heroes memory removed for privacy
   let wall = null, wallTint = null;   // null: not built yet; false: nothing to build it from
   const signInWall = () => {
     wall = false;
@@ -1138,28 +1067,6 @@
   // art has its hash in the game's details, so the main window gathers them only while this
   // is chosen (the switch reaches every window): the 24 games played last, one at a time.
   const loginWanted = () => opt('--gd-login') || 'art';
-  let heroesKept = '', heroesAt = 0, heroesBusy = false;
-  const rememberHeroesForSignIn = async () => {
-    if (heroesBusy || Date.now() - heroesAt < 600000 || loginWanted() !== 'slides') return;
-    const o = shared();
-    if (!o || !o.appStore.allApps.length) return;
-    heroesBusy = true;
-    heroesAt = Date.now();
-    try {
-      const games = libraryGames(o).filter(a => a.app_type === 1 && a.rt_last_time_played)
-        .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played).slice(0, 24);
-      const list = [];
-      for (const a of games) {
-        await detailsReady(o, a).promise;
-        list.push([a.appid, steamArt(o, 'GetHeroImages', 'rgHeroImages', a).find(u => /^https:/.test(u)) || '']);
-      }
-      const json = JSON.stringify(list);
-      if (json !== heroesKept) {
-        heroesKept = json;
-        try { localStorage.setItem('gd-signin-heroes', json); } catch (e) { /* not kept: the screen stays dusk */ }
-      }
-    } finally { heroesBusy = false; }
-  };
   let slides = null, slideTint = null;   // null: not built yet; false: nothing to build them from
   const signInSlides = () => {
     slides = false;
@@ -1183,7 +1090,8 @@
       img.onload = () => {
         misses = 0;
         const face = faces[front = 1 - front];
-        face.style.backgroundImage = `url("${img.src}")`;
+        const sImg = safeImgUrl(img.src);
+        if (sImg) face.style.backgroundImage = `url(${JSON.stringify(sImg)})`;
         face.classList.remove('go');
         void face.offsetWidth;   // start its slow zoom over
         face.classList.add('on', 'go');
@@ -1204,7 +1112,7 @@
     const want = opt('--gd-login') || 'art';
     const frame = login.parentElement;
     // the password form and Steam Guard stay Steam's own
-    if (want === 'steam' || !login.querySelector('.UserChooser, .StatusThrobber')) {
+    if (want === 'steam' || !login.querySelector('.UserChooser, .aSeMV4907jA-')) {
       root.removeAttribute('data-gd-login');
       if (frame) frame.removeAttribute('data-gd-login-frame');
       paint(null, null);
@@ -1970,7 +1878,7 @@
   let ownWait = 0;
   addEventListener('pointerover', e => {
     if (accentLocked()) return;
-    const entry = e.target.closest && e.target.closest('.GameListEntryContainer');
+    const entry = e.target.closest && e.target.closest('.UKRxXJKPRQ4-');
     const cell = entry && entry.closest('[role=gridcell]');
     if (!cell) return;
     clearTimeout(ownWait);
@@ -2170,14 +2078,20 @@
         try {
           if (play.dataset.state === 'stop') o.SteamClient.Apps.TerminateApp(id, false);
           else if (play.dataset.state === 'cancel') o.SteamClient.Apps.CancelLaunch(id);
-          else if (play.dataset.state === 'install') o.SteamClient.URL.ExecuteSteamURL('steam://install/' + play.closest('.gd-continue').dataset.app);
+          else if (play.dataset.state === 'install') {
+            const aid = validAppId(play.closest('.gd-continue')?.dataset.app);
+            if (aid) o.SteamClient['URL'].ExecuteSteamURL('steam://install/' + aid);
+          }
           else o.SteamClient.Apps.RunGame(id, '', -1, 100);
         } catch (err) { console.warn('[Glass Dusk] кнопка гри не спрацювала', err); }
         return;
       }
       const card = e.target.closest('[data-app]');
       if (card) {
-        try { o.SteamClient.URL.ExecuteSteamURL('steam://nav/games/details/' + card.dataset.app); } catch (err) { /* ignore */ }
+        const aid = validAppId(card.dataset.app);
+        if (aid) {
+          try { o.SteamClient['URL'].ExecuteSteamURL('steam://nav/games/details/' + aid); } catch (err) { /* ignore */ }
+        }
       }
     });
 
@@ -2192,9 +2106,10 @@
 
     // a rebuild must not take the keyboard's place away: what had the focus has it again
     const focused = existing && existing.contains(document.activeElement) ? document.activeElement : null;
+    const fApp = validAppId(focused?.dataset.app);
     const again = !focused ? '' : focused.classList.contains('gd-play') ? '.gd-play'
-      : !focused.dataset.app ? '' : focused.parentElement.classList.contains('gd-fortnight-bar')
-        ? `.gd-fortnight-bar button[data-app="${focused.dataset.app}"]` : `.${focused.classList[0]}[data-app="${focused.dataset.app}"]`;
+      : !fApp ? '' : focused.parentElement.classList.contains('gd-fortnight-bar')
+        ? `.gd-fortnight-bar button[data-app="${fApp}"]` : `.${CSS.escape(focused.classList[0] || '')}[data-app="${fApp}"]`;
     if (existing) existing.replaceWith(block);
     else anchor.insertBefore(block, anchor.firstElementChild);
     if (peeking && shelf.length) wirePeek(o, block, shelf);
@@ -2214,7 +2129,7 @@
   const steered = new WeakSet();
   const steer = e => {
     if (!held || steered.has(e)) return;
-    const list = held.layout.querySelector(':scope > .LeftListSizableContainer');
+    const list = held.layout.querySelector(':scope > .uht8-6ZJUF0-');
     if (!list || (e.type === 'mousemove' && !e.buttons)) { held = null; return; }
     e.stopImmediatePropagation();
     const width = held.layout.getBoundingClientRect().right - (e.clientX - held.grab);
@@ -2226,9 +2141,9 @@
     if (e.type === 'mouseup') held = null;
   };
   addEventListener('mousedown', e => {
-    const divider = e.button === 0 && e.target.closest ? e.target.closest('.LibraryWindowDivider') : null;
+    const divider = e.button === 0 && e.target.closest ? e.target.closest('.O6-bj2KvXcU-') : null;
     const layout = divider && divider.parentElement;
-    const list = layout && layout.querySelector(':scope > .LeftListSizableContainer');
+    const list = layout && layout.querySelector(':scope > .uht8-6ZJUF0-');
     if (list && getComputedStyle(layout).flexDirection === 'row-reverse') {
       held = { layout, grab: e.clientX - list.getBoundingClientRect().left };
     }
@@ -2241,7 +2156,7 @@
   // Switch «Store: game list» (css/options/storelist-*.css → --gd-store-list): Steam's own game
   // list stays beside the web pages of the main window (store, community) — pinned, coming out
   // when pointed at, or as a rail of the last games' covers that opens into it (#17). Steam
-  // hides the library under .LocalContentContainer with an inline display: none and keeps it
+  // hides the library under .HlxcAb-IEBU- with an inline display: none and keeps it
   // mounted once it has been shown; css/steam.css brings the list back as a layer, and the page,
   // a separate view that takes its bounds from .BrowserWrapper, narrows beside it.
   // Marks on <html>: gd-sl-<mode>, gd-on-web while a web page is shown, gd-sl-open while the
@@ -2260,7 +2175,7 @@
   // A menu keeps the list out while it is out, but no menu brings it out: the main window has
   // menus of its own away from the list, as on Millennium's settings page (#19). The page is not
   // part of this document, so leaving for it shows as a pointerout with nowhere to go.
-  const slInside = el => !!(el && el.closest && (el.closest('.LeftListSizableContainer') ||
+  const slInside = el => !!(el && el.closest && (el.closest('.uht8-6ZJUF0-') ||
     (root.classList.contains('gd-sl-open') && el.closest('.contextMenu, .DropDown'))));
   addEventListener('pointerover', e => {
     if (slMode === 'hover' && root.classList.contains('gd-on-web') && slInside(e.target)) slSetOpen(true, 120);
@@ -2288,7 +2203,7 @@
     const t0 = Date.now();
     h.push('/library/home');
     const back = () => {
-      const ready = document.querySelector('.LeftListSizableContainer') && (!m || /^data:/.test(m.m_URL || ''));
+      const ready = document.querySelector('.uht8-6ZJUF0-') && (!m || /^data:/.test(m.m_URL || ''));
       if (!ready && Date.now() - t0 < 6000) { setTimeout(back, 100); return; }
       setTimeout(() => {
         h.goBack();
@@ -2306,7 +2221,7 @@
     setTimeout(back, 100);
   };
   const slRail = o => {
-    const frame = document.querySelector('.ContentFrame');
+    const frame = document.querySelector('.XE0-5ReyAJc-');
     if (!frame) return;
     let rail = document.getElementById('gd-rail');
     if (!rail) {
@@ -2319,7 +2234,8 @@
       rail.addEventListener('click', e => {
         if (e.target.closest('.gd-rail-open')) { slSetOpen(true); return; }
         const cap = e.target.closest('.gd-rail-cap');
-        if (cap) { try { shared().SteamUIStore.Navigate('/library/app/' + cap.dataset.app); } catch (err) { /* stays */ } }
+        const aid = validAppId(cap?.dataset.app);
+        if (aid) { try { shared().SteamUIStore.Navigate('/library/app/' + aid); } catch (err) { /* stays */ } }
       });
       close.addEventListener('click', () => slSetOpen(false));
       rail.close = close;
@@ -2355,7 +2271,7 @@
       slMode = mode;
       root.classList.toggle('gd-sl-open', mode === 'rail' && slRailKept());
     }
-    const lc = document.querySelector('.LocalContentContainer');
+    const lc = document.querySelector('.HlxcAb-IEBU-');
     const web = document.querySelector('.BrowserWrapper');
     // a web page in the main window: Steam hides the library and shows the web view; watch both
     // come and go. Pages of the client's own with the library hidden, such as Millennium's
@@ -2367,7 +2283,7 @@
     const onWeb = onWebPage();
     root.classList.toggle('gd-on-web', !!mode && onWeb);
     if (!mode || !onWeb) return;
-    const list = document.querySelector('.LeftListSizableContainer');
+    const list = document.querySelector('.uht8-6ZJUF0-');
     if (!list) slPrime();   // at start, whatever the mode: opening the rail later then reloads nothing
     if (list) {
       const w = Math.round(list.getBoundingClientRect().width);
@@ -2394,7 +2310,7 @@
       root.classList.toggle('gd-ll-tucked', on && llKept());
     }
     if (!on) return;
-    const list = document.querySelector('.LeftListSizableContainer');
+    const list = document.querySelector('.uht8-6ZJUF0-');
     if (!list) return;
     let btn = document.getElementById('gd-ll-toggle');
     if (!btn) {
@@ -2427,7 +2343,7 @@
     fpAt = at;
     const left = opt('--gd-fp-side') === 'left';
     if (root.classList.contains('gd-fp-left') !== left) root.classList.toggle('gd-fp-left', left);
-    const frame = document.querySelector('.ContentFrame');
+    const frame = document.querySelector('.XE0-5ReyAJc-');
     const b = frame && frame.getBoundingClientRect();
     if (!b || !b.height) return;
     const top = Math.round(b.top), bottom = Math.round(innerHeight - b.bottom);
@@ -2508,7 +2424,7 @@
   const dressFeatured = () => {
     if (!isMain) return;
     const o = shared();
-    const card = o && document.querySelector('.RecentGames .FeaturedCapsule');
+    const card = o && document.querySelector('.RecentGames .SyVelFS-IFg-');
     const frame = card && card.querySelector('.LandscapeImage');
     if (!frame) return;
     const app = appOfCard(card);
@@ -2598,7 +2514,10 @@
     const key = state.src + '|' + (state.app || '');
     if (key !== stillShown) {
       stillShown = key;
-      for (const e of stillLayer.querySelectorAll('.gd-still-fill, .gd-still-art')) e.style.backgroundImage = `url("${state.src}")`;
+      const safeStateSrc = safeImgUrl(state.src);
+      if (safeStateSrc) {
+        for (const e of stillLayer.querySelectorAll('.gd-still-fill, .gd-still-art')) e.style.backgroundImage = `url(${JSON.stringify(safeStateSrc)})`;
+      }
       const logo = stillLayer.querySelector('.gd-still-logo'), name = stillLayer.querySelector('.gd-still-name');
       logo.hidden = true;
       name.hidden = true;
@@ -2630,12 +2549,16 @@
   // downloads and looked for a playing video on each of those.
   let stillAt = 0;
   const stillCheck = () => {
+    const minutes = stillMinutes();
+    if (!minutes) {
+      if (root.classList.contains('gd-still')) root.classList.remove('gd-still');
+      return;
+    }
     const at = Date.now();
     if (at - stillAt < 900) return;
     stillAt = at;
     const on = root.classList.contains('gd-still');
-    const minutes = stillMinutes();
-    if (!minutes || !stillFits()) { if (on) root.classList.remove('gd-still'); return; }
+    if (!stillFits()) { if (on) root.classList.remove('gd-still'); return; }
     if (on) { stillDress(); return; }
     if (Date.now() - lastMove < minutes * 60000) return;
     stillDress();
@@ -2646,9 +2569,9 @@
   // art; while that game is the pinned one it stays up, lit in the accent. css/steam.css draws it.
   const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 2.8a1 1 0 0 1 1.4 0l4.3 4.3a1 1 0 0 1 0 1.4l-1.3 1.3a1 1 0 0 1-1.2.2l-3.4 3.4.4 3.6a1 1 0 0 1-.3.8l-1 1a1 1 0 0 1-1.4 0l-3.3-3.3-4.9 4.9a1 1 0 0 1-1.4-1.4l4.9-4.9-3.3-3.3a1 1 0 0 1 0-1.4l1-1a1 1 0 0 1 .8-.3l3.6.4 3.4-3.4a1 1 0 0 1 .2-1.2z"/></svg>';
   const pinButton = () => {
-    // [Aura Expressive] the game page is Steam-Enhanced's (vendor/steam-enhanced/aura-loader.js): no pin over its hero
-    if (root.getAttribute('data-aura-gp') === 'se') { const old = document.getElementById('gd-pin'); if (old) old.remove(); return; }
-    const cap = document.querySelector('.AppDetailsMain .Header .TopCapsule');
+    // [Penumbra] the game page is Penumbra's (js/penumbra-library.js): no pin over its hero
+    if (root.classList.contains('pb-lib')) { const old = document.getElementById('gd-pin'); if (old) old.remove(); return; }
+    const cap = document.querySelector('.Ts7QPz3pNsA- .Header .TopCapsule');
     const o = cap && shared();
     const page = o && gamePage(o);
     let btn = document.getElementById('gd-pin');
@@ -2685,14 +2608,15 @@
     try { friendsPanel(); } catch (e) { /* the plugin keeps its own place */ }
     try { listTuck(); } catch (e) { /* the list stays where it is */ }
     try { pinButton(); } catch (e) { /* the pin is a bonus */ }
-    try { rememberGamesForSignIn(); } catch (e) { /* the sign-in screen falls back to dusk */ }
-    rememberHeroesForSignIn().catch(() => { /* the sign-in screen falls back to dusk */ });
+    // [Penumbra] sign-in game/hero memory disabled
     const want = wantedArt();
     if (want !== KEEP) applyArt(want);
     try { buildHome(); } catch (e) { /* the home header is a bonus, never break the client over it */ }
     try { dressFeatured(); } catch (e) { /* Steam's own card stays */ }
     syncPlay();
-    try { stillCheck(); } catch (e) { /* the client as it is */ }
+    if (stillMinutes() > 0) {
+      try { stillCheck(); } catch (e) { /* the client as it is */ }
+    }
   };
 
   // React swaps the page in one mutation burst — react to that instead of waiting
@@ -2710,14 +2634,14 @@
   let watched = null;
   const watch = () => {
     if (watched && watched.isConnected && watched !== document.body) return;
-    const target = document.querySelector('.MainPanel') || document.body;
+    const target = document.querySelector('.OnJ8dHEJeWk-') || document.body;
     if (!target || target === watched) return;
     observer.disconnect();
     observer.observe(target, { childList: true, subtree: true });
     watched = target;
   };
 
-  setInterval(() => { if (document.hidden) return; watch(); tick(); }, 1000);   // fallback for anything the observer misses
+  setInterval(() => { if (document.hidden) return; watch(); tick(); }, 12000);   // 12s fallback; MutationObserver drives updates
   addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });   // back in view: up to date at once
   if (document.body) { tick(); watch(); }
   else addEventListener('DOMContentLoaded', () => { tick(); watch(); });

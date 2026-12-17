@@ -111,7 +111,7 @@
     customHex: '#c084fc',
     surface: 'obsidian', // 'obsidian' | 'oled' | 'twilight'
     veil: 'balanced', // 'light' | 'balanced' | 'dark' (Shift+Tab overlay canvas opacity)
-    radius: 'expressive', // 'expressive' | 'compact'
+    header: 'normal', // 'normal' | 'icons'
     dynamic: false,
     list: 'left', // 'left' | 'right'
     home: 'bento', // 'bento' | 'steam'
@@ -213,8 +213,7 @@
     if (typeof raw.customHex === 'string' && /^#[0-9a-f]{6}$/i.test(raw.customHex)) out.customHex = raw.customHex.toLowerCase();
     if (raw.surface === 'obsidian' || raw.surface === 'oled' || raw.surface === 'twilight') out.surface = raw.surface;
     if (raw.veil === 'light' || raw.veil === 'balanced' || raw.veil === 'dark') out.veil = raw.veil;
-    if (raw.radius === 'compact' || raw.radius === 'expressive') out.radius = raw.radius;
-    else out.radius = 'expressive';
+    out.header = raw.header === 'icons' ? 'icons' : 'normal';
     if (typeof raw.dynamic === 'boolean') out.dynamic = raw.dynamic;
     if (raw.list === 'left' || raw.list === 'right') out.list = raw.list;
     if (raw.home === 'bento' || raw.home === 'steam') out.home = raw.home;
@@ -242,7 +241,7 @@
 
     const isOverlayWindow =
       /^SP Overlay:/i.test(targetDoc.title || '') ||
-      Boolean(targetDoc.body?.classList?.contains('_1UJDmU3N-pkv7oTJ_Zf9nK')) ||
+      Boolean(targetDoc.body?.classList?.contains('_68Ebf3RFJvI-')) ||
       Boolean(targetDoc.body?.classList?.contains('OverlayPopupBody'));
 
     const setAttr = (name, val, defVal) => {
@@ -260,7 +259,8 @@
       tRoot.removeAttribute('data-aura-ov-veil');
       setAttr('data-aura-surface', s.surface, 'obsidian');
     }
-    setAttr('data-aura-radius', s.radius, 'expressive');
+    tRoot.removeAttribute('data-aura-radius');
+    setAttr('data-aura-header', s.header, 'normal');
     setAttr('data-aura-list', s.list, 'left');
     setAttr('data-aura-home', s.home, 'bento');
     setAttr('data-aura-whatsnew', s.whatsnew, 'hide');
@@ -310,8 +310,22 @@
     }
   }
 
+  const isMainWindow = root.classList.contains('MillenniumWindow_MainSteamWindow') || /^Steam$/.test(document.title || '');
+  const isTransientPopup =
+    /(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_)/i.test(document.title || '') ||
+    Boolean(document.body?.classList?.contains('ContextMenuPopupBody')) ||
+    Boolean(document.body?.classList?.contains('DesktopToastContainer'));
+
   let current = readSettings();
   applyToDocument(document, current);
+
+  // In transient context-menu/toast popups, only apply the current palette/surface and exit with zero observers/timers
+  if (!isMainWindow && isTransientPopup) {
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', () => applyToDocument(document, readSettings()), { once: true });
+    }
+    return;
+  }
 
   const listeners = new Set();
   function notify() {
@@ -365,6 +379,7 @@
   let rootSyncTimer = 0;
   let rootSyncBusy = false;
   function scheduleRootColorSync(delay = 450) {
+    if (!isMainWindow) return;
     clearTimeout(rootSyncTimer);
     rootSyncTimer = setTimeout(syncRootColors, delay);
   }
@@ -413,7 +428,7 @@
     scheduleRootColorSync();
   }
   window.addEventListener('storage', onStorage);
-  scheduleRootColorSync(2500);
+  if (isMainWindow) scheduleRootColorSync(2500);
 
   // ---------- Lazy Studio UI Loader (zero boot cost until first click) ----------
   let uiLoadPromise = null;
@@ -549,7 +564,6 @@
   };
 
   // ---------- Main Window Shortcut (Ctrl+Shift+A) & Millennium Triggers ----------
-  const isMainWindow = root.classList.contains('MillenniumWindow_MainSteamWindow') || /^Steam$/.test(document.title || '');
   const isSettingsHost = isMainWindow || root.classList.contains('MillenniumWindow_Settings');
   const isStudioPopup = /^Aura Studio$/i.test(document.title || '');
 
@@ -604,7 +618,7 @@
       const on = isActiveTheme(item);
       if (on !== item.hasAttribute('data-aura-active')) item.toggleAttribute('data-aura-active', on);
     }
-    const row = document.querySelector(`.MillenniumThemes_ThemeItem[data-theme-folder-name-on-disk="${THEME_FOLDER}"]`);
+    const row = document.querySelector(`.MillenniumThemes_ThemeItem[data-theme-folder-name-on-disk="${CSS.escape(THEME_FOLDER)}"]`);
     if (row && !row.querySelector('[data-aura-studio]')) {
       const btn = makeTriggerButton(row.ownerDocument, 'Personalizza Aura');
       const actions =

@@ -35,9 +35,9 @@ html[data-aura-surface]:not(#aura):not(#aura-ov) > body.DesktopUI {
 :root {
   --aura-ov-glass: color-mix(in srgb, var(--aura-surface-low, #0f1115) 78%, transparent);
   --aura-ov-glass-strong: color-mix(in srgb, var(--aura-surface-low, #0f1115) 92%, transparent);
-  --aura-ov-tile: var(--aura-gd-soft, rgba(255, 255, 255, 0.05));
-  --aura-ov-tile-hover: var(--aura-gd-hover, rgba(255, 255, 255, 0.09));
-  --aura-ov-line: var(--aura-gd-rim, rgba(255, 255, 255, 0.09));
+  --aura-ov-tile: var(--aura-glass-soft, rgba(255, 255, 255, 0.05));
+  --aura-ov-tile-hover: var(--aura-glass-hover, rgba(255, 255, 255, 0.09));
+  --aura-ov-line: var(--aura-glass-rim, rgba(255, 255, 255, 0.09));
   --aura-ov-line-strong: var(--aura-border-strong, rgba(255, 255, 255, 0.14));
   --aura-ov-accent: var(--aura-accent, #c084fc);
   --aura-ov-veil-rgb: 0 0 0;
@@ -88,7 +88,7 @@ html[data-aura-ov-veil="dark"] {
 body.DesktopUI .contextMenuContents,
 body.DesktopUI .contextMenu.DropDown:not(:has(> .contextMenuContents)),
 body.DesktopUI .MenuPopup,
-body.DesktopUI .TextToolTip {
+body.DesktopUI .sT2QLMTaLYc- {
   background: var(--aura-ov-glass-strong) !important;
   border: 1px solid var(--aura-ov-line) !important;
   -webkit-backdrop-filter: none !important;
@@ -155,7 +155,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 /* ---------- 4. 3-Island Floating Top HUD ----------
    3-column CSS Grid keeps the center logo centered and guarantees >= 280px for the
    Game Recording Timeline slot even when Italian NetworkStatus SDR strings are shown. */
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 2fr) minmax(0, 1fr) !important;
   align-items: start !important;
@@ -171,8 +171,8 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* Identical 40px Left & Right Pills (1px border + 5px pad + 28px controls + 5px + 1px) */
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ .vCykYvbW9JAoUuOZK3L8M,
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2uM3ouyTdzAtXR3ffa7oRg {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .E7SNe9vaRLw-,
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2uM3ouyTdzAtXR3ffa7oRg {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
@@ -190,23 +190,23 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   box-shadow: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ .vCykYvbW9JAoUuOZK3L8M {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .E7SNe9vaRLw- {
   justify-self: start !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2uM3ouyTdzAtXR3ffa7oRg {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2uM3ouyTdzAtXR3ffa7oRg {
   justify-self: end !important;
 }
 
 /* --- Left Island: Clock · Date · ● Session · [Battery/Trial] · [Esci dal gioco] --- */
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > .Snc8nF7w027y6b7Pt3ch0 {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .Snc8nF7w027y6b7Pt3ch0 {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
   margin: 0 !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M ._2gQ69IwRa_DeSORPxG5wu0 {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- ._2gQ69IwRa_DeSORPxG5wu0 {
   margin: 0 !important;
   font-size: 14.5px !important;
   line-height: 1 !important;
@@ -216,8 +216,8 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   color: var(--aura-text) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > ._2tSzhkf_Zg2yKYhOs79Cid,
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > ._3YTmrWKcB8D-K9XYuAiR09 {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._2tSzhkf_Zg2yKYhOs79Cid,
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._3YTmrWKcB8D-K9XYuAiR09 {
   display: inline-flex !important;
   align-items: center !important;
   margin: 0 !important;
@@ -233,11 +233,11 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   white-space: nowrap !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > ._3YTmrWKcB8D-K9XYuAiR09:empty {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._3YTmrWKcB8D-K9XYuAiR09:empty {
   display: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > ._2tSzhkf_Zg2yKYhOs79Cid + ._3YTmrWKcB8D-K9XYuAiR09::before {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._2tSzhkf_Zg2yKYhOs79Cid + ._3YTmrWKcB8D-K9XYuAiR09::before {
   content: "" !important;
   width: 5px !important;
   height: 5px !important;
@@ -248,7 +248,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   flex: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > ._1pESmYOjS2Hv9u_1C73d4S {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._1pESmYOjS2Hv9u_1C73d4S {
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
@@ -260,14 +260,14 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   white-space: nowrap !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > .vdmGWINr9-GdhucXMcTIP {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._1yoQC7OEJGM- {
   margin: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
 }
 
 /* Exit Game button: concentric 28px pill inside 40px left island */
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > .BoygotvcKo4DC4dSix8G3 {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .uWrnFHQrZ1I- {
   height: 28px !important;
   line-height: 28px !important;
   min-width: 0 !important;
@@ -285,13 +285,13 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   white-space: nowrap !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > .BoygotvcKo4DC4dSix8G3:hover {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .uWrnFHQrZ1I-:hover {
   background: color-mix(in srgb, var(--aura-danger, #ff6b81) 16%, transparent) !important;
   color: var(--aura-danger, #ff6b81) !important;
   filter: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .vCykYvbW9JAoUuOZK3L8M > .BoygotvcKo4DC4dSix8G3:is(.gpfocus, :focus-visible) {
+._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .uWrnFHQrZ1I-:is(.gpfocus, :focus-visible) {
   background: color-mix(in srgb, var(--aura-ov-accent) 28%, transparent) !important;
   color: var(--aura-text) !important;
   box-shadow: 0 0 0 2px var(--aura-ov-accent) !important;
@@ -299,7 +299,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* --- Center Zone: Box-less floating Game Logo OR stable Game Recording Timeline --- */
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ .iu7jaxFxWk1sYge_kwKmz {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .uFoIjcHrZTU- {
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
@@ -314,7 +314,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   box-shadow: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ .iu7jaxFxWk1sYge_kwKmz img {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .uFoIjcHrZTU- img {
   max-height: 36px !important;
   max-width: 240px !important;
   width: auto !important;
@@ -323,7 +323,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* --- Right Island: [NetworkStatus?] | Torna al gioco (Shift+Tab) [×] --- */
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2uM3ouyTdzAtXR3ffa7oRg > ._1QRGzYZlQ54Eg7j_SjklDd {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2uM3ouyTdzAtXR3ffa7oRg > ._1QRGzYZlQ54Eg7j_SjklDd {
   order: -1 !important;
   display: flex !important;
   flex-direction: row !important;
@@ -368,7 +368,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 ._3b_pllMxcr_an1aQ5goWvB .D5kBREarFUQb8p9KHR0wT { color: var(--aura-warning, #ffc82c) !important; }
 ._3b_pllMxcr_an1aQ5goWvB ._3h3eyzHUcoYJGH0pXFf_b9 { color: var(--aura-danger, #ff6b81) !important; }
 
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2LJMRr1_5XUK4wlt7YMyPi {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
@@ -398,7 +398,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* Quiet non-interactive shortcut hint (no chip border/box so only Esci & × read as buttons) */
-._3b_pllMxcr_an1aQ5goWvB ._2EuLvYoO3iAtbpE0XEao8d {
+._3b_pllMxcr_an1aQ5goWvB ._02s34cKbqgg- {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -412,7 +412,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* Close (×) button: 28px circle matching Exit Game 28px height */
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2LJMRr1_5XUK4wlt7YMyPi .mh8m9p4PBg_Qrev1bfTzc {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ- {
   width: 28px !important;
   height: 28px !important;
   min-width: 28px !important;
@@ -428,31 +428,31 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   color: var(--aura-text) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2LJMRr1_5XUK4wlt7YMyPi .mh8m9p4PBg_Qrev1bfTzc:hover {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ-:hover {
   background: var(--aura-ov-tile-hover) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2LJMRr1_5XUK4wlt7YMyPi .mh8m9p4PBg_Qrev1bfTzc:is(.gpfocus, :focus-visible) {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ-:is(.gpfocus, :focus-visible) {
   background: color-mix(in srgb, var(--aura-ov-accent) 28%, transparent) !important;
   box-shadow: 0 0 0 2px var(--aura-ov-accent) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .fi6UDkxJq66MLo2z9wabQ ._2LJMRr1_5XUK4wlt7YMyPi .mh8m9p4PBg_Qrev1bfTzc > svg {
+._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ- > svg {
   width: 12px !important;
   height: 12px !important;
   margin: 0 !important;
 }
 
 /* ---------- 5. Unscaled 52px Concentric Dock (Bottom & Left list modes only) ---------- */
-._3OzkVrQFFPv0aV41N4MrHV {
+.l0j46SFqDDI- {
   transform: none !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV._1kICdMcVupzY5a9PzI2JIU {
+.l0j46SFqDDI-.KS0a1PaPYJs- {
   bottom: 24px !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n {
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n {
   height: 52px !important;
   box-sizing: border-box !important;
   padding: 7px !important;
@@ -465,12 +465,12 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* 36px concentric circular buttons (outer radius 26 - 8px inset = 18 = 36 / 2) */
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n > .tool-tip-source {
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n > .tool-tip-source {
   display: flex !important;
   align-items: center !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L {
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8- {
   width: 36px !important;
   height: 36px !important;
   margin: 0 !important;
@@ -485,26 +485,26 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   color: var(--aura-text-muted) !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L:hover {
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:hover {
   background: var(--aura-ov-tile-hover) !important;
   color: var(--aura-text) !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L._1BXjK5v8XI_SEhGola5ftn,
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L._1BXjK5v8XI_SEhGola5ftn:hover {
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-.KbOXXb3oaVo-,
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-.KbOXXb3oaVo-:hover {
   background: color-mix(in srgb, var(--aura-ov-accent) 22%, transparent) !important;
   color: var(--aura-text) !important;
   box-shadow: none !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L:is(.gpfocus, :focus-visible) {
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:is(.gpfocus, :focus-visible) {
   background: color-mix(in srgb, var(--aura-ov-accent) 28%, transparent) !important;
   color: var(--aura-text) !important;
   box-shadow: 0 0 0 2px var(--aura-ov-accent) !important;
 }
 
 /* Uniform 18px icons — overrides Steam's 4-class per-icon sizes (Achievements 32px, Workshop 27px, etc.) */
-._3OzkVrQFFPv0aV41N4MrHV .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
+.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
   width: 18px !important;
   height: 18px !important;
   margin: 0 !important;
@@ -512,11 +512,11 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* Left List View (overlay_toolbar_list_view): r20 column, 36px r12 label rows */
-._3OzkVrQFFPv0aV41N4MrHV._1xInQb2gVGxBqTwFBdXoFW {
+.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW {
   inset-inline-start: 24px !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n {
+.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n {
   height: auto !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -525,7 +525,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   border-radius: var(--aura-r-lg, 20px) !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L {
+.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8- {
   width: 100% !important;
   height: 36px !important;
   margin: 0 !important;
@@ -534,14 +534,14 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   justify-content: flex-start !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n ._3ZLaTxSHxeGcoKlIy_-Z0L:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
+.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
   width: 18px !important;
   height: 18px !important;
   margin: 0 !important;
   margin-inline-end: 8px !important;
 }
 
-._3OzkVrQFFPv0aV41N4MrHV .ZTbww2QfIllvCwVHmpixE {
+.l0j46SFqDDI- .ieKsb-LvDgw- {
   font-size: 12px !important;
   font-weight: 500 !important;
   color: var(--aura-text-muted) !important;

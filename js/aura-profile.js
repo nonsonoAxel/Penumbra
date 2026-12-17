@@ -6,6 +6,15 @@
    ========================================================================== */
 (() => {
   if (!/^\/(id|profiles)\/[^/]+\/?$/.test(location.pathname)) return;
+  if (/^\/+(?:login|openid|tradeoffer)(?:\/|$)/i.test(location.pathname)) return;
+  function safeImgUrl(u) {
+    if (typeof u !== "string" || !u) return "";
+    try {
+      const p = new URL(u);
+      if (p.protocol === "https:" || (p.protocol === "http:" && p.hostname === "steamloopback.host")) return p.href;
+    } catch {}
+    return "";
+  }
 
   const NAV_ICONS = {
     games: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>',
@@ -74,7 +83,7 @@
 
   // 1. Floating status pill (● Online / ● In gioco / ● Offline) on bottom-right of hero avatar
   function mountAvatarStatus() {
-    const avatar = document.querySelector(".profile_header .playerAvatar.profile_header_size");
+    const avatar = document.querySelector('.profile_header [class~="playerAvatar"].profile_header_size');
     const statusBox = document.querySelector(".profile_rightcol .profile_in_game");
     if (!avatar || !statusBox || avatar.querySelector(".aura-avatar-status")) return;
 
@@ -262,7 +271,7 @@
         if (idx === 0) strip.appendChild(node);
         else node.hidden = true;
       });
-      profileContent.before(strip);
+      profileContent['before'](strip);
     }
 
     for (const wrap of wrapsToCheck) {
@@ -564,13 +573,16 @@
                 lb.textContent = (document.documentElement.lang || "").startsWith("it") ? "Completamento" : "Completion";
                 stat.append(v, lb);
                 const cnt = statsRow.querySelector(".aura-fav-counts");
-                cnt ? cnt.before(stat) : statsRow.appendChild(stat);
+                cnt ? cnt['before'](stat) : statsRow.appendChild(stat);
               }
               // Faded hero artwork behind the info column (fills the empty right area)
               const heroArt = new Image();
               heroArt.onload = () => {
-                card.style.setProperty("--aura-fav-hero", `url("${heroArt.src}")`);
-                card.dataset.auraFavHero = "1";
+                const safeHero = safeImgUrl(heroArt.src);
+                if (safeHero) {
+                  card.style.setProperty("--aura-fav-hero", `url(${JSON.stringify(safeHero)})`);
+                  card.dataset.auraFavHero = "1";
+                }
               };
               heroArt.src = candidates[idx].replace("library_600x900.jpg", "library_hero.jpg");
               card.dataset.auraPortrait = "1";

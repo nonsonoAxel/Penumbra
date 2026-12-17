@@ -18,6 +18,8 @@
     width: auto !important;
     height: auto !important;
     margin: 0 !important;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 260px;
   }
 
   html:not(#aura) .workshopBrowseItems > div[style*="clear"] {
@@ -47,8 +49,8 @@ html:not(#aura) #ig_bottom.smallheader {
 }
 
 @media (min-width: 911px) {
-  html:not(#aura) #ig_bottom:has(> #mainContents > .browseApps),
-  html.responsive:not(#aura) #ig_bottom:has(> #mainContents > .browseApps) {
+  html:not(#aura) #ig_bottom.aura-ws-home,
+  html.responsive:not(#aura) #ig_bottom.aura-ws-home {
     width: var(--auc-wide) !important;
     max-width: none !important;
     margin-inline: auto !important;
@@ -56,7 +58,7 @@ html:not(#aura) #ig_bottom.smallheader {
     box-sizing: border-box !important;
   }
 
-  html:not(#aura) #mainContents:has(> .browseApps) {
+  html:not(#aura) #mainContents.aura-ws-home {
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
@@ -69,11 +71,11 @@ html:not(#aura) #ig_bottom.smallheader {
     align-items: start !important;
   }
 
-  html:not(#aura) #mainContents:has(> .browseApps) > :not(#profileBlock):not(#rightContents) {
+  html:not(#aura) #mainContents.aura-ws-home > :not(#profileBlock):not(#rightContents) {
     grid-column: 1 / -1 !important;
   }
 
-  html:not(#aura) #mainContents:has(> .browseApps) > #profileBlock {
+  html:not(#aura) #mainContents.aura-ws-home > #profileBlock {
     grid-column: 1 !important;
     float: none !important;
     width: auto !important;
@@ -84,7 +86,7 @@ html:not(#aura) #ig_bottom.smallheader {
   }
 
   /* Exact top-edge alignment with .announcement.detailBox (matches .mainSectionHeader 14px height + 12px margin-bottom = 26px) */
-  html:not(#aura) #mainContents:has(> .browseApps) > #rightContents {
+  html:not(#aura) #mainContents.aura-ws-home > #rightContents {
     grid-column: 2 !important;
     float: none !important;
     width: auto !important;
@@ -96,8 +98,8 @@ html:not(#aura) #ig_bottom.smallheader {
     top: 20px !important;
   }
 
-  html:not(#aura) #mainContents:has(> .browseApps) > div[style*="clear"],
-  html:not(#aura) #mainContents:has(> .browseApps) > br {
+  html:not(#aura) #mainContents.aura-ws-home > div[style*="clear"],
+  html:not(#aura) #mainContents.aura-ws-home > br {
     display: none !important;
   }
 }
@@ -392,7 +394,7 @@ html:not(#aura) .workshopApps {
   box-sizing: border-box !important;
 }
 
-html:not(#aura) #workshop_appsRows > div:has(.app),
+html:not(#aura) #workshop_appsRows > div.aura-ws-app-row,
 html:not(#aura) #publicBrowseHighlightedApps {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -400,14 +402,14 @@ html:not(#aura) #publicBrowseHighlightedApps {
 }
 
 @media (max-width: 960px) {
-  html:not(#aura) #workshop_appsRows > div:has(.app),
+  html:not(#aura) #workshop_appsRows > div.aura-ws-app-row,
   html:not(#aura) #publicBrowseHighlightedApps {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
 @media (max-width: 540px) {
-  html:not(#aura) #workshop_appsRows > div:has(.app),
+  html:not(#aura) #workshop_appsRows > div.aura-ws-app-row,
   html:not(#aura) #publicBrowseHighlightedApps {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -805,10 +807,10 @@ html:not(#aura) #rightContents .workshop_home_your_files {
 }
 
 /* Clean horizontal layout for logged-in "I tuoi file del Workshop" header (fixes clipped avatar & giant left gap) */
-html:not(#aura) #rightContents .primary_panel .menu_panel:has(.playerAvatar) .rightSectionHolder,
+html:not(#aura) #rightContents .primary_panel .menu_panel.aura-ws-avatar .rightSectionHolder,
 html:not(#aura) #rightContents .primary_panel .yourWorkshopFiles,
 html:not(#aura) #rightContents .primary_panel .workshop_home_your_files,
-html:not(#aura) #rightContents .primary_panel > .menu_panel:has(.playerAvatar) > div:has(.playerAvatar) {
+html:not(#aura) #rightContents .primary_panel > .menu_panel.aura-ws-avatar > div.aura-ws-avatar-row {
   display: flex !important;
   align-items: center !important;
   gap: 14px !important;
@@ -816,7 +818,7 @@ html:not(#aura) #rightContents .primary_panel > .menu_panel:has(.playerAvatar) >
   min-height: 48px !important;
 }
 
-html:not(#aura) #rightContents .primary_panel .menu_panel:has(.playerAvatar) div[style*="clear"] {
+html:not(#aura) #rightContents .primary_panel .menu_panel.aura-ws-avatar div[style*="clear"] {
   display: none !important;
 }
 
@@ -845,7 +847,7 @@ html:not(#aura) #rightContents .primary_panel .playerAvatar img {
   margin: 0 !important;
 }
 
-html:not(#aura) #rightContents .primary_panel .menu_panel:has(.playerAvatar) :not(.playerAvatar):not(.playerAvatar *) {
+html:not(#aura) #rightContents .primary_panel .menu_panel.aura-ws-avatar :not(.playerAvatar):not(.playerAvatar *) {
   float: none !important;
   margin-inline-start: 0 !important;
   padding-inline-start: 0 !important;
@@ -887,7 +889,7 @@ html:not(#aura) #rightContents > br {
   display: none !important;
 }
 
-html:not(#aura) #mainContents:has(> .browseApps) #rightContents .panel {
+html:not(#aura) #mainContents.aura-ws-home #rightContents .panel {
   margin-top: 14px !important;
   padding: 12px 18px !important;
   border-radius: var(--auc-r-md) !important;

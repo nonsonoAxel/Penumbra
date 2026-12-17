@@ -15,7 +15,7 @@
 
 :root {
   --aura-page-w: min(1240px, calc(100vw - 48px));
-  /* Fallback /app/ stage height when Steam-Enhanced loader is not active. */
+  /* Fallback /app/ stage height. */
   --aura-stage-h: max(420px, calc(100vh - 48px));
 }
 
@@ -112,20 +112,20 @@ body {
    1. STORE NAV — in flow, frosted pill (never overlaps the title or the player)
    ========================================================================== */
 
-html:not(.se-store-app):not(.pb-app) #store_header,
-html:not(.se-store-app):not(.pb-app) .store_header,
-html:not(.se-store-app):not(.pb-app) #store_nav_area {
+html:not(.pb-app) #store_header,
+html:not(.pb-app) .store_header,
+html:not(.pb-app) #store_nav_area {
   background: transparent !important;
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body:not(.app) .store_nav_bg,
-html:not(.se-store-app):not(.pb-app) body:not(.app) #store_nav_area .store_nav_bg {
-  background: var(--aura-gd-glass) !important;
-  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
-  backdrop-filter: var(--aura-gd-blur) !important;
+html:not(.pb-app) body:not(.app) .store_nav_bg,
+html:not(.pb-app) body:not(.app) #store_nav_area .store_nav_bg {
+  background: var(--aura-glass-glass) !important;
+  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
+  backdrop-filter: var(--aura-glass-blur) !important;
   background-image: none !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: var(--aura-r-pill) !important;
   box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.7) !important;
   padding: 2px 12px !important;
@@ -165,12 +165,12 @@ html:not(.rn_mobile_app) body.v6 .StoreMenuLoadingPlaceholder {
 html:not(.rn_mobile_app) body.v6 .StoreMenuLoadingPlaceholder > .PlaceholderInner {
   height: 46px !important;
   width: 100% !important;
-  background: var(--aura-gd-glass) !important;
-  background-color: var(--aura-gd-glass) !important;
+  background: var(--aura-glass-glass) !important;
+  background-color: var(--aura-glass-glass) !important;
   background-image: none !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
   backdrop-filter: blur(14px) saturate(1.2) !important;
-  box-shadow: inset 0 -1px 0 var(--aura-gd-rim) !important;
+  box-shadow: inset 0 -1px 0 var(--aura-glass-rim) !important;
   border: 0 !important;
 }
 
@@ -178,17 +178,16 @@ html body.v6 [data-featuretarget="store-menu-v7"]:has([role="navigation"]) > .Pl
   display: none !important;
 }
 
-/* Store v7 sub-nav (Sfoglia / Consigli / Categorie...) on /app/ & non-SE pages.
-   When Steam-Enhanced Store is active (html.se-store), SE's nav.css owns the bar cleanly. */
+/* Store v7 sub-nav (Sfoglia / Consigli / Categorie...). */
 html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) {
   width: 100% !important;
   max-width: none !important;
-  background: var(--aura-gd-glass) !important;
-  background-color: var(--aura-gd-glass) !important;
+  background: var(--aura-glass-glass) !important;
+  background-color: var(--aura-glass-glass) !important;
   background-image: none !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
   backdrop-filter: blur(14px) saturate(1.2) !important;
-  box-shadow: inset 0 -1px 0 var(--aura-gd-rim) !important;
+  box-shadow: inset 0 -1px 0 var(--aura-glass-rim) !important;
   border: 0 !important;
   opacity: 1 !important;
   filter: none !important;
@@ -273,23 +272,23 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > * {
   border-radius: var(--aura-r-pill) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body:not(.app) .store_nav .tab > span {
+html:not(.pb-app) body:not(.app) .store_nav .tab > span {
   color: var(--aura-text-muted) !important;
   font-weight: 600 !important;
   text-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body:not(.app) .store_nav .tab:hover > span {
+html:not(.pb-app) body:not(.app) .store_nav .tab:hover > span {
   color: var(--aura-text) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body:not(.app) .store_nav .tab:hover {
+html:not(.pb-app) body:not(.app) .store_nav .tab:hover {
   background: rgba(255, 255, 255, 0.08) !important;
   border-radius: var(--aura-r-pill) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body:not(.app) .searchbox,
-html:not(.se-store-app):not(.pb-app) body:not(.app) #store_search .searchbox {
+html:not(.pb-app) body:not(.app) .searchbox,
+html:not(.pb-app) body:not(.app) #store_search .searchbox {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid var(--aura-border-subtle) !important;
   border-radius: var(--aura-r-pill) !important;
@@ -297,12 +296,12 @@ html:not(.se-store-app):not(.pb-app) body:not(.app) #store_search .searchbox {
   overflow: hidden !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body:not(.app) #store_nav_search_term {
+html:not(.pb-app) body:not(.app) #store_nav_search_term {
   color: var(--aura-text) !important;
   background: transparent !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body:not(.app) #store_search_link {
+html:not(.pb-app) body:not(.app) #store_search_link {
   background: var(--aura-accent) !important;
   border-radius: var(--aura-r-pill) !important;
 }
@@ -311,7 +310,7 @@ html:not(.se-store-app):not(.pb-app) body:not(.app) #store_search_link {
    2. /app/ CINEMA STAGE
    ========================================================================== */
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .page_top_area {
+html:not(.pb-app) .page_content_ctn > .page_top_area {
   position: relative !important;
   width: 100% !important;
   max-width: none !important;
@@ -320,12 +319,12 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn > .page_top_area {
   background: linear-gradient(180deg, #000 0%, var(--aura-canvas) 100%) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_top_area > .game_page_background_ctn {
+html:not(.pb-app) .page_top_area > .game_page_background_ctn {
   display: none !important;
 }
 
 /* Title row floats over the top of the cinema hero, under the frosted store menu */
-html:not(.se-store-app):not(.pb-app) .page_top_area > .page_title_area {
+html:not(.pb-app) .page_top_area > .page_title_area {
   position: absolute !important;
   top: 58px !important;
   left: 50% !important;
@@ -340,30 +339,30 @@ html:not(.se-store-app):not(.pb-app) .page_top_area > .page_title_area {
   pointer-events: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_top_area > .page_title_area * {
+html:not(.pb-app) .page_top_area > .page_title_area * {
   pointer-events: auto;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_title_area .breadcrumbs {
+html:not(.pb-app) .page_title_area .breadcrumbs {
   margin: 0 0 2px !important;
   color: var(--aura-text-muted) !important;
   font-size: 11.5px !important;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_title_area .blockbg {
+html:not(.pb-app) .page_title_area .blockbg {
   background: transparent !important;
   padding: 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body.v6.app .apphub_HomeHeaderContent,
-html:not(.se-store-app):not(.pb-app) body.v6.app .apphub_HeaderStandardTop {
+html:not(.pb-app) body.v6.app .apphub_HomeHeaderContent,
+html:not(.pb-app) body.v6.app .apphub_HeaderStandardTop {
   background: transparent !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body.v6.app .apphub_AppName {
+html:not(.pb-app) body.v6.app .apphub_AppName {
   font-family: var(--aura-font-display) !important;
   font-size: 26px !important;
   line-height: 1.15 !important;
@@ -373,8 +372,8 @@ html:not(.se-store-app):not(.pb-app) body.v6.app .apphub_AppName {
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_top_area > .game_media_and_summary_ctn,
-html:not(.se-store-app):not(.pb-app) .game_media_and_summary_ctn > .game_background_glow {
+html:not(.pb-app) .page_top_area > .game_media_and_summary_ctn,
+html:not(.pb-app) .game_media_and_summary_ctn > .game_background_glow {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
@@ -383,13 +382,13 @@ html:not(.se-store-app):not(.pb-app) .game_media_and_summary_ctn > .game_backgro
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_background_glow > #broadcast {
+html:not(.pb-app) .game_background_glow > #broadcast {
   width: var(--aura-page-w) !important;
   max-width: none !important;
   margin-inline: auto !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_background_glow > #game_highlights {
+html:not(.pb-app) .game_background_glow > #game_highlights {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -401,12 +400,12 @@ html:not(.se-store-app):not(.pb-app) .game_background_glow > #game_highlights {
   background: transparent !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights > :not(.leftcol, .rightcol) {
+html:not(.pb-app) #game_highlights > :not(.leftcol, .rightcol) {
   display: none !important;
 }
 
 /* Media column: true edge-to-edge 100vw; player + strip = one viewport (no forced scroll). */
-html:not(.se-store-app):not(.pb-app) #game_highlights > .leftcol {
+html:not(.pb-app) #game_highlights > .leftcol {
   order: 1 !important;
   float: none !important;
   align-self: stretch !important;
@@ -417,15 +416,15 @@ html:not(.se-store-app):not(.pb-app) #game_highlights > .leftcol {
 }
 
 /* Player view (React: .V3qCIVA6veU- = aspect-ratio 600/338). Only outside theater mode (popover). */
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU-,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_itemview {
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU-,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_itemview {
   aspect-ratio: auto !important;
   width: 100% !important;
   height: var(--aura-stage-h) !important;
   border-radius: 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU-::after {
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU-::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -435,8 +434,8 @@ html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6v
   background: linear-gradient(180deg, color-mix(in srgb, var(--aura-canvas, #050609) 85%, transparent) 0%, color-mix(in srgb, var(--aura-canvas, #050609) 35%, transparent) 55%, transparent 100%);
 }
 
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- .FC1IQaEyNis- > *,
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- .FC1IQaEyNis- div:has(> video) {
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- .FC1IQaEyNis- > *,
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- .FC1IQaEyNis- div:has(> video) {
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
@@ -444,8 +443,8 @@ html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6v
   aspect-ratio: auto !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- video,
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- .FC1IQaEyNis- img {
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- video,
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- .FC1IQaEyNis- img {
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
@@ -455,31 +454,31 @@ html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6v
 }
 
 /* Screenshots: no blur layer; js/aura-store.js swaps the 600x338 src for the 1920x1080 asset */
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- img,
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- div:has(> img),
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_itemview img {
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- img,
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) .V3qCIVA6veU- div:has(> img),
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_itemview img {
   filter: none !important;
   backdrop-filter: none !important;
   image-rendering: auto !important;
 }
 
 /* Thumbnail strip: back on the page grid, directly under the full-bleed player */
-html:not(.se-store-app):not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) ~ .WgVMB4YQiSs-,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopcarousel .WgVMB4YQiSs-,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripitems,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripscrollbar {
+html:not(.pb-app) .Z16CPxiJR6U-:not(:popover-open) ~ .WgVMB4YQiSs-,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopcarousel .WgVMB4YQiSs-,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripitems,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripscrollbar {
   width: var(--aura-page-w) !important;
   margin-inline: auto !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopcarousel .WgVMB4YQiSs- {
+html:not(.pb-app) #game_highlights .gamehighlight_desktopcarousel .WgVMB4YQiSs- {
   margin-top: 8px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights .highlight_ctn,
-html:not(.se-store-app):not(.pb-app) #game_highlights .highlight_overflow,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopcarousel,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton {
+html:not(.pb-app) #game_highlights .highlight_ctn,
+html:not(.pb-app) #game_highlights .highlight_overflow,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopcarousel,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
@@ -487,22 +486,22 @@ html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskel
   background: transparent !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights .highlight_overflow {
+html:not(.pb-app) #game_highlights .highlight_overflow {
   overflow: visible !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopcarousel video,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_itemview {
+html:not(.pb-app) #game_highlights .gamehighlight_desktopcarousel video,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_itemview {
   background: #000 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripitems,
-html:not(.se-store-app):not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripscrollbar {
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripitems,
+html:not(.pb-app) #game_highlights .gamehighlight_desktopskeleton_stripscrollbar {
   border-radius: var(--aura-r-sm) !important;
 }
 
 /* Glance card: in flow under the strip, unified page width. */
-html:not(.se-store-app):not(.pb-app) #game_highlights > .rightcol {
+html:not(.pb-app) #game_highlights > .rightcol {
   order: 2 !important;
   float: none !important;
   position: static !important;
@@ -513,7 +512,7 @@ html:not(.se-store-app):not(.pb-app) #game_highlights > .rightcol {
   box-sizing: border-box !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights .glance_ctn {
+html:not(.pb-app) #game_highlights .glance_ctn {
   display: grid !important;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
   gap: 18px 28px !important;
@@ -530,34 +529,34 @@ html:not(.se-store-app):not(.pb-app) #game_highlights .glance_ctn {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #game_highlights .glance_ctn > * {
+html:not(.pb-app) #game_highlights .glance_ctn > * {
   min-width: 0 !important;
   margin: 0 !important;
   width: auto !important;
   float: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #gameHeaderCtn.game_header_ctn {
+html:not(.pb-app) #gameHeaderCtn.game_header_ctn {
   display: grid !important;
   grid-template-columns: minmax(180px, 46%) minmax(0, 1fr) !important;
   gap: 18px !important;
   align-items: start !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #gameHeaderImageCtn.game_header_image_ctn {
+html:not(.pb-app) #gameHeaderImageCtn.game_header_image_ctn {
   margin: 0 !important;
   border-radius: var(--aura-r-md) !important;
   overflow: hidden !important;
   border: 1px solid var(--aura-border-subtle) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_header_image_full {
+html:not(.pb-app) .game_header_image_full {
   display: block !important;
   width: 100% !important;
   height: auto !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_description_snippet {
+html:not(.pb-app) .game_description_snippet {
   margin: 0 !important;
   padding: 0 !important;
   max-height: none !important;
@@ -566,36 +565,36 @@ html:not(.se-store-app):not(.pb-app) .game_description_snippet {
   color: var(--aura-text) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #glanceMidCtn.glance_mid_ctn {
+html:not(.pb-app) #glanceMidCtn.glance_mid_ctn {
   display: flex !important;
   flex-direction: column !important;
   gap: 14px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #glanceMidCtn .glance_ctn_responsive_left,
-html:not(.se-store-app):not(.pb-app) #glanceMidCtn .glance_ctn_responsive_right {
+html:not(.pb-app) #glanceMidCtn .glance_ctn_responsive_left,
+html:not(.pb-app) #glanceMidCtn .glance_ctn_responsive_right {
   width: auto !important;
   margin: 0 !important;
   float: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .glance_ctn .user_reviews,
-html:not(.se-store-app):not(.pb-app) .glance_ctn .release_date,
-html:not(.se-store-app):not(.pb-app) .glance_ctn .dev_row {
+html:not(.pb-app) .glance_ctn .user_reviews,
+html:not(.pb-app) .glance_ctn .release_date,
+html:not(.pb-app) .glance_ctn .dev_row {
   margin: 0 0 4px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .glance_ctn .subtitle.column {
+html:not(.pb-app) .glance_ctn .subtitle.column {
   color: var(--aura-text-muted) !important;
   letter-spacing: 0.04em !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .glance_tags_ctn {
+html:not(.pb-app) .glance_tags_ctn {
   margin: 0 !important;
   padding: 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .glance_tags {
+html:not(.pb-app) .glance_tags {
   display: flex !important;
   flex-wrap: wrap !important;
   gap: 6px !important;
@@ -604,8 +603,8 @@ html:not(.se-store-app):not(.pb-app) .glance_tags {
   overflow: hidden !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .app_tag,
-html:not(.se-store-app):not(.pb-app) .glance_tags .app_tag {
+html:not(.pb-app) .app_tag,
+html:not(.pb-app) .glance_tags .app_tag {
   float: none !important;
   margin: 0 !important;
   background: var(--aura-surface-high) !important;
@@ -616,7 +615,7 @@ html:not(.se-store-app):not(.pb-app) .glance_tags .app_tag {
   padding: 3px 10px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .app_tag:hover {
+html:not(.pb-app) .app_tag:hover {
   background: var(--aura-accent-container) !important;
   color: var(--aura-text) !important;
   border-color: var(--aura-accent) !important;
@@ -626,13 +625,13 @@ html:not(.se-store-app):not(.pb-app) .app_tag:hover {
    3. UNIFIED BANDS UNDER THE HERO — one width, one radius, one rhythm
    ========================================================================== */
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_background_lighten {
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_background_lighten {
   display: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > :not(.game_background_lighten),
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .page_content,
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .game_page_autocollapse_ctn {
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > :not(.game_background_lighten),
+html:not(.pb-app) .page_content_ctn > .page_content,
+html:not(.pb-app) .page_content_ctn > .game_page_autocollapse_ctn {
   width: var(--aura-page-w) !important;
   max-width: none !important;
   margin: 0 auto 14px !important;
@@ -640,13 +639,13 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn > .game_page_autocollapse
   float: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .queue_and_playtime > .queue_overflow_ctn {
+html:not(.pb-app) .queue_and_playtime > .queue_overflow_ctn {
   height: auto !important;
   padding: 0 !important;
   background: transparent !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .queue_overflow_ctn > #queueCtn.queue_ctn {
+html:not(.pb-app) .queue_overflow_ctn > #queueCtn.queue_ctn {
   width: 100% !important;
   margin: 0 !important;
   padding: 12px 18px !important;
@@ -658,7 +657,7 @@ html:not(.se-store-app):not(.pb-app) .queue_overflow_ctn > #queueCtn.queue_ctn {
 
 /* In-Library band + play stats + your review = ONE dense card: the band is its header strip,
    play stats its body (hairline between), no loud light-blue blocks. */
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned {
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned {
   display: flex !important;
   align-items: center !important;
   height: auto !important;
@@ -671,13 +670,13 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned:has(+ .game_area_play_stats) {
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned:has(+ .game_area_play_stats) {
   margin-bottom: 0 !important;
   border-bottom: 0 !important;
   border-radius: var(--aura-r-lg) var(--aura-r-lg) 0 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_already_owned .game_area_already_owned_ctn {
+html:not(.pb-app) .game_area_already_owned .game_area_already_owned_ctn {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
@@ -689,7 +688,7 @@ html:not(.se-store-app):not(.pb-app) .game_area_already_owned .game_area_already
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_already_owned .ds_flag {
+html:not(.pb-app) .game_area_already_owned .ds_flag {
   position: static !important;
   float: none !important;
   inset: auto !important;
@@ -704,7 +703,7 @@ html:not(.se-store-app):not(.pb-app) .game_area_already_owned .ds_flag {
   font-weight: 800 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_already_owned .already_in_library {
+html:not(.pb-app) .game_area_already_owned .already_in_library {
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
@@ -713,7 +712,7 @@ html:not(.se-store-app):not(.pb-app) .game_area_already_owned .already_in_librar
   font-weight: 500 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_play_stats {
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_play_stats {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
@@ -725,51 +724,51 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .
   border-radius: var(--aura-r-lg) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned + .game_area_play_stats {
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned + .game_area_play_stats {
   border-top-color: rgba(255, 255, 255, 0.06) !important;
   border-radius: 0 0 var(--aura-r-lg) var(--aura-r-lg) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats > [style*="clear"] {
+html:not(.pb-app) .game_area_play_stats > [style*="clear"] {
   display: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .already_owned_actions,
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .game_area_already_owned_btn,
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .details_block {
+html:not(.pb-app) .game_area_play_stats .already_owned_actions,
+html:not(.pb-app) .game_area_play_stats .game_area_already_owned_btn,
+html:not(.pb-app) .game_area_play_stats .details_block {
   float: none !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .already_owned_actions {
+html:not(.pb-app) .game_area_play_stats .already_owned_actions {
   display: flex !important;
   gap: 8px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .details_block {
+html:not(.pb-app) .game_area_play_stats .details_block {
   color: var(--aura-text-muted) !important;
   font-size: 12px !important;
   line-height: 1.55 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .details_block a {
+html:not(.pb-app) .game_area_play_stats .details_block a {
   color: var(--aura-text-muted) !important;
   text-decoration: none !important;
   border-bottom: 1px dotted rgba(255, 255, 255, 0.25) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .details_block a:hover {
+html:not(.pb-app) .game_area_play_stats .details_block a:hover {
   color: var(--aura-text) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats > :is(#review_container, .review_box, #review_create, .review_posted_ctn) {
+html:not(.pb-app) .game_area_play_stats > :is(#review_container, .review_box, #review_create, .review_posted_ctn) {
   flex: 1 1 100% !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_box,
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats #review_create,
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_posted_ctn {
+html:not(.pb-app) .game_area_play_stats .review_box,
+html:not(.pb-app) .game_area_play_stats #review_create,
+html:not(.pb-app) .game_area_play_stats .review_posted_ctn {
   width: auto !important;
   margin: 0 !important;
   padding: 10px 14px !important;
@@ -781,14 +780,14 @@ html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_posted_ctn {
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_box .review_posted_ctn {
+html:not(.pb-app) .game_area_play_stats .review_box .review_posted_ctn {
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_box > .header,
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats :is(.review_box, #review_create) h2 {
+html:not(.pb-app) .game_area_play_stats .review_box > .header,
+html:not(.pb-app) .game_area_play_stats :is(.review_box, #review_create) h2 {
   margin: 0 0 6px !important;
   padding: 0 !important;
   color: var(--aura-text) !important;
@@ -799,19 +798,19 @@ html:not(.se-store-app):not(.pb-app) .game_area_play_stats :is(.review_box, #rev
   text-transform: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_box .thumb img {
+html:not(.pb-app) .game_area_play_stats .review_box .thumb img {
   width: 26px !important;
   height: 26px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_box :is(.review_posted_text, .review_text, p) {
+html:not(.pb-app) .game_area_play_stats .review_box :is(.review_posted_text, .review_text, p) {
   margin: 0 !important;
   color: var(--aura-text-muted) !important;
   font-size: 12.5px !important;
   line-height: 1.5 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_controls_right {
+html:not(.pb-app) .game_area_play_stats .review_controls_right {
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: flex-end !important;
@@ -821,7 +820,7 @@ html:not(.se-store-app):not(.pb-app) .game_area_play_stats .review_controls_righ
 }
 
 /* Steam's light-blue blocks -> quiet tonal pills; the play action stays mint */
-html:not(.se-store-app):not(.pb-app) .page_content_ctn .btnv6_lightblue_blue {
+html:not(.pb-app) .page_content_ctn .btnv6_lightblue_blue {
   background: var(--aura-surface-high) !important;
   background-image: none !important;
   color: var(--aura-text) !important;
@@ -831,7 +830,7 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn .btnv6_lightblue_blue {
   text-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn .btnv6_lightblue_blue > span {
+html:not(.pb-app) .page_content_ctn .btnv6_lightblue_blue > span {
   padding: 0 14px !important;
   background: transparent !important;
   background-image: none !important;
@@ -841,31 +840,31 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn .btnv6_lightblue_blue > s
   line-height: 30px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn .btnv6_lightblue_blue:hover {
+html:not(.pb-app) .page_content_ctn .btnv6_lightblue_blue:hover {
   background: var(--aura-accent-container) !important;
   border-color: var(--aura-accent) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .game_area_already_owned_btn .btnv6_lightblue_blue {
+html:not(.pb-app) .game_area_play_stats .game_area_already_owned_btn .btnv6_lightblue_blue {
   background: var(--aura-play-bg) !important;
   color: var(--aura-play-text) !important;
   border-color: transparent !important;
   font-weight: 700 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_play_stats .game_area_already_owned_btn .btnv6_lightblue_blue:hover {
+html:not(.pb-app) .game_area_play_stats .game_area_already_owned_btn .btnv6_lightblue_blue:hover {
   filter: brightness(1.08) !important;
 }
 
 /* Middle page: description column + meta column inside the page width */
-html:not(.se-store-app):not(.pb-app) .page_content.middle_page > .leftcol.game_description_column {
+html:not(.pb-app) .page_content.middle_page > .leftcol.game_description_column {
   float: left !important;
   width: calc(100% - 356px) !important;
   margin: 0 !important;
   box-sizing: border-box !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content.middle_page > .rightcol.game_meta_data {
+html:not(.pb-app) .page_content.middle_page > .rightcol.game_meta_data {
   float: right !important;
   width: 336px !important;
   margin: 0 !important;
@@ -873,18 +872,18 @@ html:not(.se-store-app):not(.pb-app) .page_content.middle_page > .rightcol.game_
 }
 
 /* Purchase boxes: the action row sits inside the card instead of hanging below it */
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game_wrapper {
+html:not(.pb-app) .game_area_purchase_game_wrapper {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game,
-html:not(.se-store-app):not(.pb-app) .store_main_capsule,
-html:not(.se-store-app):not(.pb-app) .tab_item,
-html:not(.se-store-app):not(.pb-app) .salepreviewwidgets_StoreSaleWidgetContainer,
-html:not(.se-store-app):not(.pb-app) .block_responsive_horizontal_scroll,
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block {
+html:not(.pb-app) .game_area_purchase_game,
+html:not(.pb-app) .store_main_capsule,
+html:not(.pb-app) .tab_item,
+html:not(.pb-app) .salepreviewwidgets_StoreSaleWidgetContainer,
+html:not(.pb-app) .block_responsive_horizontal_scroll,
+html:not(.pb-app) .rightcol.game_meta_data .block {
   background: var(--aura-surface-card) !important;
   background-image: none !important;
   border-radius: var(--aura-r-lg) !important;
@@ -893,13 +892,13 @@ html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block {
   box-sizing: border-box !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body.v6.app .game_area_purchase_game {
+html:not(.pb-app) body.v6.app .game_area_purchase_game {
   display: flow-root !important;
   margin: 0 0 14px !important;
   padding: 16px 20px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body.v6.app .game_area_purchase_game .game_purchase_action {
+html:not(.pb-app) body.v6.app .game_area_purchase_game .game_purchase_action {
   position: static !important;
   inset: auto !important;
   float: none !important;
@@ -907,50 +906,50 @@ html:not(.se-store-app):not(.pb-app) body.v6.app .game_area_purchase_game .game_
   margin: 0 0 0 auto !important;
 }
 
-html:not(.se-store-app):not(.pb-app) body.v6.app .game_purchase_action_bg {
+html:not(.pb-app) body.v6.app .game_purchase_action_bg {
   background: var(--aura-surface-high) !important;
   border-radius: var(--aura-r-pill) !important;
   overflow: hidden !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_purchase_action .game_purchase_price,
-html:not(.se-store-app):not(.pb-app) .game_purchase_action .discount_prices {
+html:not(.pb-app) .game_purchase_action .game_purchase_price,
+html:not(.pb-app) .game_purchase_action .discount_prices {
   background: transparent !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .store_main_capsule {
+html:not(.pb-app) .store_main_capsule {
   overflow: hidden !important;
 }
 
 /* Home "In evidenza" carousel: keep .home_cluster_ctn transparent (non-SE fallback only). */
-html:not(.se-store-app):not(.pb-app) .home_cluster_ctn {
+html:not(.pb-app) .home_cluster_ctn {
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .store_main_capsule .info {
+html:not(.pb-app) .store_main_capsule .info {
   background: var(--aura-surface-card) !important;
   background-image: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .tab_item:hover {
+html:not(.pb-app) .tab_item:hover {
   background: var(--aura-surface-high) !important;
   border-color: var(--aura-border-strong) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .discount_pct {
+html:not(.pb-app) .discount_pct {
   background: var(--aura-play-bg) !important;
   color: var(--aura-play-text) !important;
   border-radius: var(--aura-r-xs) !important;
   font-weight: 800 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .btn_green_steamui,
-html:not(.se-store-app):not(.pb-app) .btn_green_steamui > span,
-html:not(.se-store-app):not(.pb-app) .btn_medium.btn_green_white_innerfade,
-html:not(.se-store-app):not(.pb-app) .btn_medium.btn_green_white_innerfade > span {
+html:not(.pb-app) .btn_green_steamui,
+html:not(.pb-app) .btn_green_steamui > span,
+html:not(.pb-app) .btn_medium.btn_green_white_innerfade,
+html:not(.pb-app) .btn_medium.btn_green_white_innerfade > span {
   background: var(--aura-play-bg) !important;
   background-image: none !important;
   color: var(--aura-play-text) !important;
@@ -959,10 +958,10 @@ html:not(.se-store-app):not(.pb-app) .btn_medium.btn_green_white_innerfade > spa
   text-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .btnv6_blue_hoverfade,
-html:not(.se-store-app):not(.pb-app) .btnv6_blue_hoverfade > span,
-html:not(.se-store-app):not(.pb-app) .btn_blue_steamui,
-html:not(.se-store-app):not(.pb-app) .btn_blue_steamui > span {
+html:not(.pb-app) .btnv6_blue_hoverfade,
+html:not(.pb-app) .btnv6_blue_hoverfade > span,
+html:not(.pb-app) .btn_blue_steamui,
+html:not(.pb-app) .btn_blue_steamui > span {
   background: var(--aura-surface-high) !important;
   background-image: none !important;
   color: var(--aura-text) !important;
@@ -971,10 +970,10 @@ html:not(.se-store-app):not(.pb-app) .btn_blue_steamui > span {
   text-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .btnv6_blue_hoverfade:hover,
-html:not(.se-store-app):not(.pb-app) .btnv6_blue_hoverfade:hover > span,
-html:not(.se-store-app):not(.pb-app) .btn_blue_steamui:hover,
-html:not(.se-store-app):not(.pb-app) .btn_blue_steamui:hover > span {
+html:not(.pb-app) .btnv6_blue_hoverfade:hover,
+html:not(.pb-app) .btnv6_blue_hoverfade:hover > span,
+html:not(.pb-app) .btn_blue_steamui:hover,
+html:not(.pb-app) .btn_blue_steamui:hover > span {
   background: var(--aura-accent-container) !important;
   color: var(--aura-text) !important;
   border-color: var(--aura-accent) !important;
@@ -984,12 +983,12 @@ html:not(.se-store-app):not(.pb-app) .btn_blue_steamui:hover > span {
    4. BELOW-THE-FOLD BENTO — dense, scannable cards
    ========================================================================== */
 
-html:not(.se-store-app):not(.pb-app) .page_content.middle_page {
+html:not(.pb-app) .page_content.middle_page {
   display: flow-root !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content.middle_page > .leftcol h2,
-html:not(.se-store-app):not(.pb-app) .page_content.middle_page > .leftcol .block_title {
+html:not(.pb-app) .page_content.middle_page > .leftcol h2,
+html:not(.pb-app) .page_content.middle_page > .leftcol .block_title {
   margin: 18px 0 8px !important;
   padding: 0 !important;
   color: var(--aura-text-muted) !important;
@@ -1002,12 +1001,12 @@ html:not(.se-store-app):not(.pb-app) .page_content.middle_page > .leftcol .block
   border: 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game_wrapper {
+html:not(.pb-app) .game_area_purchase_game_wrapper {
   margin: 0 0 10px !important;
 }
 
 /* "Gioca a X" / buy boxes: one compact row — title left, platforms + action right */
-html:not(.se-store-app):not(.pb-app) .page_content_ctn .game_area_purchase_game {
+html:not(.pb-app) .page_content_ctn .game_area_purchase_game {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
@@ -1016,11 +1015,11 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn .game_area_purchase_game 
   padding: 12px 16px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game > form {
+html:not(.pb-app) .game_area_purchase_game > form {
   display: contents !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game > h1 {
+html:not(.pb-app) .game_area_purchase_game > h1 {
   flex: 1 1 auto !important;
   order: 0 !important;
   margin: 0 !important;
@@ -1031,26 +1030,26 @@ html:not(.se-store-app):not(.pb-app) .game_area_purchase_game > h1 {
   line-height: 1.3 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game > .game_area_purchase_platform {
+html:not(.pb-app) .game_area_purchase_game > .game_area_purchase_platform {
   order: 1 !important;
   float: none !important;
   margin: 0 !important;
   opacity: 0.7 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game > :not(h1, .game_area_purchase_platform, .game_purchase_action, form) {
+html:not(.pb-app) .game_area_purchase_game > :not(h1, .game_area_purchase_platform, .game_purchase_action, form) {
   flex: 1 1 100% !important;
   order: 3 !important;
   margin: 0 !important;
 }
 
 /* DLC list */
-html:not(.se-store-app):not(.pb-app) .game_area_dlc_section,
-html:not(.se-store-app):not(.pb-app) #gameAreaDLCSection {
+html:not(.pb-app) .game_area_dlc_section,
+html:not(.pb-app) #gameAreaDLCSection {
   margin-top: 14px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_dlc_row {
+html:not(.pb-app) .game_area_dlc_row {
   height: auto !important;
   min-height: 0 !important;
   padding: 6px 12px !important;
@@ -1062,23 +1061,23 @@ html:not(.se-store-app):not(.pb-app) .game_area_dlc_row {
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_dlc_row:hover {
+html:not(.pb-app) .game_area_dlc_row:hover {
   background: rgba(255, 255, 255, 0.05) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_dlc_price {
+html:not(.pb-app) .game_area_dlc_price {
   color: var(--aura-text) !important;
   font-weight: 600 !important;
 }
 
 /* Right column: tighter cards, merged heading + body */
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block {
+html:not(.pb-app) .rightcol.game_meta_data .block {
   margin: 0 0 10px !important;
   padding: 12px 14px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block.heading,
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block:has(+ .block.recommendation_reasons, + .block .recommendation_reasons) {
+html:not(.pb-app) .rightcol.game_meta_data .block.heading,
+html:not(.pb-app) .rightcol.game_meta_data .block:has(+ .block.recommendation_reasons, + .block .recommendation_reasons) {
   margin-bottom: 0 !important;
   padding: 10px 14px !important;
   border-bottom: 0 !important;
@@ -1087,26 +1086,26 @@ html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block:has(+ .bloc
   font-size: 14px !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block.heading + .block {
+html:not(.pb-app) .rightcol.game_meta_data .block.heading + .block {
   border-top-color: rgba(255, 255, 255, 0.06) !important;
   border-radius: 0 0 var(--aura-r-lg) var(--aura-r-lg) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .recommendation_reasons :is(p, .reason) {
+html:not(.pb-app) .rightcol.game_meta_data .recommendation_reasons :is(p, .reason) {
   margin: 0 !important;
   padding: 5px 0 !important;
   font-size: 12.5px !important;
   line-height: 1.45 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block_content_inner > .dev_row,
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .details_block {
+html:not(.pb-app) .rightcol.game_meta_data .block_content_inner > .dev_row,
+html:not(.pb-app) .rightcol.game_meta_data .details_block {
   font-size: 12px !important;
   line-height: 1.55 !important;
 }
 
 /* Game features: 2-column chip grid instead of a tall 9-row stack */
-html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn {
+html:not(.pb-app) .game_area_features_list_ctn {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 6px !important;
@@ -1114,8 +1113,8 @@ html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn {
   padding: 0 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn a.game_area_details_specs_ctn,
-html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn {
+html:not(.pb-app) .game_area_features_list_ctn a.game_area_details_specs_ctn,
+html:not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
@@ -1134,12 +1133,12 @@ html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn .game_area_det
               border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn a.game_area_details_specs_ctn:hover {
+html:not(.pb-app) .game_area_features_list_ctn a.game_area_details_specs_ctn:hover {
   background: var(--aura-accent-container) !important;
   border-color: var(--aura-accent) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn .icon {
+html:not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn .icon {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1152,13 +1151,13 @@ html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn .game_area_det
   background-image: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn .icon img {
+html:not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn .icon img {
   width: 16px !important;
   height: 16px !important;
   opacity: 0.85 !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn .label {
+html:not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn .label {
   display: -webkit-box !important;
   -webkit-box-orient: vertical !important;
   -webkit-line-clamp: 2 !important;
@@ -1184,46 +1183,46 @@ html:not(.se-store-app):not(.pb-app) .game_area_features_list_ctn .game_area_det
 /* Smoked ground with a faint Signature Accent glow behind the page.
    IMPORTANT: never use `background-attachment: fixed` on body — in Chromium/CEF it disables GPU
    composited scrolling and forces full-viewport CPU repaints on every scroll frame. */
-html:not(.se-store-app):not(.pb-app) body.v6,
-html:not(.se-store-app):not(.pb-app) body.responsive_page {
-  background: var(--aura-gd-ground) no-repeat !important;
+html:not(.pb-app) body.v6,
+html:not(.pb-app) body.responsive_page {
+  background: var(--aura-glass-ground) no-repeat !important;
   background-color: var(--aura-canvas) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .responsive_page_frame,
-html:not(.se-store-app):not(.pb-app) .responsive_page_content,
-html:not(.se-store-app):not(.pb-app) .page_content_ctn,
-html:not(.se-store-app):not(.pb-app) .home_page_body_ctn,
-html:not(.se-store-app):not(.pb-app) .game_page_background {
+html:not(.pb-app) .responsive_page_frame,
+html:not(.pb-app) .responsive_page_content,
+html:not(.pb-app) .page_content_ctn,
+html:not(.pb-app) .home_page_body_ctn,
+html:not(.pb-app) .game_page_background {
   background: transparent !important;
   background-image: none !important;
 }
 
 /* Game page cards: smoked glass + 1px rim */
-html:not(.se-store-app):not(.pb-app) #game_highlights .glance_ctn,
-html:not(.se-store-app):not(.pb-app) .queue_overflow_ctn > #queueCtn.queue_ctn,
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_play_stats,
-html:not(.se-store-app):not(.pb-app) .game_area_purchase_game,
-html:not(.se-store-app):not(.pb-app) .rightcol.game_meta_data .block {
-  background: var(--aura-gd-card) !important;
-  border-color: var(--aura-gd-rim) !important;
+html:not(.pb-app) #game_highlights .glance_ctn,
+html:not(.pb-app) .queue_overflow_ctn > #queueCtn.queue_ctn,
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_play_stats,
+html:not(.pb-app) .game_area_purchase_game,
+html:not(.pb-app) .rightcol.game_meta_data .block {
+  background: var(--aura-glass-card) !important;
+  border-color: var(--aura-glass-rim) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--aura-play-bg) 12%, transparent), transparent 55%), var(--aura-gd-card) !important;
-  border-color: var(--aura-gd-rim) !important;
+html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_owned {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--aura-play-bg) 12%, transparent), transparent 55%), var(--aura-glass-card) !important;
+  border-color: var(--aura-glass-rim) !important;
 }
 
 /* Store drop-downs / popups (account, language, wishlist ▾, purchase options): Expressive rounded Glass Dusk menu */
 .popup_block_new .popup_body,
 .popup_menu,
 #search_suggestion_contents {
-  background: var(--aura-gd-glass-strong) !important;
-  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
-  backdrop-filter: var(--aura-gd-blur) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-glass-strong) !important;
+  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
+  backdrop-filter: var(--aura-glass-blur) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: 16px !important;
-  box-shadow: var(--aura-gd-pop-shadow) !important;
+  box-shadow: var(--aura-glass-pop-shadow) !important;
   overflow: hidden !important;
 }
 
@@ -1240,7 +1239,7 @@ html:not(.se-store-app):not(.pb-app) .page_content_ctn > .queue_and_playtime > .
 .popup_body .popup_menu_item:hover,
 #search_suggestion_contents .match:hover,
 #search_suggestion_contents .match.focus {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }
 
@@ -1268,12 +1267,12 @@ html body.v6 .uKlZfaGB3Rs- .hjG2apu1gQc-.xf0Bphr6uMo- {
    Instead, keep inner typography/padding compact so every tab fits Steam's panel with zero scroll/clipping. */
 html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-,
 html body.v6 [data-featuretarget="store-menu-v7"] ._7Mrf8hy7NkM- {
-  background: var(--aura-gd-glass-strong) !important;
+  background: var(--aura-glass-glass-strong) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
   backdrop-filter: blur(18px) saturate(1.25) !important;
-  border-bottom: 1px solid var(--aura-gd-rim-strong) !important;
+  border-bottom: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: 0 0 20px 20px !important;
-  box-shadow: var(--aura-gd-pop-shadow) !important;
+  box-shadow: var(--aura-glass-pop-shadow) !important;
 }
 
 html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU-,
@@ -1324,8 +1323,8 @@ html body.v6 [data-featuretarget="store-menu-v7"] .rFhmVK3-faw- {
   flex-direction: column !important;
   gap: 1px !important;
   border-radius: var(--pb-r-ui, 12px) !important;
-  background: var(--aura-gd-soft) !important;
-  box-shadow: inset 0 0 0 1px var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim) !important;
   transition: box-shadow 0.14s var(--aura-ease-emphasized) !important;
 }
 
@@ -1356,16 +1355,16 @@ html body.v6 [data-featuretarget="store-menu-v7"] hr.dt7BOP7ytNI- {
   border: none !important;
   height: 1px !important;
   margin: 4px 4px !important;
-  background: var(--aura-gd-rim) !important;
+  background: var(--aura-glass-rim) !important;
 }
 
 html body.v6 [data-featuretarget="store-menu-v7"] .msDiiFvZmOWUVrazuOR7y {
-  border-bottom-color: var(--aura-gd-rim) !important;
+  border-bottom-color: var(--aura-glass-rim) !important;
 }
 
 html body.v6 [data-featuretarget="store-menu-v7"] .U67bdWLTNEo- {
-  --hi-1: var(--aura-gd-menu-hover);
-  --hi-2: var(--aura-gd-soft);
+  --hi-1: var(--aura-glass-menu-hover);
+  --hi-2: var(--aura-glass-soft);
   --hi-3: transparent;
   box-sizing: border-box !important;
   padding: 6px 12px !important;
@@ -1397,7 +1396,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo- {
 
 html body.v6 [data-featuretarget="store-menu-v7"] a.PcE8-n5Eb6Y-:hover,
 html body.v6 [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo-:hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }
 
@@ -1406,14 +1405,14 @@ html body.v6 [data-featuretarget="store-menu-v7"] a.QHiQcR8jG10-,
 html body.v6 [data-featuretarget="store-menu-v7"] a.cO0trRuLfzA- {
   overflow: hidden !important;
   border-radius: var(--pb-r-ui, 12px) !important;
-  background: var(--aura-gd-soft) !important;
+  background: var(--aura-glass-soft) !important;
   color: var(--aura-text) !important;
-  box-shadow: inset 0 0 0 1px var(--aura-gd-rim) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim) !important;
 }
 
 html body.v6 [data-featuretarget="store-menu-v7"] a.QHiQcR8jG10-:hover,
 html body.v6 [data-featuretarget="store-menu-v7"] a.cO0trRuLfzA-:hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 40%, transparent) !important;
 }
 
@@ -1431,7 +1430,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] .Yb-8AFgzlLQ-,
 html body.v6 [data-featuretarget="store-menu-v7"] .YDu9omcur7Q- {
   overflow: hidden !important;
   border-radius: 16px !important;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 16%, transparent), var(--aura-gd-card)) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 16%, transparent), var(--aura-glass-card)) !important;
   color: var(--aura-text) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 30%, transparent) !important;
   transition: background 0.14s var(--aura-ease-emphasized),
@@ -1443,7 +1442,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds-.JWPtoi9esADBpUUk
 html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds-._2SVHFh60yRjQbYRg6t2mcK .a-U-GT11cxQ-:hover,
 html body.v6 [data-featuretarget="store-menu-v7"] a.fHaybiqsJ6M-:hover,
 html body.v6 [data-featuretarget="store-menu-v7"] a.XR-wlKdotHE-:hover {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 28%, transparent), var(--aura-gd-card)) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 28%, transparent), var(--aura-glass-card)) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 52%, transparent) !important;
 }
 
@@ -1481,7 +1480,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] .m07F-6-CvWk- {
 html body.v6 [data-featuretarget="store-menu-v7"] .D99kHv4fRj8-,
 html body.v6 [data-featuretarget="store-menu-v7"] .GKTMS0L6Uik- {
   border-radius: 9999px !important;
-  background: color-mix(in srgb, var(--aura-accent) 24%, var(--aura-gd-pane)) !important;
+  background: color-mix(in srgb, var(--aura-accent) 24%, var(--aura-glass-pane)) !important;
   color: var(--aura-accent) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 45%, transparent) !important;
   font-weight: 700 !important;
@@ -1519,9 +1518,9 @@ html body.v6 [data-featuretarget="store-menu-v7"] a._2oz62CVNbwTn7KrUUwRdRw,
 html body.v6 [data-featuretarget="store-menu-v7"] a.G2kxyJoDZqw-,
 html body.v6 [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo- {
   border-radius: 9999px !important;
-  background: var(--aura-gd-soft) !important;
+  background: var(--aura-glass-soft) !important;
   color: var(--aura-text-muted) !important;
-  box-shadow: inset 0 0 0 1px var(--aura-gd-rim) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim) !important;
   transition: background 0.14s var(--aura-ease-emphasized),
               color 0.14s var(--aura-ease-emphasized) !important;
 }
@@ -1529,7 +1528,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo- {
 html body.v6 [data-featuretarget="store-menu-v7"] a._2oz62CVNbwTn7KrUUwRdRw:hover,
 html body.v6 [data-featuretarget="store-menu-v7"] a.G2kxyJoDZqw-:hover,
 html body.v6 [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo-:hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
 }
@@ -1542,7 +1541,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] .b0nTNEz4-gE- {
 /* Altro left sidebar active item (replaces Steam's blue gradient with Aura accent pill) */
 html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- button[aria-selected="true"],
 html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- [role="tab"][aria-selected="true"] {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   background-image: none !important;
   border-radius: var(--pb-r-ui, 12px) !important;
   color: #fff !important;
@@ -1551,11 +1550,11 @@ html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- [role="tab"][ari
 /* Store v7 Search Suggestions Dropdown */
 html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div {
   border-radius: 16px !important;
-  background: var(--aura-gd-glass-strong) !important;
-  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
-  backdrop-filter: var(--aura-gd-blur) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
-  box-shadow: var(--aura-gd-pop-shadow) !important;
+  background: var(--aura-glass-glass-strong) !important;
+  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
+  backdrop-filter: var(--aura-glass-blur) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
+  box-shadow: var(--aura-glass-pop-shadow) !important;
   color: var(--aura-text-muted) !important;
 }
 
@@ -1563,23 +1562,23 @@ html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > di
 html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > div > div > a {
   overflow: hidden !important;
   border-radius: 12px !important;
-  background: var(--aura-gd-soft) !important;
+  background: var(--aura-glass-soft) !important;
   color: var(--aura-text) !important;
   transition: background 0.14s var(--aura-ease-emphasized) !important;
 }
 
 html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > a:hover,
 html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > div > div > a:hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }
 
 /* Classic Store/Community Modal Dialogs & Mini-Profile Hover Cards */
 .newmodal {
-  background: var(--aura-gd-pane) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-pane) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: 20px !important;
-  box-shadow: var(--aura-gd-pop-shadow) !important;
+  box-shadow: var(--aura-glass-pop-shadow) !important;
   color: var(--aura-text) !important;
   font-family: var(--aura-font-sans) !important;
   overflow: hidden !important;
@@ -1591,7 +1590,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > di
 
 .newmodal_header_border {
   background: transparent !important;
-  border-bottom: 1px solid var(--aura-gd-rim) !important;
+  border-bottom: 1px solid var(--aura-glass-rim) !important;
 }
 
 .newmodal_background,
@@ -1607,9 +1606,9 @@ html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > di
 }
 
 .miniprofile_hover .miniprofile_container {
-  background: var(--aura-gd-pane) !important;
+  background: var(--aura-glass-pane) !important;
   border-radius: 16px !important;
-  box-shadow: 0 0 0 1px var(--aura-gd-rim-strong), var(--aura-gd-pop-shadow) !important;
+  box-shadow: 0 0 0 1px var(--aura-glass-rim-strong), var(--aura-glass-pop-shadow) !important;
   font-family: var(--aura-font-sans) !important;
   overflow: hidden !important;
 }
@@ -1619,11 +1618,11 @@ html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > di
 }
 
 .miniprofile_hover .miniprofile_container .miniprofile_background {
-  background: radial-gradient(ellipse farthest-corner at 20% 25%, color-mix(in srgb, var(--aura-accent) 20%, transparent), var(--aura-gd-pane) 72%) !important;
+  background: radial-gradient(ellipse farthest-corner at 20% 25%, color-mix(in srgb, var(--aura-accent) 20%, transparent), var(--aura-glass-pane) 72%) !important;
 }
 
 .miniprofile_hover .miniprofile_container .miniprofile_backdrop {
-  background: color-mix(in srgb, var(--aura-gd-pane) 78%, transparent) !important;
+  background: color-mix(in srgb, var(--aura-glass-pane) 78%, transparent) !important;
 }
 
 .miniprofile_hover .miniprofile_playersection .playersection_avatar,
@@ -1635,51 +1634,51 @@ html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > di
    UNTAPPED STORE PAGES — Search (/search), Account (/account), Bundles/Subs
    Pure surface/card/pill polish (zero layout mutation)
    ========================================================================== */
-html:not(.se-store-app):not(.pb-app) #search_resultsRows .search_result_row {
-  background: var(--aura-gd-card) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+html:not(.pb-app) #search_resultsRows .search_result_row {
+  background: var(--aura-glass-card) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-md, 16px) !important;
   margin-bottom: 8px !important;
   overflow: hidden !important;
   transition: background-color 0.14s ease, border-color 0.14s ease !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #search_resultsRows .search_result_row:hover {
-  background: var(--aura-gd-glass-strong) !important;
+html:not(.pb-app) #search_resultsRows .search_result_row:hover {
+  background: var(--aura-glass-glass-strong) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 40%, rgba(255, 255, 255, 0.12)) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .search_results_container .rightcol .block,
-html:not(.se-store-app):not(.pb-app) .search_controls .searchbar,
-html:not(.se-store-app):not(.pb-app) .account_setting_block,
-html:not(.se-store-app):not(.pb-app) .youraccount_page .account_management_container {
-  background: var(--aura-gd-card) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+html:not(.pb-app) .search_results_container .rightcol .block,
+html:not(.pb-app) .search_controls .searchbar,
+html:not(.pb-app) .account_setting_block,
+html:not(.pb-app) .youraccount_page .account_management_container {
+  background: var(--aura-glass-card) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-md, 16px) !important;
   box-shadow: none !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .search_results_container .rightcol .block_header,
-html:not(.se-store-app):not(.pb-app) .account_setting_block .account_setting_sub_block_header {
+html:not(.pb-app) .search_results_container .rightcol .block_header,
+html:not(.pb-app) .account_setting_block .account_setting_sub_block_header {
   background: transparent !important;
-  border-bottom: 1px solid var(--aura-gd-rim) !important;
+  border-bottom: 1px solid var(--aura-glass-rim) !important;
   color: var(--aura-text) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .search_results_container .rightcol .block_content {
+html:not(.pb-app) .search_results_container .rightcol .block_content {
   background: transparent !important;
 }
 
-html:not(.se-store-app):not(.pb-app) .search_controls .searchbar .term_input,
-html:not(.se-store-app):not(.pb-app) .search_controls .searchbar input[type="text"] {
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+html:not(.pb-app) .search_controls .searchbar .term_input,
+html:not(.pb-app) .search_controls .searchbar input[type="text"] {
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
   color: var(--aura-text) !important;
 }
 
-html:not(.se-store-app):not(.pb-app) #search_resultsRows .discount_pct,
-html:not(.se-store-app):not(.pb-app) .youraccount_page .discount_pct {
+html:not(.pb-app) #search_resultsRows .discount_pct,
+html:not(.pb-app) .youraccount_page .discount_pct {
   background: var(--aura-play-bg) !important;
   color: var(--aura-play-text) !important;
   border-radius: var(--aura-r-xs, 8px) !important;

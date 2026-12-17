@@ -16,7 +16,9 @@
   const root = document.documentElement;
   if (
     root.classList.contains("MillenniumWindow_MainSteamWindow") ||
-    root.classList.contains("MillenniumWindow_Settings")
+    root.classList.contains("MillenniumWindow_Settings") ||
+    /(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_|^Aura Studio$|^(?:SP|Steam) Overlay)/i.test(document.title || "") ||
+    /ContextMenuPopupBody|DesktopToastContainer|GamepadUIPopupWindowBody|_68Ebf3RFJvI-|_1UJDmU3N-pkv7oTJ_Zf9nK|OverlayPopupBody/i.test(document.body?.className || "")
   ) {
     return;
   }
@@ -31,7 +33,7 @@
   const ACTIONS_CLASS = "aura-friend-actions";
 
   function isMainSteamWindow() {
-    return !!document.querySelector("._3Z7VQ1IMk4E3HsHvrkLNgo");
+    return !!document.querySelector(".d6lC1DgobB8-");
   }
 
   function localize(token, fallback) {
@@ -105,15 +107,17 @@
     }
   }
 
+  const DIGITS_RE = /^\d+$/;
+  const validId = (v) => { const s = String(v ?? ""); return DIGITS_RE.test(s) ? s : ""; };
+
   function joinUrl(friend) {
     try {
       const p = friend.persona;
-      const app = p.m_unGamePlayedAppID;
-      const lobby = p.m_game_lobby_id && p.m_game_lobby_id !== "0" ? p.m_game_lobby_id : null;
-      const connect = p.connect_string;
-      if (lobby) return `steam://joinlobby/${app}/${lobby}/${friend.steamid64}`;
-      if (p.has_joinable_game_flag && !connect?.length) return null;
-      return `steam://rungame/${app}/${friend.steamid64}` + (connect !== undefined ? "/" + encodeURIComponent(connect) : "");
+      const app = validId(p.m_unGamePlayedAppID);
+      const sid = validId(friend.steamid64);
+      const lobby = p.m_game_lobby_id && p.m_game_lobby_id !== "0" ? validId(p.m_game_lobby_id) : "";
+      if (app && lobby && sid) return `steam://joinlobby/${app}/${lobby}/${sid}`;
+      return null;
     } catch {
       return null;
     }
@@ -138,12 +142,18 @@
       location.href = url;
       return;
     }
+    try {
+      if (typeof data?.friend?.JoinGame === "function") {
+        data.friend.JoinGame(data.browserContext);
+        return;
+      }
+    } catch {}
     const target = row.querySelector(".labelHolder") || row;
     target.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y, button: 2 }));
   }
 
   function openProfile(row) {
-    const id = dataOf(row)?.friend?.steamid64;
+    const id = validId(dataOf(row)?.friend?.steamid64);
     if (id) location.href = `steam://url/SteamIDPage/${id}`;
   }
 
@@ -195,7 +205,7 @@
       anchor.addEventListener("click", anchorHandler);
     }
 
-    const offline = !!document.querySelector(".friendsListContainer ._3t-tVOpu2n074cjZsygYfm.OfflineMessage, .friendListHeaderContainer .OfflineMessage");
+    const offline = !!document.querySelector(".friendsListContainer ._4HFTHtG6xpI-.OfflineMessage, .friendListHeaderContainer .OfflineMessage");
     if (offline) {
       if (holeEl) holeEl.style.display = "none";
       return;
@@ -419,7 +429,7 @@
 
   function isOverlayBody() {
     return Boolean(
-      document.body?.classList?.contains("_1UJDmU3N-pkv7oTJ_Zf9nK") ||
+      document.body?.classList?.contains("_68Ebf3RFJvI-") ||
       document.body?.classList?.contains("OverlayPopupBody") ||
       /^(?:SP|Steam) Overlay/i.test(document.title || "")
     );

@@ -13,8 +13,8 @@
 
 body:not(.ContextMenuPopupBody),
 body:not(.ContextMenuPopupBody) :is(button, input, textarea, select),
-._1ENHEsrSLcTRtPQFl1F-wL,
-._7AlhCx3XGzBeIrQaCneUD,
+.q3O-Z2poN58-,
+._9i6wly5eFP8-,
 .ModalDialogPopup,
 .PagedSettingsDialog {
   font-family: var(--aura-font-sans) !important;
@@ -51,10 +51,10 @@ body:not(.ContextMenuPopupBody) :is(button, input, textarea, select),
    1. SINGLE-ROW 56px UNIFIED HEADER + DEAD-CENTER FLOATING CAPSULE NAV
    ========================================================================== */
 
-._1ENHEsrSLcTRtPQFl1F-wL,
-._1ENHEsrSLcTRtPQFl1F-wL._1DvwQt0JN-Ogp_4tVZdkzX,
-._2YwTwqFtU04JgwfzXSAcSV,
-._1rDh5rXSFZJOqCa4UpnI4z {
+.q3O-Z2poN58-,
+.q3O-Z2poN58-.yykO4xP2AMw-,
+._0lzIwZNAQxg-,
+.XE0-5ReyAJc- {
   background: var(--aura-canvas) !important;
   background-image: none !important;
   color: var(--aura-text) !important;
@@ -63,12 +63,12 @@ body:not(.ContextMenuPopupBody) :is(button, input, textarea, select),
 
 /* Collapse Steam's 2-row 90px TopBar into ONE sleek 56px unified smoked-glass bar
    (calibrated to match the Store v7 sub-nav's deep neutral obsidian glass ~rgb(25,26,32) without blue/white haze) */
-._3Z7VQ1IMk4E3HsHvrkLNgo {
+.d6lC1DgobB8- {
   height: 56px !important;
   min-height: 56px !important;
   background: color-mix(in srgb, var(--aura-canvas) 68%, transparent) !important;
   background-image: none !important;
-  box-shadow: inset 0 -1px 0 var(--aura-gd-rim) !important;
+  box-shadow: inset 0 -1px 0 var(--aura-glass-rim) !important;
   border-bottom: 0 !important;
   position: relative !important;
   opacity: 1 !important;
@@ -79,14 +79,14 @@ body:not(.ContextMenuPopupBody) :is(button, input, textarea, select),
 
 /* Glass Dusk active (#gd-art in body): Steam's opaque wrappers step aside so the art/ground bleeds under
    the glass header, sidebar, home/game page and bottom bar. Without Glass Dusk they keep --aura-canvas. */
-body:has(> #gd-art) :is(._1ENHEsrSLcTRtPQFl1F-wL, ._1ENHEsrSLcTRtPQFl1F-wL._1DvwQt0JN-Ogp_4tVZdkzX, ._2YwTwqFtU04JgwfzXSAcSV, ._1rDh5rXSFZJOqCa4UpnI4z) {
+html.gd-has-art :is(.q3O-Z2poN58-, .q3O-Z2poN58-.yykO4xP2AMw-, ._0lzIwZNAQxg-, .XE0-5ReyAJc-) {
   background: transparent !important;
 }
 
 /* Bottom bar lifted cleanly into the 56px top header (no bar at bottom of Steam) */
 body.DesktopUI .BottomBarContainer,
-body.DesktopUI ._1_yS5UP7el0aN4vntx3dx,
-._1_yS5UP7el0aN4vntx3dx {
+body.DesktopUI .DzHIT5Uwdts-,
+.DzHIT5Uwdts- {
   position: fixed !important;
   top: 12px !important;
   right: var(--aura-bottombar-right, 336px) !important;
@@ -111,8 +111,8 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx,
   pointer-events: none !important;
 }
 
-body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
-._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu {
+body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
+.DzHIT5Uwdts- ._--1xTZwIX4E- {
   display: flex !important;
   align-items: center !important;
   width: fit-content !important;
@@ -129,28 +129,28 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   -webkit-app-region: drag !important;
 }
 
-._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu > * {
+.DzHIT5Uwdts- ._--1xTZwIX4E- > * {
   pointer-events: auto !important;
   -webkit-app-region: no-drag !important;
 }
 
 /* Order inside lifted header controls: [+] -> [↓ Gestisci i download] -> [👥] */
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj {
+._--1xTZwIX4E- .HlivdmRReCw- {
   order: 1 !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 {
+._--1xTZwIX4E- .sefPSwJDinI- {
   order: 2 !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR {
+._--1xTZwIX4E- .h6ztqgqtW-M- {
   order: 3 !important;
 }
 
 /* Shared Aura Expressive pill surface for lifted buttons */
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9,
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR {
+._--1xTZwIX4E- .HlivdmRReCw-,
+._--1xTZwIX4E- .sefPSwJDinI-,
+._--1xTZwIX4E- .h6ztqgqtW-M- {
   position: relative !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -161,8 +161,8 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   margin: 0 !important;
   box-sizing: border-box !important;
   border-radius: var(--aura-r-pill) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   color: var(--aura-text-muted) !important;
   cursor: pointer !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -170,34 +170,34 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
               color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9,
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR {
+._--1xTZwIX4E- .HlivdmRReCw-,
+._--1xTZwIX4E- .sefPSwJDinI-,
+._--1xTZwIX4E- .h6ztqgqtW-M- {
   width: 32px !important;
   min-width: 32px !important;
   padding: 0 !important;
   gap: 0 !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 {
+._--1xTZwIX4E- .sefPSwJDinI- {
   flex: 0 0 auto !important;
   flex-direction: row !important;
   -webkit-app-region: no-drag !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj:hover,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9:hover,
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+._--1xTZwIX4E- .HlivdmRReCw-:hover,
+._--1xTZwIX4E- .sefPSwJDinI-:hover,
+._--1xTZwIX4E- .h6ztqgqtW-M-:hover {
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
 }
 
 /* Downloads icon-only pill internals (keeps mini progress indicator during active downloads) */
 /* Wrappers stay static so the icon and progress bar anchor to the pill itself
    (the old 32px inner box overflowed the 30px content box and pushed the icon off-centre) */
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2VtAqT03BpBsVdmxwptn9D,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 .ip-YZhijAMZcuRoXBGiye {
+._--1xTZwIX4E- .sefPSwJDinI- .KzxmdBLQwa0-,
+._--1xTZwIX4E- .sefPSwJDinI- .kQa4r1iuV-g- {
   position: static !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -210,14 +210,14 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   margin: 0 !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2iJsgdTIX9Tj23rWnB7Q-c,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2VtAqT03BpBsVdmxwptn9D ._21vPQjHoo0uwud5lfCD_x-,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2VtAqT03BpBsVdmxwptn9D .IconBevel,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1xCcFYWIrJ7W8WRDmGvR3y {
+._--1xTZwIX4E- .JZ8485HPDBE-,
+._--1xTZwIX4E- .sefPSwJDinI- .KzxmdBLQwa0- .LuRRUrZ3xM4-,
+._--1xTZwIX4E- .sefPSwJDinI- .KzxmdBLQwa0- .IconBevel,
+._--1xTZwIX4E- .sefPSwJDinI- ._1xCcFYWIrJ7W8WRDmGvR3y {
   display: none !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2_FomluqqgQ2Hx8ON3AVep {
+._--1xTZwIX4E- .sefPSwJDinI- .fj8XXJopHfk- {
   position: absolute !important;
   inset: 0 !important;
   margin: 0 !important;
@@ -225,7 +225,7 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   pointer-events: none !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA {
+._--1xTZwIX4E- .sefPSwJDinI- .fj8XXJopHfk- .oJVG4u0yhBE- {
   position: absolute !important;
   left: 6px !important;
   right: 6px !important;
@@ -237,7 +237,7 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   overflow: hidden !important;
 }
 
-.ip-YZhijAMZcuRoXBGiye ._1KrJ3sFAqPBN9mfpaNTU5F {
+.kQa4r1iuV-g- .zxdpjCqJYFQ- {
   width: 16px !important;
   height: 16px !important;
   margin: 0 !important;
@@ -247,7 +247,7 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   box-shadow: none !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F {
+._--1xTZwIX4E- .sefPSwJDinI- .zxdpjCqJYFQ- {
   position: absolute !important;
   top: 50% !important;
   left: 50% !important;
@@ -255,9 +255,9 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
 }
 
 /* Crisp unified SVG masks for lifted [+], [↓], [👥] icons */
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj svg,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F > svg,
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F > svg {
+._--1xTZwIX4E- .HlivdmRReCw- svg,
+._--1xTZwIX4E- .sefPSwJDinI- .zxdpjCqJYFQ- > svg,
+._--1xTZwIX4E- .h6ztqgqtW-M- .zxdpjCqJYFQ- > svg {
   width: 16px !important;
   height: 16px !important;
   flex-shrink: 0 !important;
@@ -271,31 +271,31 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   mask-size: 15px 15px !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj svg > *,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F > svg > *,
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F > svg > * {
+._--1xTZwIX4E- .HlivdmRReCw- svg > *,
+._--1xTZwIX4E- .sefPSwJDinI- .zxdpjCqJYFQ- > svg > *,
+._--1xTZwIX4E- .h6ztqgqtW-M- .zxdpjCqJYFQ- > svg > * {
   display: none !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj svg {
+._--1xTZwIX4E- .HlivdmRReCw- svg {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._1KrJ3sFAqPBN9mfpaNTU5F > svg {
+._--1xTZwIX4E- .sefPSwJDinI- .zxdpjCqJYFQ- > svg {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F > svg {
+._--1xTZwIX4E- .h6ztqgqtW-M- .zxdpjCqJYFQ- > svg {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='9' cy='8.5' r='3.2'/%3E%3Cpath d='M3.2 19c0-2.9 2.6-5 5.8-5s5.8 2.1 5.8 5v.8H3.2V19Z'/%3E%3Ccircle cx='16.5' cy='9.5' r='2.5'/%3E%3Cpath d='M15.8 14.3c2.5.3 4.8 1.9 4.8 4.7v.8h-4.4v-.8c0-1.9-.7-3.5-1.9-4.6.5-.1 1-.1 1.5-.1Z'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='9' cy='8.5' r='3.2'/%3E%3Cpath d='M3.2 19c0-2.9 2.6-5 5.8-5s5.8 2.1 5.8 5v.8H3.2V19Z'/%3E%3Ccircle cx='16.5' cy='9.5' r='2.5'/%3E%3Cpath d='M15.8 14.3c2.5.3 4.8 1.9 4.8 4.7v.8h-4.4v-.8c0-1.9-.7-3.5-1.9-4.6.5-.1 1-.1 1.5-.1Z'/%3E%3C/svg%3E") !important;
 }
 
 /* Floating glass hover tooltips for icon-only [+], [↓], and [👥] buttons */
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj ._3OhUxFVlQYr9W5ThxstR8k,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9 ._3wJnTtcTLEp0R7eQj_mK8Y,
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR ._3OhUxFVlQYr9W5ThxstR8k {
+._--1xTZwIX4E- .HlivdmRReCw- .XdrecRFvT7Y-,
+._--1xTZwIX4E- .sefPSwJDinI- ._3wJnTtcTLEp0R7eQj_mK8Y,
+._--1xTZwIX4E- .h6ztqgqtW-M- .XdrecRFvT7Y- {
   position: absolute !important;
   top: 40px !important;
   left: 50% !important;
@@ -304,9 +304,9 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   max-width: 260px !important;
   padding: 5px 10px !important;
   border-radius: var(--aura-r-sm, 10px) !important;
-  background: var(--aura-gd-pane) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
-  box-shadow: var(--aura-gd-pop-shadow) !important;
+  background: var(--aura-glass-pane) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
+  box-shadow: var(--aura-glass-pop-shadow) !important;
   color: var(--aura-text) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
@@ -320,30 +320,30 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   transition: opacity var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj:hover ._3OhUxFVlQYr9W5ThxstR8k,
-._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9:hover ._3wJnTtcTLEp0R7eQj_mK8Y,
-._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR:hover ._3OhUxFVlQYr9W5ThxstR8k {
+._--1xTZwIX4E- .HlivdmRReCw-:hover .XdrecRFvT7Y-,
+._--1xTZwIX4E- .sefPSwJDinI-:hover ._3wJnTtcTLEp0R7eQj_mK8Y,
+._--1xTZwIX4E- .h6ztqgqtW-M-:hover .XdrecRFvT7Y- {
   opacity: 1 !important;
 }
 
 /* Only the glass fill above: no extra translucent/glow layers on the bar or its row */
-._3Z7VQ1IMk4E3HsHvrkLNgo::before,
-._3Z7VQ1IMk4E3HsHvrkLNgo::after,
-._39oUCO1OuizVPwcnnv88no::before,
-._39oUCO1OuizVPwcnnv88no::after {
+.d6lC1DgobB8-::before,
+.d6lC1DgobB8-::after,
+.oLRWSnXHl10-::before,
+.oLRWSnXHl10-::after {
   background: none !important;
   background-image: none !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
-._39oUCO1OuizVPwcnnv88no {
+.oLRWSnXHl10- {
   height: 56px !important;
   background: transparent !important;
   align-items: center !important;
 }
 
-.RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
+.HlxcAb-IEBU- ._1vRnipgcEJM- {
   min-height: 0 !important;
   height: 0 !important;
   overflow: hidden !important;
@@ -352,11 +352,11 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
 }
 
 /* Clean Left Menu: Slim STEAM Pill matching center capsule height */
-._2UyOBeiSdBayaFdRa39N2O:not(:first-of-type) {
+.ytSNyYnMij4-:not(:first-of-type) {
   display: none !important;
 }
 
-._39oUCO1OuizVPwcnnv88no ._3s0lkohH8wU2do0K1il28Y {
+.oLRWSnXHl10- .wea-05Lcymo- {
   margin: 0 !important;
   padding: 0 0 0 12px !important;
   display: flex !important;
@@ -364,7 +364,7 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   height: 56px !important;
 }
 
-._2UyOBeiSdBayaFdRa39N2O:first-of-type {
+.ytSNyYnMij4-:first-of-type {
   height: 32px !important;
   padding: 0 12px !important;
   display: inline-flex !important;
@@ -376,8 +376,8 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   text-transform: uppercase !important;
   color: var(--aura-text-muted) !important;
   border-radius: var(--aura-r-pill) !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   margin: 0 !important;
   box-sizing: border-box !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
@@ -385,10 +385,10 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
               color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-._2UyOBeiSdBayaFdRa39N2O:first-of-type:hover {
+.ytSNyYnMij4-:first-of-type:hover {
   color: var(--aura-text) !important;
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
 }
 
 /* URL bar lifted into the 56px header row (fixed = out of flow, so the web view starts right under
@@ -412,8 +412,8 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   overflow: hidden !important;
   opacity: 0.88 !important;
   font-size: 12px !important;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-pill) !important;
   box-shadow: none !important;
   transition: width var(--aura-t-med) var(--aura-ease-emphasized),
@@ -434,7 +434,7 @@ body.DesktopUI ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
   box-shadow: 0 0 0 3px var(--aura-dynamic-glow), 0 8px 24px rgba(0, 0, 0, 0.5) !important;
 }
 
-._1bGewp3tfzqAF6fVTFFUOz {
+.AG1LMhd36Ls- {
   background: transparent !important;
 }
 
@@ -449,14 +449,14 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
   padding: 0 16px !important;
   border-radius: 0 !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--aura-gd-rim) !important;
-  background: var(--aura-gd-glass) !important;
-  -webkit-backdrop-filter: var(--aura-gd-blur) !important;
-  backdrop-filter: var(--aura-gd-blur) !important;
+  border-bottom: 1px solid var(--aura-glass-rim) !important;
+  background: var(--aura-glass-glass) !important;
+  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
+  backdrop-filter: var(--aura-glass-blur) !important;
 }
 
 /* DEAD-CENTER Floating Capsule SuperNav — Aura Expressive signature identity */
-._3Z3ohQ8-1NKnCZkbS6fvy {
+.AvYYV-KXj-0- {
   position: absolute !important;
   left: 50% !important;
   top: 50% !important;
@@ -470,11 +470,11 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
 }
 
 /* Hide clunky back/forward arrows next to centered capsule for pure minimalism */
-._3Z3ohQ8-1NKnCZkbS6fvy ._25lBLzuVeYAUG279up4xP8 {
+.AvYYV-KXj-0- .qMSrq2IijdQ- {
   display: none !important;
 }
 
-._2D64jIEK7wpUR_NlObDW76 {
+.TeJUR2Ktcfk- {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -483,15 +483,15 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
   flex: 0 0 auto !important;
   gap: 4px !important;
   background: color-mix(in srgb, var(--aura-surface-low) 45%, transparent) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: var(--aura-r-pill) !important;
   padding: 3px !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.32) !important;
 }
 
-._7AlhCx3XGzBeIrQaCneUD,
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:first-child,
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:last-child {
+._9i6wly5eFP8-,
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:first-child,
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:last-child {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -514,7 +514,7 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
               color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-._7AlhCx3XGzBeIrQaCneUD ._19axKcqYRuaJ8vdYKYmtTQ {
+._9i6wly5eFP8- ._7Ncqx72nJZs- {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -533,12 +533,12 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
   margin: 0 !important;
 }
 
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(4) ._19axKcqYRuaJ8vdYKYmtTQ {
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:nth-of-type(4) ._7Ncqx72nJZs- {
   text-transform: none !important;
 }
 
 /* Crisp pixel-centered icons inside SuperNav pills (exact 14x14 optical grid) */
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(-n + 5) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:nth-of-type(-n + 5) > ._7Ncqx72nJZs-::before {
   content: "" !important;
   display: block !important;
   flex: 0 0 14px !important;
@@ -556,72 +556,72 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
 }
 
 /* 1: Store (Tag, optically centered at 12,12) */
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(1) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:nth-of-type(1) > ._7Ncqx72nJZs-::before {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M4 11.4V5.5C4 4.67 4.67 4 5.5 4h5.9c.53 0 1.04.21 1.41.59l7 7a2 2 0 0 1 0 2.82l-5.4 5.4a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 4 11.4Zm4.75-4.15a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M4 11.4V5.5C4 4.67 4.67 4 5.5 4h5.9c.53 0 1.04.21 1.41.59l7 7a2 2 0 0 1 0 2.82l-5.4 5.4a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 4 11.4Zm4.75-4.15a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z'/%3E%3C/svg%3E") !important;
 }
 
 /* 2: Library (2x2 Rounded Grid, optically centered at 12,12) */
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(2) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:nth-of-type(2) > ._7Ncqx72nJZs-::before {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.8'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.8'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.8'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.8'/%3E%3C/svg%3E") !important;
 }
 
 /* 3: Community (People, optically centered at 12,12) */
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(3) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:nth-of-type(3) > ._7Ncqx72nJZs-::before {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3'/%3E%3Cpath d='M7.2 18.2c0-2.6 2.1-4.5 4.8-4.5s4.8 1.9 4.8 4.5v.8H7.2v-.8Z'/%3E%3Ccircle cx='5.8' cy='9.5' r='2.1'/%3E%3Cpath d='M2 18.2c0-1.9 1.5-3.4 3.6-3.5-.6 1-.9 2.2-.9 3.5v.8H2v-.8Z'/%3E%3Ccircle cx='18.2' cy='9.5' r='2.1'/%3E%3Cpath d='M18.4 14.7c2.1.1 3.6 1.6 3.6 3.5v.8h-2.7v-.8c0-1.3-.3-2.5-.9-3.5Z'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3'/%3E%3Cpath d='M7.2 18.2c0-2.6 2.1-4.5 4.8-4.5s4.8 1.9 4.8 4.5v.8H7.2v-.8Z'/%3E%3Ccircle cx='5.8' cy='9.5' r='2.1'/%3E%3Cpath d='M2 18.2c0-1.9 1.5-3.4 3.6-3.5-.6 1-.9 2.2-.9 3.5v.8H2v-.8Z'/%3E%3Ccircle cx='18.2' cy='9.5' r='2.1'/%3E%3Cpath d='M18.4 14.7c2.1.1 3.6 1.6 3.6 3.5v.8h-2.7v-.8c0-1.3-.3-2.5-.9-3.5Z'/%3E%3C/svg%3E") !important;
 }
 
 /* 4: Profile (User, optically centered at 12,12) */
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(4) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:nth-of-type(4) > ._7Ncqx72nJZs-::before {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3.6'/%3E%3Cpath d='M5 18.8c0-3.3 3.1-5.6 7-5.6s7 2.3 7 5.6v.7H5v-.7Z'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='7.8' r='3.6'/%3E%3Cpath d='M5 18.8c0-3.3 3.1-5.6 7-5.6s7 2.3 7 5.6v.7H5v-.7Z'/%3E%3C/svg%3E") !important;
 }
 
 /* 5: Console (Terminal, optically centered at 12,12) */
-._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:nth-of-type(5) > ._19axKcqYRuaJ8vdYKYmtTQ::before {
+.TeJUR2Ktcfk- > ._9i6wly5eFP8-:nth-of-type(5) > ._7Ncqx72nJZs-::before {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Cpath d='m7.5 10 2.5 2-2.5 2M12.5 14h4'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Cpath d='m7.5 10 2.5 2-2.5 2M12.5 14h4'/%3E%3C/svg%3E") !important;
 }
 
-._7AlhCx3XGzBeIrQaCneUD:hover {
+._9i6wly5eFP8-:hover {
   background: rgba(255, 255, 255, 0.07) !important;
   border-color: transparent !important;
 }
 
-._7AlhCx3XGzBeIrQaCneUD:hover ._19axKcqYRuaJ8vdYKYmtTQ {
+._9i6wly5eFP8-:hover ._7Ncqx72nJZs- {
   color: var(--aura-text) !important;
 }
 
 /* Active SuperNav Pill inside the centered capsule with Aura Tonal Accent Glow */
-._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ {
+._9i6wly5eFP8-._1CKlUMeUypQ- {
   background: linear-gradient(180deg, color-mix(in srgb, var(--aura-dynamic-accent) 16%, transparent), color-mix(in srgb, var(--aura-dynamic-accent) 26%, transparent)) !important;
   border-color: color-mix(in srgb, var(--aura-dynamic-accent) 42%, transparent) !important;
   box-shadow: 0 4px 16px var(--aura-dynamic-glow) !important;
 }
 
-._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ {
+._9i6wly5eFP8-._1CKlUMeUypQ- ._7Ncqx72nJZs- {
   color: var(--aura-text) !important;
 }
 
-._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ ._19axKcqYRuaJ8vdYKYmtTQ::before {
+._9i6wly5eFP8-._1CKlUMeUypQ- ._7Ncqx72nJZs-::before {
   background-color: var(--aura-dynamic-accent) !important;
 }
 
-._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ::after,
-._7AlhCx3XGzBeIrQaCneUD ._19axKcqYRuaJ8vdYKYmtTQ::after {
+._9i6wly5eFP8-._1CKlUMeUypQ-::after,
+._9i6wly5eFP8- ._7Ncqx72nJZs-::after {
   display: none !important;
   opacity: 0 !important;
 }
 
 /* Right Side Controls — Dead-Straight Vertical Center Alignment! */
-._1-9sir4j_KQiMqdkZjQN0u,
-._3cykd-VfN_xBxf3Qxriccm,
+.vhl-71y9Fbg-,
+.lTKivHuJlDM-,
 .title-area,
 .title-area-children,
 .title-bar-actions,
-._39oUCO1OuizVPwcnnv88no .qP17eBPXkfezFfexZ4hC3 {
+.oLRWSnXHl10- ._4YWFTMJvaL0- {
   display: flex !important;
   align-items: center !important;
   height: 56px !important;
@@ -631,28 +631,28 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
   padding-bottom: 0 !important;
 }
 
-._3cykd-VfN_xBxf3Qxriccm {
+.lTKivHuJlDM- {
   gap: 6px !important;
   margin-right: 6px !important;
 }
 
 /* Clear Steam's per-button margin-right: 8px so gap: 6px gives uniform spacing across the right cluster */
-._3cykd-VfN_xBxf3Qxriccm > *,
-._3cykd-VfN_xBxf3Qxriccm ._5wILZhsLODVwGfcJ0hKmJ,
-._3cykd-VfN_xBxf3Qxriccm .RtSv39ZoBOySnb8XQ5hJf,
-._3cykd-VfN_xBxf3Qxriccm ._3yD46y5pd3zOGR7CzKs0mC,
-._3cykd-VfN_xBxf3Qxriccm ._13vrqU6oOqmmxrsZSW5O39,
-._3cykd-VfN_xBxf3Qxriccm ._3arz-hc3FJ0QKXLPRUSaah {
+.lTKivHuJlDM- > *,
+.lTKivHuJlDM- .g6Q-3IUe2mE-,
+.lTKivHuJlDM- .NrXJnE7n0oc-,
+.lTKivHuJlDM- .VqBHOVNze5M-,
+.lTKivHuJlDM- .alU3I0pZ40g-,
+.lTKivHuJlDM- .cxrjffWWxAE- {
   margin-left: 0 !important;
   margin-right: 0 !important;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC {
+.VqBHOVNze5M- {
   --aura-st: transparent;
   --aura-st-a: 0%;
   --aura-st-b: 0%;
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: var(--aura-r-pill) !important;
   padding: 0 12px 0 6px !important;
   color: var(--aura-text) !important;
@@ -665,35 +665,35 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
 }
 
 /* Status-tinted Account pill (Online celeste, In-Game verde, Away arancione, Offline/Invisibile neutro) */
-._3yD46y5pd3zOGR7CzKs0mC:is(.online, .watchingbroadcast) {
+.VqBHOVNze5M-:is(.online, .watchingbroadcast) {
   --aura-st: #5cc2ff;
   --aura-st-a: 22%;
   --aura-st-b: 56%;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC.ingame {
+.VqBHOVNze5M-.ingame {
   --aura-st: #2ef296;
   --aura-st-a: 28%;
   --aura-st-b: 66%;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast).awayOrSnooze,
-._3yD46y5pd3zOGR7CzKs0mC.awayOrSnooze {
+.VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast).awayOrSnooze,
+.VqBHOVNze5M-.awayOrSnooze {
   --aura-st: #ff9f43;
   --aura-st-a: 24%;
   --aura-st-b: 58%;
 }
 
-html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) {
+html.aura-dnd .VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) {
   --aura-st: #fb7185;
   --aura-st-a: 24%;
   --aura-st-b: 60%;
 }
 
-html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) > ._3x51wbt5DYyWC8JKwQ51ir { order: 2; }
-html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) > ._3x51wbt5DYyWC8JKwQ51ir ~ * { order: 3; }
+html.aura-dnd .VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) > .xwVQiHw96As- { order: 2; }
+html.aura-dnd .VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) > .xwVQiHw96As- ~ * { order: 3; }
 
-html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze)::after {
+html.aura-dnd .VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze)::after {
   content: "";
   order: 1;
   flex: 0 0 auto;
@@ -705,45 +705,45 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.5 12h9'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) {
+.VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze) {
   background: color-mix(in srgb, var(--aura-st) var(--aura-st-a), var(--aura-surface-low, #262b36)) !important;
   border-color: color-mix(in srgb, var(--aura-st) var(--aura-st-b), transparent) !important;
   box-shadow: 0 0 12px color-mix(in srgb, var(--aura-st) 16%, transparent) !important;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze):hover {
+.VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnooze):hover {
   background: color-mix(in srgb, var(--aura-st) calc(var(--aura-st-a) + 8%), var(--aura-surface-low, #262b36)) !important;
   border-color: color-mix(in srgb, var(--aura-st) calc(var(--aura-st-b) + 14%), transparent) !important;
 }
 
 /* Remove Steam's legacy vertical blue/green/dotted bar right beside the avatar inside AccountMenu
-   (must beat sp.css .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right { display: block !important } = 0,3,0) */
-._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right,
-._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe,
-._3yD46y5pd3zOGR7CzKs0mC .avatarHolder .avatarStatus.right,
-._3yD46y5pd3zOGR7CzKs0mC .avatarHolder .avatarStatus.bottom,
-._3yD46y5pd3zOGR7CzKs0mC .avatarHolder .avatarStatus,
-._3yD46y5pd3zOGR7CzKs0mC ._3pbKzT087jaL2EeQO1qsaR,
-._3yD46y5pd3zOGR7CzKs0mC ._1iutOH026zK2dbpsMFDmMm,
-._3yD46y5pd3zOGR7CzKs0mC ._1YdpXFoH7P9pEEXDMITSHu {
+   (must beat sp.css .smhvevvCFp8- .EeWmhKXgAF8-.right { display: block !important } = 0,3,0) */
+.VqBHOVNze5M- .smhvevvCFp8- .EeWmhKXgAF8-.right,
+.VqBHOVNze5M- .smhvevvCFp8- .EeWmhKXgAF8-.bottom,
+.VqBHOVNze5M- .smhvevvCFp8- .EeWmhKXgAF8-,
+.VqBHOVNze5M- .avatarHolder .avatarStatus.right,
+.VqBHOVNze5M- .avatarHolder .avatarStatus.bottom,
+.VqBHOVNze5M- .avatarHolder .avatarStatus,
+.VqBHOVNze5M- .tB4PMZSfdbY-,
+.VqBHOVNze5M- ._1iutOH026zK2dbpsMFDmMm,
+.VqBHOVNze5M- ._1YdpXFoH7P9pEEXDMITSHu {
   display: none !important;
   width: 0 !important;
   opacity: 0 !important;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC {
+.VqBHOVNze5M- {
   gap: 7px !important;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC img {
+.VqBHOVNze5M- img {
   border-radius: var(--aura-r-pill) !important;
 }
 
-.RtSv39ZoBOySnb8XQ5hJf,
-._5wILZhsLODVwGfcJ0hKmJ {
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+.NrXJnE7n0oc-,
+.g6Q-3IUe2mE- {
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-pill) !important;
   color: var(--aura-text-muted) !important;
   min-width: 32px !important;
@@ -758,24 +758,24 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
               color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-._5wILZhsLODVwGfcJ0hKmJ {
+.g6Q-3IUe2mE- {
   width: 32px !important;
   padding: 0 !important;
 }
 
-.RtSv39ZoBOySnb8XQ5hJf:hover,
-._5wILZhsLODVwGfcJ0hKmJ:hover,
-._3yD46y5pd3zOGR7CzKs0mC:hover {
-  background: var(--aura-gd-hover) !important;
-  border-color: var(--aura-gd-rim-strong) !important;
+.NrXJnE7n0oc-:hover,
+.g6Q-3IUe2mE-:hover,
+.VqBHOVNze5M-:hover {
+  background: var(--aura-glass-hover) !important;
+  border-color: var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
 }
 
 /* Fix Big Picture & Window Min/Max/Close Icons — Dead-Straight Centerline! */
 .DesktopUI .title-area .title-bar-actions,
 .title-bar-actions > *,
-._3cykd-VfN_xBxf3Qxriccm > *,
-._3cykd-VfN_xBxf3Qxriccm .tool-tip-source {
+.lTKivHuJlDM- > *,
+.lTKivHuJlDM- .tool-tip-source {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -788,7 +788,7 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
   transform: none !important;
 }
 
-._3LKQ3S_yqrebeNLF6aeiog,
+._-7-qiduVay0-,
 .DesktopUI .title-area-icon,
 .title-area-icon {
   width: 28px !important;
@@ -804,7 +804,7 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
   background: transparent !important;
 }
 
-._3LKQ3S_yqrebeNLF6aeiog svg,
+._-7-qiduVay0- svg,
 .title-area-icon svg {
   display: block !important;
   margin: auto !important;
@@ -812,12 +812,12 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
 
 /* sp.css: GamepadUIToggle(_3LKQ3S) > Icon(_34bQcTH) is position:absolute;top:10px against the 56px
    TopBar (button is unpositioned) -> TV glyph sat ~10px above the centerline. Keep it in flow. */
-._3LKQ3S_yqrebeNLF6aeiog {
+._-7-qiduVay0- {
   position: relative !important;
   height: 28px !important;
 }
 
-._3LKQ3S_yqrebeNLF6aeiog ._34bQcTHo5QKzuujoEyU1tm {
+._-7-qiduVay0- .JWXZwNncFjE- {
   position: static !important;
   top: auto !important;
   margin: auto !important;
@@ -825,7 +825,7 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
 
 /* AccountMenu (_3yD46) sits in tooltip > menu-wrapper (block) and Steam caps it at max-height:24px,
    so the 32px pill rode ~4px high. Flex-center every wrapper down to the pill. */
-._3cykd-VfN_xBxf3Qxriccm *:has(> ._3yD46y5pd3zOGR7CzKs0mC) {
+.lTKivHuJlDM- *:has(> .VqBHOVNze5M-) {
   display: flex !important;
   align-items: center !important;
   height: 32px !important;
@@ -833,14 +833,14 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
   padding: 0 !important;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC {
+.VqBHOVNze5M- {
   max-height: none !important;
   box-sizing: border-box !important;
   margin: 0 !important;
   align-self: center !important;
 }
 
-._3LKQ3S_yqrebeNLF6aeiog:hover,
+._-7-qiduVay0-:hover,
 .DesktopUI .title-area-icon:hover,
 .title-area-icon:hover {
   background: var(--aura-surface-high) !important;
@@ -863,27 +863,27 @@ html.aura-dnd ._3yD46y5pd3zOGR7CzKs0mC:is(.online, .ingame, .watchingbroadcast, 
    ========================================================================== */
 
 /* Glass Dusk ground: smoked gradient + faint Signature Accent glow (a dialog window is opaque: nothing to blur) */
-body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody),
-body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) * {
+body.ModalDialogBody:not(._68Ebf3RFJvI-):not(._68Ebf3RFJvI-),
+body.ModalDialogBody:not(._68Ebf3RFJvI-):not(._68Ebf3RFJvI-) * {
   font-family: var(--aura-font-sans) !important;
 }
 
-html.ModalDialogPopup:not(.aura-studio-popup) > body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) .PopupFullWindow {
-  background: var(--aura-gd-ground) !important;
+html.ModalDialogPopup:not(.aura-studio-popup) > body.ModalDialogBody:not(._68Ebf3RFJvI-):not(._68Ebf3RFJvI-) .PopupFullWindow {
+  background: var(--aura-glass-ground) !important;
   color: var(--aura-text) !important;
 }
 
 /* Kill Steam's grey #25282e (library.css) on popup dialog layers; the Settings content column is painted in §8 */
-html.ModalDialogPopup:not(.aura-studio-popup) > body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) :is(.DialogContent, .DialogContentTransition):not(.OX7USkJ5dDP_icD00Gal6) {
+html.ModalDialogPopup:not(.aura-studio-popup) > body.ModalDialogBody:not(._68Ebf3RFJvI-):not(._68Ebf3RFJvI-) :is(.DialogContent, .DialogContentTransition):not(.DzZHob0k3yg-) {
   background: transparent !important;
   background-image: none !important;
 }
 
 /* Nested modals opened inside Settings / main window (e.g. Move Content, Confirmations) */
 body.DesktopUI .FullModalOverlay .ModalPosition .ModalPosition_Content {
-  background: var(--aura-gd-pane) !important;
+  background: var(--aura-glass-pane) !important;
   border-radius: var(--aura-r-lg, 20px) !important;
-  box-shadow: 0 0 0 1px var(--aura-gd-rim-strong), var(--aura-gd-pop-shadow) !important;
+  box-shadow: 0 0 0 1px var(--aura-glass-rim-strong), var(--aura-glass-pop-shadow) !important;
   overflow: hidden !important;
 }
 
@@ -894,19 +894,19 @@ body.DesktopUI .FullModalOverlay .ModalPosition .DialogContent {
 
 /* Accent top hairline on modal windows (replaces Steam default blue bar) */
 body.DesktopUI .FullModalOverlay .ModalPosition_TopBar,
-body.ModalDialogBody:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) .ModalPosition_TopBar {
+body.ModalDialogBody:not(._68Ebf3RFJvI-):not(._68Ebf3RFJvI-) .ModalPosition_TopBar {
   background: linear-gradient(to right, var(--aura-accent), transparent 85%) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V {
+.rLxoT9L8pa8- {
   background: transparent !important;
 }
 
 button.DialogButton {
-  background: var(--aura-gd-hover) !important;
+  background: var(--aura-glass-hover) !important;
   color: var(--aura-text) !important;
   border-radius: var(--aura-r-pill) !important;
-  border: 1px solid var(--aura-gd-rim-strong) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
   font-weight: 600 !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
               border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
@@ -991,19 +991,19 @@ input[type="checkbox"] {
 .ModalDialogBody .GameList,
 .ModalDialogBody .PlayersListBody,
 .ModalDialogBody .ServerList {
-  background: var(--aura-gd-soft) !important;
-  border-color: var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border-color: var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-sm, 12px) !important;
   overflow: hidden !important;
 }
 
 body.ModalDialogBody .BetaHeaderRow,
 body.ModalDialogBody .DlcHeader {
-  background: var(--aura-gd-hover) !important;
+  background: var(--aura-glass-hover) !important;
 }
 
 body.ModalDialogBody .BetaRow {
-  background: var(--aura-gd-soft) !important;
+  background: var(--aura-glass-soft) !important;
 }
 
 body.ModalDialogBody .BetaRow.Selected {
@@ -1016,23 +1016,23 @@ body.ModalDialogBody .BetaRow .BetaRadioButton {
 }
 
 .LaunchOptionDialog {
-  background: var(--aura-gd-pane) !important;
+  background: var(--aura-glass-pane) !important;
 }
 
 .LaunchOptionDialog .OptionList,
 .LaunchOptionDialog .ListContainer {
-  background: var(--aura-gd-soft) !important;
-  border: 1px solid var(--aura-gd-rim) !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-md, 14px) !important;
 }
 
 .LaunchOptionDialog .ListItem {
-  background: var(--aura-gd-hover) !important;
+  background: var(--aura-glass-hover) !important;
   border-radius: var(--aura-r-sm, 10px) !important;
 }
 
 .LaunchOptionDialog .ListItem:hover {
-  background: var(--aura-gd-menu-hover) !important;
+  background: var(--aura-glass-menu-hover) !important;
 }
 
 .LaunchOptionDialog .PlayButton {
@@ -1058,16 +1058,16 @@ body.ModalDialogBody .BetaRow .BetaRadioButton {
    Strictly excludes Overlay Panels (_1UJDmU3N… / OverlayPopupBody) & MillenniumSettings.
    ========================================================================== */
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) {
   background: var(--aura-canvas) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .DialogBody {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .DialogBody {
   background: transparent !important;
 }
 
 /* Flush full-height left rail (matches .aura-studio-rail; scrollbar hugs right divider with 10px gap to active tab) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) > ._2kwFFHckg8jvnwJfg9-la8 {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) > .OrbQbwXDhqM- {
   box-sizing: border-box !important;
   border: 0 !important;
   border-inline-end: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -1082,13 +1082,13 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   overflow: hidden !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) > ._2kwFFHckg8jvnwJfg9-la8 ._18QCu-7MTzd51UpVbYysDy {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) > .OrbQbwXDhqM- .dJXaNmBy-Ag- {
   padding: 0 10px 10px 14px !important;
   gap: 3px;
 }
 
 /* Sidebar brand title (= .aura-studio-brand-title) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._2rjVTGz8aLvqOdz5v2gq5C {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .HDo1-kQMln0- {
   font-family: var(--aura-font-display) !important;
   font-size: 14.5px !important;
   font-weight: 800 !important;
@@ -1101,7 +1101,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
 }
 
 /* Sidebar nav tabs (= .aura-studio-tab, r12) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ- {
   margin: 0 !important;
   padding: 9px 12px !important;
   border-radius: var(--aura-r-sm, 12px) !important;
@@ -1116,7 +1116,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
               box-shadow var(--aura-t-fast) ease !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ- .JQcvLkhr-Qg- {
   width: 18px !important;
   height: 18px !important;
   margin-inline-end: 10px !important;
@@ -1124,42 +1124,42 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   opacity: 0.76;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR svg {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ- .JQcvLkhr-Qg- svg {
   fill: currentColor !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._2PPbMrzl8PKBwpkjYs9b0i {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .E3HjqSjUVtk- {
   text-decoration: none !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO:not(._2DpXjzK3WWsOtUWUrcuOG7):hover {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ-:not(.mSrabfQ3MsQ-):hover {
   background: rgba(255, 255, 255, 0.055) !important;
   color: #ffffff !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO:not(._2DpXjzK3WWsOtUWUrcuOG7):hover ._1rD8X96FdnksZLvRRlEiCR {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ-:not(.mSrabfQ3MsQ-):hover .JQcvLkhr-Qg- {
   color: inherit !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7,
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7:hover {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ-.mSrabfQ3MsQ-,
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ-.mSrabfQ3MsQ-:hover {
   background: color-mix(in srgb, var(--aura-accent-container) 82%, transparent) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), inset 0 0 0 1px color-mix(in srgb, var(--aura-dynamic-accent) 42%, transparent) !important;
   color: var(--aura-on-accent-container) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._1rD8X96FdnksZLvRRlEiCR {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ-.mSrabfQ3MsQ- .JQcvLkhr-Qg- {
   color: var(--aura-dynamic-accent) !important;
   opacity: 1;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1-vlriAtKYDViAEunue4VO.oUzYn48NLkHPRjiT8W86M {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rB0bL-tvRQQ-.UKhzwGNpZmo- {
   opacity: 0.45;
   background: transparent !important;
   cursor: default;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) ._1Hye7o1wYIfc9TE9QKRW4T:not(._1ahzMoQaAT-POqYjqcQSCt) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .hMFxgFd052k-:not(.HbztwWG73kA-) {
   height: 1px !important;
   border: 0 !important;
   margin: 10px 8px !important;
@@ -1167,23 +1167,23 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
 }
 
 /* Unified right content column (= .aura-studio-dialog + .aura-studio-main wash) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) > .OX7USkJ5dDP_icD00Gal6 {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) > .DzZHob0k3yg- {
   background:
     radial-gradient(60% 34% at 15% 0%, var(--aura-set-main-wash), transparent 72%),
     linear-gradient(180deg, var(--aura-surface-card), var(--aura-canvas)) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- {
   background: transparent !important;
   color: var(--aura-text) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V:not(.qvR0K8KWLMDelFmwQJ7tr) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8-:not(._3Ox-NUTg9h4-) {
   padding: 0 0 0 28px !important;
 }
 
 /* Page title (= .aura-studio-head h2 + full-bleed hairline) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V > .DialogContent_InnerWidth > .DialogHeader {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- > .DialogContent_InnerWidth > .DialogHeader {
   margin: 0 0 0 -28px !important;
   padding: 28px 28px 16px !important;
   font-family: var(--aura-font-display) !important;
@@ -1195,12 +1195,12 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   border-bottom: 1px solid rgba(255, 255, 255, 0.065) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V:not(.qvR0K8KWLMDelFmwQJ7tr) .DialogBody:not(._1vcjarzcrA5za-1hznjful) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8-:not(._3Ox-NUTg9h4-) .DialogBody:not(._6hul8NyX-Vk-) {
   padding: 20px 28px 32px 0 !important;
 }
 
 /* Section kickers (= .aura-studio-section-label: 11px uppercase + accent dot) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader) {
   display: flex !important;
   align-items: center !important;
   gap: 7px !important;
@@ -1216,7 +1216,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   color: var(--aura-text-muted) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader)::before {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader)::before {
   content: "";
   flex: none;
   width: 6px;
@@ -1226,12 +1226,12 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   box-shadow: 0 0 8px var(--aura-play-glow);
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader):first-child {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- :is(.DialogSubHeader, .SettingsDialogSubHeader, .DialogControlsSectionHeader):first-child {
   margin-top: 4px !important;
 }
 
 /* Compact r12 setting rows */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- .kwxrGJQL5-4- {
   background: var(--aura-row-fill) !important;
   border: 1px solid var(--aura-row-rim) !important;
   border-radius: var(--aura-r-sm, 12px) !important;
@@ -1243,39 +1243,39 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   transition: border-color var(--aura-t-fast) ease, background-color var(--aura-t-fast) ease !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt:is(:hover, .gpfocus) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- .kwxrGJQL5-4-:is(:hover, .gpfocus) {
   background: rgba(255, 255, 255, 0.04) !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt .eKmEXJCm_lgme24Fp_HWt {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- .kwxrGJQL5-4- .kwxrGJQL5-4- {
   background: transparent !important;
   border: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .eKmEXJCm_lgme24Fp_HWt:is(.GxgIyq8R5xTOeu4ftGrgX, ._39x36zDuDr8Z0Z_UnJkY4S, ._3YKpU6T7dSIjGegCiQgg3h)::after,
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V ._1vcky98a3hG0ulFCdee4kd {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- .kwxrGJQL5-4-:is(.GxgIyq8R5xTOeu4ftGrgX, ._39x36zDuDr8Z0Z_UnJkY4S, ._3YKpU6T7dSIjGegCiQgg3h)::after,
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- ._1vcky98a3hG0ulFCdee4kd {
   display: none !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .FieldLabel {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- .ApdBYSq-TZo- {
   gap: 10px !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V .FieldLabel .EntryValue {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- .ApdBYSq-TZo- .EntryValue {
   color: var(--aura-text-muted) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V ._3jMlJm4PQCA8SfNlUR99Fo {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- .ApdBYSq-TZo- {
   color: #ffffff !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
   line-height: 1.3 !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V ._1W1to_azoBRG95oNAFpf9Q {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- ._1W1to_azoBRG95oNAFpf9Q {
   color: var(--aura-text-muted) !important;
   font-size: 12px !important;
   line-height: 1.4 !important;
@@ -1283,7 +1283,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
 }
 
 /* Action buttons (= .aura-action-btn; excludes Primary, FatButtons & icon-only buttons) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V button.DialogButton:not(.Primary):not(.TEWmsM70ZLEOxLAjDMpcv):not(.JA6JIY08WWMEfWP-sZkZ2):not(:has(> svg:only-child)) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- button.DialogButton:not(.Primary):not(._0MmUrot5OVQ-):not(.sdAv22MJO9o-):not(:has(> svg:only-child)) {
   padding: 0 15px !important;
   line-height: 32px !important;
   border-radius: 9999px !important;
@@ -1294,12 +1294,12 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   font-weight: 600 !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V button.DialogButton:not(.Primary):not(.TEWmsM70ZLEOxLAjDMpcv):not(.JA6JIY08WWMEfWP-sZkZ2):not(:has(> svg:only-child)):hover {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- button.DialogButton:not(.Primary):not(._0MmUrot5OVQ-):not(.sdAv22MJO9o-):not(:has(> svg:only-child)):hover {
   background: color-mix(in srgb, var(--aura-accent) 22%, rgba(255, 255, 255, 0.08)) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 48%, transparent) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V button.DialogButton.Primary {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- button.DialogButton.Primary {
   padding: 0 16px !important;
   line-height: 32px !important;
   font-size: 12px !important;
@@ -1310,7 +1310,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
 }
 
 /* Account tab: Profile hero card & FatButton icon-tile cards */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .eKmEXJCm_lgme24Fp_HWt:has(.lqhIkQ_wpSeJd6Y8bYFCo) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .kwxrGJQL5-4-:has(.usL-E33sgBc-) {
   overflow: hidden !important;
   isolation: isolate;
   padding: 16px 18px !important;
@@ -1321,12 +1321,12 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   border-color: color-mix(in srgb, var(--aura-accent) 30%, var(--aura-row-rim)) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .UAXd_ILv8DiAqTaw64RUG {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .E1wjbipbCv8- {
   opacity: 0.55 !important;
 }
 
 /* FatButton row: auto-column CSS Grid overrides .DialogThreeColLayout max-width:calc(33.33% - 9px) + justify-content:flex-end (7px left gap) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .onPxgvGKxGbKdE7dDWrMx {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .KTfXqPwdNAE- {
   display: grid !important;
   grid-auto-flow: column !important;
   grid-auto-columns: minmax(0, 1fr) !important;
@@ -1336,7 +1336,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   padding: 0 !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(.TEWmsM70ZLEOxLAjDMpcv, .JA6JIY08WWMEfWP-sZkZ2) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(._0MmUrot5OVQ-, .sdAv22MJO9o-) {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -1358,7 +1358,7 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   box-shadow: none !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(.TEWmsM70ZLEOxLAjDMpcv, .JA6JIY08WWMEfWP-sZkZ2) svg {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(._0MmUrot5OVQ-, .sdAv22MJO9o-) svg {
   box-sizing: content-box !important;
   width: 18px !important;
   height: 18px !important;
@@ -1370,43 +1370,43 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   color: var(--aura-accent) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv ._3wadwgMy2-9k8uOKh3iSdT {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button._0MmUrot5OVQ- .DRwZz6j7DGQ- {
   font-size: 13px !important;
   font-weight: 600 !important;
   color: #ffffff !important;
   line-height: 1.3 !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv ._3Wb9yDmYPUJksCr7HmaT9H {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button._0MmUrot5OVQ- .Pl3wuAV1-WU- {
   font-size: 11.5px !important;
   color: var(--aura-text-muted) !important;
   line-height: 1.35 !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(.TEWmsM70ZLEOxLAjDMpcv, .JA6JIY08WWMEfWP-sZkZ2):is(:hover, ._2rd6kyE9QIMeIPPOJ19fOq) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button.DialogButton:is(._0MmUrot5OVQ-, .sdAv22MJO9o-):is(:hover, .NIXX2juxjUY-) {
   background: rgba(255, 255, 255, 0.055) !important;
   border-color: color-mix(in srgb, var(--aura-accent) 42%, transparent) !important;
 }
 
 /* Override Steam's dark FatButtonFocus text (#0e141b in sp.css) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv._2rd6kyE9QIMeIPPOJ19fOq :is(._3wadwgMy2-9k8uOKh3iSdT, ._35ztZulp_gETT1gOElpfvK) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button._0MmUrot5OVQ-.NIXX2juxjUY- :is(.DRwZz6j7DGQ-, ._35ztZulp_gETT1gOElpfvK) {
   color: #ffffff !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv._2rd6kyE9QIMeIPPOJ19fOq ._3Wb9yDmYPUJksCr7HmaT9H {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button._0MmUrot5OVQ-.NIXX2juxjUY- .Pl3wuAV1-WU- {
   color: var(--aura-text-muted) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv._2rd6kyE9QIMeIPPOJ19fOq svg {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button._0MmUrot5OVQ-.NIXX2juxjUY- svg {
   color: var(--aura-accent) !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) button.TEWmsM70ZLEOxLAjDMpcv.Disabled {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) button._0MmUrot5OVQ-.Disabled {
   opacity: 0.45;
 }
 
 /* Shared Material 3 pill toggles across Steam dialogs, Settings & overlay settings (preserves native thumb travel) */
-._2bl0iQ9xigbq4Zd1NI6NZl,
+.mF7P-GaWW84-,
 ._2Fw7gGOSCr7y9elv8iszxw {
   background: rgba(255, 255, 255, 0.12) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -1416,30 +1416,30 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
               box-shadow var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
-.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl,
-._2bl0iQ9xigbq4Zd1NI6NZl.yLrDAetGoWx0GYqA6ShfS,
-._317lekDG36odwSaDLtFQgd ._2Fw7gGOSCr7y9elv8iszxw,
-._2Fw7gGOSCr7y9elv8iszxw._317lekDG36odwSaDLtFQgd {
+.kYWJ-fTvdPQ- .mF7P-GaWW84-,
+.mF7P-GaWW84-.kYWJ-fTvdPQ-,
+._4C5QmCMW3EU- ._2Fw7gGOSCr7y9elv8iszxw,
+._2Fw7gGOSCr7y9elv8iszxw._4C5QmCMW3EU- {
   background: var(--aura-play-bg) !important;
   border-color: transparent !important;
   box-shadow: 0 4px 14px -4px var(--aura-play-glow) !important;
 }
 
-._1PQppcgkuXQAiFPar9AGi-,
-._3IWp5BnnsY_aMKCxhCjShP {
+.MGJwtg4H5Gw-,
+._9dCz1-niBHE- {
   background: #d4dae6 !important;
   border-radius: 50% !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
 }
 
-.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-,
-._317lekDG36odwSaDLtFQgd ._3IWp5BnnsY_aMKCxhCjShP {
+.kYWJ-fTvdPQ- .MGJwtg4H5Gw-,
+._4C5QmCMW3EU- ._9dCz1-niBHE- {
   background: var(--aura-play-text) !important;
 }
 
 /* Pill dropdowns & inputs (= .aura-studio-search well) */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr),
-.millenniumPluginField :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr) {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- :is(.DialogDropDown, ._0SOMaIEiKzM-, .M0u8fgxIA9Q-, .NpNHKlakUCs-),
+.millenniumPluginField :is(.DialogDropDown, ._0SOMaIEiKzM-, .M0u8fgxIA9Q-, .NpNHKlakUCs-) {
   min-height: 34px !important;
   padding: 0 12px 0 14px !important;
   border-radius: 9999px !important;
@@ -1452,14 +1452,14 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   box-shadow: none !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr):hover,
-.millenniumPluginField :is(.DialogDropDown, ._17SQWViInfB-hmYYLoK4Yw, ._2ddeJfhiG4hmAfqvi1FL6X, .v8oJcDOQF6xmlVTw4VhOr):hover {
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- :is(.DialogDropDown, ._0SOMaIEiKzM-, .M0u8fgxIA9Q-, .NpNHKlakUCs-):hover,
+.millenniumPluginField :is(.DialogDropDown, ._0SOMaIEiKzM-, .M0u8fgxIA9Q-, .NpNHKlakUCs-):hover {
   background: rgba(255, 255, 255, 0.08) !important;
   border-color: color-mix(in srgb, var(--aura-dynamic-accent) 45%, transparent) !important;
 }
 
 /* Drop-down list popup: css/glass-menus.css */
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogInput, .DialogTextInputBase, ._3ZR32BdxJUNwAA6Fu6n00p, input[type="text"], input[type="password"], input[type="url"]),
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- :is(.DialogInput, .DialogTextInputBase, .UyZdvt4zZpI-, input[type="text"], input[type="password"], input[type="url"]),
 .millenniumPluginField :is(input[type="text"], input[type="password"], input[type="url"]) {
   box-sizing: border-box !important;
   min-height: 34px !important;
@@ -1473,19 +1473,26 @@ body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oX
   outline: 0 !important;
 }
 
-body:not(._1UJDmU3N-pkv7oTJ_Zf9nK):not(.OverlayPopupBody) ._2sssIwe0duyIrFvat2oXzH:not(.MillenniumSettings, .MillenniumSettings *) .CFTLX2wIKOK3hNV-fS7_V :is(.DialogInput, .DialogTextInputBase, ._3ZR32BdxJUNwAA6Fu6n00p, input[type="text"], input[type="password"], input[type="url"]):focus,
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .rLxoT9L8pa8- :is(.DialogInput, .DialogTextInputBase, .UyZdvt4zZpI-, input[type="text"], input[type="password"], input[type="url"]):focus,
 .millenniumPluginField :is(input[type="text"], input[type="password"], input[type="url"]):focus {
   border-color: color-mix(in srgb, var(--aura-dynamic-accent) 55%, transparent) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-dynamic-accent) 16%, transparent) !important;
 }
 
 /* ---------- Penumbra: header buttons share the Gioca button curvature ---------- */
-html :is(._3Z7VQ1IMk4E3HsHvrkLNgo, ._3vCzSrrXZzZjVJFZNg9SGu, ._1_yS5UP7el0aN4vntx3dx) :is(._2Lu3d-5qLmW4i19ysTt2jT, ._2Szzh5sKyGgnLUR870zbDE, ._3yD46y5pd3zOGR7CzKs0mC, ._2foCkpRXhqq0UGVE50BWqj, ._2EQ7ghgqIdjKv9jsQC0Zq9, ._1TdaAqMFadi0UTqilrkelR),
+html :is(.d6lC1DgobB8-, ._--1xTZwIX4E-, .DzHIT5Uwdts-) :is(.S6nGVtyaaOo-, ._3pKfin8hHyw-, .VqBHOVNze5M-, .HlivdmRReCw-, .sefPSwJDinI-, .h6ztqgqtW-M-),
 html body #aura-studio-hb.aura-header-studio-btn,
 html body .UkR3sY319PuaUNuUWks2K {
   border-radius: 10px !important;
 }
 html body .UkR3sY319PuaUNuUWks2K :is(.extensions-bar, .extension-button) { border-radius: 8px !important; }
-._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 { border-radius: var(--pb-r-ui, 12px) !important; }
-._3Z7VQ1IMk4E3HsHvrkLNgo ._2D64jIEK7wpUR_NlObDW76 ._2Lu3d-5qLmW4i19ysTt2jT { border-radius: 9px !important; }
-._3Z7VQ1IMk4E3HsHvrkLNgo .title-area-icon { border-radius: 8px !important; }
+.d6lC1DgobB8- .TeJUR2Ktcfk- { border-radius: var(--pb-r-ui, 12px) !important; }
+.d6lC1DgobB8- .TeJUR2Ktcfk- .S6nGVtyaaOo- { border-radius: 9px !important; }
+.d6lC1DgobB8- .title-area-icon { border-radius: 8px !important; }
+
+/* Header capsule: icons only when labels do not fit (or when the Header setting forces it); slides into the free gap when it cannot stay centred */
+html.aura-nav-icons .TeJUR2Ktcfk- { gap: 2px !important; }
+html.aura-nav-icons .TeJUR2Ktcfk- > ._9i6wly5eFP8- { padding: 0 9px !important; }
+html.aura-nav-icons .TeJUR2Ktcfk- > ._9i6wly5eFP8- > ._7Ncqx72nJZs- { font-size: 0 !important; gap: 0 !important; letter-spacing: 0 !important; }
+html.aura-nav-icons .TeJUR2Ktcfk- > ._9i6wly5eFP8- > ._7Ncqx72nJZs- > * { font-size: 0 !important; }
+html.aura-nav-shift .AvYYV-KXj-0- { left: var(--aura-nav-cx, 50%) !important; }

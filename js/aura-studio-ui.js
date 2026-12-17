@@ -19,7 +19,6 @@
     pencil: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
     layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
     veil: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 7.5 18.5 14"/><path d="M12 12.5 16.5 17"/></svg>`,
-    corners: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V6a2 2 0 0 1 2-2h4"/><path d="M20 10V6a2 2 0 0 0-2-2h-4"/><path d="M4 14v4a2 2 0 0 0 2 2h4"/><path d="M20 14v4a2 2 0 0 1-2 2h-4"/></svg>`,
     spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
     ripple: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" opacity=".6"/><circle cx="12" cy="12" r="10" opacity=".3"/></svg>`,
     sidebar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>`,
@@ -32,7 +31,7 @@
   };
 
   const TABS = [
-    { id: 'appearance', label: 'Aspetto', title: 'Aspetto', sub: 'Palette colori, profondità della superficie, raggio delle card e feedback visivo.', icon: ICONS.palette },
+    { id: 'appearance', label: 'Aspetto', title: 'Aspetto', sub: 'Palette colori, profondità della superficie, header e feedback visivo.', icon: ICONS.palette },
     { id: 'library', label: 'Libreria', title: 'Libreria', sub: 'Posizione lista giochi, dashboard Home Bento e scaffale Novità.', icon: ICONS.library },
     { id: 'web', label: 'Negozio & Community', title: 'Negozio e Community', sub: 'Controlli Frame 0 gestiti nativamente da Millennium senza rallentare le pagine.', icon: ICONS.globe },
     { id: 'shortcuts', label: 'Scorciatoie & Info', title: 'Scorciatoie e Accesso Rapido', sub: 'Accesso veloce a Millennium, Impostazioni Steam e scorciatoie da tastiera.', icon: ICONS.bolt },
@@ -66,12 +65,12 @@
     },
     {
       tab: 'appearance',
-      id: 'radius',
-      icon: ICONS.corners,
-      title: 'Angoli e card',
-      desc: 'Adatta gli angoli di Libreria, pagine gioco, menu, Amici, overlay e Studio (Store e Community restano Expressive).',
-      keywords: 'angoli raggio arrotondati compatto expressive border radius',
-      render: (doc, cfg) => makeSegmented(doc, [['expressive', 'Expressive'], ['compact', 'Compatto']], cfg.radius, (v) => API.set('radius', v)),
+      id: 'header',
+      icon: ICONS.layers,
+      title: 'Header',
+      desc: 'Etichette accanto alle icone nella capsula centrale. Con Normale le etichette passano a sole icone da sole quando manca spazio.',
+      keywords: 'header capsula etichette icone testo barra superiore',
+      render: (doc, cfg) => makeSegmented(doc, [['normal', 'Normale'], ['icons', 'Solo icone']], cfg.header, (v) => API.set('header', v)),
     },
     {
       tab: 'appearance',
@@ -221,13 +220,13 @@
       }
     } catch {}
     try {
-      getSteamClient()?.URL?.ExecuteSteamURL?.('steam://open/settings');
+      getSteamClient()?.['URL']?.ExecuteSteamURL?.('steam://open/settings');
     } catch {}
   }
 
   function openSteamSettings() {
     try {
-      getSteamClient()?.URL?.ExecuteSteamURL?.('steam://open/settings');
+      getSteamClient()?.['URL']?.ExecuteSteamURL?.('steam://open/settings');
     } catch {}
   }
 
@@ -713,27 +712,11 @@
     if (cachedPopupOpener) return cachedPopupOpener;
     const owners = [window];
     try { if (window.opener && window.opener !== window) owners.push(window.opener); } catch {}
-    const SE = window.__se;
 
     const isReact = (v) => Boolean(v && typeof v.createElement === 'function' && typeof v.useEffect === 'function');
     let React = null;
     for (const o of owners) {
       try { if (isReact(o?.SP_REACT)) { React = o.SP_REACT; break; } } catch {}
-    }
-    if (!React && SE?.requires) {
-      for (const req of SE.requires()) {
-        for (const mod of Object.values(req.c || {})) {
-          const exp = mod?.exports;
-          if (isReact(exp)) { React = exp; break; }
-          if (exp && typeof exp === 'object') {
-            for (const v of Object.values(exp)) {
-              if (isReact(v)) { React = v; break; }
-            }
-          }
-          if (React) break;
-        }
-        if (React) break;
-      }
     }
     if (!React) return null;
 
@@ -751,7 +734,7 @@
       } catch {}
     }
 
-    // 2. Steam's own CModalManager (direct global or loaded webpack cache via __se.requires)
+    // 2. Steam's own CModalManager (global)
     let mgr = null;
     const pickMgr = (v) => {
       try {
@@ -762,22 +745,6 @@
     for (const o of owners) {
       mgr = pickMgr(o?.g_PopupManager) || pickMgr(o?.ModalManager);
       if (mgr) break;
-    }
-    if (!mgr && SE?.requires) {
-      for (const req of SE.requires()) {
-        for (const mod of Object.values(req.c || {})) {
-          const exp = mod?.exports;
-          mgr = pickMgr(exp);
-          if (!mgr && exp && typeof exp === 'object') {
-            for (const v of Object.values(exp)) {
-              mgr = pickMgr(v);
-              if (mgr) break;
-            }
-          }
-          if (mgr) break;
-        }
-        if (mgr) break;
-      }
     }
     if (mgr) {
       return (cachedPopupOpener = {

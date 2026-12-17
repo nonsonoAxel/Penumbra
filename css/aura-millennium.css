@@ -19,7 +19,7 @@ html .MillenniumSettings *:not(code):not(pre):not(.cm-editor):not(.cm-editor *) 
 }
 
 html .MillenniumSettings.PagedSettingsDialog,
-html .MillenniumSettings .PagedSettingsDialog_PageContent,
+html .MillenniumSettings .rLxoT9L8pa8-,
 html .MillenniumSettings .DialogContent,
 html .MillenniumSettings .DialogContent_InnerWidth {
   background: transparent !important;
@@ -58,7 +58,7 @@ html .MillenniumSettings .PagedSettingDialog_ContentColumn {
 }
 
 /* Sidebar header & navigation tabs (= .aura-studio-brand-title & .aura-studio-tab) */
-html .MillenniumSettings .PagedSettingsDialog_Title {
+html .MillenniumSettings .HDo1-kQMln0- {
   color: #ffffff !important;
   font-family: var(--aura-font-display, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
   font-size: 14.5px !important;
@@ -68,12 +68,12 @@ html .MillenniumSettings .PagedSettingsDialog_Title {
   padding: 4px 8px 14px !important;
 }
 
-html .MillenniumSettings .PageListSeparator {
+html .MillenniumSettings .hMFxgFd052k- {
   background: rgba(255, 255, 255, 0.07) !important;
   margin: 8px 12px !important;
 }
 
-html .MillenniumSettings .PagedSettingsDialog_PageListItem {
+html .MillenniumSettings .rB0bL-tvRQQ- {
   border-radius: 12px !important;
   margin: 2px 6px !important;
   padding: 9px 12px !important;
@@ -82,12 +82,12 @@ html .MillenniumSettings .PagedSettingsDialog_PageListItem {
   transition: background-color 0.14s ease, color 0.14s ease !important;
 }
 
-html .MillenniumSettings .PagedSettingsDialog_PageListItem:hover {
+html .MillenniumSettings .rB0bL-tvRQQ-:hover {
   background: rgba(255, 255, 255, 0.06) !important;
   color: var(--aura-text, #f0f3f9) !important;
 }
 
-html .MillenniumSettings .PagedSettingsDialog_PageListItem.Active {
+html .MillenniumSettings .rB0bL-tvRQQ-.Active {
   background: color-mix(in srgb, var(--aura-accent-container, #3b1e6d) 82%, transparent) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 36%, transparent) !important;
   color: var(--aura-on-accent-container, #f3e8ff) !important;
@@ -290,8 +290,8 @@ html #aura-studio-hb.aura-header-studio-btn {
   height: 32px !important;
   margin-left: 8px !important;
   border-radius: 9999px !important;
-  background: var(--aura-gd-soft, rgba(255, 255, 255, 0.05)) !important;
-  border: 1px solid var(--aura-gd-rim, rgba(255, 255, 255, 0.09)) !important;
+  background: var(--aura-glass-soft, rgba(255, 255, 255, 0.05)) !important;
+  border: 1px solid var(--aura-glass-rim, rgba(255, 255, 255, 0.09)) !important;
   color: var(--aura-text-muted, #8b94a6) !important;
   cursor: pointer !important;
   pointer-events: auto !important;
@@ -301,8 +301,8 @@ html #aura-studio-hb.aura-header-studio-btn {
 }
 
 html #aura-studio-hb.aura-header-studio-btn:hover {
-  background: var(--aura-gd-hover, rgba(255, 255, 255, 0.09)) !important;
-  border-color: var(--aura-gd-rim-strong, rgba(255, 255, 255, 0.16)) !important;
+  background: var(--aura-glass-hover, rgba(255, 255, 255, 0.09)) !important;
+  border-color: var(--aura-glass-rim-strong, rgba(255, 255, 255, 0.16)) !important;
   color: var(--aura-text, #f0f3f9) !important;
 }
 
@@ -311,7 +311,7 @@ html #aura-studio-hb.aura-header-studio-btn:active {
 }
 
 html #aura-studio-hb.aura-header-studio-btn:focus-visible {
-  box-shadow: 0 0 0 2px var(--aura-gd-rim-strong, rgba(255, 255, 255, 0.28)) !important;
+  box-shadow: 0 0 0 2px var(--aura-glass-rim-strong, rgba(255, 255, 255, 0.28)) !important;
 }
 
 html #aura-studio-hb.aura-header-studio-btn svg {

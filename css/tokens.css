@@ -115,20 +115,20 @@
   --aura-glass-bg: color-mix(in srgb, var(--aura-surface-low) 80%, transparent);
   --aura-blur: blur(18px) saturate(140%);
 
-  /* Glass Dusk material (Yareli, MIT): smoked frosted glass + 1px rim. pane = opaque fill for menus in
+  /* Penumbra glass material: smoked frosted glass + 1px rim. pane = opaque fill for menus in
      their own popup window (nothing to blur there); glass/card = translucent fills over art/ground. */
-  --aura-gd-pane: color-mix(in srgb, var(--aura-surface-low) 65%, var(--aura-surface-card));
-  --aura-gd-glass: color-mix(in srgb, var(--aura-surface-low) 68%, transparent);
-  --aura-gd-glass-strong: color-mix(in srgb, var(--aura-surface-low) 86%, transparent);
-  --aura-gd-card: color-mix(in srgb, var(--aura-surface-card) 64%, transparent);
-  --aura-gd-soft: rgba(255, 255, 255, 0.055);
-  --aura-gd-hover: rgba(255, 255, 255, 0.09);
-  --aura-gd-rim: rgba(255, 255, 255, 0.09);
-  --aura-gd-rim-strong: rgba(255, 255, 255, 0.12);
-  --aura-gd-blur: blur(16px) saturate(1.25);
-  --aura-gd-pop-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.75);
-  --aura-gd-menu-hover: color-mix(in srgb, var(--aura-accent) 28%, transparent);
-  --aura-gd-ground:
+  --aura-glass-pane: color-mix(in srgb, var(--aura-surface-low) 65%, var(--aura-surface-card));
+  --aura-glass-glass: color-mix(in srgb, var(--aura-surface-low) 68%, transparent);
+  --aura-glass-glass-strong: color-mix(in srgb, var(--aura-surface-low) 86%, transparent);
+  --aura-glass-card: color-mix(in srgb, var(--aura-surface-card) 64%, transparent);
+  --aura-glass-soft: rgba(255, 255, 255, 0.055);
+  --aura-glass-hover: rgba(255, 255, 255, 0.09);
+  --aura-glass-rim: rgba(255, 255, 255, 0.09);
+  --aura-glass-rim-strong: rgba(255, 255, 255, 0.12);
+  --aura-glass-blur: blur(16px) saturate(1.25);
+  --aura-glass-pop-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.75);
+  --aura-glass-menu-hover: color-mix(in srgb, var(--aura-accent) 28%, transparent);
+  --aura-glass-ground:
     radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--aura-accent) 10%, var(--aura-surface-card)), transparent 70%),
     linear-gradient(180deg, var(--aura-surface-low), var(--aura-canvas) 60%, color-mix(in srgb, var(--aura-canvas) 90%, #000000));
 
@@ -138,7 +138,7 @@
   --aura-row-fill: rgba(255, 255, 255, 0.042);
   --aura-row-rim: rgba(255, 255, 255, 0.09);
   --aura-well: rgba(0, 0, 0, 0.28);
-  --aura-web-glass: color-mix(in srgb, var(--aura-gd-pane) 86%, transparent);
+  --aura-web-glass: color-mix(in srgb, var(--aura-glass-pane) 86%, transparent);
 
   --aura-shadow-island: 0 8px 24px rgba(0, 0, 0, 0.45);
   --aura-shadow-float: 0 14px 36px rgba(0, 0, 0, 0.6);

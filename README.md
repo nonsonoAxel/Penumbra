@@ -13,7 +13,7 @@ and a fully redesigned community profile.
   deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled wishlist.
 - **Community** – redesigned profile (featured game card, stat blocks, Replay card, screenshot showcase),
   profile sub-pages, game hubs, workshop, discussions, market and inventory.
-- **Library** – Glass Dusk home dashboard and game list; Steam Enhanced game page reworked by Penumbra
+- **Library** – Glass Dusk home dashboard and game list; game page reworked by Penumbra
   (`js/penumbra-library.js`, `css/penumbra-library.css`): identity header, sticky pill nav with stats, compact achievements.
 - **Friends & chat** – status rings, rich-presence chips, rounded message bubbles.
 - **Shift+Tab overlay** – capsule top bar, glass dock and rounded panels.
@@ -32,7 +32,7 @@ Penumbra bundles and adapts work from other open-source Steam themes. Their lice
 | Part | Source | Author | License |
 |---|---|---|---|
 | Library home, game list and library styling (`vendor/glass-dusk/`, `css/dusk-library.css`) | [Glass Dusk](https://github.com/Yareli0i/glass-dusk) v2.0.12 | **Yareli** (Italian translation by MakinDay) | MIT – `vendor/glass-dusk/LICENSE` |
-| Library game page base, trimmed to the modules Penumbra uses (`vendor/steam-enhanced/`); store review styles derived from it (`web/store/reviews.css`) | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) v1.7.21 | **NVHT** | MIT – `vendor/steam-enhanced/LICENSE` |
+| Store review styles, derived (`web/store/reviews.css`) | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) | **NVHT** | MIT |
 | Store trailer streaming (`vendor/hls/hls.min.js`) | [hls.js](https://github.com/video-dev/hls.js) | **Dailymotion** and contributors | Apache 2.0 – `vendor/hls/LICENSE` |
 | Friends list card layout (inspiration, re-implemented) | [NEVKO-UI](https://github.com/dotFelixan/NEVKO-UI) | **dotFelixan** | – |
 | Store patch injection approach (reference) | [Material Theme](https://github.com/kuska1/Material-Theme) | **kuska1** | – |
@@ -41,7 +41,6 @@ Files changed inside `vendor/` are marked with `[Aura Expressive]` or `[Penumbra
 
 **Fonts**
 - [Poppins](https://fonts.google.com/specimen/Poppins) – Indian Type Foundry, SIL Open Font License 1.1 (`css/fonts/`).
-- SN Pro and Xmind – bundled with Steam Enhanced, SIL Open Font License 1.1 (`vendor/steam-enhanced/core/fonts/`).
 
 Steam and the Steam logo are trademarks of Valve Corporation. This project is not affiliated with Valve.
 

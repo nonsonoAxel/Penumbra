@@ -22,10 +22,10 @@ html:root {
 /* Keep Poppins consistent everywhere across Library Home, stats, sidebar & StoreHover tooltips */
 .StoreHover,
 .StoreHover *,
-.GameListHomeAndSearch,
-.GameListHomeAndSearch *,
-.LeftListSizableContainer .SearchBar,
-.LeftListSizableContainer .SearchBar *,
+.OMX-rn-oGME-,
+.OMX-rn-oGME- *,
+.uht8-6ZJUF0- .SearchBar,
+.uht8-6ZJUF0- .SearchBar *,
 .LibraryHome,
 .LibraryHome *,
 .gd-home,
@@ -74,7 +74,7 @@ body.DesktopUI > #gd-art.on {
 }
 
 /* Clean Material 3 Floating Islands: zero noisy grain, zero top-left bevel, crisp tonal depth + 144Hz GPU speed */
-.LeftListSizableContainer > .Container {
+.uht8-6ZJUF0- > .jsz9DAW75D8- {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--aura-surface-low, #0f1115) 94%, var(--aura-accent) 6%),
@@ -87,7 +87,7 @@ body.DesktopUI > #gd-art.on {
   border-radius: var(--aura-r-island, 22px) !important;
 }
 
-.MainPanel > .AppDetailsTransitionGroup {
+.OnJ8dHEJeWk- > ._5vCM-W9orgY- {
   background:
     radial-gradient(68% 36% at 18% 0%, color-mix(in srgb, var(--aura-accent) 13%, transparent), transparent 72%),
     radial-gradient(48% 34% at 88% 4%, color-mix(in srgb, var(--aura-play-bg) 8%, transparent), transparent 70%),
@@ -213,41 +213,41 @@ body.DesktopUI > #gd-art.on {
 
 /* ---------- Clear Installed vs Uninstalled Contrast in Library Game List ---------- */
 /* Uninstalled games: readable muted slate (>= 4.6:1 across Obsidian, OLED & Twilight) & softly dimmed icons so installed games stand out clearly */
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
+.uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
   color: color-mix(in srgb, var(--aura-text-muted) 86%, var(--aura-surface-low)) !important;
   font-weight: 400 !important;
 }
 
-html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
+html[data-aura-surface="twilight"] .uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
   color: color-mix(in srgb, var(--aura-text-muted) 88%, var(--aura-text, #f2f5fa)) !important;
 }
 
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph .ga1hyw11cdBVodrCAidPF {
+.uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- .GGW11AtKLLk- {
   opacity: 0.52 !important;
   filter: grayscale(0.55) !important;
   border-radius: 5px !important;
 }
 
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:hover,
-.LeftListSizableContainer ._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph {
+.uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc-:hover,
+.uht8-6ZJUF0- .ODPRTCMa5g0-.-RwMs73Mz64-.GCqm8FcnQTc- {
   color: rgba(240, 243, 249, 0.96) !important;
 }
 
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:hover .ga1hyw11cdBVodrCAidPF,
-.LeftListSizableContainer ._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph .ga1hyw11cdBVodrCAidPF {
+.uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc-:hover .GGW11AtKLLk-,
+.uht8-6ZJUF0- .ODPRTCMa5g0-.-RwMs73Mz64-.GCqm8FcnQTc- .GGW11AtKLLk- {
   opacity: 0.96 !important;
   filter: none !important;
 }
 
 /* Installed games: crisp pure white, medium-semibold, vivid full-color rounded icon (no purple notification-like dot) */
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE,
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ.hmT7JC84x7x3iWYzUZjij {
+.uht8-6ZJUF0- .-RwMs73Mz64-.j5MzeD3aTVk-,
+.uht8-6ZJUF0- .-RwMs73Mz64-.hmT7JC84x7x3iWYzUZjij {
   color: #ffffff !important;
   font-weight: 600 !important;
 }
 
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE .ga1hyw11cdBVodrCAidPF,
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ.hmT7JC84x7x3iWYzUZjij .ga1hyw11cdBVodrCAidPF {
+.uht8-6ZJUF0- .-RwMs73Mz64-.j5MzeD3aTVk- .GGW11AtKLLk-,
+.uht8-6ZJUF0- .-RwMs73Mz64-.hmT7JC84x7x3iWYzUZjij .GGW11AtKLLk- {
   opacity: 1 !important;
   filter: none !important;
   border-radius: 6px !important;
@@ -255,12 +255,12 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
 }
 
 /* Running games: vibrant emerald text + glowing dot */
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK {
+.uht8-6ZJUF0- .-RwMs73Mz64-._8wbuA4yS3v8- {
   color: #34d399 !important;
   font-weight: 600 !important;
 }
 
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK ._1vO6BoiVslZgs1kqDGdUs8::after {
+.uht8-6ZJUF0- .-RwMs73Mz64-._8wbuA4yS3v8- .UKRxXJKPRQ4-::after {
   content: "" !important;
   flex: 0 0 6px !important;
   width: 6px !important;
@@ -273,9 +273,8 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
 }
 
 /* Updating / downloading games: Signature Accent highlight */
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k,
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ._1yaIZGJb4PvyjF3_SSQxFx,
-.LeftListSizableContainer ._2-O4ZG0KrnSrzISHBKctFQ.cMb2tLY-QjdRohM5U6Btp {
+.uht8-6ZJUF0- .-RwMs73Mz64-.NdK-SdRnZwE-,
+.uht8-6ZJUF0- .-RwMs73Mz64-.cMb2tLY-QjdRohM5U6Btp {
   color: var(--aura-accent, #c084fc) !important;
   font-weight: 600 !important;
 }
@@ -283,13 +282,13 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
 /* ---------- Minimalist Borderless Glass Dusk Sidebar Header ----------
    Zero hard outlines or stacked bubble frames: soft quiet surfaces that blend seamlessly into
    the frosted Glass Dusk game list underneath. */
-.LeftListSizableContainer .GameListHomeAndSearch {
+.uht8-6ZJUF0- .OMX-rn-oGME- {
   gap: 6px !important;
   padding: 10px 10px 4px !important;
   box-sizing: border-box !important;
 }
 
-.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar {
+.uht8-6ZJUF0- .OMX-rn-oGME- ._3xhtNXCYjsk- .Bar {
   position: relative !important;
   display: flex !important;
   align-items: center !important;
@@ -310,12 +309,12 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
 }
 
 /* Remove Steam's diagonal grey logo watermark inside the Home bar */
-.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar svg {
+.uht8-6ZJUF0- .OMX-rn-oGME- ._3xhtNXCYjsk- .Bar svg {
   display: none !important;
 }
 
 /* Crisp minimal Home icon */
-.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar::before {
+.uht8-6ZJUF0- .OMX-rn-oGME- ._3xhtNXCYjsk- .Bar::before {
   content: "" !important;
   flex: 0 0 14px !important;
   width: 14px !important;
@@ -325,21 +324,21 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5'/%3E%3Cpath d='M9.5 20.5V14h5v6.5'/%3E%3C/svg%3E") center / contain no-repeat !important;
 }
 
-.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar:hover {
+.uht8-6ZJUF0- .OMX-rn-oGME- ._3xhtNXCYjsk- .Bar:hover {
   background: rgba(255, 255, 255, 0.095) !important;
   color: var(--aura-text) !important;
 }
 
-.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar.Selected {
+.uht8-6ZJUF0- .OMX-rn-oGME- ._3xhtNXCYjsk- .Bar.Selected {
   background: color-mix(in srgb, var(--aura-accent) 22%, rgba(255, 255, 255, 0.04)) !important;
   color: #fff !important;
 }
 
-.LeftListSizableContainer .GameListHomeAndSearch .HomeBox .Bar.Selected::before {
+.uht8-6ZJUF0- .OMX-rn-oGME- ._3xhtNXCYjsk- .Bar.Selected::before {
   background-color: var(--aura-accent) !important;
 }
 
-.LeftListSizableContainer .CollectionsButton .Bar.CollectionButton {
+.uht8-6ZJUF0- .CollectionsButton .Bar.CollectionButton {
   width: 32px !important;
   height: 32px !important;
   border-radius: var(--gd-r-sm, 10px) !important;
@@ -350,16 +349,16 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
   transition: background 0.14s var(--aura-ease-emphasized) !important;
 }
 
-.LeftListSizableContainer .CollectionsButton .Bar.CollectionButton:hover {
+.uht8-6ZJUF0- .CollectionsButton .Bar.CollectionButton:hover {
   background: rgba(255, 255, 255, 0.11) !important;
 }
 
-.LeftListSizableContainer .CollectionsButton .Bar.CollectionButton.Selected {
+.uht8-6ZJUF0- .CollectionsButton .Bar.CollectionButton.Selected {
   background: color-mix(in srgb, var(--aura-accent) 22%, rgba(255, 255, 255, 0.04)) !important;
 }
 
 /* Row 2: Completely borderless quiet utility bar ("Giochi e Software ▾" + ghost icon toggles) */
-.LeftListSizableContainer .MenuHeader {
+.uht8-6ZJUF0- .RcfQhG7l5pc- {
   height: 26px !important;
   min-height: 26px !important;
   padding: 0 6px !important;
@@ -375,12 +374,12 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
               color 0.14s var(--aura-ease-emphasized) !important;
 }
 
-.LeftListSizableContainer .MenuHeader:hover {
+.uht8-6ZJUF0- .RcfQhG7l5pc-:hover {
   background: rgba(255, 255, 255, 0.07) !important;
   color: var(--aura-text) !important;
 }
 
-.LeftListSizableContainer .ScrollToTop {
+.uht8-6ZJUF0- .ScrollToTop {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -391,7 +390,7 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
   border-radius: var(--aura-r-xs, 7px) !important;
 }
 
-.LeftListSizableContainer .ScrollToTop svg {
+.uht8-6ZJUF0- .ScrollToTop svg {
   width: 24px !important;
   height: 24px !important;
   padding: 4px !important;
@@ -401,11 +400,11 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
   border: 0 !important;
 }
 
-.LeftListSizableContainer .ScrollToTop:hover svg {
+.uht8-6ZJUF0- .ScrollToTop:hover svg {
   background: rgba(255, 255, 255, 0.09) !important;
 }
 
-.LeftListSizableContainer .Filters {
+.uht8-6ZJUF0- .Filters {
   display: inline-flex !important;
   align-items: center !important;
   gap: 2px !important;
@@ -415,7 +414,7 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
   border: 0 !important;
 }
 
-.LeftListSizableContainer .Filters .CheckboxWithImage {
+.uht8-6ZJUF0- .Filters ._7U251swWt7s- {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -430,22 +429,22 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
   transition: background 0.14s var(--aura-ease-emphasized) !important;
 }
 
-.LeftListSizableContainer .Filters .CheckboxWithImage:hover {
+.uht8-6ZJUF0- .Filters ._7U251swWt7s-:hover {
   background: rgba(255, 255, 255, 0.08) !important;
 }
 
-.LeftListSizableContainer .Filters .CheckboxWithImage.Active {
+.uht8-6ZJUF0- .Filters ._7U251swWt7s-.Active {
   background: color-mix(in srgb, var(--aura-accent) 18%, transparent) !important;
 }
 
-.LeftListSizableContainer .Filters .CheckboxWithImage svg {
+.uht8-6ZJUF0- .Filters ._7U251swWt7s- svg {
   width: 15px !important;
   height: 15px !important;
   margin: 0 !important;
 }
 
 /* Row 3: Soft borderless search field + matching filter icon button */
-.LeftListSizableContainer .SearchInput .DialogInput {
+.uht8-6ZJUF0- .SearchInput .DialogInput {
   height: 30px !important;
   padding: 0 10px !important;
   border-radius: var(--gd-r-sm, 10px) !important;
@@ -458,12 +457,12 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
               box-shadow 0.14s var(--aura-ease-emphasized) !important;
 }
 
-.LeftListSizableContainer .SearchInput .DialogInput:focus {
+.uht8-6ZJUF0- .SearchInput .DialogInput:focus {
   background: rgba(255, 255, 255, 0.08) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 50%, transparent) !important;
 }
 
-.LeftListSizableContainer .AdvancedSearchButton {
+.uht8-6ZJUF0- .IDNIJdmY7hk- {
   width: 30px !important;
   height: 30px !important;
   border-radius: var(--gd-r-sm, 10px) !important;
@@ -474,6 +473,6 @@ html[data-aura-surface="twilight"] .LeftListSizableContainer ._2-O4ZG0KrnSrzISHB
   transition: background 0.14s var(--aura-ease-emphasized) !important;
 }
 
-.LeftListSizableContainer .AdvancedSearchButton:hover {
+.uht8-6ZJUF0- .IDNIJdmY7hk-:hover {
   background: rgba(255, 255, 255, 0.11) !important;
 }

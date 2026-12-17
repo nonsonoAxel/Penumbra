@@ -1,12 +1,12 @@
 /* Game list side: Left — Steam's own order; the gaps swap sides with it.
    :where(:not([data-aura-list="right"])) adds zero specificity so steam.css :has(.LibraryHome)
-   and :has(.DownloadsPage) keep winning while Aura Studio can flip Left <-> Right live. */
+   and :has(.kBw3oxuz7a0-) keep winning while Aura Studio can flip Left <-> Right live. */
 html:where(:not([data-aura-list="right"])) [class*=LibraryDisplaySize] { flex-direction: row !important; }
-html:where(:not([data-aura-list="right"])) .MainPanel > .AppDetailsTransitionGroup { margin: 4px 14px 16px 0 !important; }
-html:where(:not([data-aura-list="right"])) .AdvancedSearchPane { left: 42px !important; right: auto !important; transform-origin: 0 0 !important; }
-html:root:where(:not([data-aura-list="right"])):not(.gd-on-web) .AdvancedSearchPane { left: calc(100% + 19px) !important; right: auto !important; }
+html:where(:not([data-aura-list="right"])) .OnJ8dHEJeWk- > ._5vCM-W9orgY- { margin: 4px 14px 16px 0 !important; }
+html:where(:not([data-aura-list="right"])) .FUKKf8hvFls- { left: 42px !important; right: auto !important; transform-origin: 0 0 !important; }
+html:root:where(:not([data-aura-list="right"])):not(.gd-on-web) .FUKKf8hvFls- { left: calc(100% + 19px) !important; right: auto !important; }
 /* the grip strip of the list's divider reaches back over the gap to the list's glass */
-html:where(:not([data-aura-list="right"])) .LibraryWindowDivider.Sizable::before { left: auto; right: -2px; }
+html:where(:not([data-aura-list="right"])) .O6-bj2KvXcU-._5MjQ6JiK-t4-::before { left: auto; right: -2px; }
 /* the game list beside the store, on the left too: the page to its right, and everything
    slides out and back on the left */
 html:root:where(:not([data-aura-list="right"])).gd-on-web .BrowserWrapper { margin-left: auto !important; }
@@ -22,9 +22,9 @@ html:root:where(:not([data-aura-list="right"])).gd-ll-on:is(:not(.gd-on-web), .g
 html:root:where(:not([data-aura-list="right"])).gd-ll-on #gd-ll-toggle svg { transform: scaleX(-1); }
 html:root:where(:not([data-aura-list="right"])).gd-ll-tucked #gd-ll-toggle svg { transform: none; }
 html:root:where(:not([data-aura-list="right"])).gd-ll-tucked:is(:not(.gd-on-web), .gd-sl-pinned) #gd-ll-toggle { right: auto; left: 50%; }
-html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-hover:not(.gd-sl-open) .LocalContentContainer .LeftListSizableContainer { transform: translateX(calc(-100% + 26px)); }
-html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-hover .LocalContentContainer::after { right: auto; left: 8px; }
-html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-rail:not(.gd-sl-open) .LocalContentContainer .LeftListSizableContainer { transform: translateX(calc(-100% - 24px)); }
+html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-hover:not(.gd-sl-open) .HlxcAb-IEBU- .uht8-6ZJUF0- { transform: translateX(calc(-100% + 26px)); }
+html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-hover .HlxcAb-IEBU-::after { right: auto; left: 8px; }
+html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-rail:not(.gd-sl-open) .HlxcAb-IEBU- .uht8-6ZJUF0- { transform: translateX(calc(-100% - 24px)); }
 html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-rail #gd-rail { right: auto; left: 10px; }
 html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-rail.gd-sl-open #gd-rail { transform: translateX(calc(-100% - 24px)); }
 html:root:where(:not([data-aura-list="right"])).gd-on-web.gd-sl-rail.gd-sl-open #gd-rail-close { right: auto; left: calc(var(--gd-list-w, 320px) + 1px); }

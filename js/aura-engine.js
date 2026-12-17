@@ -7,11 +7,17 @@
   try { window.__AURA_ENGINE_CLEANUP__?.(); } catch {}
 
   const root = document.documentElement;
+  const isTransientPopup = () =>
+    /(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_)/i.test(document.title || "") ||
+    Boolean(document.body?.classList?.contains("ContextMenuPopupBody")) ||
+    Boolean(document.body?.classList?.contains("DesktopToastContainer")) ||
+    Boolean(document.body?.classList?.contains("GamepadUIPopupWindowBody"));
   const isOverlayDoc = () =>
     /^SP Overlay:/i.test(document.title || "") ||
+    Boolean(document.body?.classList?.contains("_68Ebf3RFJvI-")) ||
     Boolean(document.body?.classList?.contains("_1UJDmU3N-pkv7oTJ_Zf9nK")) ||
     Boolean(document.body?.classList?.contains("OverlayPopupBody"));
-  if (root.classList.contains("MillenniumWindow_Settings") || isOverlayDoc()) return;
+  if (root.classList.contains("MillenniumWindow_Settings") || isTransientPopup() || isOverlayDoc()) return;
   let lastHeroSrc = "";
 
   function rgbToHsl(r, g, b) {
@@ -98,7 +104,7 @@
   function scanForHero() {
     if (root.classList.contains("aura-no-dynamic")) return;
     const heroImg = document.querySelector(
-      '.NZMJ6g2iVnFsOOp-lDmIP img, ._1IX7FPSY9Jb82KhBVBSkZa img, .QlR9EFwTdUNm_J5vx54_Z img'
+      '.i9KcRmbfbvg- img, .rzNYjeGJ-u8- img, ._1SO3fzpXZMg- img'
     );
     if (!heroImg) {
       if (lastHeroSrc) {
@@ -123,7 +129,7 @@
   function onKeyDown(e) {
     if (isOverlayDoc()) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      const input = document.querySelector("._12vo5L1hsNGdao6_ssuirS input, ._172OFJhtx4Jt2ydY6-9IUm input");
+      const input = document.querySelector(".S-tynbigxQA- input, .VclgRi2SNLs- input");
       if (input) {
         e.preventDefault();
         input.focus();
@@ -155,7 +161,7 @@
 
   function rebindScope() {
     if (!observer || disposed) return;
-    const scope = document.querySelector(".MainPanel") || document.body;
+    const scope = document.querySelector(".OnJ8dHEJeWk-") || document.body;
     if (!scope || (scope === watchedScope && scope.isConnected)) return;
     observer.disconnect();
     observer.observe(scope, { childList: true, subtree: true });
@@ -179,23 +185,13 @@
     if (document.body) initMainObserver();
     else document.addEventListener("DOMContentLoaded", initMainObserver, { once: true });
 
-    // [Penumbra] Load library game-page enhancer in main Steam window
-    try {
-      const selfSrc = document.currentScript?.src || [...document.scripts].find((s) => /\/js\/aura-engine\.js(?:[?#]|$)/.test(s.src))?.src;
-      if (selfSrc) {
-        const s = document.createElement("script");
-        s.src = new URL("penumbra-library.js", selfSrc).href;
-        s.async = false;
-        (document.head || root).appendChild(s);
-      }
-    } catch {}
   }
 
   // Library home/game page/list belong to Glass Dusk (vendor/glass-dusk/js/dusk.js): ripple only on header tabs + dialog buttons
   function onPointerDown(e) {
     if (isOverlayDoc() || root.classList.contains("aura-no-ripple")) return;
     const target = e.target?.closest?.(
-      '._7AlhCx3XGzBeIrQaCneUD, button.DialogButton'
+      '._9i6wly5eFP8-, button.DialogButton'
     );
     if (!target) return;
     const rect = target.getBoundingClientRect();

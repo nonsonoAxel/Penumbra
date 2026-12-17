@@ -359,7 +359,7 @@ html:not(#aura) #blotter_page .blotter_appselect div.option {
 html:not(#aura) .blotter_appselect_options,
 html:not(#aura) #blotter_appselect_app_filterable,
 html:not(#aura) #blotter_appselect_app_options {
-  background: var(--aura-gd-pane, #282e3a) !important;
+  background: var(--aura-glass-pane, #282e3a) !important;
   background-image: none !important;
   border: 1px solid var(--auc-rim-hot) !important;
   border-radius: var(--auc-r-md) !important;
