@@ -112,6 +112,8 @@
     surface: 'obsidian', // 'obsidian' | 'oled' | 'twilight'
     veil: 'balanced', // 'light' | 'balanced' | 'dark' (Shift+Tab overlay canvas opacity)
     header: 'normal', // 'normal' | 'icons'
+    urlbar: 'on', // 'on' | 'off' (title-bar URL pill)
+    nav: 'left', // 'left' | 'center' (title-bar pill nav position)
     dynamic: false,
     list: 'left', // 'left' | 'right'
     home: 'bento', // 'bento' | 'steam'
@@ -119,11 +121,21 @@
     ripple: true,
   });
 
+  // Mirrors skin.json Conditions: setWebCondition refuses anything else before touching Core_ChangeCondition or PLUGIN_LIST
+  const WEB_ALLOWED = Object.freeze({
+    'Video Hero esteso (/app/)': new Set(['Esteso', 'Classico']),
+    'Trailer autoplay (/app/)': new Set(['Attivo', 'Solo copertina']),
+    'Masonry Community Hub': new Set(['Bento 4 colonne', 'Griglia Steam']),
+    'Performance chip Community': new Set(['Bilanciato', 'Ultra Fast (no blur)']),
+    "URL nell'header (Negozio)": new Set(['Attivo', 'Attivo · Solo icone', 'Nascosto', 'Attivo · Nav al centro']),
+  });
+
   const WEB_DEFAULTS = Object.freeze({
     'Video Hero esteso (/app/)': 'Esteso',
     'Trailer autoplay (/app/)': 'Attivo',
     'Masonry Community Hub': 'Bento 4 colonne',
     'Performance chip Community': 'Bilanciato',
+    "URL nell'header (Negozio)": 'Attivo',
   });
 
   function hexToRgb(hex) {
@@ -214,6 +226,8 @@
     if (raw.surface === 'obsidian' || raw.surface === 'oled' || raw.surface === 'twilight') out.surface = raw.surface;
     if (raw.veil === 'light' || raw.veil === 'balanced' || raw.veil === 'dark') out.veil = raw.veil;
     out.header = raw.header === 'icons' ? 'icons' : 'normal';
+    out.urlbar = raw.urlbar === 'off' ? 'off' : 'on';
+    out.nav = raw.nav === 'center' ? 'center' : 'left';
     if (typeof raw.dynamic === 'boolean') out.dynamic = raw.dynamic;
     if (raw.list === 'left' || raw.list === 'right') out.list = raw.list;
     if (raw.home === 'bento' || raw.home === 'steam') out.home = raw.home;
@@ -261,6 +275,8 @@
     }
     tRoot.removeAttribute('data-aura-radius');
     setAttr('data-aura-header', s.header, 'normal');
+    setAttr('data-aura-url', s.urlbar, 'on');
+    setAttr('data-aura-nav', s.nav, 'left');
     setAttr('data-aura-list', s.list, 'left');
     setAttr('data-aura-home', s.home, 'bento');
     setAttr('data-aura-whatsnew', s.whatsnew, 'hide');
@@ -340,12 +356,28 @@
     applyToDocument(document, current);
     notify();
     scheduleRootColorSync();
+    scheduleStoreSync();
+  }
+
+  // The store is another origin: tell it which title-bar layout is active through the skin.json condition (applies on the next Steam start).
+  const STORE_COND = "URL nell'header (Negozio)";
+  let storeSyncTimer = 0;
+  function scheduleStoreSync() {
+    if (!isMainWindow) return;
+    clearTimeout(storeSyncTimer);
+    storeSyncTimer = setTimeout(async () => {
+      try {
+        const want = current.urlbar === 'off' ? 'Nascosto' : current.nav === 'center' ? 'Attivo · Nav al centro' : current.header === 'icons' ? 'Attivo · Solo icone' : 'Attivo';
+        const st = await readWebState();
+        if (st.available && st.isAuraActive && st.values[STORE_COND] !== want) await setWebCondition(STORE_COND, want);
+      } catch {}
+    }, 800);
   }
 
   // Store/Community pages are another origin (no access to this localStorage): push the palette into
   // Millennium RootColors, which Millennium injects into every webkit page as <style id="RootColors">.
   const ROOT_SYNC_KEY = 'aura-rootcolors-synced-v2';
-  const ROOT_BASE_KEY = 'aura-rootcolors-obsidian-v1';
+  const ROOT_BASE_KEY = 'aura-rootcolors-obsidian-v2';
   const SURFACE_VARS = ['--aura-canvas', '--aura-surface', '--aura-surface-low', '--aura-surface-card', '--aura-surface-high', '--aura-surface-highest', '--aura-outline', '--aura-text-muted'];
   // Mirrors css/aura-prefs.css; missing keys fall back to the Obsidian baseline
   const SURFACE_ROOT = {
@@ -365,6 +397,8 @@
       if (!m) return null;
       b[v] = m[1].toLowerCase();
     }
+    // Legacy dark Obsidian ramp (pre lighter-ramp): not a user tuning, use the current defaults
+    if (b['--aura-canvas'] === '#0a0b0e' && b['--aura-surface-card'] === '#13161b') return OBSIDIAN_DEFAULTS;
     // Already holds a synced OLED/Twilight surface (marker lost): don't adopt it as Obsidian
     if (Object.values(SURFACE_ROOT).some((sr) => sr['--aura-canvas'] === b['--aura-canvas'] && sr['--aura-surface-card'] === b['--aura-surface-card'])) return OBSIDIAN_DEFAULTS;
     try { localStorage.setItem(ROOT_BASE_KEY, JSON.stringify(b)); } catch {}
@@ -426,9 +460,10 @@
     applyToDocument(document, current);
     notify();
     scheduleRootColorSync();
+    if (isMainWindow) scheduleStoreSync();
   }
   window.addEventListener('storage', onStorage);
-  if (isMainWindow) scheduleRootColorSync(2500);
+  if (isMainWindow) { scheduleRootColorSync(2500); scheduleStoreSync(); }
 
   // ---------- Lazy Studio UI Loader (zero boot cost until first click) ----------
   let uiLoadPromise = null;
@@ -514,6 +549,9 @@
   }
 
   async function setWebCondition(condition, newData) {
+    if (typeof condition !== 'string' || typeof newData !== 'string' || !Object.prototype.hasOwnProperty.call(WEB_ALLOWED, condition) || !WEB_ALLOWED[condition].has(newData)) {
+      return { ok: false, reason: 'Valore non consentito' };
+    }
     const M = getMillennium();
     if (!M) return { ok: false, reason: 'Millennium API non disponibile' };
     try {
@@ -687,6 +725,8 @@
   }, { once: true });
 
   window.__AURA_STUDIO_CLEANUP__ = () => {
+    clearTimeout(rootSyncTimer);
+    clearTimeout(storeSyncTimer);
     if (injectRaf) cancelAnimationFrame(injectRaf);
     mo?.disconnect();
     document.removeEventListener('keydown', onKeyDown);

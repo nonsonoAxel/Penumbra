@@ -1,5 +1,9 @@
 /* Penumbra — library game page. Own code, paired with js/penumbra-library.js, on Steam's stock game page DOM
-   (client build 2026-12-16). Steam's hashed classes live only here and in SEL of the JS: after a Steam rehash update both. */
+   (client build 2026-12-16). Steam's hashed classes mirror js/penumbra-library.js SEL (single central map):
+     Shell/Page: .Ts7QPz3pNsA- (main), .aqfOaplliDM- (overview), .e7kJUePEtDg- (page), .HXrEg6CEJKI- (content), ._55I3oyLe33U- (left), .LcjeGTqjtIs- (right)
+     Play bar:   .Aq5NYlWgszU-.xs-pwV5Sklo- (bar), ._6Skb7ujdQCY-.Jxod30MWUFY- (sticky on), .gQL2XzFZqMo- (card), .KdVXoRuMVqo- (play btn)
+     Sections:   .r-tPXWVPjIQ- (section), .pPDrGEY0Zu4- (panel), .riCKCQMfuLI- (act feed), ._0aqDBuJsqt4- (shots), .rY0fjC1fzYs- (comm grid / [role="grid"])
+     Review/Thumbs: .uSPWpZWGB-M- / .m0C0ZqW2lAg- / .kz0P-9LLVOU- / .PrqLE6C-l2Y- / .PdQnvZuz-so- / .kbUgrLXElZY- / .MSV4QYG7EVg- / .EyKhYMC02pU- / .zvviLWT1IXY- (.UA5NXAq55Ro- up, ._3ODNYbI-AJw- down) */
 
 .aqfOaplliDM-,
 .Aq5NYlWgszU- {
@@ -513,7 +517,7 @@ html.pb-lib .aqfOaplliDM- .HXrEg6CEJKI- > .LcjeGTqjtIs- {
   display: contents !important;
 }
 
-html.pb-lib .HXrEg6CEJKI- :is(.r-tPXWVPjIQ-, .pb-lib-card, [data-pb-sec="loose"], [data-pb-sec="postgame"], [data-pb-sec="notice"]) {
+html.pb-lib .HXrEg6CEJKI- :is(.r-tPXWVPjIQ-, .pb-lib-card, [data-pb-sec="loose"], [data-pb-sec="postgame"], [data-pb-sec="notice"], [data-pb-sec="review"]) {
   grid-row-end: span var(--pb-span, 200) !important;
   height: auto !important;
   margin: 0 !important;
@@ -530,6 +534,7 @@ html.pb-lib .HXrEg6CEJKI- [data-pb-col="2"] { grid-column: 2 !important; }
 html.pb-lib .HXrEg6CEJKI- [data-pb-col="0"] { grid-column: 1 / -1 !important; }
 html.pb-lib .HXrEg6CEJKI- [data-pb-order="0"] { order: 0; }
 html.pb-lib .HXrEg6CEJKI- [data-pb-order="5"] { order: 5; }
+html.pb-lib .HXrEg6CEJKI- [data-pb-order="7"] { order: 7; }
 html.pb-lib .HXrEg6CEJKI- [data-pb-order="10"] { order: 10; }
 html.pb-lib .HXrEg6CEJKI- [data-pb-order="20"] { order: 20; }
 html.pb-lib .HXrEg6CEJKI- [data-pb-order="30"] { order: 30; }
@@ -945,9 +950,13 @@ html.pb-lib [data-pb-sec] .YQL7Sbp96LQ- ._3BXE-fl5FVM- { position: absolute !imp
 html.pb-lib [data-pb-sec] .YQL7Sbp96LQ- ._3BXE-fl5FVM- svg { width: 12px !important; height: 12px !important; display: block; }
 
 /* ---------- Attivita' + Contenuti della comunita' ---------- */
-html.pb-lib [data-pb-sec="act"] .riCKCQMfuLI- { position: relative; height: 0; overflow: hidden; }
-html.pb-lib [data-pb-sec="act"] .riCKCQMfuLI- > * { position: absolute !important; left: 0; top: 0; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%); opacity: 0 !important; pointer-events: none !important; }
-html.pb-lib [data-pb-sec="act"] .oFIS05jaupg- { display: none !important; }
+/* Fail-safe: collapse Steam's native feed ONLY once JS parsed rows (.pb-act-ready) or during active fill-mode loading */
+html.pb-lib [data-pb-sec="act"].pb-act-ready .riCKCQMfuLI- { position: relative; height: 0; overflow: hidden; }
+html.pb-lib [data-pb-sec="act"].pb-act-ready .riCKCQMfuLI- > * { position: absolute !important; left: 0; top: 0; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%); opacity: 0 !important; pointer-events: none !important; }
+html.pb-lib [data-pb-sec="act"][data-pb-fill="loading"] .riCKCQMfuLI- { position: fixed !important; left: 300px; top: 0; width: 900px; height: 100vh !important; overflow: clip !important; opacity: 0; pointer-events: none; z-index: -1; }
+html.pb-lib [data-pb-sec="act"][data-pb-fill="loading"] .riCKCQMfuLI- > * { position: static !important; width: auto !important; height: auto !important; clip-path: none; overflow: visible !important; opacity: 1 !important; }
+html.pb-lib [data-pb-sec="act"][data-pb-fill="empty"] { display: none !important; }
+html.pb-lib [data-pb-sec="act"].pb-act-ready .oFIS05jaupg- { display: none !important; }
 .pb-act { margin-top: 0; }
 .pb-act[hidden] { display: none; }
 .pb-act-arrows, .pb-comm-arrows { position: absolute; top: 12px; right: 16px; z-index: 2; }
@@ -1057,3 +1066,25 @@ html.pb-lib [data-pb-sec="notice"] .svRjR-auwQQ- { position: absolute !important
   html.pb-lib .pb-lib-id-main .pb-lib-title { font-size: clamp(24px, 4.6vw, 34px); line-height: 1.1; }
   .pb-ach-sum { flex-wrap: wrap; }
 }
+
+/* ---------- Review prompt card ("Hai giocato per N ore") ---------- */
+html.pb-lib [data-pb-sec="review"] { box-sizing: border-box; background: var(--pb-card) !important; border-radius: var(--pb-r) !important; box-shadow: var(--pb-shadow) !important; padding: 14px 16px !important; overflow: hidden; }
+html.pb-lib [data-pb-sec="review"] > * { margin: 0 !important; }
+html.pb-lib [data-pb-sec="review"] :is(.uSPWpZWGB-M-, .m0C0ZqW2lAg-, .kz0P-9LLVOU-) { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; height: auto !important; min-height: 0 !important; width: auto !important; max-width: none !important; }
+html.pb-lib [data-pb-sec="review"] .kz0P-9LLVOU- { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+html.pb-lib [data-pb-sec="review"] .PrqLE6C-l2Y- { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin: 0 !important; }
+html.pb-lib [data-pb-sec="review"] .PdQnvZuz-so- { font-size: 15px !important; font-weight: 700 !important; color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; margin: 0 !important; }
+html.pb-lib [data-pb-sec="review"] .kbUgrLXElZY- { font-size: 12px !important; color: var(--pb-muted) !important; margin: 0 !important; }
+html.pb-lib [data-pb-sec="review"] .MSV4QYG7EVg- { display: flex !important; flex-wrap: wrap; gap: 6px; margin: 0 !important; padding: 0 !important; background: none !important; }
+html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) { display: inline-flex !important; align-items: center; gap: 6px; height: 28px !important; min-width: 0 !important; margin: 0 !important; padding: 0 12px !important; border: 0 !important; border-radius: var(--pb-r-btn) !important; background: rgba(255, 255, 255, 0.07) !important; box-shadow: none !important; color: #fff !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important; cursor: pointer; }
+html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-):hover { background: rgba(255, 255, 255, 0.14) !important; }
+html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) > span { display: block; line-height: 1; }
+/* The thumb path fills ~60% of Steam's 409px viewBox: oversize the svg so the glyph reads 16px, keep a 16px layout box */
+html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) svg { display: block; flex: none; position: static !important; inset: auto !important; transform: none !important; width: 27px !important; height: 27px !important; margin: -5px !important; fill: currentColor; }
+
+/* Review thumbs (prompt + "La mia recensione"): fixed verdict colours, never themed. UA5NXAq55Ro- = thumb up, _3ODNYbI-AJw- = thumb down */
+html.pb-lib .zvviLWT1IXY-:is(.UA5NXAq55Ro-, ._3ODNYbI-AJw-) { display: block; flex: none; width: 16px !important; height: 16px !important; margin: 0 !important; fill: currentColor; }
+html.pb-lib .zvviLWT1IXY-.UA5NXAq55Ro- { color: #4cc552 !important; fill: #4cc552 !important; }
+html.pb-lib .zvviLWT1IXY-._3ODNYbI-AJw- { color: #f0494f !important; fill: #f0494f !important; }
+html.pb-lib .zvviLWT1IXY-:is(.UA5NXAq55Ro-, ._3ODNYbI-AJw-) path { fill: currentColor !important; }
+html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) svg.zvviLWT1IXY-._3ODNYbI-AJw- { transform: rotate(180deg) scaleX(-1) !important; }

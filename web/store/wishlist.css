@@ -43,7 +43,7 @@ html:not(#aura) .BvATwcUCrt0- {
 
 /* Wide Centered Rail */
 html:not(#aura) .awGgT3ZKumU- {
-  max-width: min(calc(100vw - 56px), 1320px) !important;
+  max-width: min(calc(100vw - 96px), 1760px) !important;
   margin: 0 auto !important;
   padding-top: 10px !important;
   padding-bottom: 48px !important;
@@ -347,4 +347,14 @@ html:not(#aura) .rFPyDezD-xE- :where(.cdNyC6dv2kE-)::before {
 
 html:not(#aura) .IShbIXSFzbI- h3 {
   color: var(--aura-accent, #c084fc) !important;
+}
+
+/* ---------- Store sub-nav glass bar on the wishlist template (inner layout/items unified in webkit.css via [role="navigation"].Panel) ----------
+   Only remaining sub-nav hashed class here: .WCG-2-OYepA- (outer glass strip on /wishlist/). */
+.WCG-2-OYepA- {
+  position: relative !important;
+  background: var(--aura-glass-glass) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+  box-shadow: inset 0 -1px 0 var(--aura-glass-rim) !important;
 }

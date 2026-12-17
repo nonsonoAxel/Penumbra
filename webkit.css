@@ -178,8 +178,8 @@ html body.v6 [data-featuretarget="store-menu-v7"]:has([role="navigation"]) > .Pl
   display: none !important;
 }
 
-/* Store v7 sub-nav (Sfoglia / Consigli / Categorie...). */
-html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) {
+/* Store v7 sub-nav (Sfoglia / Consigli / Categorie...): direct structural selectors (zero :has() style recalc overhead). */
+html body.v6 [data-featuretarget="store-menu-v7"] > div > div > div > div.Panel {
   width: 100% !important;
   max-width: none !important;
   background: var(--aura-glass-glass) !important;
@@ -191,12 +191,12 @@ html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) {
   border: 0 !important;
   opacity: 1 !important;
   filter: none !important;
-  transform: translateZ(0);
+  transform: none !important;
 }
 
 /* Inner nav row inside the 46px strip stays transparent (never touching dropdown popups) */
 html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"],
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > div:has(> form[role="search"]) {
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > div:first-child > div:last-child {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -234,9 +234,9 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > * {
   border-radius: var(--aura-r-pill) !important;
 }
 
-/* Direct-child :has(> [role="navigation"]) only — avoids expensive deep :has() style recalcs on scroll */
-[data-featuretarget="store-menu-v7"] :has(> [role="navigation"])::before,
-[data-featuretarget="store-menu-v7"] :has(> [role="navigation"])::after,
+/* Strip Steam's bluish radial glow on the sub-nav bar without deep :has() selectors */
+[data-featuretarget="store-menu-v7"] > div > div > div > div.Panel::before,
+[data-featuretarget="store-menu-v7"] > div > div > div > div.Panel::after,
 [data-featuretarget="store-menu-v7"] [role="navigation"]::before,
 [data-featuretarget="store-menu-v7"] [role="navigation"]::after {
   background: none !important;
@@ -246,9 +246,9 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > * {
 }
 
 /* Steam's #182535 radial glow also lives on empty sibling layers of the bar (bluish tint vs header). */
-[data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) > div:empty,
-[data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) > div:empty::before,
-[data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) > div:empty::after {
+[data-featuretarget="store-menu-v7"] > div > div > div > div.Panel > div:empty,
+[data-featuretarget="store-menu-v7"] > div > div > div > div.Panel > div:empty::before,
+[data-featuretarget="store-menu-v7"] > div > div > div > div.Panel > div:empty::after {
   background: none !important;
   background-image: none !important;
   backdrop-filter: none !important;
@@ -1684,3 +1684,108 @@ html:not(.pb-app) .youraccount_page .discount_pct {
   border-radius: var(--aura-r-xs, 8px) !important;
   font-weight: 800 !important;
 }
+
+/* ---------- Store sub-nav: unified across ALL store pages (Home, App, Search, Wishlist) ----------
+   Hardened to stable ARIA/structural hooks ([data-featuretarget="store-menu-v7"], [role="navigation"].Panel, form[role="search"]).
+   Only remaining hashed classes (optional visual underline spacers): .y9M1Pq24Trk- (store), .SSKzoqpi1KQ- (wishlist). */
+html body.v6 [data-featuretarget="store-menu-v7"] > div > div > div { height: 58px !important; min-height: 58px !important; }
+html body.v6 [data-featuretarget="store-menu-v7"] > div > div > div > div.Panel {
+  position: relative !important;
+  height: 46px !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+html [role="navigation"].Panel {
+  width: min(1760px, calc(100vw - 96px)) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box;
+  align-items: center !important;
+}
+html [role="navigation"].Panel > div:first-child { flex: 1 1 auto !important; min-width: 0; align-items: center; }
+html [role="navigation"].Panel > div:last-child { padding-right: 0 !important; display: flex; align-items: center; anchor-name: --pbwish; }
+html [role="navigation"].Panel > div:first-child > div:first-child > div {
+  display: flex;
+  align-items: center !important;
+  gap: 2px;
+  anchor-name: --pbmenu;
+  flex: none !important;
+  white-space: nowrap;
+  margin-right: 24px;
+}
+html [role="navigation"].Panel > div:first-child > div:first-child > div > button,
+html [role="navigation"].Panel > div:last-child > a {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font: 600 13px/1 var(--aura-font-sans, "Poppins", sans-serif) !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+html [role="navigation"].Panel > div:first-child > div:first-child > div > button :is(div, span),
+html [role="navigation"].Panel > div:last-child > a :is(div, span) { font: inherit !important; color: inherit !important; }
+html [role="navigation"].Panel > div:first-child > div:first-child > div > button > svg,
+html [role="navigation"].Panel > div:last-child > a > svg { width: 16px !important; height: 16px !important; flex: none; color: inherit; }
+html [role="navigation"].Panel :is(.y9M1Pq24Trk-, .SSKzoqpi1KQ-) { display: none !important; }
+html [role="navigation"].Panel > div:first-child > div:first-child > div > button:hover,
+html [role="navigation"].Panel > div:last-child > a:hover { color: #fff !important; background: rgba(255, 255, 255, 0.06) !important; }
+html [role="navigation"].Panel button[aria-expanded="true"] {
+  color: #fff !important;
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 40%, transparent) !important;
+}
+html [role="navigation"].Panel > div:first-child > div:first-child > div > button:first-child { margin-left: -14px !important; }
+html [role="navigation"].Panel > div:last-child > a:last-child { margin-right: -14px !important; }
+
+/* ---------- Store search box (sub-nav): base = URL-off layout, search flush right next to wishlist ----------
+   css/options/web-url-on*.css (skin.json condition "URL nell'header") re-aligns it to the title-bar URL bar when URL is shown. */
+html [role="navigation"].Panel > div:first-child > div:last-child {
+  flex: 0 1 340px !important;
+  margin: 0 12px 0 auto !important;
+  width: 340px !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  align-self: center;
+}
+html [role="navigation"].Panel form[role="search"] {
+  height: 32px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 10px !important;
+  background: var(--aura-surface-card, #2d3340) !important;
+}
+html [role="navigation"].Panel form[role="search"] > div:first-of-type { min-width: 0 !important; }
+html [role="navigation"].Panel form[role="search"] input {
+  height: 32px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  border-radius: 10px 0 0 10px !important;
+  font: 600 13px var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-style: normal !important;
+  color: var(--aura-text, #f2f5fa) !important;
+}
+html [role="navigation"].Panel form[role="search"] input::placeholder {
+  font: 500 13px var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-style: normal !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+html [role="navigation"].Panel form[role="search"] button[type="submit"] {
+  height: 32px !important;
+  border-radius: 0 10px 10px 0 !important;
+  background: var(--aura-surface-high, #363e4d) !important;
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+/* ---------- Search results: same column as the sub-nav ---------- */
+html body.v6.search_page .page_content { width: min(1760px, calc(100vw - 96px)) !important; max-width: 100% !important; margin-inline: auto !important; box-sizing: border-box; }
+html body.v6.search_page .page_content .leftcol.large { width: calc(100% - 335px) !important; }
+html body.v6.search_page .page_content .rightcol { width: 320px !important; }

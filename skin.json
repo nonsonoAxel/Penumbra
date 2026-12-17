@@ -1,7 +1,7 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
   "github": {
     "owner": "nonsonoAxel",
@@ -28,11 +28,11 @@
       "TargetJs": "js/aura-shell.js"
     },
     {
-      "MatchRegexString": "^(?!https?://)(?!.*(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_)$)",
+      "MatchRegexString": "^(?!https?://)(?!.*(?:(?:Root Menu|Supernav|Notifications Menu|Account Menu)$|notificationtoasts_))",
       "TargetJs": "js/aura-friends.js"
     },
     {
-      "MatchRegexString": "^(?!https?://)(?!.*(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_)$)",
+      "MatchRegexString": "^(?!https?://)(?!.*(?:(?:Root Menu|Supernav|Notifications Menu|Account Menu)$|notificationtoasts_))",
       "TargetJs": "js/aura-engine.js"
     },
     {
@@ -64,11 +64,11 @@
       "TargetCss": "web/store/wishlist.css"
     },
     {
-      "MatchRegexString": "^https://(?:store\\.steampowered\\.com(?!/+(?:checkout|login|account|cart)(?:[/?#]|$))|steamcommunity\\.com(?!/+(?:login|openid|tradeoffer)(?:[/?#]|$)))(?:[/?#].*)?$",
+      "MatchRegexString": "^https://(?:store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))|steamcommunity\\.com(?!/+(?:[Ll]ogin|[Oo]penid|[Tt]radeoffer|[Oo]auth)(?:[/?#]|$)))(?:[/?#].*)?$",
       "TargetJs": "js/aura-web-live.js"
     },
     {
-      "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:id|profiles|app|groups|stats|search|my|tradingcards|tradeoffer|games|ogg|gid)/.*|(?:discussions|workshop|sharedfiles|market|guides|broadcast|linkfilter)(?:[/?#].*)?|[?#].*)?$",
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:id|profiles|app|groups|stats|search|my|tradingcards|games|ogg|gid)/.*|(?:discussions|workshop|sharedfiles|market|guides|broadcast|linkfilter)(?:[/?#].*)?|[?#].*)?$",
       "TargetCss": "web/community/base.css"
     },
     {
@@ -175,6 +175,32 @@
             "src": "css/options/web-perf-fast.css"
           }
         }
+      }
+    },
+    "URL nell'header (Negozio)": {
+      "description": "Posizione della ricerca nella barra del Negozio in base a URL e header del titolo. Si imposta da Aura Studio (Aspetto → URL nell'header e Header). Attivo: la ricerca si allinea alla barra URL. Nascosto: la ricerca sta a destra, accanto alla lista desideri. Nav al centro: URL a sinistra, la ricerca resta a destra accanto alla lista desideri.",
+      "tab": "Negozio & Community",
+      "section": "Negozio",
+      "default": "Attivo",
+      "values": {
+        "Attivo": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))(?:/.*)?$"
+            ],
+            "src": "css/options/web-url-on.css"
+          }
+        },
+        "Attivo · Solo icone": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))(?:/.*)?$"
+            ],
+            "src": "css/options/web-url-on-icons.css"
+          }
+        },
+        "Nascosto": {},
+        "Attivo · Nav al centro": {}
       }
     }
   }

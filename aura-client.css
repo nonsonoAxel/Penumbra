@@ -1496,3 +1496,18 @@ html.aura-nav-icons .TeJUR2Ktcfk- > ._9i6wly5eFP8- { padding: 0 9px !important; 
 html.aura-nav-icons .TeJUR2Ktcfk- > ._9i6wly5eFP8- > ._7Ncqx72nJZs- { font-size: 0 !important; gap: 0 !important; letter-spacing: 0 !important; }
 html.aura-nav-icons .TeJUR2Ktcfk- > ._9i6wly5eFP8- > ._7Ncqx72nJZs- > * { font-size: 0 !important; }
 html.aura-nav-shift .AvYYV-KXj-0- { left: var(--aura-nav-cx, 50%) !important; }
+
+/* titlebar: nav left, url centre
+   Central hashed-class map (client build 2026-12-16, mirrored in js/aura-shell.js SHELL_SEL):
+     .AvYYV-KXj-0- = SuperNav wrapper | ._2qaCGzBcyVI- = browser URL pill
+   Pill nav (Negozio / Libreria / Comunita / Axel) sits right after the STEAM + settings buttons; the web URL pill is centred in the
+   window. Fail-safe: html[data-aura-shell-fallback="1"] releases positioning if Steam rehashes titlebar classes. */
+:root { --aura-navleft: 1; }
+html:not([data-aura-nav="center"]):not([data-aura-shell-fallback="1"]) .AvYYV-KXj-0-,
+html.aura-nav-shift:not([data-aura-nav="center"]):not([data-aura-shell-fallback="1"]) .AvYYV-KXj-0- {
+  left: var(--aura-nav-left, 180px) !important;
+  transform: translateY(-50%) !important;
+}
+/* Aura Studio "URL nell'header" = Off: hide the URL pill (refresh, globe, address, extensions); the capsule falls back to the centred layout (js/aura-shell.js) */
+html[data-aura-url="off"] ._2qaCGzBcyVI- { display: none !important; }
+/* end titlebar: nav left, url centre */

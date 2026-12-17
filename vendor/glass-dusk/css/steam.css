@@ -125,7 +125,7 @@ body.DesktopUI,
 .J0tG1UwH-N8-,
 .BottomBarContainer,
 .BottomBar,
-/* [Penumbra] direct selectors (legacy SE data-aura-gp / :has() removed for zero recalc overhead) */
+/* [Penumbra] direct selectors (no :has(), zero recalc overhead) */
 .Ts7QPz3pNsA-,
 .Ts7QPz3pNsA- > .Container,
 .Ts7QPz3pNsA- .Body.InnerContainer,

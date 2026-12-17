@@ -10,26 +10,76 @@
   try { window.__PENUMBRA_LIB_CLEANUP__?.(); } catch {}
   root.dataset.pbJs = '1';
 
-  const SEL = {
+  // Central selector map for Library Game Page (Steam build 2026-12-16).
+  // Update ONLY here after a Steam class rehash; run window.__PENUMBRA_LIB_SELFCHECK__() or tools/selector-check.mjs to triage.
+  const SEL = Object.freeze({
+    // Shell & routing
     host: '._5vCM-W9orgY-',
     main: '.Ts7QPz3pNsA-',
     scroller: '.xOfwJtO8ewM-',
     page: '.e7kJUePEtDg-',
+    // Hero
     heroCap: '.tBc3IiNaaho- .i9KcRmbfbvg-',
     heroImg: '.tBc3IiNaaho- img',
+    // Play bar & sticky header
     bar: '.Aq5NYlWgszU-.xs-pwV5Sklo-',
+    barCard: '.gQL2XzFZqMo-',
+    playBtn: '.KdVXoRuMVqo-',
+    copyRow: '.NSmu54j2n44-._9qK8flCJvd4-',
+    copyLink: 'a.V2DqfA7PCew-',
     stickyBar: '.Aq5NYlWgszU-._6Skb7ujdQCY-',
     stickyOnClass: 'Jxod30MWUFY-',
+    // Page sections & columns
     tabs: '.dK5e9X-GnA8-',
     content: '.HXrEg6CEJKI-',
     left: '._55I3oyLe33U-',
     right: '.LcjeGTqjtIs-',
     section: '.r-tPXWVPjIQ-',
+    sectionPanel: '.pPDrGEY0Zu4-',
     sectionTitle: 'h2 .JGvla4ojsWc-',
     featured: '.DZe7GzEXXpM-',
+    // Play-bar stats
     stat: '.pcJlQbCSw0s-',
     statLabel: '.uTs6uvkNsJc-',
     statValue: '._2a1N51LfkC0-',
+    // Activity feed
+    actFeed: '.riCKCQMfuLI-',
+    actGroup: '.BGEtRLmyj4E-',
+    actItem: '.gD19oc1L2Rg-',
+    actNewsWrap: '.ZuNCnLlCLBQ-, .AD0M8ncMUIw-',
+    actNewsActor: '._6-wHo76az40-, ._6vLkF4KcrXg-',
+    actNewsTitle: '.A7rEq-tpG-s-',
+    actItemTitle: '.mq1PO1PVTQs-',
+    actItemActor: 'span[class*="HPTSN"], .HPTSN1L5dx0-',
+    actClickTarget: '[role="button"], .jxUdB556VLE-',
+    // Community content (prefers stable [role="grid"], falls back to hashed class)
+    commGrid: '[role="grid"], .rY0fjC1fzYs-',
+    commRow: '.S-dhVmiJMOA-',
+    commCard: '.gBdJVA30Ado-',
+    // Screenshots & section action buttons
+    shotsTrack: '._0aqDBuJsqt4-',
+    wsActions: '.pU8HUlKWkIs-',
+    tipButtons: '.rOo0-VcCmwE- > button, .pU8HUlKWkIs- button, .qsj2LB8fnYo- > button',
+  });
+  const SEL_REQUIRED = new Set(['host', 'main', 'scroller', 'page', 'bar', 'barCard', 'playBtn', 'content', 'left', 'right', 'section', 'sectionPanel', 'sectionTitle']);
+  window.__PENUMBRA_LIB_SEL__ = SEL;
+  window.__PENUMBRA_LIB_SELFCHECK__ = () => {
+    const scope = (watchedHost && watchedHost.isConnected) ? watchedHost : document;
+    const onGame = Boolean(activeAppId || routeAppId());
+    const results = {};
+    const missingRequired = [];
+    for (const [key, sel] of Object.entries(SEL)) {
+      if (key === 'stickyOnClass') {
+        results[key] = { sel: `.${sel}`, count: document.querySelectorAll(`.${sel}`).length, required: false, ok: true };
+        continue;
+      }
+      const rootEl = (key === 'host' || key === 'main' || key === 'scroller' || key === 'page') ? document : scope;
+      const count = rootEl.querySelectorAll(sel).length;
+      const required = onGame && SEL_REQUIRED.has(key);
+      results[key] = { sel, count, required, ok: count > 0 || !required };
+      if (required && count === 0) missingRequired.push(key);
+    }
+    return { surface: 'library-game-page', onGame, appid: activeAppId || routeAppId(), ok: missingRequired.length === 0, missingRequired, results };
   };
   const GAME_ROUTE_RE = /^\/library\/app\/(\d+)/;
   const DIGITS_RE = /^\d+$/;
@@ -415,9 +465,9 @@
       key ||= 'other';
       const want = { pbSec: key, pbCol: String(col), pbOrder: String(order) };
       for (const [a, v] of Object.entries(want)) if (sec.dataset[a] !== v) sec.dataset[a] = v;
-      const bodyPanel = sec.querySelector(':scope > .pPDrGEY0Zu4-');
+      const bodyPanel = sec.querySelector(`:scope > ${SEL.sectionPanel}`);
       if (bodyPanel) {
-        const hasWs = Boolean(bodyPanel.querySelector('.pU8HUlKWkIs-'));
+        const hasWs = Boolean(bodyPanel.querySelector(SEL.wsActions));
         if (bodyPanel.classList.contains('pb-has-ws-acts') !== hasWs) bodyPanel.classList.toggle('pb-has-ws-acts', hasWs);
       }
       observeSpan(sec);
@@ -429,6 +479,11 @@
         const curSec = el.dataset.pbSec;
         if ((!curSec || curSec === 'loose' || curSec === 'postgame') && /riepilogo post partita|post-game summary/i.test(el.textContent)) {
           if (curSec !== 'postgame') Object.assign(el.dataset, { pbSec: 'postgame', pbCol: '1', pbOrder: '5' });
+          observeSpan(el);
+          continue;
+        }
+        if ((!curSec || curSec === 'loose' || curSec === 'review') && /consiglieresti questo gioco|would you recommend this game/i.test(el.textContent) && el.textContent.length < 400) {
+          if (curSec !== 'review') Object.assign(el.dataset, { pbSec: 'review', pbCol: '1', pbOrder: '7' });
           observeSpan(el);
           continue;
         }
@@ -740,12 +795,12 @@
       ctl.innerHTML = `<button type="button" data-pb-dir="-1" aria-label="Precedenti">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="Successivi">${ICON.right}</button>`;
       ctl.addEventListener('click', (e) => {
         const b = e.target.closest('[data-pb-dir]');
-        const track = b && sec.querySelector('._0aqDBuJsqt4-');
+        const track = b && sec.querySelector(SEL.shotsTrack);
         if (track) track.scrollBy({ left: Number(b.dataset.pbDir) * track.clientWidth, behavior: 'smooth' });
       });
       sec.append(ctl);
     }
-    const track = sec.querySelector('._0aqDBuJsqt4-');
+    const track = sec.querySelector(SEL.shotsTrack);
     if (track && !roShotsTracked.has(track)) {
       roShotsTracked.add(track);
       roShots.observe(track);
@@ -754,14 +809,14 @@
 
   // Compact "Copia" line built next to Steam's (hidden) copy row; the real link stays the one doing the work
   function renderCopy(page) {
-    const card = page.querySelector(`${SEL.bar} .gQL2XzFZqMo-`);
+    const card = page.querySelector(`${SEL.bar} ${SEL.barCard}`);
     if (!card) return;
-    const cp = card.querySelector('.NSmu54j2n44-._9qK8flCJvd4-');
+    const cp = card.querySelector(SEL.copyRow);
     let line = card.querySelector(':scope > .pb-copyline');
     if (!cp) { line?.remove(); return; }
     const cpWrap = cp.parentElement;
     if (cpWrap && cpWrap.parentElement === card && !cpWrap.classList.contains('pb-copy-orig')) cpWrap.classList.add('pb-copy-orig');
-    const link = cp.querySelector('a.V2DqfA7PCew-');
+    const link = cp.querySelector(SEL.copyLink) || cp.querySelector('a');
     const full = [...cp.childNodes].filter((n) => n !== link && !(link && n.contains(link))).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
     const leaf = [...cp.querySelectorAll('*')].find((e) => !e.children.length && !(link && link.contains(e)) && /\S/.test(e.textContent) && e.textContent.trim().length <= 32 && !/condivi|ultimo|copia|offline|online/i.test(e.textContent));
     const name = leaf ? leaf.textContent.trim() : '';
@@ -771,7 +826,7 @@
       line = document.createElement('div');
       line.className = 'pb-copyline';
       line.addEventListener('click', (e) => {
-        if (e.target.closest('.pb-copy-a')) { e.preventDefault(); card.querySelector('a.V2DqfA7PCew-')?.click(); }
+        if (e.target.closest('.pb-copy-a')) { e.preventDefault(); (card.querySelector(SEL.copyLink) || card.querySelector(`${SEL.copyRow} a`))?.click(); }
       });
       card.prepend(line);
     }
@@ -782,20 +837,20 @@
   }
 
   // Attivita': text-only rows, paged (4 rows per page), cols from window.innerWidth (zero getComputedStyle)
-  const actEntries = (sec) => [...sec.querySelectorAll('.riCKCQMfuLI- .BGEtRLmyj4E- .gD19oc1L2Rg-')].filter((e) => /\S/.test(e.textContent) && ![...e.querySelectorAll('.gD19oc1L2Rg-')].some((x) => /\S/.test(x.textContent)));
+  const actEntries = (sec) => [...sec.querySelectorAll(`${SEL.actFeed} ${SEL.actGroup} ${SEL.actItem}`)].filter((e) => /\S/.test(e.textContent) && ![...e.querySelectorAll(SEL.actItem)].some((x) => /\S/.test(x.textContent)));
   function parseAct(e) {
-    const nw = e.querySelector('.ZuNCnLlCLBQ-, .AD0M8ncMUIw-');
+    const nw = e.querySelector(SEL.actNewsWrap);
     if (nw) {
-      const gh = e.closest('.BGEtRLmyj4E-')?.querySelector('h4');
-      return { actor: txt(nw.querySelector('._6-wHo76az40-, ._6vLkF4KcrXg-')), text: txt(nw.querySelector('.A7rEq-tpG-s-')), extra: '', date: txt(gh).replace(/(\d+)\s+(\p{L}{3})\p{L}*/u, '$1 $2'), thumb: safeImgUrl(nw.querySelector('img')?.getAttribute('src') || ''), badge: false };
+      const gh = e.closest(SEL.actGroup)?.querySelector('h4');
+      return { actor: txt(nw.querySelector(SEL.actNewsActor)), text: txt(nw.querySelector(SEL.actNewsTitle)), extra: '', date: txt(gh).replace(/(\d+)\s+(\p{L}{3})\p{L}*/u, '$1 $2'), thumb: safeImgUrl(nw.querySelector('img')?.getAttribute('src') || ''), badge: false };
     }
-    const t = e.querySelector('.mq1PO1PVTQs-');
-    const actorEl = t?.querySelector('span[class*="HPTSN"], .HPTSN1L5dx0-');
+    const t = e.querySelector(SEL.actItemTitle);
+    const actorEl = t?.querySelector(SEL.actItemActor);
     const actor = actorEl ? txt(actorEl) : '';
     const leaves = [...e.querySelectorAll('*')].filter((x) => !x.children.length && !x.closest('svg') && !(t && t.contains(x)) && x.tagName !== 'IMG' && /\S/.test(x.textContent));
     const title = t ? txt(t) : txt(leaves.shift());
     const rest = actor && title.startsWith(actor) ? title.slice(actor.length).trim() : (actor ? title : '');
-    const g = e.closest('.BGEtRLmyj4E-')?.querySelector('h4');
+    const g = e.closest(SEL.actGroup)?.querySelector('h4');
     const imgs = [...e.querySelectorAll('img')];
     const av = imgs.find((i) => i.classList.contains('avatar') || i.closest('.avatarHolder'));
     const media = imgs.find((i) => i !== av);
@@ -805,10 +860,66 @@
   const actCols = () => (window.innerWidth <= 1500 ? 2 : window.innerWidth <= 2200 ? 3 : 4);
   const commCols = () => (window.innerWidth <= 1500 ? 3 : window.innerWidth <= 2200 ? 4 : 6);
 
+  // Steam fills virtualized feed entries only while intersecting viewport: show feed fixed + invisible briefly until filled.
+  // Fail-safe: only activates when SEL.actFeed exists, cancels cleanly on route change, never hides native content if selectors rehashed.
+  function stopFillAct() {
+    if (fillT) { clearInterval(fillT); fillT = 0; }
+  }
+  function fillAct(sec) {
+    if (!sec || !sec.querySelector(SEL.actFeed)) return;
+    if (sec.dataset.pbFill === 'loading' || sec.dataset.pbFill === 'empty') return;
+    const ownerApp = activeAppId;
+    sec.dataset.pbFill = 'loading';
+    let last = -1, same = 0, ticks = 0;
+    stopFillAct();
+    fillT = setInterval(() => {
+      if (!sec.isConnected || activeAppId !== ownerApp) {
+        stopFillAct();
+        if (sec.isConnected && sec.dataset.pbFill === 'loading') delete sec.dataset.pbFill;
+        return;
+      }
+      const n = actEntries(sec).length;
+      same = n === last ? same + 1 : 0;
+      last = n;
+      ticks++;
+      if ((n && same >= 1) || ticks >= 12) {
+        stopFillAct();
+        if (n) {
+          delete sec.dataset.pbFill;
+          renderAct(sec);
+        } else {
+          // Only mark empty if Steam's feed has no unrecognized non-group content (guard against class rehash inside actFeed)
+          const feed = sec.querySelector(SEL.actFeed);
+          const hasUnknownText = Boolean(feed && /\S/.test(feed.textContent || ''));
+          const hasMedia = Boolean(feed && feed.querySelector('img, video, canvas, svg'));
+          if (feed && !hasUnknownText && !hasMedia) sec.dataset.pbFill = 'empty';
+          else delete sec.dataset.pbFill;
+          renderAct(sec);
+        }
+      }
+    }, 250);
+  }
   function renderAct(sec) {
-    const panel = sec?.querySelector(':scope > .pPDrGEY0Zu4-');
-    if (!panel) return;
+    const panel = sec?.querySelector(`:scope > ${SEL.sectionPanel}`);
+    const feed = sec?.querySelector(SEL.actFeed);
+    // Fail-safe: if Steam rehashed sectionPanel or actFeed, leave Steam's native Activity card completely intact
+    if (!panel || !feed) return;
+    // A card marked empty must come back as soon as Steam's feed shows any group, entry, text or media
+    if (sec.dataset.pbFill === 'empty' && (feed.querySelector(SEL.actGroup) || actEntries(sec).length || /\S/.test(feed.textContent || '') || feed.querySelector('img, video, canvas, svg'))) delete sec.dataset.pbFill;
     const items = actEntries(sec).map(parseAct);
+    if (items.length) {
+      stopFillAct();
+      if (sec.dataset.pbFill) delete sec.dataset.pbFill;
+      if (!sec.classList.contains('pb-act-ready')) sec.classList.add('pb-act-ready');
+    } else if (!sec.dataset.pbFill) {
+      const hasGroups = Boolean(feed.querySelector(SEL.actGroup));
+      if (!hasGroups && /\S/.test(feed.textContent || '')) {
+        // Feed has content but SEL.actGroup matched nothing -> likely class rehash, keep native UI visible
+        sec.classList.remove('pb-act-ready');
+        return;
+      }
+      fillAct(sec);
+    }
     let box = panel.querySelector(':scope > .pb-act');
     if (!box) {
       box = document.createElement('div');
@@ -854,13 +965,20 @@
   function onActClick(e) {
     const sec = e.currentTarget.closest('[data-pb-sec]');
     const row = e.target.closest('.pb-act-row');
-    if (row) { const en = actEntries(sec)[Number(row.dataset.pbI)]; (en?.querySelector('[role="button"], .jxUdB556VLE-') || en)?.click(); }
+    if (row) { const en = actEntries(sec)[Number(row.dataset.pbI)]; (en?.querySelector(SEL.actClickTarget) || en)?.click(); }
   }
 
   // Contenuti della comunita': cols from window.innerWidth (zero getComputedStyle / GBCR in enhance)
+  function commItemsOf(grid) {
+    if (!grid) return [];
+    const mapped = [...grid.querySelectorAll(`:scope > ${SEL.commRow} > ${SEL.commCard}`)];
+    if (mapped.length) return mapped;
+    // Structural fallback inside [role="grid"] if row/card hashes change
+    return [...grid.querySelectorAll(':scope > div > div')];
+  }
   function renderCommunity(sec) {
-    const grid = sec?.querySelector('.rY0fjC1fzYs-');
-    const items = sec ? [...sec.querySelectorAll('.rY0fjC1fzYs- > .S-dhVmiJMOA- > .gBdJVA30Ado-')] : [];
+    const grid = sec?.querySelector(SEL.commGrid);
+    const items = commItemsOf(grid);
     if (!grid || !items.length) return;
     let ctl = sec.querySelector(':scope > .pb-comm-arrows');
     if (!ctl) {
@@ -873,7 +991,7 @@
         const next = (Number(sec.dataset.pbPage) || 0) + Number(bt.dataset.pbDir);
         sec.dataset.pbPage = String(next);
         const cs = commCols() * 2;
-        const have = sec.querySelectorAll('.rY0fjC1fzYs- > .S-dhVmiJMOA- > .gBdJVA30Ado-').length;
+        const have = commItemsOf(sec.querySelector(SEL.commGrid)).length;
         if (have < (next + 1) * cs) {
           sec.dataset.pbTried = String(have);
           sec.setAttribute('data-pb-feed', '');
@@ -900,14 +1018,14 @@
   }
 
   function tipButtons(page) {
-    for (const b of page.querySelectorAll('.rOo0-VcCmwE- > button, .pU8HUlKWkIs- button, .qsj2LB8fnYo- > button')) {
+    for (const b of page.querySelectorAll(SEL.tipButtons)) {
       const t = txt(b);
       if (t && b.title !== t) b.title = t;
     }
   }
 
   function markPlayed(page, d) {
-    const btn = page.querySelector(`${SEL.bar} .KdVXoRuMVqo-`);
+    const btn = page.querySelector(`${SEL.bar} ${SEL.playBtn}`) || page.querySelector(`${SEL.bar} [role="button"]`);
     renderCopy(page);
     if (!btn) return;
     const today = d.lastPlayed && new Date(d.lastPlayed * 1000).toDateString() === new Date().toDateString();
@@ -1015,7 +1133,7 @@
       const h = borderBoxSize?.[0]?.blockSize ?? contentRect.height;
       if (target.classList.contains('pb-lib-ach')) achToSync.push(target);
       if (target.dataset.pbSec === 'community' && target.dataset.pbPage === '0' && !target.dataset.pbH) {
-        const grid = target.querySelector('.rY0fjC1fzYs-');
+        const grid = target.querySelector(SEL.commGrid);
         if (grid) {
           const gh = Math.ceil(grid.offsetHeight);
           if (gh > 20) { target.dataset.pbH = String(gh); grid.style.minHeight = `${gh}px`; }
@@ -1148,6 +1266,9 @@
   }
 
   function resetPageObservers() {
+    stopFillAct();
+    if (feedT) { clearTimeout(feedT); feedT = 0; }
+    if (failSafeT) { clearTimeout(failSafeT); failSafeT = 0; }
     ro.disconnect();
     roShots.disconnect();
     observed = new WeakSet();
@@ -1188,6 +1309,11 @@
     const main = page.closest(SEL.main);
     const content = page.querySelector(SEL.content);
     if (!content) return;
+    // Fail-safe: both columns must match (Steam rehash otherwise) or the native page stays untouched
+    if (!content.querySelector(SEL.left) || !content.querySelector(SEL.right)) {
+      root.classList.remove('pb-lib', 'pb-page-ready');
+      return;
+    }
     if (!root.classList.contains('pb-lib')) root.classList.add('pb-lib');
 
     // Read game data before DOM writes
@@ -1246,6 +1372,9 @@
 
   let feedT = 0;
   let routeT = 0;
+  let fillT = 0;
+  let failSafeT = 0;
+  let bootMoT = 0;
   let resizeT = 0;
   const onResize = () => {
     for (const s of activeSpies) { s.dirty = true; s.stickyMeasured = false; }
@@ -1255,7 +1384,8 @@
   window.addEventListener('resize', onResize, { passive: true });
 
   const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows';
-  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ._0aqDBuJsqt4-, .BGEtRLmyj4E-, .S-dhVmiJMOA-`;
+  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}`;
+  const WATCHED_TARGET_SEL = `${SEL.left}, ${SEL.right}, ${SEL.content}, ${SEL.actFeed}, ${SEL.commGrid}, ${SEL.shotsTrack}`;
 
   let watchedHost = null;
   let bootMo = null;
@@ -1272,13 +1402,13 @@
       }
       return;
     }
-    // Post-ready: react only to relevant Steam section/content structural mutations
+    // Post-ready: react only to relevant Steam section/content structural mutations (ignore fillAct loading churn)
     for (let i = 0; i < muts.length; i++) {
       const m = muts[i];
       if (!m.addedNodes.length && !m.removedNodes.length) continue;
       const t = m.target;
-      if (t instanceof Element && t.closest(OWN)) continue;
-      if (t instanceof Element && (t.matches(`${SEL.left}, ${SEL.right}, ${SEL.content}, .riCKCQMfuLI-, .rY0fjC1fzYs-, ._0aqDBuJsqt4-`))) {
+      if (t instanceof Element && (t.closest(OWN) || t.closest('[data-pb-fill="loading"]'))) continue;
+      if (t instanceof Element && t.matches(WATCHED_TARGET_SEL)) {
         schedule(false);
         return;
       }
@@ -1296,6 +1426,7 @@
     const host = document.querySelector(SEL.host);
     if (host) {
       if (bootMo) { bootMo.disconnect(); bootMo = null; }
+      if (bootMoT) { clearTimeout(bootMoT); bootMoT = 0; }
       if (host !== watchedHost) {
         mo.disconnect();
         mo.observe(host, { childList: true, subtree: true });
@@ -1311,6 +1442,12 @@
         }
       });
       bootMo.observe(document.body, { childList: true, subtree: true });
+      // Fail-safe: never leave a document.body observer running forever if SEL.host was rehashed
+      bootMoT = setTimeout(() => {
+        bootMoT = 0;
+        if (bootMo) { bootMo.disconnect(); bootMo = null; }
+        if (!document.querySelector(SEL.host)) root.classList.remove('pb-lib', 'pb-game-route', 'pb-page-ready');
+      }, 15000);
     }
     return false;
   }
@@ -1349,6 +1486,13 @@
     if (!wasGame && scope.querySelector(SEL.content)) schedule(true);
     clearTimeout(routeT);
     routeT = setTimeout(() => { if (activeAppId === id && readyAppId !== id) schedule(true); }, 140);
+    // Fail-safe: if page/content selectors match nothing after 1.1s (e.g. Steam rehash), reveal & leave stock Steam UI intact
+    failSafeT = setTimeout(() => {
+      failSafeT = 0;
+      if (activeAppId === id && readyAppId !== id) {
+        root.classList.remove('pb-lib', 'pb-game-route', 'pb-page-ready');
+      }
+    }, 1100);
   }
 
   function start() {
@@ -1376,9 +1520,14 @@
     if (timer) clearTimeout(timer);
     if (raf) cancelAnimationFrame(raf);
     clearTimeout(feedT);
+    stopFillAct();
     clearTimeout(routeT);
+    clearTimeout(failSafeT);
+    clearTimeout(bootMoT);
     clearTimeout(dataBatchTimer);
     clearTimeout(resizeT);
+    delete window.__PENUMBRA_LIB_SEL__;
+    delete window.__PENUMBRA_LIB_SELFCHECK__;
     for (const tid of achRetryTimers) clearTimeout(tid);
     achRetryTimers.clear();
     try { unlisten?.(); } catch {}

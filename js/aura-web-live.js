@@ -5,8 +5,8 @@
 (() => {
   "use strict";
   if (
-    (location.hostname === "store.steampowered.com" && /^\/+(?:checkout|login|account|cart)(?:\/|$)/i.test(location.pathname)) ||
-    (location.hostname === "steamcommunity.com" && /^\/+(?:login|openid|tradeoffer)(?:\/|$)/i.test(location.pathname))
+    (location.hostname === "store.steampowered.com" && /^\/+(?:checkout|login|account|cart|twofactor|join|mobileconf|phone)(?:\/|$)/i.test(location.pathname)) ||
+    (location.hostname === "steamcommunity.com" && /^\/+(?:login|openid|tradeoffer|oauth)(?:\/|$)/i.test(location.pathname))
   ) return;
   if (window.__AURA_WEB_LIVE__) return;
   window.__AURA_WEB_LIVE__ = true;

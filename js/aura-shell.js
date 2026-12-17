@@ -19,15 +19,34 @@
     !root.classList.contains("MillenniumWindow_MainSteamWindow") &&
     !/^Steam$/i.test((document.title || "").trim())
   ) return;
-  const TOPBAR = ".d6lC1DgobB8-";
-  const STEAM_PILL = ".ytSNyYnMij4-";
-  const NAV_CAPSULE = ".TeJUR2Ktcfk-";
-  const NAV_BTN = "._9i6wly5eFP8-";
-  const NAV_LABEL = "._7Ncqx72nJZs-";
-  const RIGHT_AREA = ".vhl-71y9Fbg-";
-  const ACCOUNT_BLOCK = ".lTKivHuJlDM-";
-  const LIFTED_CONTAINER = ".DzHIT5Uwdts-";
-  const LIFTED_BAR = "._--1xTZwIX4E-";
+  // Central selector map for Client Title Bar (Steam build 2026-12-16).
+  // Update ONLY here after a Steam class rehash; run window.__AURA_SHELL_SELFCHECK__() or tools/selector-check.mjs to triage.
+  const SHELL_SEL = Object.freeze({
+    topbar: ".d6lC1DgobB8-",
+    steamPill: ".ytSNyYnMij4-",
+    navWrap: ".AvYYV-KXj-0-",
+    navCapsule: ".TeJUR2Ktcfk-",
+    navBtn: "._9i6wly5eFP8-",
+    navLabel: "._7Ncqx72nJZs-",
+    urlBar: "._2qaCGzBcyVI-",
+    rightCluster: ".lTKivHuJlDM-, .vhl-71y9Fbg-",
+    liftedContainer: ".DzHIT5Uwdts-",
+    liftedBar: "._--1xTZwIX4E-",
+  });
+  const SHELL_OPTIONAL = new Set(["urlBar"]);
+  window.__AURA_SHELL_SEL__ = SHELL_SEL;
+  window.__AURA_SHELL_SELFCHECK__ = () => {
+    const results = {};
+    const missingRequired = [];
+    for (const [key, sel] of Object.entries(SHELL_SEL)) {
+      const count = document.querySelectorAll(sel).length;
+      const required = !SHELL_OPTIONAL.has(key);
+      results[key] = { sel, count, required, ok: count > 0 || !required };
+      if (required && count === 0) missingRequired.push(key);
+    }
+    return { surface: "client-titlebar", ok: missingRequired.length === 0, missingRequired, results };
+  };
+
   const STUDIO_BTN_ID = "aura-studio-hb";
   const STUDIO_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -75,6 +94,8 @@
   let cachedNavCount = -1;
   let lastNavIcons = null;
   let lastNavShift = null;
+  let cachedNavLeftCss = null;
+  let layoutDirty = false; // fitNav toggled icons/shift this pass: the capsule moved, measure again next frame
 
   function setProp(name, value) {
     if (root.style.getPropertyValue(name) !== value) {
@@ -83,8 +104,9 @@
   }
 
   // Find the true leftmost edge of ALL visible controls on the right side of the header
-  // (News megaphone, Family View, Notifications bell, Account pill, Big Picture, etc.)
-  function getRightClusterLeft(account) {
+  // Uses stable structural/class hooks (children + .Focusable / button / [role="button"]) instead of per-button hashed classes
+  function getRightClusterLeft(cluster) {
+    if (!cluster) return null;
     let minLeft = Infinity;
     const inspect = (el) => {
       if (!el) return;
@@ -93,25 +115,14 @@
         minLeft = r.left;
       }
     };
-
-    if (account) {
-      for (const child of account.children) inspect(child);
-    }
-
-    const rightArea = document.querySelector(RIGHT_AREA);
-    if (rightArea) {
-      const buttons = rightArea.querySelectorAll(
-        ".g6Q-3IUe2mE-, .NrXJnE7n0oc-, .VqBHOVNze5M-, ._-7-qiduVay0-, .alU3I0pZ40g-, .cxrjffWWxAE-"
-      );
+    for (const child of cluster.children) inspect(child);
+    if (!Number.isFinite(minLeft)) {
+      const buttons = cluster.querySelectorAll('.Focusable, button, [role="button"]');
       for (const btn of buttons) inspect(btn);
     }
-
     if (Number.isFinite(minLeft)) return minLeft;
-    if (account) {
-      const r = account.getBoundingClientRect();
-      if (r.width > 0) return r.left;
-    }
-    return null;
+    const r = cluster.getBoundingClientRect();
+    return r.width > 0 ? r.left : null;
   }
 
   function attachHeaderObservers(topbar, liftedCtn) {
@@ -128,14 +139,25 @@
     }
   }
 
-  // Centred capsule: cached widths, toggle classes ONLY on state change (zero double reflow)
-  function fitNav(nav, steam, studioBtn, liftedBar, rightClusterLeft) {
-    if (!nav || !steam || rightClusterLeft === null) return;
+  // The CSS block "titlebar: nav left, url centre" (aura-client.css) sets --aura-navleft: 1; cached once to avoid getComputedStyle on every resize
+  const isUrlOff = () => root.getAttribute("data-aura-url") === "off";
+  // "Posizione navigazione" (Aura Studio): data-aura-nav="center" centres the pill nav; default = left. Independent of the URL setting.
+  const isNavCenter = () => root.getAttribute("data-aura-nav") === "center";
+  const isNavLeft = () => {
+    if (isNavCenter()) return false;
+    if (cachedNavLeftCss === null) {
+      cachedNavLeftCss = getComputedStyle(root).getPropertyValue("--aura-navleft").trim() === "1";
+    }
+    return cachedNavLeftCss;
+  };
+
+  // Centred / nav-left capsule: cached widths, toggle classes ONLY on state change, returns resolved { left, width } so caller avoids extra GBCR reflow
+  function fitNav(nav, leftAnchorRight, liftedW, rightClusterLeft, navLeft) {
+    if (!nav || leftAnchorRight === null || rightClusterLeft === null) return null;
     const W = window.innerWidth;
-    const lAnchor = studioBtn && studioBtn.isConnected && studioBtn.offsetWidth > 0 ? studioBtn : steam;
-    const left = lAnchor.getBoundingClientRect().right + 10;
-    const right = rightClusterLeft - 6 - (liftedBar ? liftedBar.offsetWidth + 6 : 0) - 4;
-    const fits = (w) => W / 2 - w / 2 >= left && W / 2 + w / 2 <= right;
+    const left = leftAnchorRight + 10;
+    const right = rightClusterLeft - 6 - (liftedW > 0 ? liftedW + 6 : 0) - 4;
+    const fits = navLeft ? (w) => left + w + 12 + (isUrlOff() ? 0 : 170) <= right : (w) => W / 2 - w / 2 >= left && W / 2 + w / 2 <= right;
     const forced = root.getAttribute("data-aura-header") === "icons";
 
     const count = nav.childElementCount;
@@ -163,6 +185,7 @@
     if (lastNavIcons !== wantIcons || root.classList.contains("aura-nav-icons") !== wantIcons) {
       root.classList.toggle("aura-nav-icons", wantIcons);
       lastNavIcons = wantIcons;
+      layoutDirty = true;
     }
 
     let w = wantIcons ? cachedNavIconsW : cachedNavFullW;
@@ -174,36 +197,48 @@
       }
     }
 
-    const wantShift = w > 0 && !fits(w);
+    const wantShift = !navLeft && w > 0 && !fits(w);
+    if (navLeft) setProp("--aura-nav-left", Math.round(left) + "px");
     if (lastNavShift !== wantShift || root.classList.contains("aura-nav-shift") !== wantShift) {
       root.classList.toggle("aura-nav-shift", wantShift);
       lastNavShift = wantShift;
+      layoutDirty = true;
     }
     if (wantShift) {
       setProp("--aura-nav-cx", Math.round(Math.max(left + w / 2, Math.min(right - w / 2, (left + right) / 2))) + "px");
     }
+    return { left, width: w };
   }
 
   function layoutHeader() {
-    const topbar = document.querySelector(TOPBAR);
+    const topbar = document.querySelector(SHELL_SEL.topbar);
     if (!topbar) return;
+    const steam = document.querySelector(SHELL_SEL.steamPill);
+    const nav = document.querySelector(SHELL_SEL.navCapsule);
+    const account = document.querySelector(SHELL_SEL.rightCluster);
+    const liftedBar = document.querySelector(SHELL_SEL.liftedBar);
+    const liftedCtn = document.querySelector(SHELL_SEL.liftedContainer);
 
-    const steam = document.querySelector(STEAM_PILL);
-    const nav = document.querySelector(NAV_CAPSULE);
-    const account = document.querySelector(ACCOUNT_BLOCK);
-    const liftedBar = document.querySelector(LIFTED_BAR);
-    const liftedCtn = document.querySelector(LIFTED_CONTAINER);
+    // Fail-safe: if core header elements are missing (e.g. Steam class rehash), leave Steam's original UI intact
+    if (!steam || !nav) {
+      root.setAttribute("data-aura-shell-fallback", "1");
+      root.classList.remove("aura-nav-icons", "aura-nav-shift");
+      return;
+    }
+    if (root.hasAttribute("data-aura-shell-fallback")) root.removeAttribute("data-aura-shell-fallback");
 
+    const navLeft = isNavLeft();
     attachHeaderObservers(topbar, liftedCtn);
     const studioBtn = ensureStudioHeaderButton(steam);
 
-    // Reads first, writes after: no forced synchronous layout between setProp and getBoundingClientRect
+    // Batch all geometry reads BEFORE writes (zero forced synchronous layout on resize)
     const rightClusterLeft = getRightClusterLeft(account);
-    const leftAnchor = steam && nav ? ((studioBtn && studioBtn.isConnected && studioBtn.offsetWidth > 0) ? studioBtn : steam) : null;
-    const s = leftAnchor?.getBoundingClientRect();
-    const n = leftAnchor ? nav.getBoundingClientRect() : null;
+    const liftedW = liftedBar ? liftedBar.offsetWidth : 0;
+    const leftAnchor = (studioBtn && studioBtn.isConnected && studioBtn.offsetWidth > 0) ? studioBtn : steam;
+    const s = leftAnchor.getBoundingClientRect();
+    const n = !navLeft && !isUrlOff() ? nav.getBoundingClientRect() : null;
 
-    fitNav(nav, steam, studioBtn, liftedBar, rightClusterLeft);
+    const fitted = fitNav(nav, s.width > 0 ? s.right : null, liftedW, rightClusterLeft, navLeft);
 
     // 1. Pin lifted BottomBar ([+], [↓], [👥]) exactly 6px left of the leftmost right-side button
     if (rightClusterLeft !== null) {
@@ -211,8 +246,28 @@
       setProp("--aura-bottombar-right", `${rightOffset}px`);
     }
 
+    // 2b. Nav-left mode: URL pill centred in the window, computed from cached fitted capsule width (no post-write GBCR reflow!)
+    if (isUrlOff()) lastUrlState = "";
+    if (navLeft && !isUrlOff() && fitted && fitted.width > 0 && rightClusterLeft !== null) {
+      const navR = fitted.left + fitted.width;
+      const lo = navR + 12;
+      const hi = rightClusterLeft - 6 - (liftedW > 0 ? liftedW + 6 : 0) - 10;
+      const room = Math.floor(hi - lo);
+      const key = `nl|${Math.round(lo)}|${Math.round(hi)}|${window.innerWidth}`;
+      if (key !== lastUrlState) {
+        lastUrlState = key;
+        if (room >= 140) {
+          const w = Math.min(room, 460);
+          const mid = Math.round(Math.max(lo + w / 2, Math.min(hi - w / 2, window.innerWidth / 2)));
+          setProp("--aura-url-mid", `${mid}px`);
+          setProp("--aura-url-gap", `${room}px`);
+          root.classList.remove("aura-urlbar-inflow");
+        } else root.classList.add("aura-urlbar-inflow");
+      }
+    }
+
     // 2. Center URL pill in the left gap between [STEAM + Aura Studio btn] and dead-center SuperNav capsule
-    if (s && n) {
+    if (s && n && !navLeft && !isUrlOff()) {
       if (s.width > 0 && n.width > 0) {
         const gapRaw = Math.floor(n.left - s.right - 28);
         const stateKey = `${Math.round(s.right)}|${Math.round(n.left)}|${gapRaw}`;
@@ -244,6 +299,8 @@
       watchedSteam = steam;
     }
 
+    if (layoutDirty) { layoutDirty = false; schedule(); }
+
     if (liftedCtn && liftedCtn.style.bottom && liftedCtn.style.bottom !== "auto") {
       liftedCtn.style.setProperty("bottom", "auto", "important");
     }
@@ -253,6 +310,7 @@
   let disposed = false;
   let bootTimerId = null;
   let dndTimerId = null;
+  let dndKickId = null;
   let dndReg = null;
   let settleTimerId = null;
 
@@ -266,25 +324,33 @@
 
   function onNavClick(event) {
     const target = event.target instanceof Element ? event.target : null;
-    if (!target || target.closest(NAV_LABEL)) return;
-    const btn = target.closest(NAV_BTN);
+    if (!target || target.closest(SHELL_SEL.navLabel)) return;
+    const btn = target.closest(SHELL_SEL.navBtn);
     if (!btn) return;
-    btn.querySelector(NAV_LABEL)?.click();
+    (btn.querySelector(SHELL_SEL.navLabel) || btn.firstElementChild)?.click();
   }
 
   function start() {
     if (disposed || !document.body) return;
     document.addEventListener("click", onNavClick);
-    // Scoped bootstrap: wait for TOPBAR, then observe ONLY the header + lifted bar (never document.body!)
-    if (!document.querySelector(TOPBAR)) {
+    // Scoped bootstrap: wait for topbar, then observe ONLY the header + lifted bar (never document.body!)
+    if (!document.querySelector(SHELL_SEL.topbar)) {
       bootObserver = new MutationObserver(() => {
-        if (!disposed && document.querySelector(TOPBAR)) schedule();
+        if (!disposed && document.querySelector(SHELL_SEL.topbar)) schedule();
       });
       bootObserver.observe(document.body, { childList: true, subtree: true });
-      bootTimerId = setTimeout(() => { bootTimerId = null; bootObserver?.disconnect(); bootObserver = null; }, 30000);
+      bootTimerId = setTimeout(() => {
+        bootTimerId = null;
+        bootObserver?.disconnect();
+        bootObserver = null;
+        // Fail-safe: if Steam rehashed topbar, release CSS titlebar overrides cleanly
+        if (!disposed && !document.querySelector(SHELL_SEL.topbar)) {
+          root.setAttribute("data-aura-shell-fallback", "1");
+        }
+      }, 15000);
     }
-    attrObserver = new MutationObserver(schedule);
-    attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header"] });
+    attrObserver = new MutationObserver(() => { cachedNavLeftCss = null; lastUrlState = ""; root.classList.remove("aura-urlbar-inflow"); schedule(); });
+    attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header", "data-aura-url", "data-aura-nav"] });
     window.addEventListener("resize", schedule, { passive: true });
     window.addEventListener("load", schedule);
     schedule();
@@ -310,7 +376,7 @@
       const st = typeof raw === "string" ? JSON.parse(raw) : raw?.FriendsSettings;
       if (st && "bDoNotDisturbMode" in st) v = !!st.bDoNotDisturbMode;
     } catch {}
-    if (v === undefined) setTimeout(syncDnd, 50);
+    if (v === undefined) { clearTimeout(dndKickId); dndKickId = setTimeout(syncDnd, 50); }
     else setDnd(v);
   }
 
@@ -330,6 +396,7 @@
     disposed = true;
     if (rafId !== null) cancelAnimationFrame(rafId);
     if (dndTimerId !== null) clearInterval(dndTimerId);
+    clearTimeout(dndKickId);
     window.removeEventListener("focus", syncDnd);
     document.removeEventListener("visibilitychange", syncDnd);
     try { dndReg?.unregister?.(); } catch {}
@@ -340,6 +407,9 @@
     headerObserver?.disconnect();
     attrObserver?.disconnect();
     root.classList.remove("aura-nav-icons", "aura-nav-shift");
+    root.removeAttribute("data-aura-shell-fallback");
+    delete window.__AURA_SHELL_SEL__;
+    delete window.__AURA_SHELL_SELFCHECK__;
     bootObserver?.disconnect();
     document.removeEventListener("DOMContentLoaded", start);
     document.removeEventListener("click", onNavClick);

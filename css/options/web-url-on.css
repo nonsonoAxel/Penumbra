@@ -1,0 +1,22 @@
+/* URL nell'header = Attivo: the store search box aligns its RIGHT edge to the title-bar URL pill.
+   js/aura-shell.js centres the URL pill: lo = 582px (nav capsule + 12; 323px icons-only), hi = window width - 490px, width = clamp(180, 0.8 * room, 460),
+   mid = clamp(window centre, lo + w/2, hi - w/2). Same formula from 100vw. Uses stable [role="navigation"].Panel hooks (zero hashed classes). */
+:root {
+  --u-lo: 582px;
+  --u-hi: calc(100vw - 490px);
+  --u-room: calc(var(--u-hi) - var(--u-lo));
+  --u-wj: min(var(--u-room), 460px);
+  --u-mid: max(calc(var(--u-lo) + var(--u-wj) / 2), min(calc(var(--u-hi) - var(--u-wj) / 2), 50vw));
+  --u-w: max(120px, min(var(--u-room), clamp(180px, calc(var(--u-room) * 0.8), 460px)));
+  --u-right: calc(var(--u-mid) + var(--u-w) / 2);
+}
+@media (max-width: 1241px) { :root { --u-lo: 323px; --u-hi: calc(100vw - 489px); } }
+html body [role="navigation"].Panel > div:first-child > div:last-child {
+  position: absolute !important;
+  top: 7px !important;
+  margin: 0 !important;
+  flex: none !important;
+  width: auto !important;
+  left: max(calc(anchor(--pbmenu right) + 24px), calc(min(var(--u-right), calc(anchor(--pbwish left) - 12px)) - 360px)) !important;
+  right: max(calc(100% - var(--u-right)), calc(anchor(--pbwish left) + 12px)) !important;
+}

@@ -8,9 +8,41 @@
   window.__PB_APP__ = true;
 
   const root = document.documentElement;
-  root.classList.add('pb-app');
   const appid = location.pathname.split('/')[2] || '';
   if (!/^\d+$/.test(appid)) return;
+  root.classList.add('pb-app');
+
+  // Central selector map for Store /app/ page + sub-nav + reviews (all stable web hooks + optional hashed review/subnav hooks)
+  const APP_SEL = Object.freeze({
+    pageContainer: '.page_content_ctn',
+    appTitle: '#appHubAppName, .apphub_AppName',
+    purchaseArea: '#game_area_purchase',
+    glance: '.glance_ctn',
+    subNav: '[data-featuretarget="store-menu-v7"] [role="navigation"].Panel',
+    subNavSearch: '[role="navigation"].Panel form[role="search"]',
+    reviewsRoot: '#app_reviews_hash',
+    reviewsSummaryPanel: '#app_reviews_hash .d57g2l1FXWk-',
+    reviewsCard: '#app_reviews_hash ._4rFF1L9jPC8-',
+    reviewsFilterBar: '#app_reviews_hash .nS3iAoyO-XI-',
+    reviewsVerdictBadge: '#app_reviews_hash .PaJFVCJu0g0- .H2acnhvyOf8-',
+    reviewsVoteBtn: '#app_reviews_hash .kJdKC3epVXw-',
+  });
+  const APP_REQUIRED = new Set(['pageContainer', 'appTitle', 'subNav', 'subNavSearch']);
+  let pbDev = false;
+  try { pbDev = sessionStorage.getItem('pb-dev') === '1'; } catch {}
+  if (pbDev) window.__PENUMBRA_APP_SEL__ = APP_SEL;
+  const appSelfCheck = () => {
+    const results = {};
+    const missingRequired = [];
+    for (const [key, sel] of Object.entries(APP_SEL)) {
+      const count = document.querySelectorAll(sel).length;
+      const required = APP_REQUIRED.has(key);
+      results[key] = { sel, count, required, ok: count > 0 || !required };
+      if (required && count === 0) missingRequired.push(key);
+    }
+    return { surface: 'store-app-page', appid, ok: missingRequired.length === 0, missingRequired, results };
+  };
+  if (pbDev) window.__PENUMBRA_APP_SELFCHECK__ = appSelfCheck;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const txt = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -20,6 +52,14 @@
     try {
       const p = new URL(u, location.href);
       if (p.protocol === 'https:' || (p.protocol === 'http:' && p.hostname === 'steamloopback.host')) return p.href;
+    } catch {}
+    return '';
+  };
+  const safeHttpsUrl = (u) => {
+    if (typeof u !== 'string' || !u) return '';
+    try {
+      const p = new URL(u, location.href);
+      if (p.protocol === 'https:') return p.href;
     } catch {}
     return '';
   };
@@ -248,9 +288,9 @@
           const urls = urlsOf(m);
           return {
             name: m.name || '',
-            thumb: m.thumbnail || '',
-            hls: m.hls_h264 || urls.find((u) => /\.m3u8/i.test(u)) || '',
-            mp4: m.mp4?.max || m.mp4?.['480'] || m.webm?.max || urls.find((u) => /\.(mp4|webm)(\?|$)/i.test(u) && !/microtrailer/i.test(u)) || '',
+            thumb: safeHttpsUrl(m.thumbnail),
+            hls: safeHttpsUrl(m.hls_h264 || urls.find((u) => /\.m3u8/i.test(u)) || ''),
+            mp4: safeHttpsUrl(m.mp4?.max || m.mp4?.['480'] || m.webm?.max || urls.find((u) => /\.(mp4|webm)(\?|$)/i.test(u) && !/microtrailer/i.test(u)) || ''),
           };
         })
         .filter((m) => m.hls || m.mp4);
@@ -260,12 +300,13 @@
     .catch(() => ({ movies: [], shots: [] }));
 
   async function playInto(v, t) {
-    if (t.mp4) v.src = t.mp4;
+    if (t.mp4) v.src = safeHttpsUrl(t.mp4);
     else {
+      if (!safeHttpsUrl(t.hls)) return false;
       const Hls = await loadHls();
       if (!Hls) return false;
       const hls = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 20 });
-      hls.loadSource(t.hls);
+      hls.loadSource(safeHttpsUrl(t.hls));
       hls.attachMedia(v);
       v._pbHls = hls;
     }
@@ -357,7 +398,7 @@
       if (it.full) stage.append(Object.assign(new Image(), { src: it.full, alt: '' }));
       else {
         const v = Object.assign(document.createElement('video'), { controls: true, autoplay: true, playsInline: true, volume: 0.6 });
-        if (it.thumb) v.poster = it.thumb;
+        if (safeHttpsUrl(it.thumb)) v.poster = safeHttpsUrl(it.thumb);
         stage.append(v);
         const ok = await playInto(v, it);
         if (my !== seq || !v.isConnected) return v._pbHls?.destroy();
@@ -479,8 +520,13 @@
   }
 
   function build() {
-    const ctn = $('.page_content_ctn');
-    if (!ctn || $('#pb-app')) return;
+    const ctn = $(APP_SEL.pageContainer);
+    // Fail-safe: on age-gate or unrecognized Steam markup, release html.pb-app so native Store UI stays intact
+    if (!ctn || !$(APP_SEL.appTitle)) {
+      root.classList.remove('pb-app', 'pb-ready');
+      return;
+    }
+    if ($('#pb-app')) return;
     const d = readData();
 
     const app = h('div', '');
@@ -739,7 +785,7 @@
         syncHltb();
         deal?._update();
         const nx = $('#nextInDiscoveryQueue');
-        if (nx && !nx.parentElement.classList.contains('pb-buycol')) $('.pb-buycol')?.prepend(nx);
+        if (nx && !nx.parentElement?.classList.contains('pb-buycol')) $('.pb-buycol')?.prepend(nx);
       };
       adopt();
       let queued = 0;
