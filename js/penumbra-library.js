@@ -200,6 +200,72 @@
     };
   }
 
+  // Persisted card heights per appid (ach, news) so Screenshots don't jump when late data arrives
+  const HEIGHT_CAP = 200;
+  const HEIGHT_KEY = 'pb-heights';
+  const heightMap = new Map();
+  let heightSaveT = 0;
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(HEIGHT_KEY) || '[]');
+    if (Array.isArray(raw)) {
+      for (const e of raw) {
+        if (Array.isArray(e) && validId(e[0])) heightMap.set(Number(e[0]), [Number(e[1]) || 0, Number(e[2]) || 0]);
+      }
+    }
+  } catch {}
+  function getCardHeight(appid, slot) {
+    const rec = heightMap.get(appid);
+    if (!rec) return 0;
+    heightMap.delete(appid);
+    heightMap.set(appid, rec);
+    return slot === 'ach' ? rec[0] : rec[1];
+  }
+  function flushHeights() {
+    heightSaveT = 0;
+    try {
+      const arr = [];
+      for (const [k, v] of heightMap) if (v[0] > 0 || v[1] > 0) arr.push([k, v[0], v[1]]);
+      sessionStorage.setItem(HEIGHT_KEY, JSON.stringify(arr));
+    } catch {}
+  }
+  function setCardHeight(appid, slot, h) {
+    if (!validId(appid)) return;
+    const idx = slot === 'ach' ? 0 : 1;
+    const val = h > 40 ? Math.round(h) : 0;
+    const cur = heightMap.get(appid) || [0, 0];
+    if (cur[idx] === val) return;
+    const next = [cur[0], cur[1]];
+    next[idx] = val;
+    heightMap.delete(appid);
+    if (next[0] > 0 || next[1] > 0) {
+      heightMap.set(appid, next);
+      while (heightMap.size > HEIGHT_CAP) heightMap.delete(heightMap.keys().next().value);
+    }
+    if (!heightSaveT) heightSaveT = setTimeout(flushHeights, 250);
+  }
+  function triggerFade(el) {
+    if (!el || el.classList.contains('pb-fade-in')) return;
+    el.classList.add('pb-fade-in');
+    el.addEventListener('animationend', () => el.classList.remove('pb-fade-in'), { once: true });
+  }
+
+  // Bounded image preloader (Steam-local or Steam CDN only) to avoid grey cover/hero flash on route switch
+  const STEAM_IMG_HOST_RE = /(?:^|\.)(?:steamstatic\.com|steampowered\.com|akamaihd\.net|steamusercontent\.com)$/i;
+  const preloadCache = makeLRU(24);
+  const heroUrlCache = makeLRU(HEIGHT_CAP);
+  function preloadImg(rawUrl) {
+    const url = safeImgUrl(rawUrl);
+    if (!url || preloadCache.has(url)) return;
+    try {
+      const h = new URL(url).hostname;
+      if (h !== 'steamloopback.host' && !STEAM_IMG_HOST_RE.test(h)) return;
+    } catch { return; }
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = url;
+    preloadCache.set(url, im);
+  }
+
   function historyObj() {
     try { return W.SteamUIStore?.WindowStore?.SteamUIWindows?.find((i) => i.BrowserWindow === window)?.m_history || null; } catch { return null; }
   }
@@ -445,6 +511,12 @@
     dataBatchTimer = 0;
     let ov = null;
     try { ov = W.appStore?.GetAppOverviewByAppID?.(appid) || null; } catch {}
+    if (ov) {
+      try { preloadImg(W.appStore.GetVerticalCapsuleURLForApp?.(ov)); } catch {}
+      try { preloadImg(W.appStore.GetCustomHeroImageURLs?.(ov)?.[0]); } catch {}
+    }
+    const cachedHero = heroUrlCache.get(appid);
+    if (cachedHero) preloadImg(cachedHero);
     storeFacts(appid);
     achData(appid);
     newsData(appid);
@@ -541,6 +613,8 @@
     const heroEl = findHeroImg(main);
     if (heroEl && heroEl.getAttribute('fetchpriority') !== 'high') heroEl.setAttribute('fetchpriority', 'high');
     const rawHero = heroEl?.src || '';
+    const heroImg = safeImgUrl(rawHero);
+    if (appid && heroImg) heroUrlCache.set(appid, heroImg);
     const hltbRaw = appid ? hltbData(appid, ov) : null;
     return {
       appid,
@@ -561,7 +635,7 @@
       ach,
       players: /\d/.test(playersRaw) ? playersRaw : '',
       hltb: hltbRaw && !hltbRaw.none ? hltbRaw : null,
-      heroImg: safeImgUrl(rawHero),
+      heroImg,
     };
   }
 
@@ -654,7 +728,36 @@
     const list = Array.isArray(raw) ? raw : null;
     let card = left.querySelector(':scope > .pb-lib-ach');
     if (!list) {
-      if (card) card.hidden = true;
+      if (raw === null && d.appid) {
+        const savedH = getCardHeight(d.appid, 'ach');
+        const hasSignal = Boolean((d.ach && d.ach.total > 0) || (steamSec && !steamSec.hidden));
+        const resH = savedH > 0 ? savedH : (hasSignal ? 220 : 0);
+        if (resH > 0) {
+          if (!card) {
+            card = document.createElement('section');
+            card.className = 'pb-lib-ach pb-lib-card';
+            card.addEventListener('click', onAchClick);
+            left.prepend(card);
+          }
+          const span = String(Math.ceil(resH) + 20);
+          card.hidden = false;
+          card.classList.add('pb-is-placeholder');
+          card.style.minHeight = `${resH}px`;
+          card.style.setProperty('--pb-span', span);
+          lastSpan.set(card, span);
+          Object.assign(card.dataset, { pbSec: 'ach', pbCol: '1', pbOrder: '10', pbAppid: String(d.appid), pbSig: '' });
+          if (card.children.length) card.textContent = '';
+          steamSec?.classList.add('pb-replaced');
+          observeSpan(card);
+          return card;
+        }
+      }
+      if (raw?.none && d.appid) setCardHeight(d.appid, 'ach', 0);
+      if (card) {
+        card.hidden = true;
+        card.classList.remove('pb-is-placeholder');
+        if (card.style.minHeight) card.style.minHeight = '';
+      }
       steamSec?.classList.remove('pb-replaced');
       return null;
     }
@@ -666,7 +769,9 @@
       left.prepend(card);
     }
     card.hidden = false;
-    Object.assign(card.dataset, { pbSec: 'ach', pbCol: '1', pbOrder: '10' });
+    card.classList.remove('pb-is-placeholder');
+    if (card.style.minHeight) card.style.minHeight = '';
+    Object.assign(card.dataset, { pbSec: 'ach', pbCol: '1', pbOrder: '10', pbAppid: String(d.appid) });
     if (!card.dataset.pbFold) card.dataset.pbFold = 'closed';
     steamSec?.classList.add('pb-replaced');
     const total = list.length;
@@ -675,9 +780,10 @@
     for (let i = 0; i < total; i++) {
       const a = list[i];
       if (a.bAchieved) gotCount++;
-      achSum += Number(a.flAchieved) || 0;
+      achSum += Math.max(0, Number(a.flAchieved) || 0);
     }
-    const sig = [d.appid, gotCount, total, achSum.toFixed(1)].join('|');
+    const hasRarity = achSum > 0;
+    const sig = [d.appid, gotCount, total, achSum.toFixed(1), hasRarity ? 1 : 0].join('|');
     if (card.dataset.pbSig !== sig) {
       card.dataset.pbSig = sig;
       const got = [];
@@ -687,29 +793,34 @@
       let rarest = null;
       for (let i = 0; i < total; i++) {
         const a = list[i];
-        const t = tierMap[tierOf(a.flAchieved)[1]];
-        t.total++;
+        if (hasRarity) {
+          const t = tierMap[tierOf(a.flAchieved)[1]];
+          t.total++;
+          if (a.bAchieved) t.got++;
+        }
         if (a.bAchieved) {
-          t.got++;
           got.push(a);
-          if (!rarest || a.flAchieved < rarest.flAchieved) rarest = a;
+          if (hasRarity && (!rarest || a.flAchieved < rarest.flAchieved)) rarest = a;
         } else {
           locked.push(a);
         }
       }
-      const tiers = TIERS.map(([, l]) => tierMap[l]).filter((t) => t.total);
+      const tiers = hasRarity ? TIERS.map(([, l]) => tierMap[l]).filter((t) => t.total) : [];
       const pct = Math.round((100 * got.length) / total);
       const recent = [...got].sort((a, b) => b.rtUnlocked - a.rtUnlocked).slice(0, 3);
-      got.sort((a, b) => a.flAchieved - b.flAchieved);
-      locked.sort((a, b) => b.flAchieved - a.flAchieved);
+      if (hasRarity) {
+        got.sort((a, b) => a.flAchieved - b.flAchieved);
+        locked.sort((a, b) => b.flAchieved - a.flAchieved);
+      }
       const ordered = got.concat(locked);
       const done = got.length === total;
       const ico = (a) => {
         const [, l] = tierOf(a.flAchieved);
         const hidden = a.bHidden && !a.bAchieved;
-        const tip = hidden ? 'Achievement nascosto' : `${a.strName} — ${a.strDescription || ''} (${pct1(a.flAchieved)}%)`;
+        const tip = hidden ? 'Achievement nascosto' : `${a.strName} — ${a.strDescription || ''}${hasRarity ? ` (${pct1(a.flAchieved)}%)` : ''}`;
         const imgUrl = safeImgUrl(a.strImage);
-        return `<span class="pb-ach-ico t-${l}${a.bAchieved ? ' is-got' : ''}" title="${esc(tip)}">${hidden ? '<b>?</b>' : (imgUrl ? `<img src="${esc(imgUrl)}" alt="" loading="lazy" decoding="async">` : '')}<i>${l}</i></span>`;
+        const tCls = hasRarity ? ` t-${l}` : '';
+        return `<span class="pb-ach-ico${tCls}${a.bAchieved ? ' is-got' : ''}" title="${esc(tip)}">${hidden ? '<b>?</b>' : (imgUrl ? `<img src="${esc(imgUrl)}" alt="" loading="lazy" decoding="async">` : '')}${hasRarity ? `<i>${l}</i>` : ''}</span>`;
       };
       card.innerHTML =
         '<div class="pb-card-head"><h3 class="pb-card-title">Achievement</h3><button type="button" class="pb-card-link" data-pb-act="steam-ach">Mostra i miei achievement</button></div>' +
@@ -717,12 +828,13 @@
           `<span class="pb-ach-emblem">${ICON.trophy}</span>` +
           `<div class="pb-ach-sumtext"><span class="pb-eyebrow">${done ? 'Completato' : got.length ? 'In corso' : 'Da iniziare'} · ${Number(pct)}%</span>` +
           `<b>${Number(got.length)} di ${Number(total)} obiettivi sbloccati</b>` +
-          `<span class="pb-ach-sub">${done ? 'tutti sbloccati' : `ne mancano ${Number(total - got.length)}`}${rarest ? ` · il più raro finora: ${esc(rarest.strName)}, ${pct1(rarest.flAchieved)}% dei giocatori` : ''}</span></div>` +
-          `<div class="pb-ach-tiers">${tiers.map((t) => `<span class="pb-ach-tier t-${t.l}" title="${esc(t.label)}"><span class="pb-ach-tier-ico">${ICON.trophy}<i>${t.l}</i></span><em>${t.got === t.total || t.l === 'N' || t.l === 'C' ? Number(t.got) : `${Number(t.got)}/${Number(t.total)}`}</em></span>`).join('')}</div>` +
+          `<span class="pb-ach-sub">${done ? 'tutti sbloccati' : `ne mancano ${Number(total - got.length)}`}${hasRarity && rarest ? ` · il più raro finora: ${esc(rarest.strName)}, ${pct1(rarest.flAchieved)}% dei giocatori` : ''}</span></div>` +
+          (tiers.length ? `<div class="pb-ach-tiers">${tiers.map((t) => `<span class="pb-ach-tier t-${t.l}" title="${esc(t.label)}"><span class="pb-ach-tier-ico">${ICON.trophy}<i>${t.l}</i></span><em>${t.got === t.total || t.l === 'N' || t.l === 'C' ? Number(t.got) : `${Number(t.got)}/${Number(t.total)}`}</em></span>`).join('')}</div>` : '') +
         '</div>' +
         (recent.length ? '<div class="pb-eyebrow pb-ach-recent-k">Sblocchi recenti</div><div class="pb-ach-recent">' + recent.map((a) => {
           const [, l, label] = tierOf(a.flAchieved);
-          return `<div class="pb-ach-rec">${ico(a)}<div><b>${esc(a.strName)}</b><span>${esc(fmtDate(a.rtUnlocked))} · <em class="t-${l}">${esc(label)}</em> · ${pct1(a.flAchieved)}% dei giocatori</span></div></div>`;
+          const meta = hasRarity ? `${esc(fmtDate(a.rtUnlocked))} · <em class="t-${l}">${esc(label)}</em> · ${pct1(a.flAchieved)}% dei giocatori` : esc(fmtDate(a.rtUnlocked));
+          return `<div class="pb-ach-rec">${ico(a)}<div><b>${esc(a.strName)}</b><span>${meta}</span></div></div>`;
         }).join('') + '</div>' : '') +
         (ordered.length ? `<div class="pb-ach-row">${ordered.map(ico).join('')}</div>` : '') +
         (total > 6 ? `<button type="button" class="pb-ach-more" data-pb-act="fold"><span>${card.dataset.pbFold === 'open' ? 'Mostra meno' : `Mostra tutti (${Number(total)})`}</span>${ICON.chev}</button>` : '');
@@ -766,10 +878,40 @@
     }
   }
 
-  function renderNews(left, d) {
+  function renderNews(left, d, isLate = false) {
     const items = d.appid ? newsData(d.appid) : null;
     let card = left.querySelector(':scope > .pb-lib-news');
-    if (!items?.length) { if (card) card.hidden = true; return null; }
+    if (!items?.length) {
+      if (items === null && d.appid) {
+        const savedH = getCardHeight(d.appid, 'news');
+        if (savedH > 0) {
+          if (!card) {
+            card = document.createElement('section');
+            card.className = 'pb-lib-news pb-lib-card';
+            card.addEventListener('click', onNewsClick);
+            left.append(card);
+          }
+          const span = String(Math.ceil(savedH) + 20);
+          card.hidden = false;
+          card.classList.add('pb-is-placeholder');
+          card.style.minHeight = `${savedH}px`;
+          card.style.setProperty('--pb-span', span);
+          lastSpan.set(card, span);
+          Object.assign(card.dataset, { pbSec: 'news', pbCol: '1', pbOrder: '20', pbAppid: String(d.appid), pbSig: '' });
+          if (card.children.length) card.textContent = '';
+          observeSpan(card);
+          return { card, real: false };
+        }
+      }
+      if (Array.isArray(items) && !items.length && d.appid) setCardHeight(d.appid, 'news', 0);
+      if (card) {
+        card.hidden = true;
+        card.classList.remove('pb-is-placeholder');
+        if (card.style.minHeight) card.style.minHeight = '';
+        delete card.dataset.pbShown;
+      }
+      return null;
+    }
     if (!card) {
       card = document.createElement('section');
       card.className = 'pb-lib-news pb-lib-card';
@@ -777,8 +919,12 @@
       card.addEventListener('click', onNewsClick);
       left.append(card);
     }
+    const appKey = String(d.appid);
+    const newlyShown = card.hidden || card.classList.contains('pb-is-placeholder') || card.dataset.pbShown !== appKey;
     card.hidden = false;
-    Object.assign(card.dataset, { pbSec: 'news', pbCol: '1', pbOrder: '20' });
+    card.classList.remove('pb-is-placeholder');
+    if (card.style.minHeight) card.style.minHeight = '';
+    Object.assign(card.dataset, { pbSec: 'news', pbCol: '1', pbOrder: '20', pbAppid: appKey, pbShown: appKey });
     const hero = d.heroImg || '';
     const sig = [d.appid, items.length, items[0].gid, hero].join('|');
     if (card.dataset.pbSig !== sig) {
@@ -787,12 +933,13 @@
         `<div class="pb-card-head"><h3 class="pb-card-title">Notizie</h3><div class="pb-news-arrows"><button type="button" data-pb-dir="-1" aria-label="Precedenti">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="Successive">${ICON.right}</button></div></div>` +
         '<div class="pb-news-track">' + items.map((n, i) => {
           const src = safeImgUrl(n.img || hero);
-          return `<button type="button" class="pb-news-card" data-pb-gid="${esc(n.gid)}"><span class="pb-news-art">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : ''}${i === 0 ? '<em>Più recenti</em>' : ''}</span>` +
+          return `<button type="button" class="pb-news-card" data-pb-gid="${esc(n.gid)}"><span class="pb-news-art">${src ? `<img src="${esc(src)}" alt=""${i < 4 ? '' : ' loading="lazy"'} decoding="async">` : ''}${i === 0 ? '<em>Più recenti</em>' : ''}</span>` +
             `<span class="pb-news-kind">${esc(n.kind)} · ${esc(fmtShortDate(n.time))}</span><b class="pb-news-title">${esc(n.title)}</b></button>`;
         }).join('') + '</div>';
     }
+    if (newlyShown && isLate) triggerFade(card);
     observeSpan(card);
-    return card;
+    return { card, real: true };
   }
 
   function openEvent(appid, eventid) {
@@ -977,10 +1124,14 @@
     const entries = actEntries(feed);
     // A card marked empty must come back as soon as Steam's feed shows any group, entry, text or media
     if (sec.dataset.pbFill === 'empty' && (entries.length || feed.querySelector(SEL.actGroup) || /\S/.test(feed.textContent || '') || feed.querySelector('img, video, canvas, svg'))) delete sec.dataset.pbFill;
+    let actNewlyReady = false;
     if (entries.length) {
       stopFillAct();
       if (sec.dataset.pbFill) delete sec.dataset.pbFill;
-      if (!sec.classList.contains('pb-act-ready')) sec.classList.add('pb-act-ready');
+      if (!sec.classList.contains('pb-act-ready')) {
+        sec.classList.add('pb-act-ready');
+        actNewlyReady = true;
+      }
     } else if (!sec.dataset.pbFill) {
       const hasGroups = Boolean(feed.querySelector(SEL.actGroup));
       if (!hasGroups && /\S/.test(feed.textContent || '')) {
@@ -998,6 +1149,7 @@
       box.addEventListener('click', onActClick);
       panel.append(box);
     }
+    if (actNewlyReady && readyAppId === activeAppId) triggerFade(box);
     let ctl = sec.querySelector(':scope > .pb-act-arrows');
     if (!ctl) {
       ctl = document.createElement('div');
@@ -1211,8 +1363,17 @@
       if (!target.isConnected) continue;
       const h = borderBoxSize?.[0]?.blockSize ?? contentRect.height;
       if (target.classList.contains('pb-lib-ach')) {
-        const m = readSyncMore(target, Math.round(contentRect.width));
-        if (m) achReads.push(m);
+        if (!target.classList.contains('pb-is-placeholder')) {
+          const m = readSyncMore(target, Math.round(contentRect.width));
+          if (m) achReads.push(m);
+          if (!target.hidden && h > 40) {
+            const aid = Number(target.dataset.pbAppid) || activeAppId;
+            if (aid) setCardHeight(aid, 'ach', h);
+          }
+        }
+      } else if (target.classList.contains('pb-lib-news') && !target.classList.contains('pb-is-placeholder') && !target.hidden && h > 40) {
+        const aid = Number(target.dataset.pbAppid) || activeAppId;
+        if (aid) setCardHeight(aid, 'news', h);
       }
       if (target.dataset.pbSec === 'community' && target.dataset.pbPage === '0' && !target.dataset.pbH) {
         const grid = target.querySelector(SEL.commGrid);
@@ -1480,6 +1641,8 @@
     const d = readGameData(page, main, bar);
     if (!d.appid) return;
 
+    const isLate = readyAppId === d.appid;
+    const appKey = String(d.appid);
     const found = tagSections(page, content, left, right);
     renderIdentity(page, d);
     markPlayed(page, d, bar);
@@ -1487,14 +1650,24 @@
     const ach = renderAch(left, d, found.achsteam);
     if (ach) found.ach = ach;
     else if (found.achsteam) found.ach = found.achsteam;
-    const news = renderNews(left, d);
-    if (news) { found.news = news; hasNews = true; }
+    const newsRes = renderNews(left, d, isLate);
+    if (newsRes) { found.news = newsRes.card; hasNews = newsRes.real; }
     if (content.classList.contains('pb-has-news') !== hasNews) content.classList.toggle('pb-has-news', hasNews);
     renderEmphasis(right, d);
     renderGlance(right, d);
     renderShots(found.shots);
     tipButtons(page);
-    if (found.act) renderAct(found.act);
+    if (found.friends && found.friends.dataset.pbShown !== appKey) {
+      found.friends.dataset.pbShown = appKey;
+      if (isLate) triggerFade(found.friends);
+    }
+    if (found.act) {
+      if (found.act.dataset.pbShown !== appKey) {
+        found.act.dataset.pbShown = appKey;
+        if (isLate) triggerFade(found.act);
+      }
+      renderAct(found.act);
+    }
     if (found.community) renderCommunity(found.community);
     const navChanged = renderNav(page, d, found);
 
@@ -1711,6 +1884,8 @@
     clearTimeout(bootMoT);
     clearTimeout(dataBatchTimer);
     clearTimeout(resizeT);
+    clearTimeout(heightSaveT);
+    heightSaveT = 0;
     delete window.__PENUMBRA_LIB_SEL__;
     delete window.__PENUMBRA_LIB_SELFCHECK__;
     for (const tid of achRetryTimers) clearTimeout(tid);
