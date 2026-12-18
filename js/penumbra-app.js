@@ -220,13 +220,18 @@
       heart.type = 'button';
       heart.title = 'Lista dei desideri';
       const okEl = $('#add_to_wishlist_area_success');
-      const sync = () => heart.classList.toggle('is-on', Boolean(okEl && getComputedStyle(okEl).display !== 'none'));
+      // Check inline style / hidden rather than computed display because .pb-queue hides okEl with display:none !important
+      const sync = () => {
+        const on = Boolean(okEl && !okEl.hidden && okEl.style.display !== 'none');
+        heart.classList.toggle('is-on', on);
+        heart.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
       heart.addEventListener('click', () => {
         (heart.classList.contains('is-on') ? $('#add_to_wishlist_area_success a') : wishSrc)?.click();
         setTimeout(sync, 600);
         setTimeout(sync, 1800);
       });
-      if (okEl) new MutationObserver(sync).observe(okEl, { attributes: true, attributeFilter: ['style', 'class'] });
+      if (okEl) new MutationObserver(sync).observe(okEl, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
       sync();
       row.append(heart);
     }

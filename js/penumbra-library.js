@@ -322,8 +322,9 @@
     return null;
   }
 
-  function readStat(page, re) {
-    for (const s of page.querySelectorAll(`${SEL.bar} ${SEL.stat}`)) {
+  function readStat(bar, re) {
+    if (!bar) return '';
+    for (const s of bar.querySelectorAll(SEL.stat)) {
       if (re.test(txt(s.querySelector(SEL.statLabel)))) return txt(s.querySelector(SEL.statValue));
     }
     return '';
@@ -450,21 +451,28 @@
     hltbData(appid, ov);
   }
 
-  function tagSections(page) {
+  function tagSections(page, content, left, right) {
     const found = {};
-    for (const sec of page.querySelectorAll(`${SEL.content} ${SEL.section}`)) {
-      const fromRight = Boolean(sec.closest(SEL.right));
+    const c = content || page.querySelector(SEL.content);
+    if (!c) return found;
+    const rightEl = right || c.querySelector(SEL.right);
+    for (const sec of c.querySelectorAll(SEL.section)) {
+      const fromRight = rightEl ? rightEl.contains(sec) : Boolean(sec.closest(SEL.right));
       const title = txt(sec.querySelector(SEL.sectionTitle));
       let key = sec.querySelector(SEL.featured) ? 'featured' : '';
       let col = fromRight ? 2 : 1;
       let order = fromRight ? 70 : 50;
       if (key) order = 20;
       else {
-        for (const [k, re, c, o] of SECTIONS) if (re.test(title)) { key = k; col = c; order = o; break; }
+        for (const [k, re, cl, o] of SECTIONS) if (re.test(title)) { key = k; col = cl; order = o; break; }
       }
       key ||= 'other';
-      const want = { pbSec: key, pbCol: String(col), pbOrder: String(order) };
-      for (const [a, v] of Object.entries(want)) if (sec.dataset[a] !== v) sec.dataset[a] = v;
+      const ds = sec.dataset;
+      if (ds.pbSec !== key) ds.pbSec = key;
+      const colS = String(col);
+      if (ds.pbCol !== colS) ds.pbCol = colS;
+      const ordS = String(order);
+      if (ds.pbOrder !== ordS) ds.pbOrder = ordS;
       const bodyPanel = sec.querySelector(`:scope > ${SEL.sectionPanel}`);
       if (bodyPanel) {
         const hasWs = Boolean(bodyPanel.querySelector(SEL.wsActions));
@@ -473,48 +481,66 @@
       observeSpan(sec);
       if (!found[key]) found[key] = sec;
     }
-    const content = page.querySelector(SEL.content);
-    if (content) {
-      for (const el of content.querySelectorAll(`:scope > *, :scope > ${SEL.left} > *, :scope > ${SEL.right} > *`)) {
-        const curSec = el.dataset.pbSec;
-        if ((!curSec || curSec === 'loose' || curSec === 'postgame') && /riepilogo post partita|post-game summary/i.test(el.textContent)) {
-          if (curSec !== 'postgame') Object.assign(el.dataset, { pbSec: 'postgame', pbCol: '1', pbOrder: '5' });
-          observeSpan(el);
-          continue;
-        }
-        if ((!curSec || curSec === 'loose' || curSec === 'review') && /consiglieresti questo gioco|would you recommend this game/i.test(el.textContent) && el.textContent.length < 400) {
-          if (curSec !== 'review') Object.assign(el.dataset, { pbSec: 'review', pbCol: '1', pbOrder: '7' });
-          observeSpan(el);
-          continue;
-        }
-        if ((!curSec || curSec === 'loose' || curSec === 'notice') && /aggiunto al tuo account|added to your account/i.test(el.textContent) && el.textContent.length < 400) {
-          if (curSec !== 'notice') Object.assign(el.dataset, { pbSec: 'notice', pbCol: '2', pbOrder: '45' });
-          observeSpan(el);
-          continue;
-        }
-        if (el.matches(`${SEL.left}, ${SEL.right}, ${SEL.section}, .pb-lib-card`) || (curSec && curSec !== 'loose')) continue;
-        Object.assign(el.dataset, { pbSec: 'loose', pbCol: el.closest(SEL.right) ? '2' : '1', pbOrder: '50' });
+    for (const el of c.querySelectorAll(`:scope > *, :scope > ${SEL.left} > *, :scope > ${SEL.right} > *`)) {
+      const ds = el.dataset;
+      const curSec = ds.pbSec;
+      if (curSec && curSec !== 'loose') continue;
+      if (el.matches(`${SEL.left}, ${SEL.right}, ${SEL.section}, .pb-lib-card`)) continue;
+      const raw = el.textContent || '';
+      const len = raw.length;
+      if (/riepilogo post partita|post-game summary/i.test(raw)) {
+        ds.pbSec = 'postgame'; ds.pbCol = '1'; ds.pbOrder = '5';
         observeSpan(el);
+        continue;
       }
+      if (len < 400 && /consiglieresti questo gioco|would you recommend this game/i.test(raw)) {
+        ds.pbSec = 'review'; ds.pbCol = '1'; ds.pbOrder = '7';
+        observeSpan(el);
+        continue;
+      }
+      if (len < 400 && /aggiunto al tuo account|added to your account/i.test(raw)) {
+        ds.pbSec = 'notice'; ds.pbCol = '2'; ds.pbOrder = '45';
+        observeSpan(el);
+        continue;
+      }
+      const inRight = rightEl ? rightEl.contains(el) : Boolean(el.closest(SEL.right));
+      ds.pbSec = 'loose'; ds.pbCol = inRight ? '2' : '1'; ds.pbOrder = '50';
+      observeSpan(el);
     }
     return found;
   }
 
-  function readGameData(page, main) {
+  function findHeroImg(main) {
+    if (!main) return null;
+    for (const img of main.querySelectorAll(SEL.heroImg)) {
+      if (!/blur/i.test(img.src)) return img;
+    }
+    return null;
+  }
+
+  function readGameData(page, main, bar) {
     const appid = activeAppId || routeAppId();
     let ov = null;
     try { ov = appid ? W.appStore.GetAppOverviewByAppID(appid) : null; } catch {}
     const facts = appid ? storeFacts(appid) : null;
     let cover = '';
     try { cover = ov ? safeImgUrl(W.appStore.GetVerticalCapsuleURLForApp(ov) || '') : ''; } catch {}
-    const achRaw = readStat(page, /achievement|obiettiv/i);
+    let achRaw = '', playersRaw = '';
+    if (bar) {
+      for (const s of bar.querySelectorAll(SEL.stat)) {
+        const lbl = txt(s.querySelector(SEL.statLabel));
+        if (!achRaw && /achievement|obiettiv/i.test(lbl)) achRaw = txt(s.querySelector(SEL.statValue));
+        else if (!playersRaw && /players|giocatori/i.test(lbl)) playersRaw = txt(s.querySelector(SEL.statValue));
+      }
+    }
     const am = achRaw.match(/(\d+)\s*\/\s*(\d+)/);
     const ach = am ? { got: Number(am[1]), total: Math.max(1, Number(am[2])) } : null;
     if (ach) ach.pct = Math.min(100, Math.round((100 * ach.got) / ach.total));
-    const playersRaw = readStat(page, /players|giocatori/i);
     const reviewScore = Number(ov?.review_score_without_bombs || ov?.review_score_with_bombs || 0);
     const reviewPct = Number(ov?.review_percentage_without_bombs || ov?.review_percentage_with_bombs || 0);
-    const rawHero = [...(main?.querySelectorAll(SEL.heroImg) || [])].find((i) => !/blur/i.test(i.src))?.src || '';
+    const heroEl = findHeroImg(main);
+    if (heroEl && heroEl.getAttribute('fetchpriority') !== 'high') heroEl.setAttribute('fetchpriority', 'high');
+    const rawHero = heroEl?.src || '';
     const hltbRaw = appid ? hltbData(appid, ov) : null;
     return {
       appid,
@@ -643,27 +669,47 @@
     Object.assign(card.dataset, { pbSec: 'ach', pbCol: '1', pbOrder: '10' });
     if (!card.dataset.pbFold) card.dataset.pbFold = 'closed';
     steamSec?.classList.add('pb-replaced');
-    const got = list.filter((a) => a.bAchieved);
     const total = list.length;
-    const pct = Math.round((100 * got.length) / total);
-    const rarest = got.reduce((m, a) => (!m || a.flAchieved < m.flAchieved ? a : m), null);
-    const tiers = TIERS.map(([, l, label]) => {
-      const all = list.filter((a) => tierOf(a.flAchieved)[1] === l);
-      return { l, label, total: all.length, got: all.filter((a) => a.bAchieved).length };
-    }).filter((t) => t.total);
-    const recent = [...got].sort((a, b) => b.rtUnlocked - a.rtUnlocked).slice(0, 3);
-    const locked = list.filter((a) => !a.bAchieved).sort((a, b) => b.flAchieved - a.flAchieved);
-    const ordered = [...got].sort((a, b) => a.flAchieved - b.flAchieved).concat(locked);
-    const done = got.length === total;
-    const sig = [d.appid, got.length, total, list.reduce((n, a) => n + (Number(a.flAchieved) || 0), 0).toFixed(1)].join('|');
+    let gotCount = 0;
+    let achSum = 0;
+    for (let i = 0; i < total; i++) {
+      const a = list[i];
+      if (a.bAchieved) gotCount++;
+      achSum += Number(a.flAchieved) || 0;
+    }
+    const sig = [d.appid, gotCount, total, achSum.toFixed(1)].join('|');
     if (card.dataset.pbSig !== sig) {
       card.dataset.pbSig = sig;
+      const got = [];
+      const locked = [];
+      const tierMap = {};
+      for (const [, l, label] of TIERS) tierMap[l] = { l, label, total: 0, got: 0 };
+      let rarest = null;
+      for (let i = 0; i < total; i++) {
+        const a = list[i];
+        const t = tierMap[tierOf(a.flAchieved)[1]];
+        t.total++;
+        if (a.bAchieved) {
+          t.got++;
+          got.push(a);
+          if (!rarest || a.flAchieved < rarest.flAchieved) rarest = a;
+        } else {
+          locked.push(a);
+        }
+      }
+      const tiers = TIERS.map(([, l]) => tierMap[l]).filter((t) => t.total);
+      const pct = Math.round((100 * got.length) / total);
+      const recent = [...got].sort((a, b) => b.rtUnlocked - a.rtUnlocked).slice(0, 3);
+      got.sort((a, b) => a.flAchieved - b.flAchieved);
+      locked.sort((a, b) => b.flAchieved - a.flAchieved);
+      const ordered = got.concat(locked);
+      const done = got.length === total;
       const ico = (a) => {
         const [, l] = tierOf(a.flAchieved);
         const hidden = a.bHidden && !a.bAchieved;
         const tip = hidden ? 'Achievement nascosto' : `${a.strName} — ${a.strDescription || ''} (${pct1(a.flAchieved)}%)`;
         const imgUrl = safeImgUrl(a.strImage);
-        return `<span class="pb-ach-ico t-${l}${a.bAchieved ? ' is-got' : ''}" title="${esc(tip)}">${hidden ? '<b>?</b>' : (imgUrl ? `<img src="${esc(imgUrl)}" alt="" loading="lazy">` : '')}<i>${l}</i></span>`;
+        return `<span class="pb-ach-ico t-${l}${a.bAchieved ? ' is-got' : ''}" title="${esc(tip)}">${hidden ? '<b>?</b>' : (imgUrl ? `<img src="${esc(imgUrl)}" alt="" loading="lazy" decoding="async">` : '')}<i>${l}</i></span>`;
       };
       card.innerHTML =
         '<div class="pb-card-head"><h3 class="pb-card-title">Achievement</h3><button type="button" class="pb-card-link" data-pb-act="steam-ach">Mostra i miei achievement</button></div>' +
@@ -680,22 +726,31 @@
         }).join('') + '</div>' : '') +
         (ordered.length ? `<div class="pb-ach-row">${ordered.map(ico).join('')}</div>` : '') +
         (total > 6 ? `<button type="button" class="pb-ach-more" data-pb-act="fold"><span>${card.dataset.pbFold === 'open' ? 'Mostra meno' : `Mostra tutti (${Number(total)})`}</span>${ICON.chev}</button>` : '');
+      achRowSig.delete(card);
     }
     observeSpan(card);
     return card;
   }
 
-  // Called ONLY from ResizeObserver entries (never mid-enhance)
-  function syncMore(card) {
+  // Called ONLY from ResizeObserver entries (batched READ then WRITE, never mid-enhance)
+  const achRowSig = new WeakMap();
+  function readSyncMore(card, widthPx) {
+    const key = `${widthPx}|${card.dataset.pbSig || ''}|${card.dataset.pbFold || ''}`;
+    if (achRowSig.get(card) === key) return null;
     const b = card.querySelector('.pb-ach-more');
     const row = card.querySelector('.pb-ach-row');
-    if (!b || !row) return;
+    if (!b || !row) return null;
     const ico = row.firstElementChild;
     const h = ico ? ico.offsetHeight : 56;
     const sh = row.scrollHeight;
-    if (row.style.getPropertyValue('--pb-row-h') !== `${h}px`) row.style.setProperty('--pb-row-h', `${h}px`);
     const hide = card.dataset.pbFold !== 'open' && sh <= h + 6 + 4;
-    if (b.hidden !== hide) b.hidden = hide;
+    return { card, key, b, row, hVal: `${h}px`, hide };
+  }
+  function writeSyncMore(m) {
+    if (!m) return;
+    achRowSig.set(m.card, m.key);
+    if (m.row.style.getPropertyValue('--pb-row-h') !== m.hVal) m.row.style.setProperty('--pb-row-h', m.hVal);
+    if (m.b.hidden !== m.hide) m.b.hidden = m.hide;
   }
 
   function onAchClick(e) {
@@ -732,7 +787,7 @@
         `<div class="pb-card-head"><h3 class="pb-card-title">Notizie</h3><div class="pb-news-arrows"><button type="button" data-pb-dir="-1" aria-label="Precedenti">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="Successive">${ICON.right}</button></div></div>` +
         '<div class="pb-news-track">' + items.map((n, i) => {
           const src = safeImgUrl(n.img || hero);
-          return `<button type="button" class="pb-news-card" data-pb-gid="${esc(n.gid)}"><span class="pb-news-art">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ''}${i === 0 ? '<em>Più recenti</em>' : ''}</span>` +
+          return `<button type="button" class="pb-news-card" data-pb-gid="${esc(n.gid)}"><span class="pb-news-art">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : ''}${i === 0 ? '<em>Più recenti</em>' : ''}</span>` +
             `<span class="pb-news-kind">${esc(n.kind)} · ${esc(fmtShortDate(n.time))}</span><b class="pb-news-title">${esc(n.title)}</b></button>`;
         }).join('') + '</div>';
     }
@@ -808,8 +863,8 @@
   }
 
   // Compact "Copia" line built next to Steam's (hidden) copy row; the real link stays the one doing the work
-  function renderCopy(page) {
-    const card = page.querySelector(`${SEL.bar} ${SEL.barCard}`);
+  function renderCopy(page, barEl) {
+    const card = barEl ? barEl.querySelector(SEL.barCard) : page.querySelector(`${SEL.bar} ${SEL.barCard}`);
     if (!card) return;
     const cp = card.querySelector(SEL.copyRow);
     let line = card.querySelector(':scope > .pb-copyline');
@@ -837,7 +892,22 @@
   }
 
   // Attivita': text-only rows, paged (4 rows per page), cols from window.innerWidth (zero getComputedStyle)
-  const actEntries = (sec) => [...sec.querySelectorAll(`${SEL.actFeed} ${SEL.actGroup} ${SEL.actItem}`)].filter((e) => /\S/.test(e.textContent) && ![...e.querySelectorAll(SEL.actItem)].some((x) => /\S/.test(x.textContent)));
+  function actEntries(scope) {
+    if (!scope) return [];
+    const all = scope.querySelectorAll(`${SEL.actGroup} ${SEL.actItem}`);
+    const out = [];
+    for (let i = 0; i < all.length; i++) {
+      const e = all[i];
+      if (!/\S/.test(e.textContent || '')) continue;
+      let hasChildItem = false;
+      for (let j = i + 1; j < all.length; j++) {
+        if (!e.contains(all[j])) break;
+        if (/\S/.test(all[j].textContent || '')) { hasChildItem = true; break; }
+      }
+      if (!hasChildItem) out.push(e);
+    }
+    return out;
+  }
   function parseAct(e) {
     const nw = e.querySelector(SEL.actNewsWrap);
     if (nw) {
@@ -865,8 +935,9 @@
   function stopFillAct() {
     if (fillT) { clearInterval(fillT); fillT = 0; }
   }
-  function fillAct(sec) {
-    if (!sec || !sec.querySelector(SEL.actFeed)) return;
+  function fillAct(sec, feedEl) {
+    const feed = feedEl || sec?.querySelector(SEL.actFeed);
+    if (!sec || !feed) return;
     if (sec.dataset.pbFill === 'loading' || sec.dataset.pbFill === 'empty') return;
     const ownerApp = activeAppId;
     sec.dataset.pbFill = 'loading';
@@ -878,7 +949,8 @@
         if (sec.isConnected && sec.dataset.pbFill === 'loading') delete sec.dataset.pbFill;
         return;
       }
-      const n = actEntries(sec).length;
+      const curFeed = feed.isConnected ? feed : sec.querySelector(SEL.actFeed);
+      const n = actEntries(curFeed).length;
       same = n === last ? same + 1 : 0;
       last = n;
       ticks++;
@@ -888,11 +960,9 @@
           delete sec.dataset.pbFill;
           renderAct(sec);
         } else {
-          // Only mark empty if Steam's feed has no unrecognized non-group content (guard against class rehash inside actFeed)
-          const feed = sec.querySelector(SEL.actFeed);
-          const hasUnknownText = Boolean(feed && /\S/.test(feed.textContent || ''));
-          const hasMedia = Boolean(feed && feed.querySelector('img, video, canvas, svg'));
-          if (feed && !hasUnknownText && !hasMedia) sec.dataset.pbFill = 'empty';
+          const hasUnknownText = Boolean(curFeed && /\S/.test(curFeed.textContent || ''));
+          const hasMedia = Boolean(curFeed && curFeed.querySelector('img, video, canvas, svg'));
+          if (curFeed && !hasUnknownText && !hasMedia) sec.dataset.pbFill = 'empty';
           else delete sec.dataset.pbFill;
           renderAct(sec);
         }
@@ -904,10 +974,10 @@
     const feed = sec?.querySelector(SEL.actFeed);
     // Fail-safe: if Steam rehashed sectionPanel or actFeed, leave Steam's native Activity card completely intact
     if (!panel || !feed) return;
+    const entries = actEntries(feed);
     // A card marked empty must come back as soon as Steam's feed shows any group, entry, text or media
-    if (sec.dataset.pbFill === 'empty' && (feed.querySelector(SEL.actGroup) || actEntries(sec).length || /\S/.test(feed.textContent || '') || feed.querySelector('img, video, canvas, svg'))) delete sec.dataset.pbFill;
-    const items = actEntries(sec).map(parseAct);
-    if (items.length) {
+    if (sec.dataset.pbFill === 'empty' && (entries.length || feed.querySelector(SEL.actGroup) || /\S/.test(feed.textContent || '') || feed.querySelector('img, video, canvas, svg'))) delete sec.dataset.pbFill;
+    if (entries.length) {
       stopFillAct();
       if (sec.dataset.pbFill) delete sec.dataset.pbFill;
       if (!sec.classList.contains('pb-act-ready')) sec.classList.add('pb-act-ready');
@@ -918,7 +988,7 @@
         sec.classList.remove('pb-act-ready');
         return;
       }
-      fillAct(sec);
+      fillAct(sec, feed);
     }
     let box = panel.querySelector(':scope > .pb-act');
     if (!box) {
@@ -944,28 +1014,32 @@
     const grid = box.firstElementChild;
     const cols = actCols();
     const size = cols * 4;
-    const pages = Math.max(1, Math.ceil(items.length / size));
+    const total = entries.length;
+    const pages = Math.max(1, Math.ceil(total / size));
     const page = Math.min(Math.max(Number(box.dataset.pbPage) || 0, 0), pages - 1);
     box.dataset.pbPage = String(page);
-    const rows = Math.max(1, Math.min(4, Math.ceil(items.length / cols)));
+    const rows = Math.max(1, Math.min(4, Math.ceil(total / cols)));
     const hVal = `${rows * 44 + (rows - 1) * 6}px`;
     if (grid.style.height !== hVal) grid.style.height = hVal;
-    box.hidden = !items.length;
+    box.hidden = !total;
     ctl.hidden = pages <= 1;
     ctl.children[0]['disabled'] = page <= 0;
     ctl.children[1]['disabled'] = page >= pages - 1;
-    const sig = `${size}|${page}|${items.map((i) => i.actor + i.text + i.date).join('~')}`;
+    const start = page * size;
+    const slice = entries.slice(start, start + size);
+    const sig = `${size}|${page}|${total}|${slice.map((el) => txt(el)).join('~')}`;
     if (box.dataset.pbSig === sig) return;
     box.dataset.pbSig = sig;
-    grid.innerHTML = items.slice(page * size, page * size + size).map((it, i) => {
+    grid.innerHTML = slice.map((el, i) => {
+      const it = parseAct(el);
       const full = [it.actor, it.text, it.extra].filter(Boolean).join(' ');
-      return `<div class="pb-act-row" role="button" tabindex="0" data-pb-i="${page * size + i}" title="${esc(full)}"><span class="pb-act-ico${it.badge ? ' has-badge' : ''}">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : ''}</span><span class="pb-act-txt">${it.actor ? `<b>${esc(it.actor)}</b> ` : ''}<span>${esc([it.text, it.extra].filter(Boolean).join(' \u00b7 '))}</span></span><time>${esc(it.date)}</time></div>`;
+      return `<div class="pb-act-row" role="button" tabindex="0" data-pb-i="${start + i}" title="${esc(full)}"><span class="pb-act-ico${it.badge ? ' has-badge' : ''}">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="pb-act-txt">${it.actor ? `<b>${esc(it.actor)}</b> ` : ''}<span>${esc([it.text, it.extra].filter(Boolean).join(' \u00b7 '))}</span></span><time>${esc(it.date)}</time></div>`;
     }).join('');
   }
   function onActClick(e) {
     const sec = e.currentTarget.closest('[data-pb-sec]');
     const row = e.target.closest('.pb-act-row');
-    if (row) { const en = actEntries(sec)[Number(row.dataset.pbI)]; (en?.querySelector(SEL.actClickTarget) || en)?.click(); }
+    if (row) { const en = actEntries(sec?.querySelector(SEL.actFeed))[Number(row.dataset.pbI)]; (en?.querySelector(SEL.actClickTarget) || en)?.click(); }
   }
 
   // Contenuti della comunita': cols from window.innerWidth (zero getComputedStyle / GBCR in enhance)
@@ -1024,9 +1098,10 @@
     }
   }
 
-  function markPlayed(page, d) {
-    const btn = page.querySelector(`${SEL.bar} ${SEL.playBtn}`) || page.querySelector(`${SEL.bar} [role="button"]`);
-    renderCopy(page);
+  function markPlayed(page, d, barEl) {
+    const bar = barEl || page.querySelector(SEL.bar);
+    const btn = bar ? (bar.querySelector(SEL.playBtn) || bar.querySelector('[role="button"]')) : null;
+    renderCopy(page, bar);
     if (!btn) return;
     const today = d.lastPlayed && new Date(d.lastPlayed * 1000).toDateString() === new Date().toDateString();
     const v = today ? 'Giocato oggi' : '';
@@ -1123,29 +1198,46 @@
     observeSpan(card);
   }
 
-  // Masonry: every card spans its own height in a 1px-row grid (NO ro->schedule feedback loop!)
+  // Masonry: every card spans its own height in a 1px-row grid (READ all before WRITE all; NO ro->schedule loop!)
   let observed = new WeakSet();
+  let lastSpan = new WeakMap();
   const ro = new ResizeObserver((entries) => {
-    const achToSync = [];
+    const gridWrites = [];
+    const spanWrites = [];
+    const achReads = [];
     let spanChanged = false;
-    for (const { target, borderBoxSize, contentRect } of entries) {
+    for (let i = 0; i < entries.length; i++) {
+      const { target, borderBoxSize, contentRect } = entries[i];
       if (!target.isConnected) continue;
       const h = borderBoxSize?.[0]?.blockSize ?? contentRect.height;
-      if (target.classList.contains('pb-lib-ach')) achToSync.push(target);
+      if (target.classList.contains('pb-lib-ach')) {
+        const m = readSyncMore(target, Math.round(contentRect.width));
+        if (m) achReads.push(m);
+      }
       if (target.dataset.pbSec === 'community' && target.dataset.pbPage === '0' && !target.dataset.pbH) {
         const grid = target.querySelector(SEL.commGrid);
         if (grid) {
           const gh = Math.ceil(grid.offsetHeight);
-          if (gh > 20) { target.dataset.pbH = String(gh); grid.style.minHeight = `${gh}px`; }
+          if (gh > 20) gridWrites.push([target, grid, gh]);
         }
       }
       const v = h > 0 ? String(Math.ceil(h) + 20) : '1';
-      if (target.style.getPropertyValue('--pb-span') !== v) {
-        target.style.setProperty('--pb-span', v);
+      if (lastSpan.get(target) !== v) {
+        spanWrites.push([target, v]);
         spanChanged = true;
       }
     }
-    for (const card of achToSync) syncMore(card);
+    for (let i = 0; i < gridWrites.length; i++) {
+      const [target, grid, gh] = gridWrites[i];
+      target.dataset.pbH = String(gh);
+      grid.style.minHeight = `${gh}px`;
+    }
+    for (let i = 0; i < spanWrites.length; i++) {
+      const [target, v] = spanWrites[i];
+      lastSpan.set(target, v);
+      target.style.setProperty('--pb-span', v);
+    }
+    for (let i = 0; i < achReads.length; i++) writeSyncMore(achReads[i]);
     if (spanChanged) {
       for (const s of activeSpies) s.dirty = true;
     }
@@ -1284,15 +1376,75 @@
     }
   }
 
+  function liveMain() {
+    if (watchedHost && watchedHost.isConnected) {
+      for (const ch of watchedHost.children) if (ch.matches(SEL.main)) return ch;
+      return null;
+    }
+    return document.querySelector(SEL.main);
+  }
+  function clearGhost() {
+    if (pageGhost) { pageGhost.remove(); pageGhost = null; }
+  }
+  function showGhost(srcPage) {
+    if (pageGhost && pageGhost.isConnected) return;
+    const host = (watchedHost && watchedHost.isConnected) ? watchedHost : srcPage?.closest(SEL.host);
+    const main = srcPage?.closest(SEL.main);
+    if (!host || !main) return;
+    const srcScroller = main.querySelector(SEL.scroller);
+    const st = srcScroller ? srcScroller.scrollTop : 0;
+    const ghost = document.createElement('div');
+    ghost.className = 'pb-page-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.setAttribute('inert', '');
+    // Lightweight snapshot (hero img + identity header when near top) avoids cloning 1200+ nodes & double style recalc
+    const heroEl = findHeroImg(main);
+    const idEl = st < 120 ? srcPage.querySelector(':scope > .pb-lib-id-left') : null;
+    const heroRect = heroEl && heroEl.src ? heroEl.getBoundingClientRect() : null;
+    const idRect = idEl ? idEl.getBoundingClientRect() : null;
+    const sbGap = srcScroller ? Math.max(0, Math.round(host.clientWidth - srcScroller.clientWidth)) : 0;
+    if (sbGap) ghost.style.setProperty('--pb-ghost-sb', `${sbGap}px`);
+    if (heroRect && heroRect.height > 0) ghost.style.setProperty('--pb-ghost-hero-h', `${Math.round(heroRect.height)}px`);
+    if (idRect && heroRect) ghost.style.setProperty('--pb-ghost-top', `${Math.round(idRect.top - heroRect.top)}px`);
+    if (heroEl && heroEl.src) {
+      const heroWrap = document.createElement('div');
+      heroWrap.className = 'pb-ghost-hero';
+      const heroClone = heroEl.cloneNode(false);
+      heroClone.removeAttribute('class');
+      heroClone.removeAttribute('style');
+      heroClone.removeAttribute('loading');
+      heroWrap.append(heroClone);
+      ghost.append(heroWrap);
+    }
+    if (idEl) {
+      const topWrap = document.createElement('div');
+      topWrap.className = 'pb-ghost-top';
+      topWrap.append(idEl.cloneNode(true));
+      ghost.append(topWrap);
+    }
+    ghost.querySelectorAll('[data-pb-ready]').forEach((p) => p.removeAttribute('data-pb-ready'));
+    ghost.querySelectorAll('video, audio, iframe, object, embed').forEach((m) => m.remove());
+    ghost.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    host.append(ghost);
+    pageGhost = ghost;
+  }
+
+  function isStaleContent(main, content) {
+    if (!prevContentNode || !prevContentNode.isConnected) return false;
+    if (content !== prevContentNode) return false;
+    const curHero = findHeroImg(main)?.src || '';
+    if (prevHeroSrc && curHero && curHero !== prevHeroSrc) return false;
+    return true;
+  }
+
   function findPage() {
-    if (currentPage && currentPage.isConnected && currentPage.querySelector(SEL.content)) return currentPage;
-    const scope = (watchedHost && watchedHost.isConnected) ? watchedHost : document;
+    if (currentPage && currentPage.isConnected && !currentPage.closest('.pb-page-ghost') && currentPage.querySelector(SEL.content)) return currentPage;
+    const scope = liveMain() || ((watchedHost && watchedHost.isConnected) ? watchedHost : document);
     const list = scope.querySelectorAll(SEL.page);
     if (!list.length) return null;
-    if (list.length === 1) return list[0].querySelector(SEL.content) ? list[0] : null;
     let fallback = null;
     for (const p of list) {
-      if (!p.querySelector(SEL.content)) continue;
+      if (p.closest('.pb-page-ghost') || !p.querySelector(SEL.content)) continue;
       if (!p.hidden && p.offsetParent !== null) return p;
       fallback = p;
     }
@@ -1305,39 +1457,41 @@
     activeAppId = id;
     const page = findPage();
     if (!page) return;
-    currentPage = page;
     const main = page.closest(SEL.main);
     const content = page.querySelector(SEL.content);
     if (!content) return;
+    // Steam reuses .Ts7QPz3pNsA- (main) and .e7kJUePEtDg- (page), swapping .HXrEg6CEJKI- (content) on switch
+    if (isStaleContent(main, content)) return;
+    prevContentNode = null;
+    prevHeroSrc = '';
+    currentPage = page;
     // Fail-safe: both columns must match (Steam rehash otherwise) or the native page stays untouched
-    if (!content.querySelector(SEL.left) || !content.querySelector(SEL.right)) {
+    const left = content.querySelector(SEL.left);
+    const right = content.querySelector(SEL.right);
+    if (!left || !right) {
       root.classList.remove('pb-lib', 'pb-page-ready');
+      clearGhost();
       return;
     }
     if (!root.classList.contains('pb-lib')) root.classList.add('pb-lib');
 
-    // Read game data before DOM writes
-    const d = readGameData(page, main);
+    // Read phase: game data + section classification before DOM writes
+    const bar = page.querySelector(SEL.bar);
+    const d = readGameData(page, main, bar);
     if (!d.appid) return;
 
-    const found = tagSections(page);
+    const found = tagSections(page, content, left, right);
     renderIdentity(page, d);
-    markPlayed(page, d);
-    const left = content.querySelector(SEL.left);
+    markPlayed(page, d, bar);
     let hasNews = false;
-    if (left) {
-      const ach = renderAch(left, d, found.achsteam);
-      if (ach) found.ach = ach;
-      else if (found.achsteam) found.ach = found.achsteam;
-      const news = renderNews(left, d);
-      if (news) { found.news = news; hasNews = true; }
-    }
+    const ach = renderAch(left, d, found.achsteam);
+    if (ach) found.ach = ach;
+    else if (found.achsteam) found.ach = found.achsteam;
+    const news = renderNews(left, d);
+    if (news) { found.news = news; hasNews = true; }
     if (content.classList.contains('pb-has-news') !== hasNews) content.classList.toggle('pb-has-news', hasNews);
-    const right = content.querySelector(SEL.right);
-    if (right) {
-      renderEmphasis(right, d);
-      renderGlance(right, d);
-    }
+    renderEmphasis(right, d);
+    renderGlance(right, d);
     renderShots(found.shots);
     tipButtons(page);
     if (found.act) renderAct(found.act);
@@ -1347,6 +1501,7 @@
     if (page.dataset.pbReady !== String(d.appid)) page.dataset.pbReady = String(d.appid);
     readyAppId = d.appid;
     if (!root.classList.contains('pb-page-ready')) root.classList.add('pb-page-ready');
+    clearGhost();
     bindSpy(page, navChanged);
   }
 
@@ -1383,11 +1538,14 @@
   };
   window.addEventListener('resize', onResize, { passive: true });
 
-  const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows';
+  const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows, .pb-page-ghost';
   const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}`;
   const WATCHED_TARGET_SEL = `${SEL.left}, ${SEL.right}, ${SEL.content}, ${SEL.actFeed}, ${SEL.commGrid}, ${SEL.shotsTrack}`;
 
   let watchedHost = null;
+  let pageGhost = null;
+  let prevContentNode = null;
+  let prevHeroSrc = '';
   let bootMo = null;
   const mo = new MutationObserver((muts) => {
     if (!activeAppId) return;
@@ -1396,7 +1554,12 @@
       for (let i = 0; i < muts.length; i++) {
         const t = muts[i].target;
         if (t instanceof Element && t.closest(OWN)) continue;
-        if (watchedHost && !watchedHost.querySelector(SEL.content)) return;
+        if (watchedHost) {
+          const m = liveMain();
+          const c = m ? m.querySelector(SEL.content) : null;
+          if (!m || !c) return;
+          if (isStaleContent(m, c)) return;
+        }
         schedule(true);
         return;
       }
@@ -1461,14 +1624,27 @@
       activeAppId = 0;
       readyAppId = 0;
       currentPage = null;
+      prevContentNode = null;
+      prevHeroSrc = '';
       clearTimeout(routeT);
       clearTimeout(dataBatchTimer);
+      clearGhost();
       root.classList.remove('pb-lib', 'pb-page-ready');
       resetPageObservers();
       return;
     }
     if (id === activeAppId && readyAppId === id && currentPage?.isConnected) return;
     const wasGame = activeAppId !== 0;
+    const prevPage = (wasGame && currentPage?.isConnected && root.classList.contains('pb-page-ready')) ? currentPage : null;
+    if (prevPage) {
+      const prevMain = prevPage.closest(SEL.main);
+      prevContentNode = prevPage.querySelector(SEL.content);
+      prevHeroSrc = findHeroImg(prevMain)?.src || '';
+      showGhost(prevPage);
+    } else if (!wasGame) {
+      prevContentNode = null;
+      prevHeroSrc = '';
+    }
     activeAppId = id;
     readyAppId = 0;
     currentPage = null;
@@ -1479,17 +1655,26 @@
     root.classList.remove('pb-page-ready');
     resetPageObservers();
     ensureHostObserver();
-    const scope = (watchedHost && watchedHost.isConnected) ? watchedHost : document;
+    const scope = liveMain() || ((watchedHost && watchedHost.isConnected) ? watchedHost : document);
     scope.querySelectorAll(`${SEL.page}[data-pb-ready]`).forEach((p) => { if (p.dataset.pbReady !== String(id)) delete p.dataset.pbReady; });
     // Start all data fetches immediately before Steam finishes mounting the DOM
     prefetch(id);
     if (!wasGame && scope.querySelector(SEL.content)) schedule(true);
     clearTimeout(routeT);
-    routeT = setTimeout(() => { if (activeAppId === id && readyAppId !== id) schedule(true); }, 140);
+    routeT = setTimeout(() => {
+      if (activeAppId === id && readyAppId !== id) {
+        prevContentNode = null;
+        prevHeroSrc = '';
+        schedule(true);
+      }
+    }, 160);
     // Fail-safe: if page/content selectors match nothing after 1.1s (e.g. Steam rehash), reveal & leave stock Steam UI intact
     failSafeT = setTimeout(() => {
       failSafeT = 0;
       if (activeAppId === id && readyAppId !== id) {
+        prevContentNode = null;
+        prevHeroSrc = '';
+        clearGhost();
         root.classList.remove('pb-lib', 'pb-game-route', 'pb-page-ready');
       }
     }, 1100);
@@ -1534,6 +1719,9 @@
     for (const s of activeSpies) s.off?.();
     activeSpies.clear();
     document.querySelectorAll(OWN).forEach((el) => el.remove());
+    pageGhost = null;
+    prevContentNode = null;
+    prevHeroSrc = '';
     root.classList.remove('pb-lib', 'pb-game-route', 'pb-page-ready');
     delete root.dataset.pbJs;
     document.querySelectorAll('[data-pb-ready]').forEach((p) => delete p.dataset.pbReady);

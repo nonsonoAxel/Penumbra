@@ -43,6 +43,61 @@ html[data-pb-js].pb-game-route.pb-page-ready .Ts7QPz3pNsA- {
   opacity: 1;
   animation: none;
 }
+.pb-page-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  background: var(--aura-surface-low, #24282f);
+}
+.pb-page-ghost,
+.pb-page-ghost * {
+  animation: none !important;
+  transition: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.pb-ghost-hero {
+  position: relative;
+  width: calc(100% - var(--pb-ghost-sb, 0px));
+  height: var(--pb-ghost-hero-h, 384px);
+  overflow: hidden;
+}
+.pb-ghost-hero img {
+  display: block;
+  position: relative !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  object-position: center 28% !important;
+  -webkit-mask: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.18) 88%, transparent 100%);
+  mask: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.18) 88%, transparent 100%);
+}
+.pb-ghost-top {
+  position: absolute;
+  top: var(--pb-ghost-top, 90px);
+  left: 0;
+  right: var(--pb-ghost-sb, 0px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pb-right-w, clamp(360px, 30%, 460px));
+  column-gap: 20px;
+  box-sizing: border-box;
+  padding: 0 24px;
+}
+.pb-ghost-top > .pb-lib-id-left {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  min-width: 0;
+}
 
 /* ---------- Hero: full-bleed art fading into the canvas, Steam's logo hidden (the title is ours) ---------- */
 html.pb-lib .aqfOaplliDM- .tBc3IiNaaho- .i9KcRmbfbvg- {
@@ -267,9 +322,52 @@ html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .gQL2XzFZqMo- > .NSmu54j2n44-:not(._9qK8f
   padding: 0 !important;
 }
 
-html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- ._1U-YrJoaZK4- { flex: 1 1 auto !important; min-width: 0 !important; }
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- ._1U-YrJoaZK4- { flex: 1 1 auto !important; min-width: 0 !important; margin-inline-end: 0 !important; }
 html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- ._1U-YrJoaZK4- > * { width: 100% !important; }
 html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .r-2mVh4ikSM- { flex: 0 1 auto !important; min-width: 0 !important; }
+/* Move Steam's download/update status block (.BkCP3Dor30Q-) onto a full-width row below the button row */
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .gQL2XzFZqMo- > .NSmu54j2n44-:not(._9qK8flCJvd4-):has(.BkCP3Dor30Q-) {
+  flex-wrap: wrap !important;
+  row-gap: 10px !important;
+}
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44-:has(.BkCP3Dor30Q-) > .r-2mVh4ikSM- {
+  order: 3 !important;
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  max-height: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding-top: 10px !important;
+  border-top: 1px solid var(--pb-rim) !important;
+  overflow: visible !important;
+}
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44-:has(.BkCP3Dor30Q-) .Uk-wRb-fCww- {
+  width: 100% !important;
+  height: auto !important;
+}
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44- .BkCP3Dor30Q- {
+  width: 100% !important;
+  height: auto !important;
+  padding: 0 2px !important;
+  gap: 6px !important;
+  opacity: 1 !important;
+}
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44- .BkCP3Dor30Q- .WIWglS74Z0M- {
+  width: 100% !important;
+  height: 4px !important;
+  margin-top: 2px !important;
+}
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44- .BkCP3Dor30Q- .K0Dx861ojiY- {
+  color: color-mix(in srgb, var(--pb-accent) 85%, #fff) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  align-self: flex-start !important;
+}
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44- .BkCP3Dor30Q- :is(.zOWB94-jnpk-, .Gs-i30Kj9q4-) {
+  white-space: normal !important;
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+}
 
 html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .DX26wbzR1iU-,
 html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .NVloNz72g-c-,
@@ -399,6 +497,7 @@ html.pb-lib .Aq5NYlWgszU-._6Skb7ujdQCY- .-hiWGIFEsJs- > .HAmKIz4fv-I- { height: 
 .Aq5NYlWgszU-._6Skb7ujdQCY- .pb-copyline { display: none !important; }
 .Aq5NYlWgszU- .WIWglS74Z0M- { border-radius: 999px !important; background: rgba(255, 255, 255, 0.1) !important; overflow: hidden !important; }
 .Aq5NYlWgszU- .kEXFYX9Rzf8- { border-radius: 999px !important; background: linear-gradient(90deg, color-mix(in srgb, var(--pb-accent) 70%, #4c1d95), var(--pb-accent)) !important; }
+.Aq5NYlWgszU- .WIWglS74Z0M- .dZ3o-Np9w-Q- { border-radius: 999px !important; background: var(--pb-accent) !important; box-shadow: 0 0 10px color-mix(in srgb, var(--pb-accent) 70%, transparent) !important; }
 
 /* ---------- Pill nav tabs & stats ---------- */
 .pb-nav-tabs {
@@ -560,6 +659,7 @@ html.pb-lib .HXrEg6CEJKI-.pb-has-news [data-pb-sec="featured"] {
   border-radius: var(--pb-r) !important;
   background: var(--pb-card) !important;
   box-shadow: var(--pb-shadow) !important;
+  contain: layout paint style;
 }
 
 .aqfOaplliDM- .HXrEg6CEJKI- .pPDrGEY0Zu4- > h2.xtBr-L5Owus- {
@@ -988,7 +1088,7 @@ html.pb-lib [data-pb-sec="community"] .gBdJVA30Ado- .smhvevvCFp8- img { width: 2
 html.pb-lib [data-pb-sec="community"] .gBdJVA30Ado- .z2BHBESSYMM- { display: none !important; }
 
 /* ---------- Post-game summary & optional account notice ---------- */
-html.pb-lib [data-pb-sec="postgame"] { position: relative; background: var(--pb-card) !important; border-radius: var(--pb-r) !important; box-shadow: var(--pb-shadow) !important; padding: 14px 16px !important; overflow: hidden; }
+html.pb-lib [data-pb-sec="postgame"] { position: relative; background: var(--pb-card) !important; border-radius: var(--pb-r) !important; box-shadow: var(--pb-shadow) !important; padding: 14px 16px !important; overflow: hidden; contain: layout paint style; }
 html.pb-lib [data-pb-sec="postgame"] .eKkZxjHwX84- { box-sizing: border-box; width: 100% !important; display: flex !important; align-items: center; justify-content: space-between; margin: 0 0 12px !important; padding: 0 !important; background: none !important; min-height: 28px; }
 html.pb-lib [data-pb-sec="postgame"] ._1ZDATBOMXwQ- { font-size: 15px !important; font-weight: 700 !important; color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; }
 html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040- {
@@ -1024,7 +1124,7 @@ html.pb-lib [data-pb-sec="postgame"] ._2GDwall-nk8- { background: none !importan
 html.pb-lib [data-pb-sec="postgame"] .Xql-MC3dwk4- { height: auto !important; margin: 0 0 6px !important; padding: 0 !important; font-size: 10px !important; font-weight: 700 !important; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--pb-accent) 75%, #fff) !important; }
 html.pb-lib [data-pb-sec="postgame"] .rXDx-8SNsfQ- { height: auto !important; margin: 0 !important; padding: 0 !important; }
 
-html.pb-lib [data-pb-sec="notice"] { box-sizing: border-box; position: relative; padding: 12px 44px 12px 14px !important; border-radius: var(--pb-r) !important; background: color-mix(in srgb, var(--pb-accent) 14%, var(--pb-card)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-accent) 28%, transparent) !important; font-size: 13px !important; line-height: 1.4 !important; color: #fff !important; overflow: hidden; }
+html.pb-lib [data-pb-sec="notice"] { box-sizing: border-box; position: relative; padding: 12px 44px 12px 14px !important; border-radius: var(--pb-r) !important; background: color-mix(in srgb, var(--pb-accent) 14%, var(--pb-card)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-accent) 28%, transparent) !important; font-size: 13px !important; line-height: 1.4 !important; color: #fff !important; overflow: hidden; contain: layout paint style; }
 html.pb-lib [data-pb-sec="notice"] > * { margin: 0 !important; display: block !important; }
 html.pb-lib [data-pb-sec="notice"] * { background: none !important; box-shadow: none !important; font-size: 13px !important; line-height: 1.4 !important; color: inherit !important; }
 html.pb-lib [data-pb-sec="notice"] svg { width: 16px !important; height: 16px !important; flex: none; color: color-mix(in srgb, var(--pb-accent) 80%, #fff) !important; }
@@ -1068,7 +1168,7 @@ html.pb-lib [data-pb-sec="notice"] .svRjR-auwQQ- { position: absolute !important
 }
 
 /* ---------- Review prompt card ("Hai giocato per N ore") ---------- */
-html.pb-lib [data-pb-sec="review"] { box-sizing: border-box; background: var(--pb-card) !important; border-radius: var(--pb-r) !important; box-shadow: var(--pb-shadow) !important; padding: 14px 16px !important; overflow: hidden; }
+html.pb-lib [data-pb-sec="review"] { box-sizing: border-box; background: var(--pb-card) !important; border-radius: var(--pb-r) !important; box-shadow: var(--pb-shadow) !important; padding: 14px 16px !important; overflow: hidden; contain: layout paint style; }
 html.pb-lib [data-pb-sec="review"] > * { margin: 0 !important; }
 html.pb-lib [data-pb-sec="review"] :is(.uSPWpZWGB-M-, .m0C0ZqW2lAg-, .kz0P-9LLVOU-) { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; height: auto !important; min-height: 0 !important; width: auto !important; max-width: none !important; }
 html.pb-lib [data-pb-sec="review"] .kz0P-9LLVOU- { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
