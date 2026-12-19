@@ -1,8 +1,55 @@
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg" alt="Penumbra banner" width="100%">
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/icon.jpg" alt="Penumbra icon" width="72">
+
 # Penumbra
 
 A dark, smoked-glass skin for **Steam** running on [Millennium](https://steambrew.app).
 Floating rounded islands on a deep obsidian canvas, a violet signature accent, cinematic store pages
 and a fully redesigned community profile.
+
+![Millennium Theme](https://img.shields.io/badge/Millennium-theme-7c5cff?style=for-the-badge&labelColor=131620)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FnonsonoAxel%2FPenumbra%2Fmain%2Fskin.json&query=%24.version&label=version&style=for-the-badge&labelColor=131620&color=a78bfa)](skin.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-98a2ad?style=for-the-badge&labelColor=131620)](LICENSE)
+
+</div>
+
+## Screenshots
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg" alt="Library — Game Page" width="100%"><br>
+  <sub><b>Library — Game Page</b></sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/library-details.jpg" alt="Library — Media, Activity &amp; DLC" width="100%"><br>
+      <sub><b>Library — Media, Activity &amp; DLC</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-app.jpg" alt="Store — Cinema App Page (/app/)" width="100%"><br>
+      <sub><b>Store — Cinema App Page (/app/)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-home.jpg" alt="Store — Home" width="100%"><br>
+      <sub><b>Store — Home</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/profile.jpg" alt="Community — Profile" width="100%"><br>
+      <sub><b>Community — Profile</b></sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/friends.png" alt="Friends List" width="320"><br>
+  <sub><b>Friends List</b></sub>
+</p>
 
 ## Features
 - **Floating islands shell** – header, sidebar and main pane float as rounded glass islands; the bottom bar
@@ -17,8 +64,7 @@ and a fully redesigned community profile.
   (`js/penumbra-library.js`, `css/penumbra-library.css`): identity header, sticky pill nav with stats, compact achievements.
 - **Friends & chat** – status rings, rich-presence chips, rounded message bubbles.
 - **Shift+Tab overlay** – capsule top bar, glass dock and rounded panels.
-- **Millennium settings** (labels in Italian): surface mode, signature accent, Living Game Aura, store hero,
-  trailer autoplay, community grid and performance options, library options.
+- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – surface mode, signature accent, Living Game Aura, header layout, store hero, trailer autoplay, community grid and performance options, library options.
 
 ## Install
 1. Install [Millennium](https://steambrew.app).
