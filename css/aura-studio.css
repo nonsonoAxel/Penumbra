@@ -139,14 +139,15 @@ html.aura-studio-popup .aura-studio-head {
   flex: none;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 85%, #ffffff 15%), var(--aura-accent-container, #3b1e6d));
-  box-shadow: 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.65)), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--aura-accent, #c084fc) 28%, #151826), #0d0f18);
+  border: 1px solid color-mix(in srgb, var(--aura-accent, #c084fc) 42%, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.65)), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
 
 .aura-studio-mark svg {
-  width: 17px;
-  height: 17px;
+  width: 21px;
+  height: 21px;
 }
 
 .aura-studio-brand-text {

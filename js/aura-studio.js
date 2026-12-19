@@ -165,6 +165,7 @@
   const WEB_ALLOWED = Object.freeze({
     'Extended Hero Video (/app/)': new Set(['Extended', 'Classic']),
     'Trailer Autoplay (/app/)': new Set(['On', 'Cover only']),
+    'Hero Background Blur (/app/)': new Set(['Sharp', 'Blurred']),
     'Community Hub Masonry': new Set(['Bento 4 columns', 'Steam grid']),
     'Community Chip Performance': new Set(['Balanced', 'Ultra Fast (no blur)']),
     'URL in Header (Store)': new Set(['On', 'On · Icons only', 'Hidden', 'On · Nav centered']),
@@ -173,6 +174,7 @@
   const WEB_DEFAULTS = Object.freeze({
     'Extended Hero Video (/app/)': 'Extended',
     'Trailer Autoplay (/app/)': 'On',
+    'Hero Background Blur (/app/)': 'Sharp',
     'Community Hub Masonry': 'Bento 4 columns',
     'Community Chip Performance': 'Balanced',
     'URL in Header (Store)': 'On',

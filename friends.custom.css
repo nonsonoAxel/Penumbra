@@ -5,7 +5,7 @@
 
 /* ==========================================================================
    AURA EXPRESSIVE — Friends & Chat (Unified Single-View Card Redesign)
-   - NEVKO-inspired card layout adapted to Aura's smoked glass + Signature Accent
+   - Rounded card layout in Penumbra smoked glass + Signature Accent
    - Single unified view (no Amici/Chat split tabs): Profile header, Favorites grid,
      full-width search pill, collapsible friend groups, rounded status-tinted friend cards
      with quick Chat & Join buttons, and Group Chats in the same list
@@ -880,7 +880,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   display: none !important;
 }
 
-/* ---------- NEVKO-Style Rounded Friend Cards (Aura Smoked Glass) ---------- */
+/* ---------- Rounded Friend Cards (Penumbra Smoked Glass) ---------- */
 .friendlistListContainer .friend,
 .FriendsListContent .friend {
   --aura-status: var(--aura-fr-offline);
@@ -924,7 +924,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   --aura-row-tint: var(--aura-fr-away-tint);
 }
 
-/* Status-tinted hover (just like Variancliff in NEVKO reference!) */
+/* Status-tinted hover */
 .friendlistListContainer .friend:hover,
 .friendlistListContainer .friend.gpfocus,
 .friendlistListContainer .friend.Friend_ContextMenuActive,

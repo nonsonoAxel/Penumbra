@@ -1,0 +1,5 @@
+/* Penumbra Web Option — Blurred /app/ hero background (video and artwork) */
+#pb-app .pb-bg {
+  filter: blur(22px) saturate(1.15) !important;
+  opacity: 0.78 !important;
+}

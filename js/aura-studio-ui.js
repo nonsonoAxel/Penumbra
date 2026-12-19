@@ -77,6 +77,11 @@
       webAutoOn: 'On',
       webAutoCover: 'Cover only',
       webAutoKw: 'trailer autoplay video cover store',
+      webBlurTitle: 'Hero Background Blur (/app/)',
+      webBlurDesc: 'Keep the Store game background sharp, or soften the trailer and hero artwork with blur.',
+      webBlurSharp: 'Sharp',
+      webBlurSoft: 'Blurred',
+      webBlurKw: 'blur soft sharp background hero video store app',
       webMasonryTitle: 'Community Hub Masonry',
       webMasonryDesc: '4-column Bento grid on Community Hubs, or Steam’s default grid.',
       webMasonryBento: 'Bento 4 col',
@@ -87,7 +92,7 @@
       webPerfBal: 'Balanced',
       webPerfFast: 'Ultra Fast',
       webPerfKw: 'performance blur chip ultra fast workshop hub',
-      brandSub: 'Version 0.13.0 · Studio',
+      brandSub: 'Version 0.13.2 · Studio',
       searchPlaceholder: 'Search settings…',
       resetAll: 'Reset all',
       confirmReset: 'Confirm reset',
@@ -195,6 +200,11 @@
       webAutoOn: 'Attivo',
       webAutoCover: 'Solo copertina',
       webAutoKw: 'trailer autoplay video copertina negozio',
+      webBlurTitle: 'Sfocatura sfondo Hero (/app/)',
+      webBlurDesc: 'Mantiene nitido lo sfondo nelle pagine gioco dello Store oppure sfoca trailer e copertina.',
+      webBlurSharp: 'Nitido',
+      webBlurSoft: 'Sfocato',
+      webBlurKw: 'blur sfocatura nitido sfondo hero video negozio app',
       webMasonryTitle: 'Masonry Community Hub',
       webMasonryDesc: 'Griglia Bento a 4 colonne sull’Hub Community oppure griglia standard di Steam.',
       webMasonryBento: 'Bento 4 col',
@@ -205,7 +215,7 @@
       webPerfBal: 'Bilanciato',
       webPerfFast: 'Ultra Fast',
       webPerfKw: 'performance blur chip ultra fast workshop hub',
-      brandSub: 'Versione 0.13.0 · Studio',
+      brandSub: 'Versione 0.13.2 · Studio',
       searchPlaceholder: 'Cerca impostazioni…',
       resetAll: 'Ripristina tutto',
       confirmReset: 'Conferma ripristino',
@@ -269,6 +279,7 @@
     video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
     grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
     key: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>`,
+    penumbra: `<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 5.2h4.8l2.9 3.5-2.4 2.6L3.5 5.2Z" fill="#fff"/><path d="M10 5.2h4l-2 2.4-2-2.4Z" fill="var(--aura-accent,#c084fc)"/><path d="M15.8 5.2h4.7L9.8 16.5h2.8l1.8 2.3H3.5L15.8 5.2Z" fill="#fff"/><path d="M13.1 14.4 15.4 12l5.1 6.8h-4.1l-3.3-4.4Z" fill="var(--aura-accent,#c084fc)"/></svg>`,
   };
 
   const TABS = [
@@ -394,6 +405,14 @@
       desc: t('webAutoDesc'),
       options: [['On', t('webAutoOn')], ['Cover only', t('webAutoCover')]],
       keywords: t('webAutoKw'),
+    },
+    {
+      condition: 'Hero Background Blur (/app/)',
+      icon: ICONS.veil,
+      title: t('webBlurTitle'),
+      desc: t('webBlurDesc'),
+      options: [['Sharp', t('webBlurSharp')], ['Blurred', t('webBlurSoft')]],
+      keywords: t('webBlurKw'),
     },
     {
       condition: 'Community Hub Masonry',
@@ -561,11 +580,15 @@
     const rail = el(doc, 'aside', 'aura-studio-rail');
     const brand = el(doc, 'div', 'aura-studio-brand');
     const mark = el(doc, 'div', 'aura-studio-mark');
-    mark.innerHTML = ICONS.sliders;
+    mark.innerHTML = ICONS.penumbra;
     const bText = el(doc, 'div', 'aura-studio-brand-text');
+    const themeVer = (() => {
+      try { return window.opener?.PLUGIN_LIST?.core?.activeTheme?.data?.version || window.PLUGIN_LIST?.core?.activeTheme?.data?.version || ''; } catch { return ''; }
+    })();
+    const brandSubText = themeVer ? `${LANG === 'it' ? 'Versione' : 'Version'} ${themeVer} · Studio` : t('brandSub');
     bText.append(
       el(doc, 'div', 'aura-studio-brand-title', 'Penumbra'),
-      el(doc, 'div', 'aura-studio-brand-sub', t('brandSub'))
+      el(doc, 'div', 'aura-studio-brand-sub', brandSubText)
     );
     brand.append(mark, bText);
     rail.appendChild(brand);
