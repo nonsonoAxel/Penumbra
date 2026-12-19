@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AURA EXPRESSIVE — Friends List Enhancements (NEVKO-inspired card UX, single unified view)
+   PENUMBRA — Friends List Enhancements (rounded card UX, single unified view)
    - Mirrors Friend Requests / Add Friend buttons beside the user profile pill
    - Makes entire user profile pill open Steam's status menu
    - Formats group headers cleanly ("In gioco · 5")

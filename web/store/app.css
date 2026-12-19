@@ -62,7 +62,7 @@ html.pb-app body.app {
   pointer-events: none;
 }
 
-.pb-bg.is-soft {
+.pb-bg.is-soft:not(.has-video) {
   filter: blur(28px) saturate(1.2);
   opacity: 0.7;
 }

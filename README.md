@@ -64,7 +64,7 @@ and a fully redesigned community profile.
   (`js/penumbra-library.js`, `css/penumbra-library.css`): identity header, sticky pill nav with stats, compact achievements.
 - **Friends & chat** – status rings, rich-presence chips, rounded message bubbles.
 - **Shift+Tab overlay** – capsule top bar, glass dock and rounded panels.
-- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – surface mode, signature accent, Living Game Aura, header layout, store hero, trailer autoplay, community grid and performance options, library options.
+- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – surface mode, signature accent, Living Game Aura, header layout, store hero, trailer autoplay, hero background blur, community grid and performance options, library options.
 
 ## Install
 1. Install [Millennium](https://steambrew.app).
