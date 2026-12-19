@@ -1,8 +1,10 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.12.2",
+  "version": "0.13.0",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
+  "header_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg",
+  "splash_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg",
   "github": {
     "owner": "nonsonoAxel",
     "repo_name": "Penumbra"
@@ -17,8 +19,48 @@
   ],
   "Steam-WebKit": "webkit.css",
   "RootColors": "css/root-colors.css",
-  "UseDefaultPatches": true,
+  "UseDefaultPatches": false,
   "Patches": [
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^OverlayBrowser_Browser$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "Menu$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "Supernav$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^notificationtoasts_",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^SteamBrowser_Find$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^OverlayTab\\d+_Find$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": ".friendsui-container",
+      "TargetCss": "friends.custom.css"
+    },
+    {
+      "MatchRegexString": ".ModalDialogPopup",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": ".FullModalOverlay",
+      "TargetCss": "libraryroot.custom.css"
+    },
     {
       "MatchRegexString": "^(?!https?://)",
       "TargetJs": "js/aura-studio.js"
@@ -109,14 +151,14 @@
     }
   ],
   "Conditions": {
-    "Video Hero esteso (/app/)": {
-      "description": "Estende il video e l'hero art dietro Panoramica, Screenshot e Trailer nelle pagine gioco dello Store.",
-      "tab": "Negozio & Community",
-      "section": "Negozio",
-      "default": "Esteso",
+    "Extended Hero Video (/app/)": {
+      "description": "Extends the background trailer and hero art behind Overview, Screenshots and Trailers on Store game pages.",
+      "tab": "Store & Community",
+      "section": "Store",
+      "default": "Extended",
       "values": {
-        "Esteso": {},
-        "Classico": {
+        "Extended": {},
+        "Classic": {
           "TargetCss": {
             "affects": [
               "^https://store\\.steampowered\\.com/app/\\d+.*$"
@@ -126,14 +168,14 @@
         }
       }
     },
-    "Trailer autoplay (/app/)": {
-      "description": "Riproduce automaticamente il trailer mutato in background nelle pagine gioco dello Store.",
-      "tab": "Negozio & Community",
-      "section": "Negozio",
-      "default": "Attivo",
+    "Trailer Autoplay (/app/)": {
+      "description": "Automatically plays the muted background trailer on Store game pages.",
+      "tab": "Store & Community",
+      "section": "Store",
+      "default": "On",
       "values": {
-        "Attivo": {},
-        "Solo copertina": {
+        "On": {},
+        "Cover only": {
           "TargetCss": {
             "affects": [
               "^https://store\\.steampowered\\.com/app/\\d+.*$"
@@ -143,14 +185,14 @@
         }
       }
     },
-    "Masonry Community Hub": {
-      "description": "Usa la griglia Bento a 4 colonne nell'Hub Community.",
-      "tab": "Negozio & Community",
+    "Community Hub Masonry": {
+      "description": "Uses the 4-column Bento grid on Community Hub pages.",
+      "tab": "Store & Community",
       "section": "Community",
-      "default": "Bento 4 colonne",
+      "default": "Bento 4 columns",
       "values": {
-        "Bento 4 colonne": {},
-        "Griglia Steam": {
+        "Bento 4 columns": {},
+        "Steam grid": {
           "TargetCss": {
             "affects": [
               "^https://steamcommunity\\.com/(?:app/\\d+(?:/[^?#]*)?)?/?(?:[?#].*)?$"
@@ -160,13 +202,13 @@
         }
       }
     },
-    "Performance chip Community": {
-      "description": "In modalità Ultra Fast rimuove anche le ultime sfocature (header Hub, pulsante torna su) di Hub e Workshop per lo scroll più leggero possibile. I chip ripetuti sono già senza blur.",
-      "tab": "Negozio & Community",
+    "Community Chip Performance": {
+      "description": "Ultra Fast mode also removes the remaining blurs (Hub header, scroll-to-top button) on Hub and Workshop for the lightest possible scrolling. Repeated chips already have no blur.",
+      "tab": "Store & Community",
       "section": "Community",
-      "default": "Bilanciato",
+      "default": "Balanced",
       "values": {
-        "Bilanciato": {},
+        "Balanced": {},
         "Ultra Fast (no blur)": {
           "TargetCss": {
             "affects": [
@@ -177,13 +219,13 @@
         }
       }
     },
-    "URL nell'header (Negozio)": {
-      "description": "Posizione della ricerca nella barra del Negozio in base a URL e header del titolo. Si imposta da Aura Studio (Aspetto → URL nell'header e Header). Attivo: la ricerca si allinea alla barra URL. Nascosto: la ricerca sta a destra, accanto alla lista desideri. Nav al centro: URL a sinistra, la ricerca resta a destra accanto alla lista desideri.",
-      "tab": "Negozio & Community",
-      "section": "Negozio",
-      "default": "Attivo",
+    "URL in Header (Store)": {
+      "description": "Search bar position in the Store header matching the client URL bar and header layout. Managed from Aura Studio (Appearance -> URL in Header & Header). On: search aligns with the URL bar. Hidden: search sits on the right next to Wishlist. Nav centered: URL on the left, search stays on the right next to Wishlist.",
+      "tab": "Store & Community",
+      "section": "Store",
+      "default": "On",
       "values": {
-        "Attivo": {
+        "On": {
           "TargetCss": {
             "affects": [
               "^https://store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))(?:/.*)?$"
@@ -191,7 +233,7 @@
             "src": "css/options/web-url-on.css"
           }
         },
-        "Attivo · Solo icone": {
+        "On · Icons only": {
           "TargetCss": {
             "affects": [
               "^https://store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))(?:/.*)?$"
@@ -199,8 +241,8 @@
             "src": "css/options/web-url-on-icons.css"
           }
         },
-        "Nascosto": {},
-        "Attivo · Nav al centro": {}
+        "Hidden": {},
+        "On · Nav centered": {}
       }
     }
   }

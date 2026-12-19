@@ -9,6 +9,247 @@
   const API = window.__AURA_STUDIO__;
   if (!API) return;
 
+  const LANG = API.LANG === 'it' ? 'it' : 'en';
+  const I18N = Object.freeze({
+    en: Object.freeze({
+      tabAppearance: 'Appearance',
+      tabAppearanceSub: 'Color palette, surface depth, header and visual feedback.',
+      tabLibrary: 'Library',
+      tabLibrarySub: 'Game list position, Home Bento dashboard and What’s New shelf.',
+      tabWeb: 'Store & Community',
+      tabWebTitle: 'Store & Community',
+      tabWebSub: 'Frame 0 controls handled natively by Millennium with zero page overhead.',
+      tabShortcuts: 'Shortcuts & Info',
+      tabShortcutsTitle: 'Shortcuts & Quick Access',
+      tabShortcutsSub: 'Quick access to Millennium, Steam Settings and keyboard shortcuts.',
+      moodObsidian: 'Obsidian · Signature',
+      moodCool: 'Neon · Cool',
+      moodWarm: 'Warm',
+      surfTitle: 'Surface',
+      surfDesc: 'Choose the background depth for the client, Library and menus.',
+      surfKw: 'surface oled black obsidian twilight theme background',
+      veilTitle: 'Overlay Backdrop (Shift+Tab)',
+      veilDesc: 'Adjust the backdrop opacity over the game. Applies immediately, including OLED and Twilight.',
+      veilKw: 'overlay shift tab veil backdrop transparency opacity game',
+      veilLight: 'Light',
+      veilBalanced: 'Balanced',
+      veilDark: 'Dark',
+      headerTitle: 'Header',
+      headerDesc: 'Labels next to icons in the center capsule. Normal switches to icons only when space runs short.',
+      headerKw: 'header capsule labels icons text top bar',
+      headerNormal: 'Normal',
+      headerIcons: 'Icons only',
+      urlTitle: 'URL in Header',
+      urlDesc: 'Show or hide the URL bar (with reload and extensions) in the header. Off frees space; Store search moves right. Store changes apply after restarting Steam.',
+      urlKw: 'url address bar header search store hide',
+      navTitle: 'Navigation position',
+      navDesc: 'Where Store, Library, Community and Profile sit. Left: right after Steam and settings buttons, with URL centered. Center: navigation centered and URL on the left.',
+      navKw: 'navigation pills capsule left center position header store library',
+      left: 'Left',
+      right: 'Right',
+      center: 'Center',
+      dynTitle: 'Living Game Aura',
+      dynDesc: 'Dynamically adapts header accents and glow to the open Library game artwork.',
+      dynKw: 'living game aura dynamic colors artwork cover',
+      dynAria: 'Dynamic color from game',
+      ripTitle: 'Material 3 Ripple Effect',
+      ripDesc: 'Soft tactile wave on click for header tabs and dialog buttons.',
+      ripKw: 'ripple wave animation click material',
+      ripAria: 'Click ripple effect',
+      listTitle: 'Game list position',
+      listDesc: 'Instantly move the games sidebar to the left or right.',
+      listKw: 'game list sidebar left right column',
+      homeTitle: 'Library Home Dashboard',
+      homeDesc: 'Use the Bento dashboard with stats and Continue, or Steam’s native Home.',
+      homeKw: 'home library dashboard bento steam stats',
+      newsTitle: '“What’s New” shelf',
+      newsDesc: 'Show or hide the updates strip at the top of Library Home.',
+      newsKw: 'whats new updates shelf news',
+      hidden: 'Hidden',
+      visible: 'Visible',
+      webHeroTitle: 'Extended Hero Video (/app/)',
+      webHeroDesc: 'Extends the trailer behind Overview, Screenshots and Trailers, or uses classic layout.',
+      webHeroExt: 'Extended',
+      webHeroCls: 'Classic',
+      webHeroKw: 'video hero extended bleed store app',
+      webAutoTitle: 'Trailer Autoplay (/app/)',
+      webAutoDesc: 'Plays the background trailer on game pages, or shows the cover image only.',
+      webAutoOn: 'On',
+      webAutoCover: 'Cover only',
+      webAutoKw: 'trailer autoplay video cover store',
+      webMasonryTitle: 'Community Hub Masonry',
+      webMasonryDesc: '4-column Bento grid on Community Hubs, or Steam’s default grid.',
+      webMasonryBento: 'Bento 4 col',
+      webMasonryGrid: 'Grid',
+      webMasonryKw: 'masonry community hub grid bento',
+      webPerfTitle: 'Community Chip Performance',
+      webPerfDesc: 'Ultra Fast mode: removes blur on repeated Hub and Workshop chips while scrolling.',
+      webPerfBal: 'Balanced',
+      webPerfFast: 'Ultra Fast',
+      webPerfKw: 'performance blur chip ultra fast workshop hub',
+      brandSub: 'Version 0.13.0 · Studio',
+      searchPlaceholder: 'Search settings…',
+      resetAll: 'Reset all',
+      confirmReset: 'Confirm reset',
+      close: 'Close',
+      closeTip: 'Close (Esc)',
+      colorsPalette: 'Colors & Palette',
+      custom: 'Custom',
+      customColorTip: 'Choose a custom color',
+      customColorTitle: 'Custom color',
+      customColorDesc: 'Automatically derives CTA, containers, glow and readable contrast.',
+      saving: 'Saving…',
+      savedRestart: 'Saved · Restart Steam to apply Web changes',
+      saveError: 'Save error',
+      saved: 'Saved',
+      loadingMillennium: 'Loading Millennium status…',
+      apiMissing: 'Millennium API not detected',
+      activateTheme: 'Enable Penumbra in Millennium to edit Web options',
+      directWebOpts: 'Direct Web options (Store & Community)',
+      webDescActive: 'Changes are saved directly in Millennium. Restart Steam to apply Web options (Store and Community).',
+      webDescInactive: 'You can still manage them in Millennium › Themes › ▾ Edit theme.',
+      restartSteam: 'Restart Steam',
+      openMillennium: 'Open Millennium',
+      webControlsLabel: 'Store & Community Controls',
+      quickAccess: 'Quick Access',
+      open: 'Open',
+      millenniumRowTitle: 'Millennium › Themes & Plugins',
+      millenniumRowDesc: 'Manage themes, plugins, Quick CSS and Web options.',
+      steamSettingsTitle: 'Steam Settings',
+      steamSettingsDesc: 'Account, downloads, interface and display.',
+      shortcutsLabel: 'Keyboard shortcuts',
+      openStudioTitle: 'Open Aura Studio',
+      openStudioDesc: 'Bring up this window from any Steam page.',
+      quickSearchTitle: 'Quick game search',
+      quickSearchDesc: 'Focus the Library search bar.',
+      searchResults: 'Search results',
+      filterFor: (q) => `Active filter for "${q}"`,
+      clientSettingsLive: 'Client settings (live)',
+      noSettingsFound: 'No settings found.',
+      fineTuning: 'Fine tuning',
+      layoutDashboard: 'Layout & Dashboard',
+    }),
+    it: Object.freeze({
+      tabAppearance: 'Aspetto',
+      tabAppearanceSub: 'Palette colori, profondità della superficie, header e feedback visivo.',
+      tabLibrary: 'Libreria',
+      tabLibrarySub: 'Posizione lista giochi, dashboard Home Bento e scaffale Novità.',
+      tabWeb: 'Negozio & Community',
+      tabWebTitle: 'Negozio e Community',
+      tabWebSub: 'Controlli Frame 0 gestiti nativamente da Millennium senza rallentare le pagine.',
+      tabShortcuts: 'Scorciatoie & Info',
+      tabShortcutsTitle: 'Scorciatoie e Accesso Rapido',
+      tabShortcutsSub: 'Accesso veloce a Millennium, Impostazioni Steam e scorciatoie da tastiera.',
+      moodObsidian: 'Obsidian · Firma',
+      moodCool: 'Neon · Freddi',
+      moodWarm: 'Caldi',
+      surfTitle: 'Superficie',
+      surfDesc: 'Scegli la profondità dello sfondo per client, Libreria e menu.',
+      surfKw: 'superficie oled nero obsidian twilight tema sfondo',
+      veilTitle: 'Sfondo Overlay (Shift+Tab)',
+      veilDesc: 'Regola la trasparenza dello sfondo sopra il gioco. Si applica subito, anche con OLED e Twilight.',
+      veilKw: 'overlay shift tab velo sfondo trasparenza opacita gioco',
+      veilLight: 'Chiaro',
+      veilBalanced: 'Bilanciato',
+      veilDark: 'Scuro',
+      headerTitle: 'Header',
+      headerDesc: 'Etichette accanto alle icone nella capsula centrale. Con Normale le etichette passano a sole icone da sole quando manca spazio.',
+      headerKw: 'header capsula etichette icone testo barra superiore',
+      headerNormal: 'Normale',
+      headerIcons: 'Solo icone',
+      urlTitle: 'URL nell’header',
+      urlDesc: 'Mostra o nasconde la barra URL (con aggiorna ed estensioni) nell’header. Off libera lo spazio; la ricerca del Negozio si sposta a destra. Per il Negozio serve riavviare Steam.',
+      urlKw: 'url barra indirizzo header ricerca negozio nascondi',
+      navTitle: 'Posizione navigazione',
+      navDesc: 'Dove stanno Negozio, Libreria, Comunità e Profilo. Sinistra: subito dopo i pulsanti Steam e impostazioni, con l’URL al centro. Centro: la navigazione al centro e l’URL a sinistra.',
+      navKw: 'navigazione pillole capsula sinistra centro posizione header negozio libreria',
+      left: 'Sinistra',
+      right: 'Destra',
+      center: 'Centro',
+      dynTitle: 'Living Game Aura',
+      dynDesc: 'Adatta dinamicamente accenti e glow dell’header ai colori del gioco aperto in Libreria.',
+      dynKw: 'living game aura dinamico colori gioco copertina',
+      dynAria: 'Colore dinamico dal gioco',
+      ripTitle: 'Effetto Ripple Material 3',
+      ripDesc: 'Onda tattile morbida al clic sui tab dell’header e sui pulsanti delle finestre.',
+      ripKw: 'ripple onda animazione clic material',
+      ripAria: 'Effetto onda al clic',
+      listTitle: 'Posizione lista giochi',
+      listDesc: 'Sposta istantaneamente la barra laterale dei giochi a sinistra o a destra.',
+      listKw: 'lista giochi sidebar sinistra destra colonna',
+      homeTitle: 'Dashboard Home Libreria',
+      homeDesc: 'Usa la dashboard Bento con statistiche e Continua oppure la Home nativa di Steam.',
+      homeKw: 'home libreria dashboard bento steam statistiche',
+      newsTitle: 'Scaffale "Novità"',
+      newsDesc: 'Mostra o nascondi la fascia degli aggiornamenti in cima alla Home della Libreria.',
+      newsKw: 'novita whats new aggiornamenti scaffale',
+      hidden: 'Nascosto',
+      visible: 'Visibile',
+      webHeroTitle: 'Video Hero esteso (/app/)',
+      webHeroDesc: 'Estende il trailer dietro Panoramica, Screenshot e Trailer oppure usa lo stile classico.',
+      webHeroExt: 'Esteso',
+      webHeroCls: 'Classico',
+      webHeroKw: 'video hero esteso bleed negozio app',
+      webAutoTitle: 'Trailer autoplay (/app/)',
+      webAutoDesc: 'Riproduce il trailer in background nella pagina gioco oppure mostra solo la copertina.',
+      webAutoOn: 'Attivo',
+      webAutoCover: 'Solo copertina',
+      webAutoKw: 'trailer autoplay video copertina negozio',
+      webMasonryTitle: 'Masonry Community Hub',
+      webMasonryDesc: 'Griglia Bento a 4 colonne sull’Hub Community oppure griglia standard di Steam.',
+      webMasonryBento: 'Bento 4 col',
+      webMasonryGrid: 'Griglia',
+      webMasonryKw: 'masonry community hub griglia bento',
+      webPerfTitle: 'Performance chip Community',
+      webPerfDesc: 'Modalità Ultra Fast: rimuove il blur sui chip ripetuti di Hub e Workshop durante lo scroll.',
+      webPerfBal: 'Bilanciato',
+      webPerfFast: 'Ultra Fast',
+      webPerfKw: 'performance blur chip ultra fast workshop hub',
+      brandSub: 'Versione 0.13.0 · Studio',
+      searchPlaceholder: 'Cerca impostazioni…',
+      resetAll: 'Ripristina tutto',
+      confirmReset: 'Conferma ripristino',
+      close: 'Chiudi',
+      closeTip: 'Chiudi (Esc)',
+      colorsPalette: 'Colori e Palette',
+      custom: 'Personalizzato',
+      customColorTip: 'Scegli un colore personalizzato',
+      customColorTitle: 'Colore personalizzato',
+      customColorDesc: 'Deriva automaticamente CTA, contenitori, glow e contrasto leggibile.',
+      saving: 'Salvataggio…',
+      savedRestart: 'Salvato · Riavvia Steam per applicare le modifiche Web',
+      saveError: 'Errore salvataggio',
+      saved: 'Salvato',
+      loadingMillennium: 'Caricamento stato Millennium…',
+      apiMissing: 'API Millennium non rilevata',
+      activateTheme: 'Attiva Penumbra in Millennium per modificare le opzioni Web',
+      directWebOpts: 'Opzioni Web dirette (Store & Community)',
+      webDescActive: 'Le modifiche vengono salvate direttamente in Millennium. Per applicare le opzioni Web (Store e Community) è necessario riavviare Steam.',
+      webDescInactive: 'Puoi comunque gestirle dal pannello Millennium › Temi › ▾ Modifica tema.',
+      restartSteam: 'Riavvia Steam',
+      openMillennium: 'Apri Millennium',
+      webControlsLabel: 'Controlli Store & Community',
+      quickAccess: 'Accesso Rapido',
+      open: 'Apri',
+      millenniumRowTitle: 'Millennium › Temi & Plugin',
+      millenniumRowDesc: 'Gestisci temi, plugin, Quick CSS e opzioni Web.',
+      steamSettingsTitle: 'Impostazioni Steam',
+      steamSettingsDesc: 'Account, download, interfaccia e schermo.',
+      shortcutsLabel: 'Scorciatoie da tastiera',
+      openStudioTitle: 'Apri Aura Studio',
+      openStudioDesc: 'Richiama questa finestra da qualsiasi pagina di Steam.',
+      quickSearchTitle: 'Ricerca rapida giochi',
+      quickSearchDesc: 'Porta il focus nella barra di ricerca della Libreria.',
+      searchResults: 'Risultati ricerca',
+      filterFor: (q) => `Filtro attivo per "${q}"`,
+      clientSettingsLive: 'Impostazioni Client (live)',
+      noSettingsFound: 'Nessuna impostazione trovata.',
+      fineTuning: 'Regolazione fine',
+      layoutDashboard: 'Layout e Dashboard',
+    }),
+  });
+  const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
+
   const ICONS = {
     palette: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
     library: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/></svg>`,
@@ -31,16 +272,16 @@
   };
 
   const TABS = [
-    { id: 'appearance', label: 'Aspetto', title: 'Aspetto', sub: 'Palette colori, profondità della superficie, header e feedback visivo.', icon: ICONS.palette },
-    { id: 'library', label: 'Libreria', title: 'Libreria', sub: 'Posizione lista giochi, dashboard Home Bento e scaffale Novità.', icon: ICONS.library },
-    { id: 'web', label: 'Negozio & Community', title: 'Negozio e Community', sub: 'Controlli Frame 0 gestiti nativamente da Millennium senza rallentare le pagine.', icon: ICONS.globe },
-    { id: 'shortcuts', label: 'Scorciatoie & Info', title: 'Scorciatoie e Accesso Rapido', sub: 'Accesso veloce a Millennium, Impostazioni Steam e scorciatoie da tastiera.', icon: ICONS.bolt },
+    { id: 'appearance', label: t('tabAppearance'), title: t('tabAppearance'), sub: t('tabAppearanceSub'), icon: ICONS.palette },
+    { id: 'library', label: t('tabLibrary'), title: t('tabLibrary'), sub: t('tabLibrarySub'), icon: ICONS.library },
+    { id: 'web', label: t('tabWeb'), title: t('tabWebTitle'), sub: t('tabWebSub'), icon: ICONS.globe },
+    { id: 'shortcuts', label: t('tabShortcuts'), title: t('tabShortcutsTitle'), sub: t('tabShortcutsSub'), icon: ICONS.bolt },
   ];
 
   const MOODS = [
-    { key: 'obsidian', label: 'Obsidian · Firma', presets: ['violet', 'arctic'] },
-    { key: 'cool', label: 'Neon · Freddi', presets: ['cyan', 'emerald'] },
-    { key: 'warm', label: 'Caldi', presets: ['rose', 'amber'] },
+    { key: 'obsidian', label: t('moodObsidian'), presets: ['violet', 'arctic'] },
+    { key: 'cool', label: t('moodCool'), presets: ['cyan', 'emerald'] },
+    { key: 'warm', label: t('moodWarm'), presets: ['rose', 'amber'] },
   ];
 
   // Searchable client setting rows
@@ -49,126 +290,126 @@
       tab: 'appearance',
       id: 'surface',
       icon: ICONS.layers,
-      title: 'Superficie',
-      desc: 'Scegli la profondità dello sfondo per client, Libreria e menu.',
-      keywords: 'superficie oled nero obsidian twilight tema sfondo',
+      title: t('surfTitle'),
+      desc: t('surfDesc'),
+      keywords: t('surfKw'),
       render: (doc, cfg) => makeSegmented(doc, [['obsidian', 'Obsidian'], ['oled', 'OLED Pure'], ['twilight', 'Twilight']], cfg.surface, (v) => API.set('surface', v)),
     },
     {
       tab: 'appearance',
       id: 'veil',
       icon: ICONS.veil,
-      title: 'Sfondo Overlay (Shift+Tab)',
-      desc: 'Regola la trasparenza dello sfondo sopra il gioco. Si applica subito, anche con OLED e Twilight.',
-      keywords: 'overlay shift tab velo sfondo trasparenza opacita gioco',
-      render: (doc, cfg) => makeSegmented(doc, [['light', 'Chiaro'], ['balanced', 'Bilanciato'], ['dark', 'Scuro']], cfg.veil, (v) => API.set('veil', v)),
+      title: t('veilTitle'),
+      desc: t('veilDesc'),
+      keywords: t('veilKw'),
+      render: (doc, cfg) => makeSegmented(doc, [['light', t('veilLight')], ['balanced', t('veilBalanced')], ['dark', t('veilDark')]], cfg.veil, (v) => API.set('veil', v)),
     },
     {
       tab: 'appearance',
       id: 'header',
       icon: ICONS.layers,
-      title: 'Header',
-      desc: 'Etichette accanto alle icone nella capsula centrale. Con Normale le etichette passano a sole icone da sole quando manca spazio.',
-      keywords: 'header capsula etichette icone testo barra superiore',
-      render: (doc, cfg) => makeSegmented(doc, [['normal', 'Normale'], ['icons', 'Solo icone']], cfg.header, (v) => API.set('header', v)),
+      title: t('headerTitle'),
+      desc: t('headerDesc'),
+      keywords: t('headerKw'),
+      render: (doc, cfg) => makeSegmented(doc, [['normal', t('headerNormal')], ['icons', t('headerIcons')]], cfg.header, (v) => API.set('header', v)),
     },
     {
       tab: 'appearance',
       id: 'urlbar',
       icon: ICONS.layers,
-      title: 'URL nell’header',
-      desc: 'Mostra o nasconde la barra URL (con aggiorna ed estensioni) nell’header. Off libera lo spazio; la ricerca del Negozio si sposta a destra. Per il Negozio serve riavviare Steam.',
-      keywords: 'url barra indirizzo header ricerca negozio nascondi',
+      title: t('urlTitle'),
+      desc: t('urlDesc'),
+      keywords: t('urlKw'),
       render: (doc, cfg) => makeSegmented(doc, [['on', 'On'], ['off', 'Off']], cfg.urlbar, (v) => API.set('urlbar', v)),
     },
     {
       tab: 'appearance',
       id: 'navpos',
       icon: ICONS.layers,
-      title: 'Posizione navigazione',
-      desc: 'Dove stanno Negozio, Libreria, Comunità e Profilo. Sinistra: subito dopo i pulsanti Steam e impostazioni, con l’URL al centro. Centro: la navigazione al centro e l’URL a sinistra.',
-      keywords: 'navigazione pillole capsula sinistra centro posizione header negozio libreria',
-      render: (doc, cfg) => makeSegmented(doc, [['left', 'Sinistra'], ['center', 'Centro']], cfg.nav, (v) => API.set('nav', v)),
+      title: t('navTitle'),
+      desc: t('navDesc'),
+      keywords: t('navKw'),
+      render: (doc, cfg) => makeSegmented(doc, [['left', t('left')], ['center', t('center')]], cfg.nav, (v) => API.set('nav', v)),
     },
     {
       tab: 'appearance',
       id: 'dynamic',
       icon: ICONS.spark,
-      title: 'Living Game Aura',
-      desc: 'Adatta dinamicamente accenti e glow dell’header ai colori del gioco aperto in Libreria.',
-      keywords: 'living game aura dinamico colori gioco copertina',
-      render: (doc, cfg) => makeSwitch(doc, cfg.dynamic, (v) => API.set('dynamic', v), 'Colore dinamico dal gioco'),
+      title: t('dynTitle'),
+      desc: t('dynDesc'),
+      keywords: t('dynKw'),
+      render: (doc, cfg) => makeSwitch(doc, cfg.dynamic, (v) => API.set('dynamic', v), t('dynAria')),
     },
     {
       tab: 'appearance',
       id: 'ripple',
       icon: ICONS.ripple,
-      title: 'Effetto Ripple Material 3',
-      desc: 'Onda tattile morbida al clic sui tab dell’header e sui pulsanti delle finestre.',
-      keywords: 'ripple onda animazione clic material',
-      render: (doc, cfg) => makeSwitch(doc, cfg.ripple, (v) => API.set('ripple', v), 'Effetto onda al clic'),
+      title: t('ripTitle'),
+      desc: t('ripDesc'),
+      keywords: t('ripKw'),
+      render: (doc, cfg) => makeSwitch(doc, cfg.ripple, (v) => API.set('ripple', v), t('ripAria')),
     },
     {
       tab: 'library',
       id: 'list',
       icon: ICONS.sidebar,
-      title: 'Posizione lista giochi',
-      desc: 'Sposta istantaneamente la barra laterale dei giochi a sinistra o a destra.',
-      keywords: 'lista giochi sidebar sinistra destra colonna',
-      render: (doc, cfg) => makeSegmented(doc, [['left', 'Sinistra'], ['right', 'Destra']], cfg.list, (v) => API.set('list', v)),
+      title: t('listTitle'),
+      desc: t('listDesc'),
+      keywords: t('listKw'),
+      render: (doc, cfg) => makeSegmented(doc, [['left', t('left')], ['right', t('right')]], cfg.list, (v) => API.set('list', v)),
     },
     {
       tab: 'library',
       id: 'home',
       icon: ICONS.home,
-      title: 'Dashboard Home Libreria',
-      desc: 'Usa la dashboard Bento con statistiche e Continua oppure la Home nativa di Steam.',
-      keywords: 'home libreria dashboard bento steam statistiche',
+      title: t('homeTitle'),
+      desc: t('homeDesc'),
+      keywords: t('homeKw'),
       render: (doc, cfg) => makeSegmented(doc, [['bento', 'Aura Bento'], ['steam', 'Steam']], cfg.home, (v) => API.set('home', v)),
     },
     {
       tab: 'library',
       id: 'whatsnew',
       icon: ICONS.news,
-      title: 'Scaffale "Novità"',
-      desc: 'Mostra o nascondi la fascia degli aggiornamenti in cima alla Home della Libreria.',
-      keywords: 'novita whats new aggiornamenti scaffale',
-      render: (doc, cfg) => makeSegmented(doc, [['hide', 'Nascosto'], ['show', 'Visibile']], cfg.whatsnew, (v) => API.set('whatsnew', v)),
+      title: t('newsTitle'),
+      desc: t('newsDesc'),
+      keywords: t('newsKw'),
+      render: (doc, cfg) => makeSegmented(doc, [['hide', t('hidden')], ['show', t('visible')]], cfg.whatsnew, (v) => API.set('whatsnew', v)),
     },
   ];
 
   const WEB_ITEMS = [
     {
-      condition: 'Video Hero esteso (/app/)',
+      condition: 'Extended Hero Video (/app/)',
       icon: ICONS.video,
-      title: 'Video Hero esteso (/app/)',
-      desc: 'Estende il trailer dietro Panoramica, Screenshot e Trailer oppure usa lo stile classico.',
-      options: [['Esteso', 'Esteso'], ['Classico', 'Classico']],
-      keywords: 'video hero esteso bleed negozio app',
+      title: t('webHeroTitle'),
+      desc: t('webHeroDesc'),
+      options: [['Extended', t('webHeroExt')], ['Classic', t('webHeroCls')]],
+      keywords: t('webHeroKw'),
     },
     {
-      condition: 'Trailer autoplay (/app/)',
+      condition: 'Trailer Autoplay (/app/)',
       icon: ICONS.video,
-      title: 'Trailer autoplay (/app/)',
-      desc: 'Riproduce il trailer in background nella pagina gioco oppure mostra solo la copertina.',
-      options: [['Attivo', 'Attivo'], ['Solo copertina', 'Solo copertina']],
-      keywords: 'trailer autoplay video copertina negozio',
+      title: t('webAutoTitle'),
+      desc: t('webAutoDesc'),
+      options: [['On', t('webAutoOn')], ['Cover only', t('webAutoCover')]],
+      keywords: t('webAutoKw'),
     },
     {
-      condition: 'Masonry Community Hub',
+      condition: 'Community Hub Masonry',
       icon: ICONS.grid,
-      title: 'Masonry Community Hub',
-      desc: 'Griglia Bento a 4 colonne sull’Hub Community oppure griglia standard di Steam.',
-      options: [['Bento 4 colonne', 'Bento 4 col'], ['Griglia Steam', 'Griglia']],
-      keywords: 'masonry community hub griglia bento',
+      title: t('webMasonryTitle'),
+      desc: t('webMasonryDesc'),
+      options: [['Bento 4 columns', t('webMasonryBento')], ['Steam grid', t('webMasonryGrid')]],
+      keywords: t('webMasonryKw'),
     },
     {
-      condition: 'Performance chip Community',
+      condition: 'Community Chip Performance',
       icon: ICONS.bolt,
-      title: 'Performance chip Community',
-      desc: 'Modalità Ultra Fast: rimuove il blur sui chip ripetuti di Hub e Workshop durante lo scroll.',
-      options: [['Bilanciato', 'Bilanciato'], ['Ultra Fast (no blur)', 'Ultra Fast']],
-      keywords: 'performance blur chip ultra fast workshop hub',
+      title: t('webPerfTitle'),
+      desc: t('webPerfDesc'),
+      options: [['Balanced', t('webPerfBal')], ['Ultra Fast (no blur)', t('webPerfFast')]],
+      keywords: t('webPerfKw'),
     },
   ];
 
@@ -323,8 +564,8 @@
     mark.innerHTML = ICONS.sliders;
     const bText = el(doc, 'div', 'aura-studio-brand-text');
     bText.append(
-      el(doc, 'div', 'aura-studio-brand-title', 'Aura Expressive'),
-      el(doc, 'div', 'aura-studio-brand-sub', 'Versione 0.8.0 · Studio')
+      el(doc, 'div', 'aura-studio-brand-title', 'Penumbra'),
+      el(doc, 'div', 'aura-studio-brand-sub', t('brandSub'))
     );
     brand.append(mark, bText);
     rail.appendChild(brand);
@@ -335,7 +576,7 @@
     const searchInput = doc.createElement('input');
     searchInput.type = 'search';
     searchInput.className = 'aura-studio-search';
-    searchInput.placeholder = 'Cerca impostazioni…';
+    searchInput.placeholder = t('searchPlaceholder');
     searchInput.addEventListener('input', () => {
       query = normSearch(searchInput.value.trim());
       renderBody();
@@ -367,24 +608,24 @@
 
     // Rail Footer
     const foot = el(doc, 'div', 'aura-studio-rail-foot');
-    const resetBtn = el(doc, 'button', 'aura-studio-reset', 'Ripristina tutto');
+    const resetBtn = el(doc, 'button', 'aura-studio-reset', t('resetAll'));
     resetBtn.type = 'button';
     resetBtn.addEventListener('click', () => {
       if (!resetArmed) {
         resetArmed = true;
         resetBtn.classList.add('is-armed');
-        resetBtn.textContent = 'Conferma ripristino';
+        resetBtn.textContent = t('confirmReset');
         resetTimer = setTimeout(() => {
           resetArmed = false;
           resetBtn.classList.remove('is-armed');
-          resetBtn.textContent = 'Ripristina tutto';
+          resetBtn.textContent = t('resetAll');
         }, 3000);
         return;
       }
       clearTimeout(resetTimer);
       resetArmed = false;
       resetBtn.classList.remove('is-armed');
-      resetBtn.textContent = 'Ripristina tutto';
+      resetBtn.textContent = t('resetAll');
       API.reset();
     });
     foot.appendChild(resetBtn);
@@ -402,8 +643,8 @@
     if (mode !== 'popup') {
       const closeBtn = el(doc, 'button', 'aura-studio-close');
       closeBtn.type = 'button';
-      closeBtn.title = 'Chiudi (Esc)';
-      closeBtn.setAttribute('aria-label', 'Chiudi');
+      closeBtn.title = t('closeTip');
+      closeBtn.setAttribute('aria-label', t('close'));
       closeBtn.innerHTML = ICONS.close;
       closeBtn.addEventListener('click', onClose);
       headActions.appendChild(closeBtn);
@@ -420,7 +661,7 @@
       const wrap = el(doc, 'div');
       const sh = el(doc, 'div', 'aura-studio-section-head');
       sh.append(
-        el(doc, 'div', 'aura-studio-section-label', 'Colori e Palette'),
+        el(doc, 'div', 'aura-studio-section-label', t('colorsPalette')),
         el(doc, 'span', 'aura-studio-active-pill', activePal.name)
       );
       wrap.appendChild(sh);
@@ -444,7 +685,7 @@
           const scr = el(doc, 'div', 'aura-mini-screen is-custom');
           scr.innerHTML = ICONS.pencil;
           const lbl = el(doc, 'div', 'aura-mini-label');
-          lbl.append(el(doc, 'span', '', 'Personalizzato'), el(doc, 'span', 'aura-mini-dot'));
+          lbl.append(el(doc, 'span', '', t('custom')), el(doc, 'span', 'aura-mini-dot'));
           customTile.append(scr, lbl);
           customTile.addEventListener('click', () => {
             API.patch({ palette: 'custom', customHex: cfg.customHex });
@@ -473,7 +714,7 @@
       input.type = 'color';
       input.className = 'aura-color-input';
       input.value = cfg.palette === 'custom' ? cfg.customHex : activePal.accent;
-      input.title = 'Scegli un colore personalizzato';
+      input.title = t('customColorTip');
       input.addEventListener('input', () => {
         hexPill.textContent = input.value;
         API.patch({ palette: 'custom', customHex: input.value });
@@ -483,8 +724,8 @@
         makeRow(
           doc,
           ICONS.pencil,
-          'Colore personalizzato',
-          'Deriva automaticamente CTA, contenitori, glow e contrasto leggibile.',
+          t('customColorTitle'),
+          t('customColorDesc'),
           ctrl
         )
       );
@@ -512,17 +753,17 @@
       const prev = webState.values[condition];
       webSaving.add(condition);
       webState.values[condition] = nextVal;
-      webStatusText = 'Salvataggio…';
+      webStatusText = t('saving');
       renderBody();
       try {
         const res = await API.setWebCondition(condition, nextVal);
         if (!mounted) return;
         if (res?.ok) {
           webNeedsRestart = true;
-          webStatusText = 'Salvato · Riavvia Steam per applicare le modifiche Web';
+          webStatusText = t('savedRestart');
         } else {
           webState.values[condition] = prev;
-          webStatusText = res?.reason || 'Errore salvataggio';
+          webStatusText = res?.reason || t('saveError');
         }
       } finally {
         webSaving.delete(condition);
@@ -547,21 +788,21 @@
       const callout = el(doc, 'div', 'aura-web-callout');
       const left = el(doc, 'div');
       const titleTxt = !webState.loaded
-        ? 'Caricamento stato Millennium…'
+        ? t('loadingMillennium')
         : !webState.available
-          ? 'API Millennium non rilevata'
+          ? t('apiMissing')
           : !webState.isAuraActive
-            ? 'Attiva Aura Expressive in Millennium per modificare le opzioni Web'
-            : 'Opzioni Web dirette (Store & Community)';
+            ? t('activateTheme')
+            : t('directWebOpts');
       const descTxt = webStatusText ||
         (webState.available && webState.isAuraActive
-          ? 'Le modifiche vengono salvate direttamente in Millennium. Per applicare le opzioni Web (Store e Community) è necessario riavviare Steam.'
-          : 'Puoi comunque gestirle dal pannello Millennium › Temi › ▾ Modifica tema.');
+          ? t('webDescActive')
+          : t('webDescInactive'));
       left.append(el(doc, 'h3', '', titleTxt), el(doc, 'p', '', descTxt));
 
       const acts = el(doc, 'div', 'aura-web-callout-actions');
       if (webNeedsRestart) {
-        const restartBtn = el(doc, 'button', 'aura-action-btn is-primary', 'Riavvia Steam');
+        const restartBtn = el(doc, 'button', 'aura-action-btn is-primary', t('restartSteam'));
         restartBtn.type = 'button';
         restartBtn.addEventListener('click', () => {
           try {
@@ -572,7 +813,7 @@
         });
         acts.appendChild(restartBtn);
       }
-      const jumpBtn = el(doc, 'button', 'aura-action-btn', 'Apri Millennium');
+      const jumpBtn = el(doc, 'button', 'aura-action-btn', t('openMillennium'));
       jumpBtn.type = 'button';
       jumpBtn.addEventListener('click', () => {
         openMillenniumSettings();
@@ -584,8 +825,8 @@
 
       const sec = el(doc, 'div');
       const sh = el(doc, 'div', 'aura-studio-section-head');
-      sh.appendChild(el(doc, 'div', 'aura-studio-section-label', 'Controlli Store & Community'));
-      if (webStatusText) sh.appendChild(el(doc, 'span', 'aura-web-status', webNeedsRestart ? 'Salvato' : webStatusText));
+      sh.appendChild(el(doc, 'div', 'aura-studio-section-label', t('webControlsLabel')));
+      if (webStatusText) sh.appendChild(el(doc, 'span', 'aura-web-status', webNeedsRestart ? t('saved') : webStatusText));
       sec.appendChild(sh);
       const card = el(doc, 'div', 'aura-studio-card');
       for (const item of WEB_ITEMS) {
@@ -598,32 +839,32 @@
     function renderShortcutsSection() {
       const sec1 = el(doc, 'div');
       const sh1 = el(doc, 'div', 'aura-studio-section-head');
-      sh1.appendChild(el(doc, 'div', 'aura-studio-section-label', 'Accesso Rapido'));
+      sh1.appendChild(el(doc, 'div', 'aura-studio-section-label', t('quickAccess')));
       sec1.appendChild(sh1);
       const card1 = el(doc, 'div', 'aura-studio-card');
 
-      const btnMill = el(doc, 'button', 'aura-action-btn', 'Apri');
+      const btnMill = el(doc, 'button', 'aura-action-btn', t('open'));
       btnMill.type = 'button';
       btnMill.addEventListener('click', () => {
         openMillenniumSettings();
         if (mode === 'overlay') onClose();
       });
-      card1.appendChild(makeRow(doc, ICONS.sliders, 'Millennium › Temi & Plugin', 'Gestisci temi, plugin, Quick CSS e opzioni Web.', btnMill));
+      card1.appendChild(makeRow(doc, ICONS.sliders, t('millenniumRowTitle'), t('millenniumRowDesc'), btnMill));
 
-      const btnSteam = el(doc, 'button', 'aura-action-btn', 'Apri');
+      const btnSteam = el(doc, 'button', 'aura-action-btn', t('open'));
       btnSteam.type = 'button';
       btnSteam.addEventListener('click', openSteamSettings);
-      card1.appendChild(makeRow(doc, ICONS.layers, 'Impostazioni Steam', 'Account, download, interfaccia e schermo.', btnSteam));
+      card1.appendChild(makeRow(doc, ICONS.layers, t('steamSettingsTitle'), t('steamSettingsDesc'), btnSteam));
       sec1.appendChild(card1);
       body.appendChild(sec1);
 
       const sec2 = el(doc, 'div');
       const sh2 = el(doc, 'div', 'aura-studio-section-head');
-      sh2.appendChild(el(doc, 'div', 'aura-studio-section-label', 'Scorciatoie da tastiera'));
+      sh2.appendChild(el(doc, 'div', 'aura-studio-section-label', t('shortcutsLabel')));
       sec2.appendChild(sh2);
       const card2 = el(doc, 'div', 'aura-studio-card');
-      card2.appendChild(makeRow(doc, ICONS.key, 'Apri Aura Studio', 'Richiama questa finestra da qualsiasi pagina di Steam.', el(doc, 'span', 'aura-kbd', 'Ctrl + Shift + A')));
-      card2.appendChild(makeRow(doc, ICONS.search, 'Ricerca rapida giochi', 'Porta il focus nella barra di ricerca della Libreria.', el(doc, 'span', 'aura-kbd', 'Ctrl + K')));
+      card2.appendChild(makeRow(doc, ICONS.key, t('openStudioTitle'), t('openStudioDesc'), el(doc, 'span', 'aura-kbd', 'Ctrl + Shift + A')));
+      card2.appendChild(makeRow(doc, ICONS.search, t('quickSearchTitle'), t('quickSearchDesc'), el(doc, 'span', 'aura-kbd', 'Ctrl + K')));
       sec2.appendChild(card2);
       body.appendChild(sec2);
     }
@@ -637,26 +878,26 @@
         const pill = body.querySelector('.aura-color-hex');
         if (pill) pill.textContent = cfg.palette === 'custom' ? cfg.customHex : (API.PRESETS[cfg.palette]?.accent || '#c084fc');
         const activeLabel = body.querySelector('.aura-studio-active-pill');
-        if (activeLabel) activeLabel.textContent = cfg.palette === 'custom' ? 'Personalizzato' : (API.PRESETS[cfg.palette]?.name || '');
+        if (activeLabel) activeLabel.textContent = cfg.palette === 'custom' ? t('custom') : (API.PRESETS[cfg.palette]?.name || '');
         return;
       }
 
       body.textContent = '';
 
       if (query) {
-        headTitle.textContent = 'Risultati ricerca';
-        headSub.textContent = `Filtro attivo per "${searchInput.value.trim()}"`;
+        headTitle.textContent = t('searchResults');
+        headSub.textContent = t('filterFor')(searchInput.value.trim());
         const matchedClient = SETTINGS_SPEC.filter((s) =>
           normSearch(`${s.title} ${s.desc} ${s.keywords}`).includes(query)
         );
         const matchedWeb = WEB_ITEMS.filter((w) =>
           normSearch(`${w.title} ${w.desc} ${w.keywords}`).includes(query)
         );
-        if (matchedClient.length) renderSpecList('Impostazioni Client (live)', matchedClient, cfg);
+        if (matchedClient.length) renderSpecList(t('clientSettingsLive'), matchedClient, cfg);
         if (matchedWeb.length) {
           const sec = el(doc, 'div');
           const sh = el(doc, 'div', 'aura-studio-section-head');
-          sh.appendChild(el(doc, 'div', 'aura-studio-section-label', 'Negozio & Community'));
+          sh.appendChild(el(doc, 'div', 'aura-studio-section-label', t('tabWeb')));
           sec.appendChild(sh);
           const card = el(doc, 'div', 'aura-studio-card');
           for (const item of matchedWeb) {
@@ -666,20 +907,20 @@
           body.appendChild(sec);
         }
         if (!matchedClient.length && !matchedWeb.length) {
-          body.appendChild(el(doc, 'div', 'aura-empty-search', 'Nessuna impostazione trovata.'));
+          body.appendChild(el(doc, 'div', 'aura-empty-search', t('noSettingsFound')));
         }
         return;
       }
 
-      const tab = TABS.find((t) => t.id === tabId) || TABS[0];
+      const tab = TABS.find((tItem) => tItem.id === tabId) || TABS[0];
       headTitle.textContent = tab.title;
       headSub.textContent = tab.sub;
 
       if (tab.id === 'appearance') {
         renderPaletteSection(cfg);
-        renderSpecList('Regolazione fine', SETTINGS_SPEC.filter((s) => s.tab === 'appearance'), cfg);
+        renderSpecList(t('fineTuning'), SETTINGS_SPEC.filter((s) => s.tab === 'appearance'), cfg);
       } else if (tab.id === 'library') {
-        renderSpecList('Layout e Dashboard', SETTINGS_SPEC.filter((s) => s.tab === 'library'), cfg);
+        renderSpecList(t('layoutDashboard'), SETTINGS_SPEC.filter((s) => s.tab === 'library'), cfg);
       } else if (tab.id === 'web') {
         renderWebSection();
       } else {

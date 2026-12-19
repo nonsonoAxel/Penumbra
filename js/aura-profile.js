@@ -7,6 +7,18 @@
 (() => {
   if (!/^\/(id|profiles)\/[^/]+\/?$/.test(location.pathname)) return;
   if (/^\/+(?:login|openid|tradeoffer)(?:\/|$)/i.test(location.pathname)) return;
+  const LANG = (() => {
+    let raw = "";
+    try {
+      raw = document.documentElement?.lang || navigator.language || "";
+    } catch {}
+    return /^it/i.test(String(raw)) ? "it" : "en";
+  })();
+  const I18N = Object.freeze({
+    en: Object.freeze({ more: "More", badges: "Badges", groups: "Groups", completion: "Completion" }),
+    it: Object.freeze({ more: "Altro", badges: "Medaglie", groups: "Gruppi", completion: "Completamento" }),
+  });
+  const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
   function safeImgUrl(u) {
     if (typeof u !== "string" || !u) return "";
     try {
@@ -176,7 +188,7 @@
       btn.className = "aura-profile-nav-more";
       btn.setAttribute("aria-expanded", "false");
       btn.setAttribute("aria-haspopup", "menu");
-      btn.title = "Altro";
+      btn.title = t("more");
       btn.innerHTML = NAV_ICONS.more;
 
       const menu = document.createElement("div");
@@ -360,7 +372,7 @@
     const badgeLabel = cleanText(badges?.querySelector(".count_link_label"));
     const groupLabel = cleanText(groups?.querySelector(".count_link_label"));
     const titleText = badges && groups
-      ? `${badgeLabel || "Medaglie"} & ${groupLabel || "Gruppi"}`
+      ? `${badgeLabel || t("badges")} & ${groupLabel || t("groups")}`
       : badgeLabel || groupLabel;
     if (titleText) {
       const title = document.createElement("div");
@@ -570,7 +582,7 @@
                 v.textContent = `${Math.round((+m[1] / +m[2]) * 100)}%`;
                 const lb = document.createElement("div");
                 lb.className = "label";
-                lb.textContent = (document.documentElement.lang || "").startsWith("it") ? "Completamento" : "Completion";
+                lb.textContent = t("completion");
                 stat.append(v, lb);
                 const cnt = statsRow.querySelector(".aura-fav-counts");
                 cnt ? cnt['before'](stat) : statsRow.appendChild(stat);

@@ -1138,10 +1138,22 @@
 
   /* ═════════════ the home header ═════════════ */
 
-  // switch «Theme language» (css/options/lang-*.css set --gd-lang); English by default
+  // switch «Theme language» (css/options/lang-*.css set --gd-lang); otherwise follow Steam UI language (English default)
   const locale = () => {
     const lang = getComputedStyle(root).getPropertyValue('--gd-lang').trim();
-    return WORDS[lang] ? lang : 'en';
+    if (WORDS[lang]) return lang;
+    let raw = '';
+    try {
+      const sh = (() => { try { return window.opener || null; } catch { return null; } })();
+      raw =
+        window.LocalizationManager?.m_strLanguage ||
+        sh?.LocalizationManager?.m_strLanguage ||
+        new URLSearchParams(location.search).get('LANGUAGE') ||
+        root.lang ||
+        navigator.language ||
+        '';
+    } catch {}
+    return /^it/i.test(String(raw)) ? 'it' : 'en';
   };
   // `sub` is the small second line under each number (switch «Home numbers: second line»);
   // `ago` is how long since a game was played, after the hours on the Big Picture chip

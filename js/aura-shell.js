@@ -47,6 +47,26 @@
     return { surface: "client-titlebar", ok: missingRequired.length === 0, missingRequired, results };
   };
 
+  const LANG = (() => {
+    let raw = "";
+    try {
+      const sh = (() => { try { return window.opener || null; } catch { return null; } })();
+      raw =
+        window.LocalizationManager?.m_strLanguage ||
+        sh?.LocalizationManager?.m_strLanguage ||
+        new URLSearchParams(location.search).get("LANGUAGE") ||
+        root.lang ||
+        navigator.language ||
+        "";
+    } catch {}
+    return /^it/i.test(String(raw)) ? "it" : "en";
+  })();
+  const I18N = Object.freeze({
+    en: Object.freeze({ studioTip: "Aura Studio — Theme settings (Ctrl+Shift+A)" }),
+    it: Object.freeze({ studioTip: "Aura Studio — Impostazioni tema (Ctrl+Shift+A)" }),
+  });
+  const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
+
   const STUDIO_BTN_ID = "aura-studio-hb";
   const STUDIO_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -63,7 +83,7 @@
       btn.id = STUDIO_BTN_ID;
       btn.type = "button";
       btn.className = "aura-header-studio-btn";
-      btn.title = "Aura Studio — Impostazioni tema (Ctrl+Shift+A)";
+      btn.title = t("studioTip");
       btn.setAttribute("aria-label", "Aura Studio");
       btn.innerHTML = STUDIO_ICON;
       btn.addEventListener("click", (e) => {
@@ -83,6 +103,7 @@
   let watchedLifted = null;
   let watchedNav = null;
   let watchedSteam = null;
+  let watchedStudio = null;
   let watchedTopbar = null;
   let watchedLiftedCtn = null;
   let resizeObserver = null;
@@ -176,11 +197,14 @@
 
     let wantIcons = forced;
     if (!wantIcons) {
-      if (!cachedNavFullW && curIcons) {
+      // Re-measure the full width on every pass while in auto-icons: a boot-time measure (before fonts/styles/username settled) must not lock icons
+      if (curIcons) {
         root.classList.remove("aura-nav-icons");
-        cachedNavFullW = nav.offsetWidth;
+        const fw = nav.offsetWidth;
+        if (fw > 0) cachedNavFullW = fw;
       }
       wantIcons = cachedNavFullW > 0 ? !fits(cachedNavFullW) : false;
+      if (curIcons && wantIcons) root.classList.add("aura-nav-icons");
     }
     if (lastNavIcons !== wantIcons || root.classList.contains("aura-nav-icons") !== wantIcons) {
       root.classList.toggle("aura-nav-icons", wantIcons);
@@ -286,17 +310,19 @@
     }
 
     // Keep ResizeObserver attached if React recreated header elements
-    if (window.ResizeObserver && (account !== watchedAccount || liftedBar !== watchedLifted || nav !== watchedNav || steam !== watchedSteam)) {
+    if (window.ResizeObserver && (account !== watchedAccount || liftedBar !== watchedLifted || nav !== watchedNav || steam !== watchedSteam || studioBtn !== watchedStudio)) {
       resizeObserver?.disconnect();
       resizeObserver = new ResizeObserver(schedule);
       if (account) resizeObserver.observe(account);
       if (liftedBar) resizeObserver.observe(liftedBar);
       if (nav) resizeObserver.observe(nav);
       if (steam) resizeObserver.observe(steam);
+      if (studioBtn) resizeObserver.observe(studioBtn); // left anchor: laid out after CSS/fonts, must re-measure
       watchedAccount = account;
       watchedLifted = liftedBar;
       watchedNav = nav;
       watchedSteam = steam;
+      watchedStudio = studioBtn;
     }
 
     if (layoutDirty) { layoutDirty = false; schedule(); }
@@ -353,6 +379,7 @@
     attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header", "data-aura-url", "data-aura-nav"] });
     window.addEventListener("resize", schedule, { passive: true });
     window.addEventListener("load", schedule);
+    document.fonts?.ready?.then(schedule);
     schedule();
     settleTimerId = setTimeout(() => { settleTimerId = null; if (!disposed) schedule(); }, 600);
     syncDnd();

@@ -623,7 +623,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 }
 
 .socialTabContainer .TabSearchButton::before {
-  content: var(--aura-search-text, "Cerca");
+  content: var(--aura-search-text, "Search");
   position: absolute !important;
   left: 14px !important;
   color: var(--aura-text-muted) !important;

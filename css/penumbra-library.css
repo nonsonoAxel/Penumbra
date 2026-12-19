@@ -1044,8 +1044,8 @@ html.pb-lib .HXrEg6CEJKI- [data-pb-sec="notes"] .pPDrGEY0Zu4- > h2.xtBr-L5Owus- 
 /* ---------- My Review, Friends, Workshop ---------- */
 html.pb-lib .HXrEg6CEJKI- .qsj2LB8fnYo- > button.DialogButton { font-size: 0 !important; }
 html.pb-lib .HXrEg6CEJKI- .qsj2LB8fnYo- > button.DialogButton::after { font-size: 12px; font-weight: 600; }
-html.pb-lib .HXrEg6CEJKI- .qsj2LB8fnYo- > button.DialogButton:first-child::after { content: "Modifica"; }
-html.pb-lib .HXrEg6CEJKI- .qsj2LB8fnYo- > button.DialogButton:last-child:not(:first-child)::after { content: "Tutte"; }
+html.pb-lib .HXrEg6CEJKI- .qsj2LB8fnYo- > button.DialogButton:first-child::after { content: var(--pb-lbl-edit, "Edit"); }
+html.pb-lib .HXrEg6CEJKI- .qsj2LB8fnYo- > button.DialogButton:last-child:not(:first-child)::after { content: var(--pb-lbl-all, "All"); }
 html.pb-lib .HXrEg6CEJKI- .Wqoi6fM3LcI- .xHIANR30EtQ- { padding: 0 !important; background: none !important; box-shadow: none !important; gap: 10px !important; min-height: 0 !important; }
 html.pb-lib .HXrEg6CEJKI- .Wqoi6fM3LcI- .xHIANR30EtQ- svg { width: 28px !important; height: 28px !important; }
 html.pb-lib .HXrEg6CEJKI- .Wqoi6fM3LcI- ._2y9DWpoXDus- { height: auto !important; }
@@ -1057,8 +1057,8 @@ html.pb-lib [data-pb-sec="friends"] ._7Ul8rpgfZss- > .oqE06HzhifA-:last-of-type 
 html.pb-lib .HXrEg6CEJKI- .pU8HUlKWkIs- { justify-content: flex-end; left: auto; }
 html.pb-lib .HXrEg6CEJKI- .pU8HUlKWkIs- > button.DialogButton { font-size: 0 !important; }
 html.pb-lib .HXrEg6CEJKI- .pU8HUlKWkIs- > button.DialogButton::after { font-size: 12px; font-weight: 600; }
-html.pb-lib .HXrEg6CEJKI- .pU8HUlKWkIs- > button.DialogButton:first-child::after { content: "Sottoscrizioni"; }
-html.pb-lib .HXrEg6CEJKI- .pU8HUlKWkIs- > button.DialogButton:last-child:not(:first-child)::after { content: "Workshop"; }
+html.pb-lib .HXrEg6CEJKI- .pU8HUlKWkIs- > button.DialogButton:first-child::after { content: var(--pb-lbl-subs, "Subscriptions"); }
+html.pb-lib .HXrEg6CEJKI- .pU8HUlKWkIs- > button.DialogButton:last-child:not(:first-child)::after { content: var(--pb-lbl-workshop, "Workshop"); }
 html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4-.pb-has-ws-acts > .EbDIB4Z1fD4- { padding-top: 0 !important; }
 html.pb-lib [data-pb-sec] .xHIANR30EtQ-.Ot1BKZbqS0E- { position: relative; padding: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; height: auto !important; }
 html.pb-lib [data-pb-sec] .xHIANR30EtQ-.Ot1BKZbqS0E- .uvGLhyxFqfM- { display: block !important; padding: 0 !important; margin: 0 !important; width: 100% !important; height: auto !important; }

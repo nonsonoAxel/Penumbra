@@ -19,6 +19,46 @@
   const STYLE_ID = 'aura-prefs';
   const root = document.documentElement;
 
+  const LANG = (() => {
+    let raw = '';
+    try {
+      const sh = (() => { try { return window.opener || null; } catch { return null; } })();
+      raw =
+        window.LocalizationManager?.m_strLanguage ||
+        sh?.LocalizationManager?.m_strLanguage ||
+        new URLSearchParams(location.search).get('LANGUAGE') ||
+        root.lang ||
+        navigator.language ||
+        '';
+    } catch {}
+    return /^it/i.test(String(raw)) ? 'it' : 'en';
+  })();
+  const I18N = Object.freeze({
+    en: Object.freeze({
+      custom: 'Custom',
+      disallowed: 'Value not allowed',
+      apiMissing: 'Millennium API unavailable',
+      notActive: 'Penumbra is not the active theme',
+      saveError: 'Save error',
+      error: 'Error',
+      customizeBtn: 'Customize Penumbra',
+      openStudioBtn: 'Open Aura Studio',
+      sidebarHint: 'Live palette, surface, card radius and Library layout. Options below control Store and Community.',
+    }),
+    it: Object.freeze({
+      custom: 'Personalizzato',
+      disallowed: 'Valore non consentito',
+      apiMissing: 'API Millennium non disponibile',
+      notActive: 'Penumbra non è il tema attivo',
+      saveError: 'Errore salvataggio',
+      error: 'Errore',
+      customizeBtn: 'Personalizza Penumbra',
+      openStudioBtn: 'Apri Aura Studio',
+      sidebarHint: 'Palette live, superficie, raggio card e layout Libreria. Le opzioni qui sotto controllano Store e Community.',
+    }),
+  });
+  const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
+
   const SELF_SRC =
     document.currentScript?.src ||
     [...document.scripts].find((s) => /\/js\/aura-studio\.js(?:[?#]|$)/.test(s.src))?.src ||
@@ -123,19 +163,19 @@
 
   // Mirrors skin.json Conditions: setWebCondition refuses anything else before touching Core_ChangeCondition or PLUGIN_LIST
   const WEB_ALLOWED = Object.freeze({
-    'Video Hero esteso (/app/)': new Set(['Esteso', 'Classico']),
-    'Trailer autoplay (/app/)': new Set(['Attivo', 'Solo copertina']),
-    'Masonry Community Hub': new Set(['Bento 4 colonne', 'Griglia Steam']),
-    'Performance chip Community': new Set(['Bilanciato', 'Ultra Fast (no blur)']),
-    "URL nell'header (Negozio)": new Set(['Attivo', 'Attivo · Solo icone', 'Nascosto', 'Attivo · Nav al centro']),
+    'Extended Hero Video (/app/)': new Set(['Extended', 'Classic']),
+    'Trailer Autoplay (/app/)': new Set(['On', 'Cover only']),
+    'Community Hub Masonry': new Set(['Bento 4 columns', 'Steam grid']),
+    'Community Chip Performance': new Set(['Balanced', 'Ultra Fast (no blur)']),
+    'URL in Header (Store)': new Set(['On', 'On · Icons only', 'Hidden', 'On · Nav centered']),
   });
 
   const WEB_DEFAULTS = Object.freeze({
-    'Video Hero esteso (/app/)': 'Esteso',
-    'Trailer autoplay (/app/)': 'Attivo',
-    'Masonry Community Hub': 'Bento 4 colonne',
-    'Performance chip Community': 'Bilanciato',
-    "URL nell'header (Negozio)": 'Attivo',
+    'Extended Hero Video (/app/)': 'Extended',
+    'Trailer Autoplay (/app/)': 'On',
+    'Community Hub Masonry': 'Bento 4 columns',
+    'Community Chip Performance': 'Balanced',
+    'URL in Header (Store)': 'On',
   });
 
   function hexToRgb(hex) {
@@ -215,7 +255,7 @@
     const container = hslToHex(h, Math.min(62, Math.max(36, s * 0.72)), 23);
     const onContainer = hslToHex(h, Math.min(90, Math.max(50, s)), 93);
     const [secondary, onSecondary] = ensureContrast((h + 26) % 360, Math.max(52, s), Math.min(84, Math.max(68, l + 5)), hslToHex((h + 26) % 360, Math.min(72, s), 13));
-    return { name: 'Personalizzato', accent, onAccent, container, onContainer, play, playText, secondary, onSecondary };
+    return { name: t('custom'), accent, onAccent, container, onContainer, play, playText, secondary, onSecondary };
   }
 
   function sanitize(raw) {
@@ -360,14 +400,14 @@
   }
 
   // The store is another origin: tell it which title-bar layout is active through the skin.json condition (applies on the next Steam start).
-  const STORE_COND = "URL nell'header (Negozio)";
+  const STORE_COND = 'URL in Header (Store)';
   let storeSyncTimer = 0;
   function scheduleStoreSync() {
     if (!isMainWindow) return;
     clearTimeout(storeSyncTimer);
     storeSyncTimer = setTimeout(async () => {
       try {
-        const want = current.urlbar === 'off' ? 'Nascosto' : current.nav === 'center' ? 'Attivo · Nav al centro' : current.header === 'icons' ? 'Attivo · Solo icone' : 'Attivo';
+        const want = current.urlbar === 'off' ? 'Hidden' : current.nav === 'center' ? 'On · Nav centered' : current.header === 'icons' ? 'On · Icons only' : 'On';
         const st = await readWebState();
         if (st.available && st.isAuraActive && st.values[STORE_COND] !== want) await setWebCondition(STORE_COND, want);
       } catch {}
@@ -550,25 +590,25 @@
 
   async function setWebCondition(condition, newData) {
     if (typeof condition !== 'string' || typeof newData !== 'string' || !Object.prototype.hasOwnProperty.call(WEB_ALLOWED, condition) || !WEB_ALLOWED[condition].has(newData)) {
-      return { ok: false, reason: 'Valore non consentito' };
+      return { ok: false, reason: t('disallowed') };
     }
     const M = getMillennium();
-    if (!M) return { ok: false, reason: 'Millennium API non disponibile' };
+    if (!M) return { ok: false, reason: t('apiMissing') };
     try {
       const plist = getPluginList();
       const resolved = await resolveActiveThemeNative(M, plist);
-      if (!resolved.ok) return { ok: false, reason: 'Millennium API non disponibile' };
+      if (!resolved.ok) return { ok: false, reason: t('apiMissing') };
       const native = resolved.native;
-      if (native !== THEME_FOLDER) return { ok: false, reason: 'Aura Expressive non è il tema attivo' };
+      if (native !== THEME_FOLDER) return { ok: false, reason: t('notActive') };
 
       const rawRes = await M.callServerMethod('core', 'Core_ChangeCondition', {
         theme: native,
         condition,
         newData,
       });
-      if (rawRes == null) return { ok: false, reason: 'Millennium API non disponibile' };
+      if (rawRes == null) return { ok: false, reason: t('apiMissing') };
       const res = typeof rawRes === 'string' ? JSON.parse(rawRes) : rawRes;
-      if (res && res.success === false) return { ok: false, reason: res.message || 'Errore salvataggio' };
+      if (res && res.success === false) return { ok: false, reason: res.message || t('saveError') };
 
       if (plist?.core) {
         if (plist.core.conditionals) {
@@ -579,11 +619,12 @@
       }
       return { ok: true };
     } catch (err) {
-      return { ok: false, reason: String(err?.message || err || 'Errore') };
+      return { ok: false, reason: String(err?.message || err || t('error')) };
     }
   }
 
   window.__AURA_STUDIO__ = {
+    LANG,
     PRESETS,
     DEFAULTS,
     WEB_DEFAULTS,
@@ -658,7 +699,7 @@
     }
     const row = document.querySelector(`.MillenniumThemes_ThemeItem[data-theme-folder-name-on-disk="${CSS.escape(THEME_FOLDER)}"]`);
     if (row && !row.querySelector('[data-aura-studio]')) {
-      const btn = makeTriggerButton(row.ownerDocument, 'Personalizza Aura');
+      const btn = makeTriggerButton(row.ownerDocument, t('customizeBtn'));
       const actions =
         row.querySelector('.DialogDropDown, .MillenniumButton, button.SettingsDialogButton')?.parentElement ||
         row.lastElementChild ||
@@ -670,14 +711,14 @@
     const drawer = document.querySelector('.MillenniumDesktopSidebar_Content');
     if (drawer && !drawer.querySelector('[data-aura-studio]')) {
       const text = drawer.textContent || '';
-      if (/Aura Expressive|Video Hero esteso|Masonry Community/i.test(text)) {
+      if (/Penumbra|Aura Expressive|Extended Hero Video|Community Hub Masonry|Video Hero esteso|Masonry Community/i.test(text)) {
         const banner = drawer.ownerDocument.createElement('div');
         banner.className = 'aura-studio-sidebar-banner';
         banner.dataset.auraStudio = 'banner';
-        const btn = makeTriggerButton(drawer.ownerDocument, 'Apri Aura Studio');
+        const btn = makeTriggerButton(drawer.ownerDocument, t('openStudioBtn'));
         const hint = drawer.ownerDocument.createElement('div');
         hint.className = 'aura-studio-sidebar-hint';
-        hint.textContent = 'Palette live, superficie, raggio card e layout Libreria. Le opzioni qui sotto controllano Store e Community.';
+        hint.textContent = t('sidebarHint');
         banner.append(btn, hint);
         drawer.insertBefore(banner, drawer.firstChild);
       }

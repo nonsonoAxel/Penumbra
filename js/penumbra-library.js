@@ -10,6 +10,171 @@
   try { window.__PENUMBRA_LIB_CLEANUP__?.(); } catch {}
   root.dataset.pbJs = '1';
 
+  const LANG = (() => {
+    let raw = '';
+    try {
+      const sh = (() => { try { return window.opener || null; } catch { return null; } })();
+      raw =
+        window.LocalizationManager?.m_strLanguage ||
+        sh?.LocalizationManager?.m_strLanguage ||
+        new URLSearchParams(location.search).get('LANGUAGE') ||
+        root.lang ||
+        navigator.language ||
+        '';
+    } catch {}
+    return /^it/i.test(String(raw)) ? 'it' : 'en';
+  })();
+  const IS_IT = LANG === 'it';
+  const LOCALE = IS_IT ? 'it-IT' : 'en-US';
+  const API_LANG = IS_IT ? 'italian' : 'english';
+  const I18N = Object.freeze({
+    en: Object.freeze({
+      lblEdit: 'Edit',
+      lblAll: 'All',
+      lblSubs: 'Subscriptions',
+      lblWorkshop: 'Workshop',
+      reviews: ['', 'Overwhelmingly Negative', 'Very Negative', 'Negative', 'Mostly Negative', 'Mixed', 'Mostly Positive', 'Positive', 'Very Positive', 'Overwhelmingly Positive'],
+      deck: ['', 'Unsupported', 'Playable', 'Verified'],
+      navAch: 'Achievements',
+      navNews: 'News',
+      navShots: 'Screenshots',
+      navAct: 'Activity',
+      navFriends: 'Friends',
+      navDlc: 'DLC',
+      tierL: 'Legendary',
+      tierE: 'Epic',
+      tierR: 'Rare',
+      tierN: 'Uncommon',
+      tierC: 'Common',
+      evBroadcast: 'Broadcast',
+      evRelease: 'Release',
+      evEvent: 'Event',
+      evUpdate: 'Update',
+      evNews: 'News',
+      hltbMain: 'Main Story',
+      hltbPlus: 'Main + Extra',
+      hltb100: '100%',
+      installed: 'Installed',
+      inLibrary: 'In your library',
+      gameFallback: 'Game',
+      minPlayed: 'Minutes played',
+      hoursPlayed: 'Hours played',
+      completion: 'Completion',
+      positiveReviews: 'Positive reviews',
+      activePlayers: 'Active players',
+      overview: 'Overview',
+      hiddenAch: 'Hidden achievement',
+      showMyAch: 'Show my achievements',
+      completed: 'Completed',
+      inProgress: 'In progress',
+      notStarted: 'Not started',
+      unlockedOf: (g, tot) => `${g} of ${tot} achievements unlocked`,
+      allUnlocked: 'all unlocked',
+      remaining: (n) => `${n} remaining`,
+      rarestSoFar: (name, p) => ` · rarest so far: ${name}, ${p}% of players`,
+      recentUnlocks: 'Recent unlocks',
+      ofPlayers: (p) => `${p}% of players`,
+      showLess: 'Show less',
+      showAll: (n) => `Show all (${n})`,
+      latest: 'Latest',
+      prev: 'Previous',
+      next: 'Next',
+      copyLabel: 'Copy',
+      switchLabel: 'Switch',
+      playedToday: 'Played today',
+      yourActivity: 'Your activity',
+      minPlayedUnit: 'minutes played',
+      totalHoursUnit: 'total hours',
+      lastPlayed: 'Last played',
+      library: 'Library',
+      ready: 'Ready',
+      installedOnPc: 'Installed on this PC',
+      notInstalled: 'Not installed yet',
+      inLibrarySince: 'In library since',
+      details: 'Details',
+      developer: 'Developer',
+      publisher: 'Publisher',
+      genre: 'Genre',
+      releaseDate: 'Release date',
+      reviewsLabel: 'Reviews',
+    }),
+    it: Object.freeze({
+      lblEdit: 'Modifica',
+      lblAll: 'Tutte',
+      lblSubs: 'Sottoscrizioni',
+      lblWorkshop: 'Workshop',
+      reviews: ['', 'Estremamente negativa', 'Molto negativa', 'Negativa', 'Perlopiù negativa', 'Nella media', 'Perlopiù positiva', 'Positiva', 'Molto positiva', 'Estremamente positiva'],
+      deck: ['', 'Non supportato', 'Giocabile', 'Verificato'],
+      navAch: 'Achievement',
+      navNews: 'Notizie',
+      navShots: 'Screenshot',
+      navAct: 'Attività',
+      navFriends: 'Amici',
+      navDlc: 'DLC',
+      tierL: 'Leggendario',
+      tierE: 'Epico',
+      tierR: 'Raro',
+      tierN: 'Non comune',
+      tierC: 'Comune',
+      evBroadcast: 'Trasmissione',
+      evRelease: 'Uscita',
+      evEvent: 'Evento',
+      evUpdate: 'Aggiornamento',
+      evNews: 'Notizie',
+      hltbMain: 'Storia principale',
+      hltbPlus: 'Storia + Extra',
+      hltb100: '100%',
+      installed: 'Installato',
+      inLibrary: 'Nella tua libreria',
+      gameFallback: 'Gioco',
+      minPlayed: 'Minuti di gioco',
+      hoursPlayed: 'Ore di gioco',
+      completion: 'Completamento',
+      positiveReviews: 'Recensioni positive',
+      activePlayers: 'Giocatori attivi',
+      overview: 'Panoramica',
+      hiddenAch: 'Achievement nascosto',
+      showMyAch: 'Mostra i miei achievement',
+      completed: 'Completato',
+      inProgress: 'In corso',
+      notStarted: 'Da iniziare',
+      unlockedOf: (g, tot) => `${g} di ${tot} obiettivi sbloccati`,
+      allUnlocked: 'tutti sbloccati',
+      remaining: (n) => `ne mancano ${n}`,
+      rarestSoFar: (name, p) => ` · il più raro finora: ${name}, ${p}% dei giocatori`,
+      recentUnlocks: 'Sblocchi recenti',
+      ofPlayers: (p) => `${p}% dei giocatori`,
+      showLess: 'Mostra meno',
+      showAll: (n) => `Mostra tutti (${n})`,
+      latest: 'Più recenti',
+      prev: 'Precedenti',
+      next: 'Successive',
+      copyLabel: 'Copia',
+      switchLabel: 'Cambia',
+      playedToday: 'Giocato oggi',
+      yourActivity: 'La tua attività',
+      minPlayedUnit: 'minuti giocati',
+      totalHoursUnit: 'ore totali',
+      lastPlayed: 'Ultimo avvio',
+      library: 'Libreria',
+      ready: 'Pronto',
+      installedOnPc: 'Installato su questo PC',
+      notInstalled: 'Non ancora installato',
+      inLibrarySince: 'In libreria dal',
+      details: 'Dettagli',
+      developer: 'Sviluppatore',
+      publisher: 'Editore',
+      genre: 'Genere',
+      releaseDate: 'Data di rilascio',
+      reviewsLabel: 'Recensioni',
+    }),
+  });
+  const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
+  root.style.setProperty('--pb-lbl-edit', JSON.stringify(t('lblEdit')));
+  root.style.setProperty('--pb-lbl-all', JSON.stringify(t('lblAll')));
+  root.style.setProperty('--pb-lbl-subs', JSON.stringify(t('lblSubs')));
+  root.style.setProperty('--pb-lbl-workshop', JSON.stringify(t('lblWorkshop')));
+
   // Central selector map for Library Game Page (Steam build 2026-12-16).
   // Update ONLY here after a Steam class rehash; run window.__PENUMBRA_LIB_SELFCHECK__() or tools/selector-check.mjs to triage.
   const SEL = Object.freeze({
@@ -100,9 +265,21 @@
     right: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
     chev: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
   };
-  const REVIEWS_IT = ['', 'Estremamente negativa', 'Molto negativa', 'Negativa', 'Perlopiù negativa', 'Nella media', 'Perlopiù positiva', 'Positiva', 'Molto positiva', 'Estremamente positiva'];
-  const DECK_IT = ['', 'Non supportato', 'Giocabile', 'Verificato'];
-  // [key, title regex, column, order]. Steam's achievement section becomes 'achsteam' (ours replaces it).
+  const REVIEWS_LOC = t('reviews');
+  const DECK_LOC = t('deck');
+  // Language-independent React fiber memoizedProps.name mapping -> [key, col, order]
+  const SECTION_BY_FIBER = Object.freeze({
+    achievements: ['achsteam', 1, 10],
+    screenshots: ['shots', 1, 30],
+    activity: ['act', 1, 40],
+    activityrollup: ['featured', 1, 20],
+    community: ['community', 1, 60],
+    friends: ['friends', 2, 30],
+    dlc: ['dlc', 2, 40],
+    cards: ['cards', 2, 50],
+    notes: ['notes', 2, 60],
+  });
+  // Fallback title regexes (IT/EN) if React fiber name is unavailable
   const SECTIONS = [
     ['achsteam', /achievement|obiettiv/i, 1, 10],
     ['shots', /registrazion|screenshot/i, 1, 30],
@@ -114,17 +291,17 @@
     ['notes', /^note|notes/i, 2, 60],
   ];
   const NAV = [
-    ['ach', 'Achievement', ICON.ach, 1, 10],
-    ['news', 'Notizie', ICON.news, 1, 20],
-    ['shots', 'Screenshot', ICON.shots, 1, 30],
-    ['act', 'Attività', ICON.act, 1, 40],
-    ['friends', 'Amici', ICON.friends, 2, 30],
-    ['dlc', 'DLC', ICON.dlc, 2, 40],
+    ['ach', t('navAch'), ICON.ach, 1, 10],
+    ['news', t('navNews'), ICON.news, 1, 20],
+    ['shots', t('navShots'), ICON.shots, 1, 30],
+    ['act', t('navAct'), ICON.act, 1, 40],
+    ['friends', t('navFriends'), ICON.friends, 2, 30],
+    ['dlc', t('navDlc'), ICON.dlc, 2, 40],
   ];
-  const TIERS = [[5, 'L', 'Leggendario'], [12, 'E', 'Epico'], [30, 'R', 'Raro'], [60, 'N', 'Non comune'], [101, 'C', 'Comune']];
+  const TIERS = [[5, 'L', t('tierL')], [12, 'E', t('tierE')], [30, 'R', t('tierR')], [60, 'N', t('tierN')], [101, 'C', t('tierC')]];
   const tierOf = (p) => TIERS.find(([max]) => p <= max) || TIERS[4];
-  const pct1 = (p) => (Math.round(Number(p || 0) * 10) / 10).toLocaleString('it-IT');
-  const EVENT_KIND = { 9: 'Trasmissione', 10: 'Uscita', 11: 'Evento', 12: 'Aggiornamento', 13: 'Aggiornamento', 14: 'Aggiornamento', 15: 'Uscita', 16: 'Aggiornamento', 20: 'Trasmissione', 22: 'Evento', 28: 'Notizie' };
+  const pct1 = (p) => (Math.round(Number(p || 0) * 10) / 10).toLocaleString(LOCALE);
+  const EVENT_KIND = { 9: t('evBroadcast'), 10: t('evRelease'), 11: t('evEvent'), 12: t('evUpdate'), 13: t('evUpdate'), 14: t('evUpdate'), 15: t('evRelease'), 16: t('evUpdate'), 20: t('evBroadcast'), 22: t('evEvent'), 28: t('evNews') };
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const txt = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -272,14 +449,14 @@
   const currentRoute = () => { try { return historyObj()?.location?.pathname || ''; } catch { return ''; } };
   const routeAppId = () => Number(GAME_ROUTE_RE.exec(currentRoute())?.[1] || 0);
 
-  const dateFmtFull = (() => { try { return new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return null; } })();
-  const dateFmtShort = (() => { try { return new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short' }); } catch { return null; } })();
+  const dateFmtFull = (() => { try { return new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return null; } })();
+  const dateFmtShort = (() => { try { return new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short' }); } catch { return null; } })();
   function fmtHours(minutes) {
     const m = Number(minutes) || 0;
     if (m <= 0) return '0';
     if (m < 60) return `${Math.round(m)}m`;
     const h = m / 60;
-    return h >= 100 ? Math.round(h).toLocaleString('it-IT') : (Math.round(h * 10) / 10).toLocaleString('it-IT');
+    return h >= 100 ? Math.round(h).toLocaleString(LOCALE) : (Math.round(h * 10) / 10).toLocaleString(LOCALE);
   }
   function fmtDate(rt) {
     const t = Number(rt) || 0;
@@ -368,7 +545,7 @@
     if (storeInflight.has(appid)) return null;
     storeCache.set(appid, null);
     pendingForRoute++;
-    const p = fetch(`https://store.steampowered.com/api/appdetails?appids=${sid}&l=italian&cc=it`, { credentials: 'omit' })
+    const p = fetch(`https://store.steampowered.com/api/appdetails?appids=${sid}&l=${API_LANG}${IS_IT ? '&cc=it' : ''}`, { credentials: 'omit' })
       .then((r) => r.json())
       .then((j) => {
         const d = j?.[sid]?.data;
@@ -415,11 +592,11 @@
       .then((r) => {
         const j = typeof r === 'string' ? JSON.parse(r) : r;
         const x = j?.success ? j.data : null;
-        const items = x ? [['comp_main', 'Storia principale'], ['comp_plus', 'Storia + Extra'], ['comp_100', '100%']]
+        const items = x ? [['comp_main', t('hltbMain')], ['comp_plus', t('hltbPlus')], ['comp_100', t('hltb100')]]
           .filter(([k]) => Number(x[k]) > 0)
           .map(([k, labelIt]) => {
             const num = Number(x[k]);
-            return { num, labelIt, time: `${(Math.round(num * 10) / 10).toLocaleString('it-IT')}h` };
+            return { num, labelIt, time: `${(Math.round(num * 10) / 10).toLocaleString(LOCALE)}h` };
           }) : [];
         const gid = validId(x?.game_id);
         const val = items.length ? { items, id: gid ? Number(gid) : 0 } : { none: true };
@@ -477,7 +654,7 @@
     if (newsInflight.has(appid)) return null;
     newsCache.set(appid, null);
     pendingForRoute++;
-    const p = fetch(`https://store.steampowered.com/events/ajaxgetadjacentpartnerevents/?appid=${sid}&count_before=0&count_after=12&l=italian`, { credentials: 'omit' })
+    const p = fetch(`https://store.steampowered.com/events/ajaxgetadjacentpartnerevents/?appid=${sid}&count_before=0&count_after=12&l=${API_LANG}`, { credentials: 'omit' })
       .then((r) => r.json())
       .then((j) => {
         const items = (j?.events || []).filter((e) => !e.hidden).map((e) => {
@@ -490,7 +667,7 @@
           return {
             gid,
             title: e.event_name || e.announcement_body?.headline || '',
-            kind: EVENT_KIND[e.event_type] || 'Notizie',
+            kind: EVENT_KIND[e.event_type] || t('evNews'),
             time: Number(e.rtime32_start_time || e.announcement_body?.posttime || 0),
             img: clan && file ? safeImgUrl(`https://clan.akamai.steamstatic.com/images/${clan}/${file}`) : '',
           };
@@ -523,6 +700,20 @@
     hltbData(appid, ov);
   }
 
+  let cachedFiberKey = '';
+  function sectionNameFromFiber(el) {
+    try {
+      if (!cachedFiberKey || !(cachedFiberKey in el)) {
+        cachedFiberKey = Object.keys(el).find((k) => k.startsWith('__reactFiber')) || '';
+      }
+      for (let f = cachedFiberKey ? el[cachedFiberKey] : null, d = 0; f && d < 6; f = f.return, d++) {
+        const n = f.memoizedProps?.name;
+        if (typeof n === 'string' && n) return n.toLowerCase();
+      }
+    } catch {}
+    return '';
+  }
+
   function tagSections(page, content, left, right) {
     const found = {};
     const c = content || page.querySelector(SEL.content);
@@ -530,13 +721,19 @@
     const rightEl = right || c.querySelector(SEL.right);
     for (const sec of c.querySelectorAll(SEL.section)) {
       const fromRight = rightEl ? rightEl.contains(sec) : Boolean(sec.closest(SEL.right));
-      const title = txt(sec.querySelector(SEL.sectionTitle));
       let key = sec.querySelector(SEL.featured) ? 'featured' : '';
       let col = fromRight ? 2 : 1;
       let order = fromRight ? 70 : 50;
       if (key) order = 20;
       else {
-        for (const [k, re, cl, o] of SECTIONS) if (re.test(title)) { key = k; col = cl; order = o; break; }
+        const fn = sectionNameFromFiber(sec);
+        const mapped = fn && Object.prototype.hasOwnProperty.call(SECTION_BY_FIBER, fn) ? SECTION_BY_FIBER[fn] : null;
+        if (mapped) {
+          [key, col, order] = mapped;
+        } else {
+          const title = txt(sec.querySelector(SEL.sectionTitle));
+          for (const [k, re, cl, o] of SECTIONS) if (re.test(title)) { key = k; col = cl; order = o; break; }
+        }
       }
       key ||= 'other';
       const ds = sec.dataset;
@@ -601,8 +798,9 @@
     if (bar) {
       for (const s of bar.querySelectorAll(SEL.stat)) {
         const lbl = txt(s.querySelector(SEL.statLabel));
-        if (!achRaw && /achievement|obiettiv/i.test(lbl)) achRaw = txt(s.querySelector(SEL.statValue));
-        else if (!playersRaw && /players|giocatori/i.test(lbl)) playersRaw = txt(s.querySelector(SEL.statValue));
+        const val = txt(s.querySelector(SEL.statValue));
+        if (!achRaw && (/achievement|obiettiv/i.test(lbl) || /^\d+\s*\/\s*\d+$/.test(val))) achRaw = val;
+        else if (!playersRaw && /players|giocatori/i.test(lbl)) playersRaw = val;
       }
     }
     const am = achRaw.match(/(\d+)\s*\/\s*(\d+)/);
@@ -627,10 +825,10 @@
       installed: Boolean(ov?.installed),
       reviewScore,
       reviewPct,
-      reviewLabel: REVIEWS_IT[reviewScore] || '',
+      reviewLabel: REVIEWS_LOC[reviewScore] || '',
       reviewTone: reviewScore >= 6 ? 'positive' : reviewScore === 5 ? 'mixed' : reviewScore > 0 ? 'negative' : 'none',
       metaScore: Number(ov?.metacritic_score || 0),
-      deckLabel: DECK_IT[(Number(ov?.steam_hw_compat_category_packed) || 0) & 3] || '',
+      deckLabel: DECK_LOC[(Number(ov?.steam_hw_compat_category_packed) || 0) & 3] || '',
       facts: facts && !facts.none ? facts : null,
       ach,
       players: /\d/.test(playersRaw) ? playersRaw : '',
@@ -662,18 +860,18 @@
     el.innerHTML =
       `<div class="pb-lib-cap">${d.cover ? `<img src="${esc(d.cover)}" alt="">` : ''}</div>` +
       '<div class="pb-lib-id-main">' +
-        `<div class="pb-lib-id-top"><span class="pb-lib-status-pill${d.installed ? ' is-inst' : ''}">${d.installed ? 'Installato' : 'Nella tua libreria'}</span></div>` +
-        `<h1 class="pb-lib-title">${esc(d.name || 'Gioco')}</h1>` +
+        `<div class="pb-lib-id-top"><span class="pb-lib-status-pill${d.installed ? ' is-inst' : ''}">${esc(d.installed ? t('installed') : t('inLibrary'))}</span></div>` +
+        `<h1 class="pb-lib-title">${esc(d.name || t('gameFallback'))}</h1>` +
         (metaLine ? `<div class="pb-lib-meta">${esc(metaLine)}</div>` : '') +
         (chips.length ? `<div class="pb-chips">${chips.join('')}</div>` : '') +
       '</div>';
   }
 
   function navStats(d) {
-    const s = [[fmtHours(d.minutes), d.minutes > 0 && d.minutes < 60 ? 'Minuti di gioco' : 'Ore di gioco', true]];
-    if (d.ach) s.push([`${Number(d.ach.pct)}%`, 'Completamento', false, Number(d.ach.pct)]);
-    else if (d.reviewPct > 0) s.push([`${Number(d.reviewPct)}%`, 'Recensioni positive', false]);
-    if (d.players) s.push([d.players, 'Giocatori attivi', false]);
+    const s = [[fmtHours(d.minutes), d.minutes > 0 && d.minutes < 60 ? t('minPlayed') : t('hoursPlayed'), true]];
+    if (d.ach) s.push([`${Number(d.ach.pct)}%`, t('completion'), false, Number(d.ach.pct)]);
+    else if (d.reviewPct > 0) s.push([`${Number(d.reviewPct)}%`, t('positiveReviews'), false]);
+    if (d.players) s.push([d.players, t('activePlayers'), false]);
     else if (d.metaScore > 0) s.push([String(Number(d.metaScore)), 'Metacritic', false]);
     return `<div class="pb-nav-stats">${s.map(([v, l, a, bar]) =>
       `<div class="pb-num${a ? ' is-accent' : ''}"><b>${esc(v)}</b><span>${esc(l)}</span>` +
@@ -684,7 +882,7 @@
 
   function sectionCount(key, sec, d) {
     if (key === 'ach' && d.ach) return `${Number(d.ach.got)}/${Number(d.ach.total)}`;
-    if (key === 'friends') { const m = txt(sec).match(/(\d+)\s+amic/i); return m ? m[1] : ''; }
+    if (key === 'friends') { const m = txt(sec).match(/(\d+)\s+(?:amic|friend)/i); return m ? m[1] : ''; }
     if (key === 'news') return String(foundNewsCount(sec) || '');
     if (key === 'dlc') { const m = txt(sec).match(/(\d+)\s*DLC/i); return m ? m[1] : String(sec.querySelectorAll('img').length || ''); }
     return '';
@@ -704,7 +902,7 @@
     if (tabs && nav.nextElementSibling !== tabs) tabs['before'](nav);
     else if (!tabs && !nav.isConnected) page.append(nav);
     // Pure data-attribute ordering (col 1 first, then col 2, by pbOrder) — zero getBoundingClientRect!
-    const items = [{ id: 'top', label: 'Panoramica', icon: ICON.over, col: 0, order: -1 }];
+    const items = [{ id: 'top', label: t('overview'), icon: ICON.over, col: 0, order: -1 }];
     for (const [k, label, icon, defCol, defOrd] of NAV) {
       const sec = found[k];
       if (!sec || sec.hidden) continue;
@@ -817,27 +1015,27 @@
       const ico = (a) => {
         const [, l] = tierOf(a.flAchieved);
         const hidden = a.bHidden && !a.bAchieved;
-        const tip = hidden ? 'Achievement nascosto' : `${a.strName} — ${a.strDescription || ''}${hasRarity ? ` (${pct1(a.flAchieved)}%)` : ''}`;
+        const tip = hidden ? t('hiddenAch') : `${a.strName} — ${a.strDescription || ''}${hasRarity ? ` (${pct1(a.flAchieved)}%)` : ''}`;
         const imgUrl = safeImgUrl(a.strImage);
         const tCls = hasRarity ? ` t-${l}` : '';
         return `<span class="pb-ach-ico${tCls}${a.bAchieved ? ' is-got' : ''}" title="${esc(tip)}">${hidden ? '<b>?</b>' : (imgUrl ? `<img src="${esc(imgUrl)}" alt="" loading="lazy" decoding="async">` : '')}${hasRarity ? `<i>${l}</i>` : ''}</span>`;
       };
       card.innerHTML =
-        '<div class="pb-card-head"><h3 class="pb-card-title">Achievement</h3><button type="button" class="pb-card-link" data-pb-act="steam-ach">Mostra i miei achievement</button></div>' +
+        `<div class="pb-card-head"><h3 class="pb-card-title">${esc(t('navAch'))}</h3><button type="button" class="pb-card-link" data-pb-act="steam-ach">${esc(t('showMyAch'))}</button></div>` +
         '<div class="pb-ach-sum">' +
           `<span class="pb-ach-emblem">${ICON.trophy}</span>` +
-          `<div class="pb-ach-sumtext"><span class="pb-eyebrow">${done ? 'Completato' : got.length ? 'In corso' : 'Da iniziare'} · ${Number(pct)}%</span>` +
-          `<b>${Number(got.length)} di ${Number(total)} obiettivi sbloccati</b>` +
-          `<span class="pb-ach-sub">${done ? 'tutti sbloccati' : `ne mancano ${Number(total - got.length)}`}${hasRarity && rarest ? ` · il più raro finora: ${esc(rarest.strName)}, ${pct1(rarest.flAchieved)}% dei giocatori` : ''}</span></div>` +
-          (tiers.length ? `<div class="pb-ach-tiers">${tiers.map((t) => `<span class="pb-ach-tier t-${t.l}" title="${esc(t.label)}"><span class="pb-ach-tier-ico">${ICON.trophy}<i>${t.l}</i></span><em>${t.got === t.total || t.l === 'N' || t.l === 'C' ? Number(t.got) : `${Number(t.got)}/${Number(t.total)}`}</em></span>`).join('')}</div>` : '') +
+          `<div class="pb-ach-sumtext"><span class="pb-eyebrow">${esc(done ? t('completed') : got.length ? t('inProgress') : t('notStarted'))} · ${Number(pct)}%</span>` +
+          `<b>${esc(t('unlockedOf')(Number(got.length), Number(total)))}</b>` +
+          `<span class="pb-ach-sub">${esc(done ? t('allUnlocked') : t('remaining')(Number(total - got.length)))}${hasRarity && rarest ? esc(t('rarestSoFar')(rarest.strName, pct1(rarest.flAchieved))) : ''}</span></div>` +
+          (tiers.length ? `<div class="pb-ach-tiers">${tiers.map((tr) => `<span class="pb-ach-tier t-${tr.l}" title="${esc(tr.label)}"><span class="pb-ach-tier-ico">${ICON.trophy}<i>${tr.l}</i></span><em>${tr.got === tr.total || tr.l === 'N' || tr.l === 'C' ? Number(tr.got) : `${Number(tr.got)}/${Number(tr.total)}`}</em></span>`).join('')}</div>` : '') +
         '</div>' +
-        (recent.length ? '<div class="pb-eyebrow pb-ach-recent-k">Sblocchi recenti</div><div class="pb-ach-recent">' + recent.map((a) => {
+        (recent.length ? `<div class="pb-eyebrow pb-ach-recent-k">${esc(t('recentUnlocks'))}</div><div class="pb-ach-recent">` + recent.map((a) => {
           const [, l, label] = tierOf(a.flAchieved);
-          const meta = hasRarity ? `${esc(fmtDate(a.rtUnlocked))} · <em class="t-${l}">${esc(label)}</em> · ${pct1(a.flAchieved)}% dei giocatori` : esc(fmtDate(a.rtUnlocked));
+          const meta = hasRarity ? `${esc(fmtDate(a.rtUnlocked))} · <em class="t-${l}">${esc(label)}</em> · ${esc(t('ofPlayers')(pct1(a.flAchieved)))}` : esc(fmtDate(a.rtUnlocked));
           return `<div class="pb-ach-rec">${ico(a)}<div><b>${esc(a.strName)}</b><span>${meta}</span></div></div>`;
         }).join('') + '</div>' : '') +
         (ordered.length ? `<div class="pb-ach-row">${ordered.map(ico).join('')}</div>` : '') +
-        (total > 6 ? `<button type="button" class="pb-ach-more" data-pb-act="fold"><span>${card.dataset.pbFold === 'open' ? 'Mostra meno' : `Mostra tutti (${Number(total)})`}</span>${ICON.chev}</button>` : '');
+        (total > 6 ? `<button type="button" class="pb-ach-more" data-pb-act="fold"><span>${esc(card.dataset.pbFold === 'open' ? t('showLess') : t('showAll')(Number(total)))}</span>${ICON.chev}</button>` : '');
       achRowSig.delete(card);
     }
     observeSpan(card);
@@ -872,7 +1070,7 @@
     if (b.dataset.pbAct === 'fold') {
       const open = card.dataset.pbFold !== 'open';
       card.dataset.pbFold = open ? 'open' : 'closed';
-      b.querySelector('span').textContent = open ? 'Mostra meno' : `Mostra tutti (${card.querySelectorAll('.pb-ach-row > .pb-ach-ico').length})`;
+      b.querySelector('span').textContent = open ? t('showLess') : t('showAll')(card.querySelectorAll('.pb-ach-row > .pb-ach-ico').length);
     } else {
       card.closest(SEL.content)?.querySelector('[data-pb-sec="achsteam"] button.DialogButton')?.click();
     }
@@ -930,10 +1128,10 @@
     if (card.dataset.pbSig !== sig) {
       card.dataset.pbSig = sig;
       card.innerHTML =
-        `<div class="pb-card-head"><h3 class="pb-card-title">Notizie</h3><div class="pb-news-arrows"><button type="button" data-pb-dir="-1" aria-label="Precedenti">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="Successive">${ICON.right}</button></div></div>` +
+        `<div class="pb-card-head"><h3 class="pb-card-title">${esc(t('navNews'))}</h3><div class="pb-news-arrows"><button type="button" data-pb-dir="-1" aria-label="${esc(t('prev'))}">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="${esc(t('next'))}">${ICON.right}</button></div></div>` +
         '<div class="pb-news-track">' + items.map((n, i) => {
           const src = safeImgUrl(n.img || hero);
-          return `<button type="button" class="pb-news-card" data-pb-gid="${esc(n.gid)}"><span class="pb-news-art">${src ? `<img src="${esc(src)}" alt=""${i < 4 ? '' : ' loading="lazy"'} decoding="async">` : ''}${i === 0 ? '<em>Più recenti</em>' : ''}</span>` +
+          return `<button type="button" class="pb-news-card" data-pb-gid="${esc(n.gid)}"><span class="pb-news-art">${src ? `<img src="${esc(src)}" alt=""${i < 4 ? '' : ' loading="lazy"'} decoding="async">` : ''}${i === 0 ? `<em>${esc(t('latest'))}</em>` : ''}</span>` +
             `<span class="pb-news-kind">${esc(n.kind)} · ${esc(fmtShortDate(n.time))}</span><b class="pb-news-title">${esc(n.title)}</b></button>`;
         }).join('') + '</div>';
     }
@@ -994,7 +1192,7 @@
       ctl = document.createElement('div');
       ctl.className = 'pb-shots-arrows pb-news-arrows';
       ctl.hidden = true;
-      ctl.innerHTML = `<button type="button" data-pb-dir="-1" aria-label="Precedenti">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="Successivi">${ICON.right}</button>`;
+      ctl.innerHTML = `<button type="button" data-pb-dir="-1" aria-label="${esc(t('prev'))}">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="${esc(t('next'))}">${ICON.right}</button>`;
       ctl.addEventListener('click', (e) => {
         const b = e.target.closest('[data-pb-dir]');
         const track = b && sec.querySelector(SEL.shotsTrack);
@@ -1020,7 +1218,7 @@
     if (cpWrap && cpWrap.parentElement === card && !cpWrap.classList.contains('pb-copy-orig')) cpWrap.classList.add('pb-copy-orig');
     const link = cp.querySelector(SEL.copyLink) || cp.querySelector('a');
     const full = [...cp.childNodes].filter((n) => n !== link && !(link && n.contains(link))).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
-    const leaf = [...cp.querySelectorAll('*')].find((e) => !e.children.length && !(link && link.contains(e)) && /\S/.test(e.textContent) && e.textContent.trim().length <= 32 && !/condivi|ultimo|copia|offline|online/i.test(e.textContent));
+    const leaf = [...cp.querySelectorAll('*')].find((e) => !e.children.length && !(link && link.contains(e)) && /\S/.test(e.textContent) && e.textContent.trim().length <= 32 && !/condivi|share|ultimo|last|copia|copy|offline|online/i.test(e.textContent));
     const name = leaf ? leaf.textContent.trim() : '';
     const img = safeImgUrl(cp.querySelector('img')?.getAttribute('src') || '');
     const sig = [full, name, img, link ? 1 : 0].join('|');
@@ -1035,7 +1233,7 @@
     if (line.dataset.pbSig === sig) return;
     line.dataset.pbSig = sig;
     line.title = full;
-    line.innerHTML = '<span class="pb-copy-k">Copia</span>' + (img ? `<img src="${esc(img)}" alt="">` : '') + (name ? `<span class="pb-copy-n">${esc(name)}</span>` : '') + (link ? '<button type="button" class="pb-copy-a">Cambia</button>' : '');
+    line.innerHTML = `<span class="pb-copy-k">${esc(t('copyLabel'))}</span>` + (img ? `<img src="${esc(img)}" alt="">` : '') + (name ? `<span class="pb-copy-n">${esc(name)}</span>` : '') + (link ? `<button type="button" class="pb-copy-a">${esc(t('switchLabel'))}</button>` : '');
   }
 
   // Attivita': text-only rows, paged (4 rows per page), cols from window.innerWidth (zero getComputedStyle)
@@ -1154,7 +1352,7 @@
     if (!ctl) {
       ctl = document.createElement('div');
       ctl.className = 'pb-act-arrows pb-news-arrows';
-      ctl.innerHTML = `<button type="button" data-pb-dir="-1" aria-label="Precedenti">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="Successive">${ICON.right}</button>`;
+      ctl.innerHTML = `<button type="button" data-pb-dir="-1" aria-label="${esc(t('prev'))}">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="${esc(t('next'))}">${ICON.right}</button>`;
       ctl.addEventListener('click', (e) => {
         const bt = e.target.closest('[data-pb-dir]');
         if (!bt || bt['disabled']) return;
@@ -1210,7 +1408,7 @@
     if (!ctl) {
       ctl = document.createElement('div');
       ctl.className = 'pb-comm-arrows pb-news-arrows';
-      ctl.innerHTML = `<button type="button" data-pb-dir="-1" aria-label="Precedenti">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="Successivi">${ICON.right}</button>`;
+      ctl.innerHTML = `<button type="button" data-pb-dir="-1" aria-label="${esc(t('prev'))}">${ICON.left}</button><button type="button" data-pb-dir="1" aria-label="${esc(t('next'))}">${ICON.right}</button>`;
       ctl.addEventListener('click', (e) => {
         const bt = e.target.closest('[data-pb-dir]');
         if (!bt || bt['disabled']) return;
@@ -1256,7 +1454,7 @@
     renderCopy(page, bar);
     if (!btn) return;
     const today = d.lastPlayed && new Date(d.lastPlayed * 1000).toDateString() === new Date().toDateString();
-    const v = today ? 'Giocato oggi' : '';
+    const v = today ? t('playedToday') : '';
     if ((btn.dataset.pbPlayed || '') !== v) { if (v) btn.dataset.pbPlayed = v; else delete btn.dataset.pbPlayed; }
   }
 
@@ -1298,22 +1496,22 @@
       rows = d.hltb.items.map((x) => `<span class="pb-emph-pill"><b>${esc(x.time)}</b> ${esc(x.labelIt)}</span>`);
       clickable = Boolean(hltbId);
     } else if (d.minutes > 0) {
-      eyebrow = 'La tua attività';
+      eyebrow = t('yourActivity');
       big = d.minutes < 60 ? fmtHours(d.minutes) : `${fmtHours(d.minutes)}h`;
-      unit = d.minutes < 60 ? 'minuti giocati' : 'ore totali';
-      if (d.lastPlayed) rows.push(`<span class="pb-emph-pill">Ultimo avvio: <b>${esc(fmtDate(d.lastPlayed))}</b></span>`);
+      unit = d.minutes < 60 ? t('minPlayedUnit') : t('totalHoursUnit');
+      if (d.lastPlayed) rows.push(`<span class="pb-emph-pill">${esc(t('lastPlayed'))}: <b>${esc(fmtDate(d.lastPlayed))}</b></span>`);
     } else {
-      eyebrow = 'Libreria';
-      big = d.installed ? 'Pronto' : 'Libreria';
-      unit = d.installed ? 'Installato su questo PC' : 'Non ancora installato';
+      eyebrow = t('library');
+      big = d.installed ? t('ready') : t('library');
+      unit = d.installed ? t('installedOnPc') : t('notInstalled');
     }
-    if (d.purchased && !d.hltb) rows.push(`<span class="pb-emph-pill">In libreria dal <b>${esc(fmtDate(d.purchased))}</b></span>`);
+    if (d.purchased && !d.hltb) rows.push(`<span class="pb-emph-pill">${esc(t('inLibrarySince'))} <b>${esc(fmtDate(d.purchased))}</b></span>`);
     const sig = [d.appid, eyebrow, big, unit, rows.join(''), prog?.pct, clickable].join('|');
     if (card.dataset.pbSig !== sig) {
       card.dataset.pbSig = sig;
       card.classList.toggle('is-clickable', clickable);
       card.innerHTML =
-        `<div class="pb-emph-head"><span class="pb-deal-k">${esc(eyebrow)}</span>${clickable ? '<span class="pb-emph-more">Dettagli</span>' : ''}</div>` +
+        `<div class="pb-emph-head"><span class="pb-deal-k">${esc(eyebrow)}</span>${clickable ? `<span class="pb-emph-more">${esc(t('details'))}</span>` : ''}</div>` +
         `<div class="pb-emph-main"><b class="pb-deal-pct">${esc(big)}</b>${unit ? `<span class="pb-emph-unit">${esc(unit)}</span>` : ''}</div>` +
         (prog ? `<div class="pb-emph-bar"><div class="pb-bar"><i style="width:${Number(prog.pct)}%"></i></div><span>${esc(prog.label)}</span></div>` : '') +
         (rows.length ? `<div class="pb-emph-pills">${rows.join('')}</div>` : '');
@@ -1330,19 +1528,19 @@
     if (card.previousElementSibling?.classList.contains('pb-lib-emphasis') === false) right.querySelector('.pb-lib-emphasis')?.['after'](card);
     const f = d.facts;
     const rows = [
-      ['Sviluppatore', f?.devs?.join(', ')],
-      ['Editore', f?.pubs?.join(', ')],
-      ['Genere', f?.genres?.slice(0, 3).join(', ')],
-      ['Data di rilascio', f?.release || fmtDate(d.release)],
-      ['Recensioni', d.reviewLabel && d.reviewPct ? `<span class="is-${d.reviewTone}">${esc(d.reviewLabel)} · ${Number(d.reviewPct)}%</span>` : '', true],
+      [t('developer'), f?.devs?.join(', ')],
+      [t('publisher'), f?.pubs?.join(', ')],
+      [t('genre'), f?.genres?.slice(0, 3).join(', ')],
+      [t('releaseDate'), f?.release || fmtDate(d.release)],
+      [t('reviewsLabel'), d.reviewLabel && d.reviewPct ? `<span class="is-${d.reviewTone}">${esc(d.reviewLabel)} · ${Number(d.reviewPct)}%</span>` : '', true],
       ['Metacritic', d.metaScore > 0 ? String(Number(d.metaScore)) : ''],
-      ['In libreria dal', fmtDate(d.purchased)],
+      [t('inLibrarySince'), fmtDate(d.purchased)],
     ].filter((r) => r[1]);
     const sig = [d.appid, f?.desc, rows.map((r) => r[1]).join('|')].join('|');
     if (card.dataset.pbSig !== sig) {
       card.dataset.pbSig = sig;
       card.innerHTML =
-        '<h3 class="pb-card-title">Panoramica</h3>' +
+        `<h3 class="pb-card-title">${esc(t('overview'))}</h3>` +
         (f?.desc ? `<p class="pb-glance-desc">${esc(f.desc)}</p>` : '') +
         `<dl class="pb-glance-facts">${rows.map(([k, v, raw]) => `<dt>${esc(k)}</dt><dd>${raw ? v : esc(v)}</dd>`).join('')}</dl>`;
     }

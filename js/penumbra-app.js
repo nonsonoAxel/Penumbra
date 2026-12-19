@@ -8,6 +8,93 @@
   window.__PB_APP__ = true;
 
   const root = document.documentElement;
+  const LANG = (() => {
+    let raw = '';
+    try { raw = root.lang || navigator.language || ''; } catch {}
+    return /^it/i.test(String(raw)) ? 'it' : 'en';
+  })();
+  const LOCALE = LANG === 'it' ? 'it-IT' : 'en-US';
+  const I18N = Object.freeze({
+    en: Object.freeze({
+      inLibrary: 'In your library',
+      notAvailable: 'Not yet available',
+      play: 'Play',
+      playFree: 'Play free',
+      buy: 'Buy',
+      wishlist: 'Wishlist',
+      played: 'played',
+      lastTwoWeeks: 'last 2 weeks',
+      ofReviews: (n) => `of ${n} reviews`,
+      positive: 'positive',
+      reviews: 'reviews',
+      last30Days: 'last 30 days',
+      achievements: 'achievements',
+      unmuteTrailer: 'Unmute trailer',
+      muteTrailer: 'Mute trailer',
+      pauseTrailer: 'Pause trailer',
+      playTrailer: 'Play trailer',
+      close: 'Close',
+      prev: 'Previous',
+      next: 'Next',
+      trailers: 'Trailers',
+      screenshots: 'Screenshots',
+      youSave: 'You save',
+      onSale: 'On sale',
+      ends: 'Ends',
+      historicalLow: 'Historical low',
+      lowestEver: 'Lowest price ever',
+      seenOn: (at, d, n) => `${at ? 'already seen' : 'seen'} on ${d}${n > 1 ? ` · ${n} times` : ''}`,
+      yourActivity: 'Your activity',
+      media: 'Media',
+      aboutGame: 'About this game',
+      sysReq: 'System requirements',
+      overview: 'Overview',
+      info: 'Info',
+      requirements: 'Requirements',
+      reviewsNav: 'Reviews',
+      similar: 'Similar',
+    }),
+    it: Object.freeze({
+      inLibrary: 'Nella tua libreria',
+      notAvailable: 'Non ancora disponibile',
+      play: 'Gioca',
+      playFree: 'Gioca gratis',
+      buy: 'Acquista',
+      wishlist: 'Lista dei desideri',
+      played: 'giocate',
+      lastTwoWeeks: 'ultime 2 sett.',
+      ofReviews: (n) => `di ${n} recensioni`,
+      positive: 'positive',
+      reviews: 'recensioni',
+      last30Days: 'ultimi 30 giorni',
+      achievements: 'achievement',
+      unmuteTrailer: 'Attiva audio trailer',
+      muteTrailer: 'Disattiva audio trailer',
+      pauseTrailer: 'Metti in pausa trailer',
+      playTrailer: 'Riproduci trailer',
+      close: 'Chiudi',
+      prev: 'Precedente',
+      next: 'Successivo',
+      trailers: 'Trailer',
+      screenshots: 'Screenshot',
+      youSave: 'Risparmi',
+      onSale: 'In offerta',
+      ends: 'Scadenza',
+      historicalLow: 'Minimo storico',
+      lowestEver: 'Prezzo più basso di sempre',
+      seenOn: (at, d, n) => `${at ? 'già visto' : 'visto'} il ${d}${n > 1 ? ` · ${n} volte` : ''}`,
+      yourActivity: 'La tua attività',
+      media: 'Media',
+      aboutGame: 'Informazioni sul gioco',
+      sysReq: 'Requisiti di sistema',
+      overview: 'Panoramica',
+      info: 'Info',
+      requirements: 'Requisiti',
+      reviewsNav: 'Recensioni',
+      similar: 'Simili',
+    }),
+  });
+  const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
   const appid = location.pathname.split('/')[2] || '';
   if (!/^\d+$/.test(appid)) return;
   root.classList.add('pb-app');
@@ -185,21 +272,21 @@
 
     const buy = h('aside', 'pb-buy pb-card');
     const price = h('div', 'pb-price');
-    if (d.owned) price.innerHTML = '<span class="pb-k">Nella tua libreria</span>';
+    if (d.owned) price.innerHTML = `<span class="pb-k">${esc(t('inLibrary'))}</span>`;
     else if (d.final) {
       if (d.pct) price.innerHTML = `<span class="pb-badge">${esc(d.pct)}</span>` + (d.orig ? `<s>${esc(d.orig)}</s>` : '');
-    } else price.innerHTML = '<span class="pb-k">Non ancora disponibile</span>';
+    } else price.innerHTML = `<span class="pb-k">${esc(t('notAvailable'))}</span>`;
     if (price.innerHTML) buy.append(price);
 
     const row = h('div', 'pb-cta-row');
     const cta = h('a', 'pb-cta');
     if (d.owned) {
       cta.href = `steam://run/${appid}`;
-      cta.innerHTML = `${ICON.play}<span>Gioca</span>`;
+      cta.innerHTML = `${ICON.play}<span>${esc(t('play'))}</span>`;
     } else if (d.final) {
       const free = /grat|free/i.test(d.final);
       cta.href = '#pb-sec-buy';
-      cta.innerHTML = `${ICON.cart}<span>${free ? 'Gioca gratis' : 'Acquista'}</span>` + (free ? '' : `<b class="pb-cta-price">${esc(d.final)}</b>`);
+      cta.innerHTML = `${ICON.cart}<span>${esc(free ? t('playFree') : t('buy'))}</span>` + (free ? '' : `<b class="pb-cta-price">${esc(d.final)}</b>`);
       cta.addEventListener('click', (e) => {
         e.preventDefault();
         if (free && d.buyBtn) d.buyBtn.click();
@@ -207,7 +294,7 @@
       });
     } else {
       cta.href = '#';
-      cta.innerHTML = `${ICON.heart}<span>Lista dei desideri</span>`;
+      cta.innerHTML = `${ICON.heart}<span>${esc(t('wishlist'))}</span>`;
       cta.addEventListener('click', (e) => {
         e.preventDefault();
         $('#add_to_wishlist_area a')?.click();
@@ -218,7 +305,7 @@
     if (wishSrc && !d.owned) {
       const heart = h('button', 'pb-sq', ICON.heart);
       heart.type = 'button';
-      heart.title = 'Lista dei desideri';
+      heart.title = t('wishlist');
       const okEl = $('#add_to_wishlist_area_success');
       // Check inline style / hidden rather than computed display because .pb-queue hides okEl with display:none !important
       const sync = () => {
@@ -246,14 +333,14 @@
   function navStats(d) {
     const items = [];
     if (d.owned && d.hours.length) {
-      items.push([`${d.hours[d.hours.length - 1]} h`, 'giocate', true]);
-      if (d.hours.length > 1) items.push([`${d.hours[0]} h`, 'ultime 2 sett.']);
+      items.push([`${d.hours[d.hours.length - 1]} h`, t('played'), true]);
+      if (d.hours.length > 1) items.push([`${d.hours[0]} h`, t('lastTwoWeeks')]);
     }
-    if (d.all?.pct != null) items.push([`${d.all.pct}%`, d.all.count ? `di ${d.all.count} recensioni` : 'positive', false, d.all.tone]);
-    else if (d.all?.count) items.push([d.all.count, 'recensioni']);
-    if (d.recent?.pct != null) items.push([`${d.recent.pct}%`, 'ultimi 30 giorni', false, d.recent.tone]);
+    if (d.all?.pct != null) items.push([`${d.all.pct}%`, d.all.count ? t('ofReviews')(d.all.count) : t('positive'), false, d.all.tone]);
+    else if (d.all?.count) items.push([d.all.count, t('reviews')]);
+    if (d.recent?.pct != null) items.push([`${d.recent.pct}%`, t('last30Days'), false, d.recent.tone]);
     if (d.meta) items.push([d.meta, 'Metacritic']);
-    if (d.ach) items.push([d.ach, 'achievement']);
+    if (d.ach) items.push([d.ach, t('achievements')]);
     if (!items.length) return null;
     return h(
       'div',
@@ -357,17 +444,17 @@
     const mute = h('button', 'pb-vid-btn', ICON.muted);
     const pause = h('button', 'pb-vid-btn', ICON.pause);
     mute.type = pause.type = 'button';
-    mute.title = 'Attiva audio trailer';
-    pause.title = 'Metti in pausa trailer';
+    mute.title = t('unmuteTrailer');
+    pause.title = t('pauseTrailer');
     mute.addEventListener('click', () => {
       v.muted = !v.muted;
       mute.innerHTML = v.muted ? ICON.muted : ICON.sound;
-      mute.title = v.muted ? 'Attiva audio trailer' : 'Disattiva audio trailer';
+      mute.title = v.muted ? t('unmuteTrailer') : t('muteTrailer');
     });
     pause.addEventListener('click', () => {
       userPaused = !userPaused;
       pause.innerHTML = userPaused ? ICON.play : ICON.pause;
-      pause.title = userPaused ? 'Riproduci trailer' : 'Metti in pausa trailer';
+      pause.title = userPaused ? t('playTrailer') : t('pauseTrailer');
       sync();
     });
     ctl.append(mute, pause);
@@ -426,10 +513,10 @@
       e.preventDefault();
       e.stopPropagation();
     };
-    btn('is-close', ICON.close, 'Chiudi', close);
+    btn('is-close', ICON.close, t('close'), close);
     if (list.length > 1) {
-      btn('is-prev', ICON.left, 'Precedente', () => go(-1));
-      btn('is-next', ICON.right, 'Successivo', () => go(1));
+      btn('is-prev', ICON.left, t('prev'), () => go(-1));
+      btn('is-next', ICON.right, t('next'), () => go(1));
     }
     box.addEventListener('click', (e) => e.target === box && close());
     addEventListener('keydown', key, true);
@@ -461,8 +548,8 @@
       g.append(grid);
       wrapEl.append(g);
     };
-    group('Trailer', movies, 'is-movies', 4);
-    group('Screenshot', shots, 'is-shots', 4);
+    group(t('trailers'), movies, 'is-movies', 4);
+    group(t('screenshots'), shots, 'is-shots', 4);
     return wrapEl.childElementCount ? wrapEl : null;
   }
 
@@ -485,7 +572,7 @@
     const line = txt(top.parentElement?.querySelector('.steamdb_prices_bottom'));
     const raw = (line.match(/(?:last )?on ([^(]+)/) || [])[1]?.trim() || '';
     const dt = raw ? new Date(raw) : null;
-    const last = dt && !isNaN(dt) ? dt.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) : raw;
+    const last = dt && !isNaN(dt) ? dt.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }) : raw;
     return { price, times: (line.match(/(\d+)\s+times/) || [])[1] || '', last };
   }
 
@@ -495,10 +582,10 @@
     const save = d.orig && d.final ? cents(d.orig) - cents(d.final) : NaN;
     const until = d.until.replace(/^[^!]*!\s*/, '').replace(/\.$/, '');
     card.innerHTML =
-      `<div class="pb-deal-top"><span class="pb-deal-k">${save > 0 ? 'Risparmi' : 'In offerta'}</span><b class="pb-deal-save">${esc(save > 0 ? money(save, d.final) : d.final)}</b><span class="pb-deal-pct">${esc(d.pct)}</span></div>` +
+      `<div class="pb-deal-top"><span class="pb-deal-k">${esc(save > 0 ? t('youSave') : t('onSale'))}</span><b class="pb-deal-save">${esc(save > 0 ? money(save, d.final) : d.final)}</b><span class="pb-deal-pct">${esc(d.pct)}</span></div>` +
       '<dl class="pb-deal-rows">' +
-      (until ? `<div><dt>Scadenza</dt><dd>${esc(until.replace(/^.*?termina\s+(il giorno |in data |il |on )?/i, ''))}</dd></div>` : '') +
-      '<div class="pb-deal-low" hidden><dt>Minimo storico</dt><dd></dd></div>' +
+      (until ? `<div><dt>${esc(t('ends'))}</dt><dd>${esc(until.replace(/^.*?(?:termina|ends)\s+(il giorno |in data |il |on )?/i, ''))}</dd></div>` : '') +
+      `<div class="pb-deal-low" hidden><dt>${esc(t('historicalLow'))}</dt><dd></dd></div>` +
       '</dl>';
     card._update = () => {
       const low = readLow();
@@ -508,7 +595,7 @@
       row.hidden = false;
       row.classList.toggle('is-at', at);
       $('dd', row).innerHTML =
-        (at ? '<b>Prezzo più basso di sempre</b>' : esc(low.price)) + (low.last ? `<small>${at ? 'già visto' : 'visto'} il ${esc(low.last)}${low.times > 1 ? ` · ${esc(low.times)} volte` : ''}</small>` : '');
+        (at ? `<b>${esc(t('lowestEver'))}</b>` : esc(low.price)) + (low.last ? `<small>${esc(t('seenOn')(at, low.last, Number(low.times) || 0))}</small>` : '');
     };
     card._update();
     return card;
@@ -562,22 +649,22 @@
     step(() => {
       const owned = $('.queue_and_playtime .game_area_already_owned');
       const stats = $('.queue_and_playtime .game_area_play_stats');
-      if (owned || stats) left.append(section('pb-sec-owned', 'La tua attività', [owned, stats]));
+      if (owned || stats) left.append(section('pb-sec-owned', t('yourActivity'), [owned, stats]));
     });
-    const mediaSec = section('pb-sec-media', 'Media', [h('div', 'pb-gal-wait')]);
+    const mediaSec = section('pb-sec-media', t('media'), [h('div', 'pb-gal-wait')]);
     left.append(mediaSec);
     media.then((m) => {
       const hl = $('#game_highlights');
       const gal = step(() => gallery(m));
-      if (!gal) return hl ? mediaSec.replaceChildren(h('h2', 'pb-h', 'Media'), hl) : mediaSec.remove();
-      mediaSec.replaceChildren(h('h2', 'pb-h', 'Media'), gal);
+      if (!gal) return hl ? mediaSec.replaceChildren(h('h2', 'pb-h', esc(t('media'))), hl) : mediaSec.remove();
+      mediaSec.replaceChildren(h('h2', 'pb-h', esc(t('media'))), gal);
       if (hl) {
         hl.addEventListener('play', (e) => e.target.pause?.(), true);
         hl.querySelectorAll('video').forEach((v) => (v.removeAttribute('autoplay'), v.pause()));
         hl.remove();
       }
     });
-    step(() => left.append(section('pb-sec-buy', 'Acquista', [$('#game_area_purchase')]) || ''));
+    step(() => left.append(section('pb-sec-buy', t('buy'), [$('#game_area_purchase')]) || ''));
     step(() =>
       $$('#pb-sec-buy .game_area_purchase_game > :is(h1, h2.title)', left).forEach((t) => {
         const n = t.firstChild;
@@ -598,15 +685,15 @@
         left.append(section('', title, [el]));
       }
       if (about) {
-        const t = $('#game_area_description > h2', about);
-        const title = txt(t) || 'Informazioni sul gioco';
-        t?.remove();
+        const hd = $('#game_area_description > h2', about);
+        const title = txt(hd) || t('aboutGame');
+        hd?.remove();
         left.append(section('pb-sec-about', title, [about]));
       }
       if (req) {
-        const t = $('.sys_req > h2', req);
-        const title = txt(t) || 'Requisiti di sistema';
-        t?.remove();
+        const hd = $('.sys_req > h2', req);
+        const title = txt(hd) || t('sysReq');
+        hd?.remove();
         left.append(section('pb-sec-req', title, [req]));
       }
     });
@@ -637,13 +724,13 @@
 
     step(() => {
       const secs = [
-        ['pb-app', 'Panoramica', ICON.over],
-        ['pb-sec-media', 'Media', ICON.media],
-        ['pb-sec-buy', 'Acquista', ICON.buy],
-        ['pb-sec-about', 'Info', ICON.info],
-        ['pb-sec-req', 'Requisiti', ICON.req],
-        ['app_reviews_hash', 'Recensioni', ICON.rev],
-        ['pb-related', 'Simili', ICON.more],
+        ['pb-app', t('overview'), ICON.over],
+        ['pb-sec-media', t('media'), ICON.media],
+        ['pb-sec-buy', t('buy'), ICON.buy],
+        ['pb-sec-about', t('info'), ICON.info],
+        ['pb-sec-req', t('requirements'), ICON.req],
+        ['app_reviews_hash', t('reviewsNav'), ICON.rev],
+        ['pb-related', t('similar'), ICON.more],
       ];
       const related = $('.related_items_ctn');
       if (related) related.id ||= 'pb-related';
@@ -786,7 +873,7 @@
       };
       const adopt = () => {
         const glance = $('.glance_ctn');
-        if (glance && !right.contains(glance)) glanceSlot.replaceWith(section('pb-sec-glance', 'Panoramica', [glance]) || glanceSlot);
+        if (glance && !right.contains(glance)) glanceSlot.replaceWith(section('pb-sec-glance', t('overview'), [glance]) || glanceSlot);
         syncHltb();
         deal?._update();
         const nx = $('#nextInDiscoveryQueue');

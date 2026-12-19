@@ -46,20 +46,28 @@
     return fallback;
   }
 
-  function isItalian() {
-    const lang = (
-      window.LocalizationManager?.m_strLanguage ||
-      shared?.LocalizationManager?.m_strLanguage ||
-      root.lang ||
-      navigator.language ||
-      ""
-    ).toLowerCase();
-    return lang.startsWith("it");
-  }
+  const LANG = (() => {
+    let raw = "";
+    try {
+      raw =
+        window.LocalizationManager?.m_strLanguage ||
+        shared?.LocalizationManager?.m_strLanguage ||
+        new URLSearchParams(location.search).get("LANGUAGE") ||
+        root.lang ||
+        navigator.language ||
+        "";
+    } catch {}
+    return /^it/i.test(String(raw)) ? "it" : "en";
+  })();
+  const I18N = Object.freeze({
+    en: Object.freeze({ chat: "Send Message", join: "Join Game", search: "Search" }),
+    it: Object.freeze({ chat: "Invia messaggio", join: "Unisciti alla partita", search: "Cerca" }),
+  });
+  const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
 
-  const CHAT_TITLE = localize("#Friend_Menu_SendMessage", isItalian() ? "Invia messaggio" : "Send Message");
-  const JOIN_TITLE = localize("#Friend_Menu_JoinFriendGame", isItalian() ? "Unisciti alla partita" : "Join Game");
-  const SEARCH_TEXT = localize("#FriendList_SearchPlaceholder", localize("#Search", isItalian() ? "Cerca" : "Search"));
+  const CHAT_TITLE = localize("#Friend_Menu_SendMessage", t("chat"));
+  const JOIN_TITLE = localize("#Friend_Menu_JoinFriendGame", t("join"));
+  const SEARCH_TEXT = localize("#FriendList_SearchPlaceholder", localize("#Search", t("search")));
 
   // Set CSS string variable for search pill placeholder
   root.style.setProperty("--aura-search-text", JSON.stringify(SEARCH_TEXT));
