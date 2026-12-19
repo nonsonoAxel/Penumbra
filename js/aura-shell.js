@@ -166,8 +166,11 @@
   const isNavCenter = () => root.getAttribute("data-aura-nav") === "center";
   const isNavLeft = () => {
     if (isNavCenter()) return false;
-    if (cachedNavLeftCss === null) {
-      cachedNavLeftCss = getComputedStyle(root).getPropertyValue("--aura-navleft").trim() === "1";
+    // Never latch false permanently: on cold boot aura-shell.js can run before aura-client.css sets --aura-navleft: 1
+    if (cachedNavLeftCss !== true) {
+      const next = getComputedStyle(root).getPropertyValue("--aura-navleft").trim() === "1";
+      if (cachedNavLeftCss === false && next) lastUrlState = "";
+      cachedNavLeftCss = next;
     }
     return cachedNavLeftCss;
   };

@@ -358,6 +358,15 @@ html[data-aura-surface="twilight"] .uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
 }
 
 /* Row 2: Completely borderless quiet utility bar ("Giochi e Software ▾" + ghost icon toggles) */
+.uht8-6ZJUF0- ._74kpZ34FrZw- {
+  align-items: center !important;
+}
+
+.uht8-6ZJUF0- .TBGS58hoGt8- {
+  align-items: center !important;
+  margin: 0 0 0 6px !important;
+}
+
 .uht8-6ZJUF0- .RcfQhG7l5pc- {
   height: 26px !important;
   min-height: 26px !important;
@@ -438,6 +447,7 @@ html[data-aura-surface="twilight"] .uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
 }
 
 .uht8-6ZJUF0- .Filters ._7U251swWt7s- svg {
+  display: block !important;
   width: 15px !important;
   height: 15px !important;
   margin: 0 !important;

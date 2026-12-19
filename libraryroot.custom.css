@@ -1,6 +1,11 @@
-/* Aura Expressive v2 — Client CSS Manifest (preserves exact cascade order) */
+/* Aura Expressive v2 — Client CSS Manifest (flattened 1-level imports, exact cascade order) */
+@import url("css/root-colors.css");
+@import url("css/tokens.css");
+@import url("css/glass-menus.css");
 @import url("aura-client.css");
-@import url("css/dusk-library.css");
+@import url("vendor/glass-dusk/css/root.css");
+@import url("vendor/glass-dusk/css/steam.css");
+@import url("css/aura-dusk-bridge.css");
 @import url("vendor/glass-dusk/css/options/list-left.css");
 @import url("vendor/glass-dusk/css/options/accent-fixed.css");
 @import url("css/aura-prefs.css");

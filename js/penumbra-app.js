@@ -409,8 +409,8 @@
 
   async function heroVideo(bg, app) {
     if (getComputedStyle(root).getPropertyValue('--aura-web-autoplay').trim() === '0') return;
-    const t = (await media).movies[0];
-    if (!t) return;
+    const mv = (await media).movies[0];
+    if (!mv) return;
     const v = document.createElement('video');
     v.className = 'pb-bg-video';
     v.muted = true;
@@ -419,7 +419,7 @@
     v.volume = 0.6;
     v.setAttribute('aria-hidden', 'true');
     bg.prepend(v);
-    if (!(await playInto(v, t))) return v.remove();
+    if (!(await playInto(v, mv))) return v.remove();
     v.addEventListener('playing', () => bg.classList.add('has-video'));
 
     let userPaused = false;

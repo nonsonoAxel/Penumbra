@@ -464,6 +464,11 @@ html.aura-friends-js .friendListHeaderContainer a:has(.addFriendButton):not(#aur
   border-color: color-mix(in srgb, var(--aura-fr-online) 38%, transparent) !important;
 }
 
+.quickAccessFriends > .favoriteElement:has(.friend.awayOrSnooze):hover {
+  background: var(--aura-fr-away-tint) !important;
+  border-color: color-mix(in srgb, var(--aura-fr-away) 38%, transparent) !important;
+}
+
 .favoriteElement .friend.quickAccessFriend {
   position: relative !important;
   width: 100% !important;
@@ -915,8 +920,8 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 }
 
 .friendlistListContainer .friend.ingame.awayOrSnooze {
-  --aura-status: color-mix(in srgb, var(--aura-fr-ingame) 75%, var(--aura-fr-away));
-  --aura-row-tint: var(--aura-fr-ingame-tint);
+  --aura-status: var(--aura-fr-away);
+  --aura-row-tint: var(--aura-fr-away-tint);
 }
 
 /* Status-tinted hover (just like Variancliff in NEVKO reference!) */

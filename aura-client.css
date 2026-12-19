@@ -1,6 +1,4 @@
-@import url("css/root-colors.css");
-@import url("css/tokens.css");
-@import url("css/glass-menus.css");
+/* root-colors.css, tokens.css, glass-menus.css are loaded directly before this file (libraryroot.custom.css / skin.json ^Steam$) to flatten @import depth. */
 
 /* ==========================================================================
    AURA EXPRESSIVE v0.3 — Architectural Steam Redesign
