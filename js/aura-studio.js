@@ -151,6 +151,7 @@
     customHex: '#c084fc',
     surface: 'obsidian', // 'obsidian' | 'oled' | 'twilight'
     veil: 'balanced', // 'light' | 'balanced' | 'dark' (Shift+Tab overlay canvas opacity)
+    ovDock: 'left', // 'left' | 'right' | 'top' (Shift+Tab overlay command deck side)
     header: 'normal', // 'normal' | 'icons'
     urlbar: 'on', // 'on' | 'off' (title-bar URL pill)
     nav: 'left', // 'left' | 'center' (title-bar pill nav position)
@@ -267,6 +268,7 @@
     if (typeof raw.customHex === 'string' && /^#[0-9a-f]{6}$/i.test(raw.customHex)) out.customHex = raw.customHex.toLowerCase();
     if (raw.surface === 'obsidian' || raw.surface === 'oled' || raw.surface === 'twilight') out.surface = raw.surface;
     if (raw.veil === 'light' || raw.veil === 'balanced' || raw.veil === 'dark') out.veil = raw.veil;
+    if (raw.ovDock === 'left' || raw.ovDock === 'right' || raw.ovDock === 'top') out.ovDock = raw.ovDock;
     out.header = raw.header === 'icons' ? 'icons' : 'normal';
     out.urlbar = raw.urlbar === 'off' ? 'off' : 'on';
     out.nav = raw.nav === 'center' ? 'center' : 'left';
@@ -309,10 +311,12 @@
       tRoot.removeAttribute('data-aura-surface');
       setAttr('data-aura-ov-surface', s.surface, 'obsidian');
       setAttr('data-aura-ov-veil', s.veil, 'balanced');
+      setAttr('data-aura-ov-dock', s.ovDock, 'left');
     } else {
       tRoot.classList.remove('aura-ov');
       tRoot.removeAttribute('data-aura-ov-surface');
       tRoot.removeAttribute('data-aura-ov-veil');
+      tRoot.removeAttribute('data-aura-ov-dock');
       setAttr('data-aura-surface', s.surface, 'obsidian');
     }
     tRoot.removeAttribute('data-aura-radius');

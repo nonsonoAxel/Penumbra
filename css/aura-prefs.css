@@ -67,8 +67,8 @@ html[data-aura-surface="oled"] .miniprofile_backdrop {
   background: rgba(0, 0, 0, 0.86) !important;
 }
 
-html[data-aura-surface="oled"]:has(> body.DesktopUI:not(.ContextMenuPopupBody):not(.DesktopToastContainer)),
-html[data-aura-surface="oled"] body.DesktopUI:not(.ContextMenuPopupBody):not(.DesktopToastContainer),
+html[data-aura-surface="oled"]:has(> body.DesktopUI:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._68Ebf3RFJvI-)),
+html[data-aura-surface="oled"] body.DesktopUI:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._68Ebf3RFJvI-),
 html[data-aura-surface="oled"] .friendsui-container,
 html[data-aura-surface="oled"] .friendlistListContainer,
 html.aura-studio-popup[data-aura-surface="oled"],

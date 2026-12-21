@@ -18,7 +18,7 @@
     root.classList.contains("MillenniumWindow_MainSteamWindow") ||
     root.classList.contains("MillenniumWindow_Settings") ||
     /(?:Root Menu|Supernav|Notifications Menu|Account Menu|notificationtoasts_|^Aura Studio$|^(?:SP|Steam) Overlay)/i.test(document.title || "") ||
-    /ContextMenuPopupBody|DesktopToastContainer|GamepadUIPopupWindowBody|_68Ebf3RFJvI-|_1UJDmU3N-pkv7oTJ_Zf9nK|OverlayPopupBody/i.test(document.body?.className || "")
+    /ContextMenuPopupBody|DesktopToastContainer|GamepadUIPopupWindowBody|_68Ebf3RFJvI-|OverlayPopupBody/i.test(document.body?.className || "")
   ) {
     return;
   }

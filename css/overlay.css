@@ -1,12 +1,12 @@
 /* ==========================================================================
-   AURA EXPRESSIVE — Shift+Tab In-Game Overlay HUD (css/overlay.css)
+   PENUMBRA — Shift+Tab In-Game Overlay HUD (css/overlay.css)
    Standalone lean bundle loaded ONLY on ^SP Overlay: via skin.json Patch
    (replaces Millennium's default libraryroot.custom.css on ^SP Overlay:,
    slashing overlay CSS from ~208 KB to ~45 KB and dropping ~60 :has() rules).
    Floating overlay panel windows & Timeline live in css/overlay-panels.css.
 
    Architecture:
-   - 3-Island Floating HUD matching the Aura desktop header:
+   - 3-Island Floating HUD matching the Penumbra desktop header:
        Left 40px pill:  19:13  sab 12 dic  ● 12m  [Esci dal gioco]
        Center (no box): Game Logo (36px) OR stable Game Recording Timeline
        Right 40px pill: [Net?] | Torna al gioco  (Shift+Tab)  [×]
@@ -14,6 +14,7 @@
      uniform 18px icons (Bottom + Left list modes).
    - Zero backdrop-filter, zero outer box-shadows, transition: none everywhere
      for crisp, instant feedback on Steam's offscreen CEF overlay compositor.
+   - All hashed classes verified against Steam chunk~5ad53110ba.css (12-char).
    ========================================================================== */
 
 @import url("root-colors.css");
@@ -33,9 +34,9 @@ html[data-aura-surface]:not(#aura):not(#aura-ov) > body.DesktopUI {
 
 /* ---------- 1. Overlay Material Tokens (Obsidian + OLED / Twilight + Veil Opacity) ---------- */
 :root {
-  --aura-ov-glass: color-mix(in srgb, var(--aura-surface-low, #0f1115) 78%, transparent);
-  --aura-ov-glass-strong: color-mix(in srgb, var(--aura-surface-low, #0f1115) 92%, transparent);
-  --aura-ov-tile: var(--aura-glass-soft, rgba(255, 255, 255, 0.05));
+  --aura-ov-glass: color-mix(in srgb, var(--aura-surface-low, #262b36) 78%, transparent);
+  --aura-ov-glass-strong: color-mix(in srgb, var(--aura-surface-low, #262b36) 95%, transparent);
+  --aura-ov-tile: var(--aura-glass-soft, rgba(255, 255, 255, 0.055));
   --aura-ov-tile-hover: var(--aura-glass-hover, rgba(255, 255, 255, 0.09));
   --aura-ov-line: var(--aura-glass-rim, rgba(255, 255, 255, 0.09));
   --aura-ov-line-strong: var(--aura-border-strong, rgba(255, 255, 255, 0.14));
@@ -54,7 +55,7 @@ html[data-aura-ov-surface="oled"] {
 
 html[data-aura-ov-surface="twilight"] {
   --aura-ov-glass: rgba(18, 22, 63, 0.78);
-  --aura-ov-glass-strong: rgba(15, 19, 54, 0.92);
+  --aura-ov-glass-strong: rgba(15, 19, 54, 0.95);
   --aura-ov-line: rgba(165, 180, 252, 0.14);
   --aura-ov-line-strong: rgba(165, 180, 252, 0.24);
   --aura-ov-veil-rgb: 11 13 38;
@@ -70,13 +71,13 @@ html[data-aura-ov-veil="dark"] {
 }
 
 /* ---------- 2. Flat Canvas Veil + Global Zero-Blur / Zero-Transition Pass ---------- */
-._3b_pllMxcr_an1aQ5goWvB:not(._2hcWZXLXQaKJxwEEsiUibw, ._3dzz4sqvcDWyrwFhHBVubL) {
+._8ZdEUsSJfZk-:not(._9mqe3k-6agA-, .q-LWNpQCaSA-) {
   background: rgb(var(--aura-ov-veil-rgb) / var(--aura-ov-veil-a)) !important;
   box-shadow: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB,
-._3b_pllMxcr_an1aQ5goWvB * {
+._8ZdEUsSJfZk-,
+._8ZdEUsSJfZk- * {
   font-family: var(--aura-font-sans) !important;
   -webkit-font-smoothing: antialiased !important;
   -webkit-backdrop-filter: none !important;
@@ -84,7 +85,7 @@ html[data-aura-ov-veil="dark"] {
   transition: none !important;
 }
 
-/* Portaled menus & tooltips outside ._3b_pllMxcr_an1aQ5goWvB inside ^SP Overlay: */
+/* Portaled menus & tooltips outside ._8ZdEUsSJfZk- inside ^SP Overlay: */
 body.DesktopUI .contextMenuContents,
 body.DesktopUI .contextMenu.DropDown:not(:has(> .contextMenuContents)),
 body.DesktopUI .MenuPopup,
@@ -153,11 +154,11 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* ---------- 4. 3-Island Floating Top HUD ----------
-   3-column CSS Grid keeps the center logo centered and guarantees >= 280px for the
-   Game Recording Timeline slot even when Italian NetworkStatus SDR strings are shown. */
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- {
+   3-column CSS Grid keeps the center logo centered, prevents left/right pill clipping
+   (e.g. "Esci dal gioco"), and guarantees >= 280px for the Game Recording Timeline slot. */
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 2fr) minmax(0, 1fr) !important;
+  grid-template-columns: minmax(max-content, 1fr) minmax(280px, 1.4fr) minmax(max-content, 1fr) !important;
   align-items: start !important;
   column-gap: 16px !important;
   width: 100% !important;
@@ -171,8 +172,8 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* Identical 40px Left & Right Pills (1px border + 5px pad + 28px controls + 5px + 1px) */
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .E7SNe9vaRLw-,
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2uM3ouyTdzAtXR3ffa7oRg {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw-,
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
@@ -190,23 +191,23 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   box-shadow: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .E7SNe9vaRLw- {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- {
   justify-self: start !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2uM3ouyTdzAtXR3ffa7oRg {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- {
   justify-self: end !important;
 }
 
 /* --- Left Island: Clock · Date · ● Session · [Battery/Trial] · [Esci dal gioco] --- */
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .Snc8nF7w027y6b7Pt3ch0 {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .Lxepm7q0WEM- {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
   margin: 0 !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- ._2gQ69IwRa_DeSORPxG5wu0 {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- .I0kTq1zQvcc- {
   margin: 0 !important;
   font-size: 14.5px !important;
   line-height: 1 !important;
@@ -216,8 +217,15 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   color: var(--aura-text) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._2tSzhkf_Zg2yKYhOs79Cid,
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._3YTmrWKcB8D-K9XYuAiR09 {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- ._1mBfWZuIhnM- {
+  zoom: 1 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .mcf8X3mriMI-,
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .Or3T-oV-fWY- {
   display: inline-flex !important;
   align-items: center !important;
   margin: 0 !important;
@@ -233,11 +241,11 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   white-space: nowrap !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._3YTmrWKcB8D-K9XYuAiR09:empty {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .Or3T-oV-fWY-:empty {
   display: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._2tSzhkf_Zg2yKYhOs79Cid + ._3YTmrWKcB8D-K9XYuAiR09::before {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .mcf8X3mriMI- + .Or3T-oV-fWY-::before {
   content: "" !important;
   width: 5px !important;
   height: 5px !important;
@@ -248,7 +256,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   flex: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._1pESmYOjS2Hv9u_1C73d4S {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .QzUvHrX-lxU- {
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
@@ -260,14 +268,14 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   white-space: nowrap !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > ._1yoQC7OEJGM- {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > ._1yoQC7OEJGM- {
   margin: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
 }
 
 /* Exit Game button: concentric 28px pill inside 40px left island */
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .uWrnFHQrZ1I- {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .uWrnFHQrZ1I- {
   height: 28px !important;
   line-height: 28px !important;
   min-width: 0 !important;
@@ -285,13 +293,13 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   white-space: nowrap !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .uWrnFHQrZ1I-:hover {
-  background: color-mix(in srgb, var(--aura-danger, #ff6b81) 16%, transparent) !important;
-  color: var(--aura-danger, #ff6b81) !important;
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .uWrnFHQrZ1I-:hover {
+  background: color-mix(in srgb, var(--aura-danger, #ff7b8a) 18%, transparent) !important;
+  color: var(--aura-danger, #ff7b8a) !important;
   filter: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB .E7SNe9vaRLw- > .uWrnFHQrZ1I-:is(.gpfocus, :focus-visible) {
+._8ZdEUsSJfZk- .E7SNe9vaRLw- > .uWrnFHQrZ1I-:is(.gpfocus, :focus-visible) {
   background: color-mix(in srgb, var(--aura-ov-accent) 28%, transparent) !important;
   color: var(--aura-text) !important;
   box-shadow: 0 0 0 2px var(--aura-ov-accent) !important;
@@ -299,7 +307,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* --- Center Zone: Box-less floating Game Logo OR stable Game Recording Timeline --- */
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .uFoIjcHrZTU- {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .uFoIjcHrZTU- {
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
@@ -314,7 +322,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   box-shadow: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- .uFoIjcHrZTU- img {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .uFoIjcHrZTU- img {
   max-height: 36px !important;
   max-width: 240px !important;
   width: auto !important;
@@ -323,7 +331,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* --- Right Island: [NetworkStatus?] | Torna al gioco (Shift+Tab) [×] --- */
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2uM3ouyTdzAtXR3ffa7oRg > ._1QRGzYZlQ54Eg7j_SjklDd {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- > .o77-mSxwEk8- {
   order: -1 !important;
   display: flex !important;
   flex-direction: row !important;
@@ -342,7 +350,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   white-space: nowrap !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._1QRGzYZlQ54Eg7j_SjklDd div {
+._8ZdEUsSJfZk- .o77-mSxwEk8- div {
   width: auto !important;
   min-width: 0 !important;
   overflow: hidden !important;
@@ -350,32 +358,40 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   text-align: start !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._1QRGzYZlQ54Eg7j_SjklDd ._2rHRbUAlfEOkjGP2X5GWY2,
-._3b_pllMxcr_an1aQ5goWvB ._1QRGzYZlQ54Eg7j_SjklDd ._2MYNE1RarDkde-aaM4_RgK {
+._8ZdEUsSJfZk- .o77-mSxwEk8- .aRF0bNO-M0M-,
+._8ZdEUsSJfZk- .o77-mSxwEk8- .vlucIRfxK7w- {
   padding: 0 !important;
   border: 0 !important;
   background: none !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._3vn58EiF5myBLpP3nNJyCR,
-._3b_pllMxcr_an1aQ5goWvB ._1TtP6nGprUwusolGBZdXdf {
-  font-variant-numeric: tabular-nums !important;
-  font-weight: 600 !important;
+._8ZdEUsSJfZk- .o77-mSxwEk8- .ip2Z8lJ3TbM-:hover,
+._8ZdEUsSJfZk- .o77-mSxwEk8- .SNwy-YgK63E- {
+  color: var(--aura-text) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._9GwWYYdpv7l1-vINZRRed,
-._3b_pllMxcr_an1aQ5goWvB ._2W7pgFXY2SKh4s7KduwCno { color: var(--aura-ov-accent) !important; }
-._3b_pllMxcr_an1aQ5goWvB .D5kBREarFUQb8p9KHR0wT { color: var(--aura-warning, #ffc82c) !important; }
-._3b_pllMxcr_an1aQ5goWvB ._3h3eyzHUcoYJGH0pXFf_b9 { color: var(--aura-danger, #ff6b81) !important; }
+._8ZdEUsSJfZk- .o77-mSxwEk8- .NRBhocWY-Gg-,
+._8ZdEUsSJfZk- .o77-mSxwEk8- .dGxnUWavHpU-,
+._8ZdEUsSJfZk- .o77-mSxwEk8- .g3VWvaDlqo4- {
+  color: var(--aura-ov-accent) !important;
+}
 
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi {
+._8ZdEUsSJfZk- .o77-mSxwEk8- .MBbFKsGUh-I- {
+  color: var(--aura-warning, #ffc82c) !important;
+}
+
+._8ZdEUsSJfZk- .o77-mSxwEk8- .sYsWpawfqnc- {
+  color: var(--aura-danger, #ff7b8a) !important;
+}
+
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
   margin: 0 !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._2LJMRr1_5XUK4wlt7YMyPi .rgGY_YRY-LejoDAvFmRTZ {
+._8ZdEUsSJfZk- .ukusNg84-5c- ._70lOqn5GDEM- {
   display: flex !important;
   align-items: baseline !important;
   gap: 8px !important;
@@ -384,7 +400,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   margin: 0 !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._3mi5HRDMAPghEFc-zYaLdB {
+._8ZdEUsSJfZk- .Q-Wa59T1iao- {
   margin: 0 !important;
   font-size: 13px !important;
   line-height: 1.2 !important;
@@ -398,7 +414,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* Quiet non-interactive shortcut hint (no chip border/box so only Esci & × read as buttons) */
-._3b_pllMxcr_an1aQ5goWvB ._02s34cKbqgg- {
+._8ZdEUsSJfZk- ._02s34cKbqgg- {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -412,7 +428,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* Close (×) button: 28px circle matching Exit Game 28px height */
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ- {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Fll5d6VIcjQ- {
   width: 28px !important;
   height: 28px !important;
   min-width: 28px !important;
@@ -428,16 +444,16 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   color: var(--aura-text) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ-:hover {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Fll5d6VIcjQ-:hover {
   background: var(--aura-ov-tile-hover) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ-:is(.gpfocus, :focus-visible) {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Fll5d6VIcjQ-:is(.gpfocus, :focus-visible) {
   background: color-mix(in srgb, var(--aura-ov-accent) 28%, transparent) !important;
   box-shadow: 0 0 0 2px var(--aura-ov-accent) !important;
 }
 
-._3b_pllMxcr_an1aQ5goWvB ._5WeQYVbKKuQ- ._2LJMRr1_5XUK4wlt7YMyPi .Fll5d6VIcjQ- > svg {
+._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Fll5d6VIcjQ- > svg {
   width: 12px !important;
   height: 12px !important;
   margin: 0 !important;
@@ -452,7 +468,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   bottom: 24px !important;
 }
 
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n {
+.l0j46SFqDDI- .ObVX0lPurkw- {
   height: 52px !important;
   box-sizing: border-box !important;
   padding: 7px !important;
@@ -465,12 +481,12 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
 }
 
 /* 36px concentric circular buttons (outer radius 26 - 8px inset = 18 = 36 / 2) */
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n > .tool-tip-source {
+.l0j46SFqDDI- .ObVX0lPurkw- > .tool-tip-source {
   display: flex !important;
   align-items: center !important;
 }
 
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8- {
+.l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8- {
   width: 36px !important;
   height: 36px !important;
   margin: 0 !important;
@@ -485,38 +501,39 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   color: var(--aura-text-muted) !important;
 }
 
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:hover {
+.l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8-:hover {
   background: var(--aura-ov-tile-hover) !important;
   color: var(--aura-text) !important;
 }
 
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-.KbOXXb3oaVo-,
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-.KbOXXb3oaVo-:hover {
-  background: color-mix(in srgb, var(--aura-ov-accent) 22%, transparent) !important;
-  color: var(--aura-text) !important;
-  box-shadow: none !important;
+/* Active toggled state: Penumbra violet tonal fill (replaces Steam #1a9fff / #0bf) */
+.l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8-.KbOXXb3oaVo-,
+.l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8-.KbOXXb3oaVo-:hover {
+  background: color-mix(in srgb, var(--aura-ov-accent) 24%, transparent) !important;
+  color: var(--aura-ov-accent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-ov-accent) 42%, transparent) !important;
 }
 
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:is(.gpfocus, :focus-visible) {
+.l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8-:is(.gpfocus, :focus-visible) {
   background: color-mix(in srgb, var(--aura-ov-accent) 28%, transparent) !important;
   color: var(--aura-text) !important;
   box-shadow: 0 0 0 2px var(--aura-ov-accent) !important;
 }
 
-/* Uniform 18px icons — overrides Steam's 4-class per-icon sizes (Achievements 32px, Workshop 27px, etc.) */
-.l0j46SFqDDI- .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
+/* Uniform 18px icons — overrides Steam's per-icon sizes (Achievements 32px, Workshop 27px, etc.) */
+.l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8-:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
   width: 18px !important;
   height: 18px !important;
   margin: 0 !important;
   flex-shrink: 0 !important;
 }
 
-/* Left List View (overlay_toolbar_list_view): r20 column, 36px r12 label rows */
-.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW {
+/* Left List View (bPbxUFU9HyU-): r20 column, 36px r12 label rows */
+.l0j46SFqDDI-.bPbxUFU9HyU- {
   inset-inline-start: 24px !important;
 }
 
-.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n {
+.l0j46SFqDDI-.bPbxUFU9HyU- .ObVX0lPurkw- {
   height: auto !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -525,7 +542,7 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   border-radius: var(--aura-r-lg, 20px) !important;
 }
 
-.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8- {
+.l0j46SFqDDI-.bPbxUFU9HyU- .ObVX0lPurkw- .-FZZ36f15k8- {
   width: 100% !important;
   height: 36px !important;
   margin: 0 !important;
@@ -534,16 +551,460 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   justify-content: flex-start !important;
 }
 
-.l0j46SFqDDI-._1xInQb2gVGxBqTwFBdXoFW .fbu3l7kPiBeb3EKCjIb8n .-FZZ36f15k8-:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
+.l0j46SFqDDI-.bPbxUFU9HyU- .ObVX0lPurkw- .-FZZ36f15k8-:is(*, .Achievements, .Workshop, .Settings, .SoundtrackPlayer, .Guides) > svg {
   width: 18px !important;
   height: 18px !important;
   margin: 0 !important;
   margin-inline-end: 8px !important;
 }
 
+.l0j46SFqDDI- .ObVX0lPurkw- .ThKI6HLcrFI- {
+  gap: 0 !important;
+}
+
 .l0j46SFqDDI- .ieKsb-LvDgw- {
   font-size: 12px !important;
   font-weight: 500 !important;
-  color: var(--aura-text-muted) !important;
+  color: inherit !important;
   letter-spacing: 0.01em !important;
+}
+
+/* ==========================================================================
+   6. SIDE COMMAND DECK ("Plancia") — default left, right via
+      html[data-aura-ov-dock="right"] (Aura Studio > Plancia Overlay).
+      Classic 3-island top HUD stays untouched with data-aura-ov-dock="top".
+      Steam's real React nodes keep their place in the DOM: the two islands
+      become display:contents and every child is a grid item of the top bar,
+      so click handlers (Torna al gioco, Esci dal gioco, SDR help) keep working.
+      js/penumbra-overlay.js adds .pb-ov-deck (title / stats / achievements /
+      network); it is display:none in Classic mode.
+   ========================================================================== */
+.pb-ov-deck {
+  display: none !important;
+}
+
+html:not([data-aura-ov-dock="top"]) .pb-ov-deck {
+  display: contents !important;
+}
+
+/* --- 6.1 Floating smoked-glass deck --- */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- {
+  position: fixed !important;
+  top: 20px !important;
+  left: 20px !important;
+  right: auto !important;
+  z-index: 2 !important;
+  width: 288px !important;
+  max-width: 288px !important;
+  max-height: calc(100vh - 40px) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  row-gap: 12px !important;
+  margin: 0 !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  background: var(--aura-ov-glass-strong) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+
+html[data-aura-ov-dock="right"]:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- {
+  left: auto !important;
+  right: 20px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw-,
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- {
+  display: contents !important;
+}
+
+/* --- 6.2 Header row: game logo (left) + clock / date (right) --- */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .uFoIjcHrZTU- {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  justify-self: start !important;
+  align-self: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  justify-content: flex-start !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .uFoIjcHrZTU- img {
+  max-height: 30px !important;
+  max-width: 150px !important;
+}
+
+/* Game Recording Timeline needs the full width: float it centered on screen */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .uFoIjcHrZTU-:not(.HAU7bQn3Z9c-) {
+  position: fixed !important;
+  top: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  grid-area: auto !important;
+  width: auto !important;
+  min-width: 280px !important;
+  max-width: calc(100vw - 680px) !important;
+  justify-content: center !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > .Lxepm7q0WEM- {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: end !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- .I0kTq1zQvcc- {
+  font-size: 18px !important;
+  line-height: 1.1 !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > .mcf8X3mriMI- {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  justify-self: end !important;
+  align-self: start !important;
+  font-size: 11px !important;
+}
+
+/* --- 6.3 Stack: everything below the header spans the full deck width --- */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > :not(.Lxepm7q0WEM-):not(.mcf8X3mriMI-),
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- > *,
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-deck > * {
+  grid-column: 1 / -1 !important;
+}
+
+/* Native session label is replaced by the Session card once the script mounted */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > .mcf8X3mriMI- + .Or3T-oV-fWY- {
+  order: 5 !important;
+}
+
+html.pb-ov-on:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > .mcf8X3mriMI- + .Or3T-oV-fWY- {
+  display: none !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > .QzUvHrX-lxU- {
+  order: 8 !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-title {
+  order: 10 !important;
+  min-width: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--aura-text) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* --- 6.4 Telemetry bento --- */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-stats {
+  order: 20 !important;
+  display: grid !important;
+  grid-template-columns: 1.16fr 1fr !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-stat,
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-ach,
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net,
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- > .o77-mSxwEk8- {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  padding: 10px 12px !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-stat {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-k {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  color: var(--aura-text-muted) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-stat-session .pb-ov-k::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin-inline-end: 5px !important;
+  border-radius: 50% !important;
+  background: var(--aura-ov-accent) !important;
+  vertical-align: 1px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-v {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.01em !important;
+  color: var(--aura-text) !important;
+  white-space: nowrap !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-s {
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--aura-text-muted) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-ach {
+  order: 30 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-ach-head {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-ach-v {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--aura-text) !important;
+  white-space: nowrap !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-bar {
+  height: 6px !important;
+  border-radius: 9999px !important;
+  background: var(--aura-ov-well) !important;
+  overflow: hidden !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-bar-fill {
+  display: block !important;
+  height: 100% !important;
+  border-radius: inherit !important;
+  background: var(--aura-ov-accent) !important;
+}
+
+/* --- 6.5 Server & network: our presence / fallback card + Steam's real SDR node --- */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net {
+  order: 40 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net[data-mode="none"] {
+  display: none !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net-fallback {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: var(--aura-text) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net-fallback[data-state="on"]::first-letter {
+  color: #2ef296 !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net-fallback[data-state="off"] {
+  color: var(--aura-text-muted) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net-line {
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+  color: var(--aura-text-muted) !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Join presence card + SDR card into one visual tile */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net[data-mode="presence"][data-sdr="1"] {
+  margin-bottom: -12px !important;
+  border-bottom-color: transparent !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- > .o77-mSxwEk8- {
+  order: 41 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  border-inline-end: 1px solid var(--aura-ov-line) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net[data-mode="presence"][data-sdr="1"] ~ .o77-mSxwEk8- {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-top-color: transparent !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .o77-mSxwEk8- div {
+  width: 100% !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  text-align: start !important;
+}
+
+/* Classic rules zero these paddings for the one-line pill; restore the gap between ping / loss */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .o77-mSxwEk8- .aRF0bNO-M0M-,
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .o77-mSxwEk8- .vlucIRfxK7w- {
+  padding-inline-start: 0.5em !important;
+}
+
+/* --- 6.6 Action footer: violet CTA (Torna al gioco) + subtle danger pill (Esci) --- */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- > .ukusNg84-5c- {
+  order: 60 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 7px 0 18px !important;
+  background: var(--aura-play-bg, var(--aura-ov-accent)) !important;
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- > .ukusNg84-5c-:hover {
+  background: color-mix(in srgb, var(--aura-play-bg, var(--aura-ov-accent)) 86%, #ffffff 14%) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- ._70lOqn5GDEM- {
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  gap: 6px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Q-Wa59T1iao- {
+  min-width: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- ._02s34cKbqgg- {
+  font-size: 11px !important;
+  color: color-mix(in srgb, var(--aura-play-text, #ffffff) 72%, transparent) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Fll5d6VIcjQ- {
+  background: color-mix(in srgb, var(--aura-play-text, #ffffff) 20%, transparent) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Fll5d6VIcjQ-:hover {
+  background: color-mix(in srgb, var(--aura-play-text, #ffffff) 32%, transparent) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > .uWrnFHQrZ1I- {
+  order: 70 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 38px !important;
+  line-height: 1 !important;
+  padding: 0 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--aura-danger, #ff7b8a) !important;
+  background: color-mix(in srgb, var(--aura-danger, #ff7b8a) 10%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-danger, #ff7b8a) 28%, transparent) !important;
+}
+
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .E7SNe9vaRLw- > .uWrnFHQrZ1I-:hover {
+  background: color-mix(in srgb, var(--aura-danger, #ff7b8a) 20%, transparent) !important;
+  color: var(--aura-danger, #ff7b8a) !important;
+}
+
+/* [hidden] must beat every display rule above */
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-ach[hidden],
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net-fallback[hidden],
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-net-line[hidden],
+html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-title[hidden] {
+  display: none !important;
+}
+
+/* --- 6.7 Tools dock on the same 288px side rail (icon grid; list mode as a column) --- */
+html:not([data-aura-ov-dock="top"]) .l0j46SFqDDI- {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 20px !important;
+  inset-inline-start: auto !important;
+  left: 20px !important;
+  right: auto !important;
+  width: 288px !important;
+  justify-content: flex-start !important;
+  transform: none !important;
+}
+
+html[data-aura-ov-dock="right"]:not([data-aura-ov-dock="top"]) .l0j46SFqDDI- {
+  inset-inline-start: auto !important;
+  left: auto !important;
+  right: 20px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) .l0j46SFqDDI- .ObVX0lPurkw- {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  justify-items: center !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 288px !important;
+  height: auto !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+  border-radius: 18px !important;
+}
+
+html:not([data-aura-ov-dock="top"]) .l0j46SFqDDI-.bPbxUFU9HyU- .ObVX0lPurkw- {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 2px !important;
+  max-height: calc(100vh - 520px) !important;
+  min-height: 120px !important;
+  overflow-y: auto !important;
 }

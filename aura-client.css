@@ -1055,7 +1055,7 @@ body.ModalDialogBody .BetaRow .BetaRadioButton {
    Details _3Wb9yDmY…, Focus _2rd6kyE9…, Profile row .lqhIkQ_w… / bg .UAXd_ILv….
    Toggles: gamepaddialog Toggle _9Ql-… / Rail _2bl0iQ9x… / On yLrDAetG… / Switch _1PQppcgk…;
    legacy Toggle _3Sl0QHQ6… / Rail _2Fw7gGOS… / On _317lekDG… / Switch _3IWp5Bnn….
-   Strictly excludes Overlay Panels (_1UJDmU3N… / OverlayPopupBody) & MillenniumSettings.
+   Strictly excludes Overlay Panels (_68Ebf3RFJvI- / OverlayPopupBody) & MillenniumSettings.
    ========================================================================== */
 
 body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) {

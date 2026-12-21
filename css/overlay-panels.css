@@ -1,20 +1,22 @@
 /* ==========================================================================
-   AURA EXPRESSIVE — In-Game Overlay Floating Panels (css/overlay-panels.css)
+   PENUMBRA — In-Game Overlay Floating Panels (css/overlay-panels.css)
    Loaded EXCLUSIVELY on overlay panel popup windows via skin.json Patch
    matching the real Steam body class ._68Ebf3RFJvI- (OverlayPopupBody).
 
    - Flat, crisp r16 solid glass-strong shell (zero gradients, zero outer shadows,
      zero backdrop-filter, transition: none everywhere for instant CEF response).
-   - Genuine Pinned View transparency: ._2OoAjT3o0Ieng7ycuy86vZ stays completely
+   - Genuine Pinned View transparency: .rfZwTCnSRyg- stays completely
      see-through over gameplay (Notes, Achievements, Timer, Timeline, Browser).
    - Native 36px title bar with 28px circular window controls.
    - Reacts live to Aura Studio palette, OLED Pure / Twilight, and radii.
+   - All hashed classes verified against Steam chunk~5ad53110ba.css (12-char).
    ========================================================================== */
 
-html:has(> body._68Ebf3RFJvI-) {
-  --aura-ov-glass: color-mix(in srgb, var(--aura-surface-low, #0f1115) 78%, transparent);
-  --aura-ov-glass-strong: color-mix(in srgb, var(--aura-surface-low, #0f1115) 92%, transparent);
-  --aura-ov-tile: var(--aura-glass-soft, rgba(255, 255, 255, 0.05));
+html:not(#aura):not(#aura-ov):has(> body._68Ebf3RFJvI-) {
+  --aura-ov-glass: color-mix(in srgb, var(--aura-surface-low, #262b36) 78%, transparent);
+  --aura-ov-glass-strong: color-mix(in srgb, var(--aura-surface-low, #262b36) 95%, transparent);
+  --aura-ov-well: color-mix(in srgb, var(--aura-canvas, #20242d) 64%, rgba(0, 0, 0, 0.36));
+  --aura-ov-tile: var(--aura-glass-soft, rgba(255, 255, 255, 0.055));
   --aura-ov-tile-hover: var(--aura-glass-hover, rgba(255, 255, 255, 0.09));
   --aura-ov-line: var(--aura-glass-rim, rgba(255, 255, 255, 0.09));
   --aura-ov-line-strong: var(--aura-border-strong, rgba(255, 255, 255, 0.14));
@@ -24,16 +26,20 @@ html:has(> body._68Ebf3RFJvI-) {
   background-image: none !important;
 }
 
-html[data-aura-ov-surface="oled"]:has(> body._68Ebf3RFJvI-) {
+html[data-aura-ov-surface="oled"]:not(#aura):not(#aura-ov):has(> body._68Ebf3RFJvI-),
+html[data-aura-surface="oled"]:not(#aura):not(#aura-ov):has(> body._68Ebf3RFJvI-) {
   --aura-ov-glass: rgba(0, 0, 0, 0.84);
   --aura-ov-glass-strong: rgba(0, 0, 0, 0.94);
+  --aura-ov-well: rgba(255, 255, 255, 0.04);
   --aura-ov-line: rgba(255, 255, 255, 0.10);
   --aura-ov-line-strong: rgba(255, 255, 255, 0.18);
 }
 
-html[data-aura-ov-surface="twilight"]:has(> body._68Ebf3RFJvI-) {
+html[data-aura-ov-surface="twilight"]:not(#aura):not(#aura-ov):has(> body._68Ebf3RFJvI-),
+html[data-aura-surface="twilight"]:not(#aura):not(#aura-ov):has(> body._68Ebf3RFJvI-) {
   --aura-ov-glass: rgba(18, 22, 63, 0.78);
-  --aura-ov-glass-strong: rgba(15, 19, 54, 0.92);
+  --aura-ov-glass-strong: rgba(15, 19, 54, 0.95);
+  --aura-ov-well: rgba(11, 13, 38, 0.56);
   --aura-ov-line: rgba(165, 180, 252, 0.14);
   --aura-ov-line-strong: rgba(165, 180, 252, 0.24);
 }
@@ -62,7 +68,7 @@ body._68Ebf3RFJvI-::after {
   display: none !important;
 }
 
-/* Neutralize aura-client.css ModalDialogPopup / PagedSettingsDialog slabs */
+/* Neutralize client ModalDialogPopup / PagedSettingsDialog slabs */
 body._68Ebf3RFJvI- .PopupFullWindow,
 body._68Ebf3RFJvI- .DialogContent,
 body._68Ebf3RFJvI- .mORFK1ZCuIg- {
@@ -70,7 +76,7 @@ body._68Ebf3RFJvI- .mORFK1ZCuIg- {
   background-image: none !important;
 }
 
-/* Native 36px title bar (beats aura-client.css global 56px) */
+/* Native 36px title bar (beats client global 56px) */
 body._68Ebf3RFJvI- .title-area,
 body._68Ebf3RFJvI- .title-area-children,
 body._68Ebf3RFJvI- .title-bar-actions {
@@ -78,7 +84,7 @@ body._68Ebf3RFJvI- .title-bar-actions {
 }
 
 /* ---------- 2. Flat r16 Floating Panel Shell (NOT Pinned View, NOT Timeline) ---------- */
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup.PopupFullWindow):not(.OverlayTimeline):not(._2OoAjT3o0Ieng7ycuy86vZ):not(.PinnedView) {
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup.PopupFullWindow):not(.OverlayTimeline):not(.rfZwTCnSRyg-):not(.PinnedView) {
   background: var(--aura-ov-glass-strong) !important;
   background-image: none !important;
   border: 1px solid var(--aura-ov-line) !important;
@@ -88,13 +94,19 @@ body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup.PopupFullWindow):no
   box-sizing: border-box !important;
 }
 
-/* Resizable panels use padding-bottom:24px under content-box in sp.css; with border-box keep 100% height */
-body._68Ebf3RFJvI- .C9tvuqqEXGcrkcAtHrQ_R._290hvyptb3mP0rOSaapjgZ {
+/* Resizable panels use padding-bottom:24px under content-box in Steam CSS; with border-box keep 100% height */
+body._68Ebf3RFJvI- .a924d-UhvAk-._6J4IoMdn1MI- {
   height: 100% !important;
 }
 
+/* Clear Steam's dark gradient inside panel body / browser frame */
+body._68Ebf3RFJvI- .a924d-UhvAk- .yIBcwRgPTrE- {
+  background: transparent !important;
+  background-image: none !important;
+}
+
 /* Explicit Pinned View transparency: pinned widgets stay see-through over live gameplay */
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup):is(._2OoAjT3o0Ieng7ycuy86vZ, .PinnedView) {
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup):is(.rfZwTCnSRyg-, .PinnedView) {
   background: none !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -103,13 +115,22 @@ body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup):is(._2OoAjT3o0Ieng
 }
 
 /* Title bar chrome + 28px circular window controls (4px inset inside 36px bar) */
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-area {
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) .title-area {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
   background: transparent !important;
   border-bottom: 1px solid var(--aura-ov-line) !important;
   align-items: center !important;
 }
 
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-area-children {
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) ._6vTThZUDN40-.cw8phjbPO54- .title-area {
+  border-bottom: 0 !important;
+  border-top: 1px solid var(--aura-ov-line) !important;
+}
+
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) .title-area-children {
   padding-inline-start: 14px !important;
   font-family: var(--aura-font-display) !important;
   font-size: 13px !important;
@@ -119,15 +140,18 @@ body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-area-childr
   align-items: center !important;
 }
 
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-bar-actions {
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) .title-bar-actions {
   display: flex !important;
+  flex-direction: row !important;
+  flex-shrink: 0 !important;
   align-items: center !important;
   gap: 2px !important;
+  margin-inline-start: auto !important;
   margin-inline-end: 0 !important;
   padding-inline-end: 4px !important;
 }
 
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-bar-actions > .title-area-icon {
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) .title-bar-actions > .title-area-icon {
   width: 28px !important;
   height: 28px !important;
   margin: 0 !important;
@@ -137,18 +161,24 @@ body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-bar-actions
   justify-content: center !important;
 }
 
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .title-bar-actions > .title-area-icon:hover {
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) .title-bar-actions > .title-area-icon:hover {
   background: var(--aura-ov-tile-hover) !important;
 }
 
-/* Active Pin & Flip indicators use Aura accent instead of Steam cyan #0bf */
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) ._3EcEdRFCaMHk3xQ16qirtm._1dJ6yrpvLYTTBOt2IhFPua,
-body._68Ebf3RFJvI- :is(.C9tvuqqEXGcrkcAtHrQ_R, .OverlayPopup) .EMpALkio49OZ9ttf0_k55._34zIwYKgEUJFl89eBq-bJh {
+/* Active Pin & Flip indicators use Penumbra violet accent instead of Steam cyan #0bf */
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) .NqV-KkxW8Ao-.TgE3m4gogBk-,
+body._68Ebf3RFJvI- :is(.a924d-UhvAk-, .OverlayPopup) .aSROiKdGURI-.cw8phjbPO54- {
   color: var(--aura-ov-accent) !important;
 }
 
 /* ---------- 3. Game Overview Bento Tiles (no overflow:hidden clip on tiles; round images directly) ---------- */
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6 {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .GhFGkgaEZdo- {
   margin: 6px !important;
   padding: 4px 4px 8px !important;
   background: var(--aura-ov-tile) !important;
@@ -156,12 +186,12 @@ body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNSt
   border-radius: var(--aura-r-md, 16px) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6.P46KVvNDqOUONCIHBwKgU {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .GhFGkgaEZdo-.G28rtP0h9HA- {
   background: var(--aura-ov-glass) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .-AETeIlbutpdtPQANmNIa ._2wBK7MqJSrj6QCxf3357yL {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .GhFGkgaEZdo- .eVU6BzDEKM4-,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .eCdQEGAxYXk- .eVU6BzDEKM4- {
   background: transparent !important;
   padding: 8px 10px 6px !important;
   border-radius: var(--aura-r-sm, 12px) var(--aura-r-sm, 12px) 0 0 !important;
@@ -171,14 +201,20 @@ body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .-AETeIlbutpdtPQ
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL > svg {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .GhFGkgaEZdo- .eVU6BzDEKM4- > svg,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .GhFGkgaEZdo- .eVU6BzDEKM4- .AQGPOVQwkG0- svg.cu6sgVnxu3c- {
   color: var(--aura-ov-accent) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .nzZlhFJAzKTdsKCWil0F9,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2OwqXw1nhBL430bsYTeEr-,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .GuideListItem,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._3eNE5TKtDTnfNBAsCqfcP0 {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .VA5wiziiaPw- {
+  color: var(--aura-text-muted) !important;
+}
+
+/* Guide items, news items, achievement cards inside Game Overview */
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) ._7JkGPewD5IA-,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .piF5EhxYFa4-,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .GuideListItem,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .zA0Ma75PVe8- {
   margin: 4px 6px !important;
   padding: 8px 10px !important;
   background: var(--aura-ov-tile) !important;
@@ -187,144 +223,434 @@ body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._3eNE5TKtDTnfNB
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2OwqXw1nhBL430bsYTeEr-:hover,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._3eNE5TKtDTnfNBAsCqfcP0:hover,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .nzZlhFJAzKTdsKCWil0F9:hover {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .piF5EhxYFa4-:hover,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .zA0Ma75PVe8-:hover,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) ._7JkGPewD5IA-:hover {
   background: var(--aura-ov-tile-hover) !important;
   border-color: var(--aura-ov-line-strong) !important;
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .gK1HBk7JSxeVVDT4FEdOj {
-  font-size: 13px !important;
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) ._2OfsOk14b-E-,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .cqsUDxHn7YM-,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .mVB6aWBvrlo- {
+  font-size: 12.5px !important;
   font-weight: 600 !important;
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .I0sr90EArZw2mvxW7WgVV,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2rTQlAsCnpUODQMvTAV8iY {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .yierbQ6Y0bU-,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .c7M2B-ntOlY- {
   font-size: 11.5px !important;
   color: var(--aura-text-muted) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .VZWVj0PFTfCLZ7elpjmJV {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .MrpOfa-VFBI- {
   padding: 2px 9px !important;
   border: 1.5px solid var(--aura-ov-accent) !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
   color: var(--aura-ov-accent) !important;
-  font-size: 11px !important;
+  font-size: 10.5px !important;
   font-weight: 600 !important;
+  width: fit-content !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .nzZlhFJAzKTdsKCWil0F9 img,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .f99W0tT-JFL_k2wpg5n07 img {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) ._7JkGPewD5IA- img,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .f8i-xAjsMbo- img {
   border-radius: var(--aura-r-sm, 12px) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) .sMY6BbvT7tiP-Q20sENcS img,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._25VX4NLpxzjUIBWJzQ3RG4 img {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .f8i-xAjsMbo- img:hover {
+  border-color: var(--aura-ov-accent) !important;
+}
+
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .-uLkdvdXrNA- img,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .hThjtXRLoMo- img {
   border-radius: var(--aura-r-pill, 9999px) !important;
   border: 1.5px solid var(--aura-ov-accent) !important;
 }
 
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) button,
-body._68Ebf3RFJvI- :is(._27m9Qbg4ShilOgwvYZWV8l, .GameOverview) ._2NLwfYHr9KUJZ7LD9nkyva {
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) button,
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) ._1-Dji8tfGNw- {
   border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) ._1-Dji8tfGNw-:hover {
+  background: var(--aura-ov-tile-hover) !important;
+  border-color: var(--aura-ov-line-strong) !important;
 }
 
 /* ---------- 4. Achievements Window ---------- */
-body._68Ebf3RFJvI- ._2mPtyDP1yjUKVnxTOMC1D .-u8mYoRjtmg- {
-  border-radius: var(--aura-r-sm, 12px) !important;
-}
-
-body._68Ebf3RFJvI- ._2mPtyDP1yjUKVnxTOMC1D ._98IB94spva4- {
+body._68Ebf3RFJvI- ._98IB94spva4- {
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
   border-radius: var(--aura-r-md, 16px) !important;
 }
 
-/* ---------- 5. Overlay Browser (Tabs, URL Capsule & Bookmarks) ---------- */
-body._68Ebf3RFJvI- .aqvbkhC1ejt4s8QvWA-c5 {
+body._68Ebf3RFJvI- ._98IB94spva4- .diRnviSt0ss- {
+  background: transparent !important;
+}
+
+body._68Ebf3RFJvI- .-u8mYoRjtmg- {
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+}
+
+body._68Ebf3RFJvI- .pRDDpIuNan0-._4sdwcVdrH2Y- .-u8mYoRjtmg- {
+  background: var(--aura-ov-glass) !important;
+}
+
+/* ---------- 5. Overlay Browser (Tabs, URL Capsule, Toolbar & Bookmarks) ---------- */
+body._68Ebf3RFJvI- .bJe5vGhEE30- {
   background: transparent !important;
   gap: 4px !important;
   padding: 6px 8px 0 !important;
+  box-sizing: border-box !important;
 }
 
-body._68Ebf3RFJvI- .aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8- {
+body._68Ebf3RFJvI- .bJe5vGhEE30- .odVrw6MEuR0- {
   border: 1px solid transparent !important;
   border-radius: var(--aura-r-sm, 12px) var(--aura-r-sm, 12px) 0 0 !important;
   background: var(--aura-ov-tile) !important;
   color: var(--aura-text-muted) !important;
 }
 
-body._68Ebf3RFJvI- .aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-._1W4bbifjEN3KdqKEhpmies {
+body._68Ebf3RFJvI- .bJe5vGhEE30- .odVrw6MEuR0-:hover {
   background: var(--aura-ov-tile-hover) !important;
-  border-color: var(--aura-ov-line) !important;
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- .aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-:has(._3j1xDQwp3Lvcn7_5RTTBYk) {
-  border-radius: var(--aura-r-pill, 9999px) !important;
-  margin-left: 4px !important;
-  padding-inline: 10px !important;
+body._68Ebf3RFJvI- .bJe5vGhEE30- .odVrw6MEuR0-.QuIYZbR9gWI- {
+  background: var(--aura-ov-tile-hover) !important;
+  border-color: var(--aura-ov-line) !important;
+  border-bottom: 2px solid var(--aura-ov-accent) !important;
+  box-shadow: none !important;
+  color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- ._26Gmfe09NRsnF7eprTZYdY {
+body._68Ebf3RFJvI- .bJe5vGhEE30- .odVrw6MEuR0- .-DBOCmzCljk- {
+  color: inherit !important;
+}
+
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- {
   background: var(--aura-ov-tile) !important;
   border-bottom: 1px solid var(--aura-ov-line) !important;
+  gap: 4px !important;
+  padding: 4px 8px !important;
 }
 
-body._68Ebf3RFJvI- ._26Gmfe09NRsnF7eprTZYdY ._1d2NZ4Jt0wrdapfvDFhpVS {
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .Yk5zcQezO90- {
   background: var(--aura-ov-tile-hover) !important;
   border: 1px solid var(--aura-ov-line) !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- ._26Gmfe09NRsnF7eprTZYdY ._1d2NZ4Jt0wrdapfvDFhpVS::after {
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .Yk5zcQezO90-::after {
   display: none !important;
 }
 
-body._68Ebf3RFJvI- ._26Gmfe09NRsnF7eprTZYdY .YXmLEa-EW6U- {
-  border-radius: var(--aura-r-pill, 9999px) !important;
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .Yk5zcQezO90- ._950jsipmLZs- {
+  color: var(--aura-text-muted) !important;
 }
 
-body._68Ebf3RFJvI- ._2q7nbQP9JNdtqFAxP5RHNZ,
-body._68Ebf3RFJvI- .ckvJIz6ynXtCLWpvm2InS {
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .YXmLEa-EW6U- {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  color: var(--aura-text-muted) !important;
+}
+
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .YXmLEa-EW6U- > svg {
+  width: 15px !important;
+  height: 15px !important;
+  padding: 0 !important;
+}
+
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .YXmLEa-EW6U-:hover {
+  background: var(--aura-ov-tile-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+/* Toggled browser toolbar icon: Penumbra violet (replaces Steam #1a9fff / #0bf) */
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .YXmLEa-EW6U-.f34X7-henoo-,
+body._68Ebf3RFJvI- ._2Yu5V-q6G-I- .YXmLEa-EW6U-.f34X7-henoo-:hover {
+  background: var(--aura-play-bg) !important;
+  color: var(--aura-play-text) !important;
+}
+
+body._68Ebf3RFJvI- .LanyBQH04cg- {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+body._68Ebf3RFJvI- .CleTskjN3U4- {
   background: var(--aura-ov-glass) !important;
+  border-bottom: 1px solid var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- .CleTskjN3U4- .oPM-N4X5oYg- {
+  background: var(--aura-ov-tile) !important;
   border: 1px solid var(--aura-ov-line) !important;
   border-radius: var(--aura-r-sm, 12px) !important;
   color: var(--aura-text) !important;
 }
 
-/* ---------- 6. Game Notes ---------- */
-body._68Ebf3RFJvI- ._3Sf_ShCtdfWp5P04k2cIgp ._3NCAPa1mmWE- {
+body._68Ebf3RFJvI- .CleTskjN3U4- .-qsCnEDqMG4- {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+}
+
+/* ---------- 6. Game Notes (PagedSettingsDialog layout) ---------- */
+body._68Ebf3RFJvI- .-XvFTdkdiiE-,
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .mORFK1ZCuIg-,
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .rLxoT9L8pa8-,
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .aJA9DmU-q6Q-,
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .DialogContentTransition {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .OrbQbwXDhqM-,
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .PagedSettingsDialog_PageListColumn {
+  background: var(--aura-ov-tile) !important;
+  background-image: none !important;
+  border-inline-end: 1px solid var(--aura-ov-line) !important;
+  min-height: 0 !important;
+  /* Start below the 36px TitleBarOverlay strip (collapse button <<, pin / cloud / close) */
+  padding-top: 44px !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .HDo1-kQMln0-,
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .PagedSettingsDialog_Title {
+  color: var(--aura-ov-accent) !important;
+  font-family: var(--aura-font-display) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 10px !important;
+  padding-inline: 16px 12px !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .dJXaNmBy-Ag- {
+  padding: 0 8px 12px !important;
+  gap: 2px !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .rB0bL-tvRQQ- {
+  color: var(--aura-text-muted) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .rB0bL-tvRQQ-:hover:not(.mSrabfQ3MsQ-) {
+  background: var(--aura-ov-tile-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .rB0bL-tvRQQ-.mSrabfQ3MsQ- {
+  background: color-mix(in srgb, var(--aura-ov-accent) 18%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aura-ov-accent) 36%, transparent) !important;
+  color: var(--aura-text) !important;
+  font-weight: 600 !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .hMFxgFd052k- {
+  background: var(--aura-ov-line) !important;
+  margin: 4px 12px !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .rLxoT9L8pa8-,
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .PagedSettingDialog_ContentColumn {
+  /* Clear the 36px TitleBarOverlay chrome (.title-area floats at top:0) so the formatting
+     toolbar never collides with the collapse button (<<) or [pin / cloud / close]. */
+  padding: 44px 12px 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Steam sidebar collapse button (<<, PagedSettingsDialog toggleHideList = ._7WOoBmFX-uw-):
+   28px circle centred in the 36px top strip, same vertical axis as the window controls. */
+body._68Ebf3RFJvI- .-XvFTdkdiiE- ._7WOoBmFX-uw- {
+  top: 4px !important;
+  inset-inline-start: 8px !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: 9999px !important;
+  box-sizing: border-box !important;
+  color: var(--aura-text-muted) !important;
+  z-index: 6 !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- ._7WOoBmFX-uw-:hover {
+  background: var(--aura-ov-tile-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- ._7WOoBmFX-uw- svg {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .Zb5eJWEsiSs- {
+  margin: 0 0 12px !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- ._3NCAPa1mmWE- {
   background: var(--aura-ov-tile) !important;
   border: 1px solid var(--aura-ov-line) !important;
   border-radius: var(--aura-r-sm, 12px) !important;
   padding: 4px 6px !important;
+  margin-bottom: 8px !important;
 }
 
-body._68Ebf3RFJvI- ._3Sf_ShCtdfWp5P04k2cIgp ._1Ve4VFO2EEkeNZdel_Asky {
-  background: var(--aura-ov-tile) !important;
-  border: 1px solid var(--aura-ov-line) !important;
-  border-radius: var(--aura-r-sm, 12px) !important;
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .snvwF3-NnLM- {
+  margin-top: 0 !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .sV-VHki-2o0- {
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- button.DialogButton.uovoG-49-aA- {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  color: var(--aura-text-muted) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- button.DialogButton.uovoG-49-aA-:hover {
+  background: var(--aura-ov-tile-hover) !important;
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- ._3Sf_ShCtdfWp5P04k2cIgp .bWixMx68CWM- {
+body._68Ebf3RFJvI- .-XvFTdkdiiE- button.DialogButton.uovoG-49-aA-.LayGdJxtj74- {
+  background: color-mix(in srgb, var(--aura-ov-accent) 22%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aura-ov-accent) 42%, transparent) !important;
+  color: var(--aura-ov-accent) !important;
+  outline: none !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .kkukKS4eyUo- {
+  background: var(--aura-ov-well) !important;
+  background-image: none !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  box-shadow: none !important;
+  color: var(--aura-text) !important;
+  padding: 10px 12px !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .kkukKS4eyUo- a {
+  color: var(--aura-ov-accent) !important;
+  border-bottom-color: color-mix(in srgb, var(--aura-ov-accent) 60%, transparent) !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .bWixMx68CWM- {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  margin: 8px 12px 12px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 0 !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
-  background: var(--aura-ov-accent) !important;
-  color: var(--aura-play-text) !important;
+  background: var(--aura-play-bg, var(--aura-ov-accent)) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  box-shadow: none !important;
   font-weight: 600 !important;
 }
 
-body._68Ebf3RFJvI- ._3LLH_F43MTu6UtG4Z3kudv,
-body._68Ebf3RFJvI- ._1cWmu5TUWFAVHlv1EVaF8e {
-  border-radius: var(--aura-r-sm, 12px) var(--aura-r-sm, 12px) 0 0 !important;
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .bWixMx68CWM- svg {
+  margin: 0 !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .bWixMx68CWM-:hover {
+  background: color-mix(in srgb, var(--aura-play-bg, var(--aura-ov-accent)) 84%, #ffffff 16%) !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .OEdv4TCAhEw- {
+  inset-inline-end: 8px !important;
+  bottom: 8px !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .OEdv4TCAhEw- .DialogButton {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.78 !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  color: var(--aura-text-muted) !important;
+  box-shadow: none !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .OEdv4TCAhEw- .DialogButton:hover {
+  opacity: 1 !important;
+  background: color-mix(in srgb, var(--aura-danger, #ff7b8a) 18%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aura-danger, #ff7b8a) 38%, transparent) !important;
+  color: var(--aura-danger, #ff7b8a) !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .OEdv4TCAhEw- ._5QrKjkgDQ0Y- {
+  width: auto !important;
+  height: 30px !important;
+  margin-inline-start: 0 !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+body._68Ebf3RFJvI- .-XvFTdkdiiE- .OEdv4TCAhEw- ._5QrKjkgDQ0Y-:hover {
+  background: var(--aura-ov-tile-hover) !important;
+  border-color: var(--aura-ov-line-strong) !important;
+  color: var(--aura-text) !important;
 }
 
 /* ---------- 7. Clock & Timer ---------- */
-body._68Ebf3RFJvI- .Kpr1I0UjeI8- {
+body._68Ebf3RFJvI- .Kpr1I0UjeI8-,
+body._68Ebf3RFJvI- .Kpr1I0UjeI8- .J-N2NNaEaW4-,
+body._68Ebf3RFJvI- .Kpr1I0UjeI8- .lxI9zEkgIIA-,
+body._68Ebf3RFJvI- .Kpr1I0UjeI8- .Y7fhFin9vbI- {
   background: transparent !important;
+  background-image: none !important;
   color: var(--aura-text) !important;
 }
 
@@ -334,6 +660,7 @@ body._68Ebf3RFJvI- .Kpr1I0UjeI8- .TbSj7YUe3Ls- {
   border: 1px solid var(--aura-ov-line) !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
   padding: 4px !important;
+  margin: 8px 10px 0 !important;
 }
 
 body._68Ebf3RFJvI- .Kpr1I0UjeI8- .SLvYfgrB4cs- {
@@ -341,19 +668,82 @@ body._68Ebf3RFJvI- .Kpr1I0UjeI8- .SLvYfgrB4cs- {
   color: var(--aura-text-muted) !important;
 }
 
-body._68Ebf3RFJvI- .Kpr1I0UjeI8- ._2j-W28YC1xAizcE7x9KkDT button {
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .FYhqS8sKQ-8- {
+  color: var(--aura-text-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  margin: 0 10px !important;
+}
+
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .OgIwvf6qpX0- {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 8px 14px 6px 4px !important;
+}
+
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .OgIwvf6qpX0- .BnbmochY9Wk- {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .OgIwvf6qpX0- :is(.SliderTrack, .SQNxSZeoBHU-, .bhfWNpXbH4Q-) {
+  --left-track-color: var(--aura-ov-accent) !important;
+  background-color: var(--aura-ov-tile-hover) !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  height: 6px !important;
+  box-shadow: none !important;
+}
+
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .OgIwvf6qpX0- :is(.SliderTrack, .SQNxSZeoBHU-, .bhfWNpXbH4Q-)::before {
+  background-color: var(--aura-ov-accent) !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
 }
 
-body._68Ebf3RFJvI- ._2fICi3Sa-9RSsaGQXtgYxE ._1BfvGliHSf2eWZCE__10m1 .cdsFfO76NAU- {
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .OgIwvf6qpX0- .SliderHandle {
+  background: var(--aura-text) !important;
+  border: 2px solid var(--aura-ov-accent) !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  box-shadow: none !important;
+}
+
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .OgIwvf6qpX0- .SliderControl:hover .SliderHandle {
+  background: var(--aura-ov-accent) !important;
+}
+
+body._68Ebf3RFJvI- .Y7fhFin9vbI- .J9eok4bFebo- button,
+body._68Ebf3RFJvI- .Y7fhFin9vbI- .J9eok4bFebo- .chR7xVtjBjc-,
+body._68Ebf3RFJvI- .Y7fhFin9vbI- .J9eok4bFebo- .bc372Gr1Na4- {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- .Y7fhFin9vbI- .J9eok4bFebo- .chR7xVtjBjc-.v03ibNX7nVI-,
+body._68Ebf3RFJvI- .Y7fhFin9vbI- .J9eok4bFebo- .bc372Gr1Na4-.v03ibNX7nVI- {
+  background: var(--aura-play-bg) !important;
+  border-color: transparent !important;
+  color: var(--aura-play-text) !important;
+  font-weight: 600 !important;
+}
+
+body._68Ebf3RFJvI- .Y7fhFin9vbI- .mq5Mgw0-NfI- .cdsFfO76NAU- {
   border-radius: var(--aura-r-sm, 12px) !important;
   background: var(--aura-ov-tile) !important;
   border: 1px solid var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+body._68Ebf3RFJvI- .J-N2NNaEaW4- .jzi64FxrSgs- {
+  color: var(--aura-text) !important;
   font-variant-numeric: tabular-nums !important;
 }
 
 /* ---------- 8. Guides, Recent Players, Screenshot Manager & Broadcast ---------- */
 body._68Ebf3RFJvI- .qwAk2zPD0mU- ._1SSDbziOBzk- {
+  background: var(--aura-ov-tile) !important;
+  border-bottom: 1px solid var(--aura-ov-line) !important;
   gap: 8px !important;
 }
 
@@ -369,32 +759,65 @@ body._68Ebf3RFJvI- .qwAk2zPD0mU- .DPkEmwTD2o4-:hover {
   border-color: var(--aura-ov-line-strong) !important;
 }
 
-body._68Ebf3RFJvI- ._1JPjnwLgO6lAXUVDPO7PYE ._3kjELHPFlI9SV9QYNi_TaH {
+/* Recent Players (PlayersDialog) */
+body._68Ebf3RFJvI- .qwrM0Q91kPg- {
+  background: transparent !important;
+  color: var(--aura-text) !important;
+}
+
+body._68Ebf3RFJvI- ._7ei47qHX6jo- {
   background: var(--aura-ov-tile) !important;
   border: 1px solid var(--aura-ov-line) !important;
   border-radius: var(--aura-r-sm, 12px) !important;
-  padding: 6px !important;
+  box-shadow: none !important;
 }
 
+body._68Ebf3RFJvI- ._1Df4KRBB4-k- {
+  background: var(--aura-ov-glass) !important;
+  border-bottom: 1px solid var(--aura-ov-line) !important;
+}
+
+body._68Ebf3RFJvI- .AyrXrPjqnSU- {
+  background: transparent !important;
+}
+
+body._68Ebf3RFJvI- .wGF7ja5ZupU- {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+}
+
+/* Screenshot Manager */
 body._68Ebf3RFJvI- .bop5if-cRLE-,
 body._68Ebf3RFJvI- .ScreenshotManager {
   background: transparent !important;
   color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- .bop5if-cRLE- .hNxfOE3-JHw- {
+body._68Ebf3RFJvI- ._4mFaLvKZA4g- .hNxfOE3-JHw- {
   background: var(--aura-ov-glass-strong) !important;
+  background-image: none !important;
   border-top: 1px solid var(--aura-ov-line) !important;
+  border-image: none !important;
   border-radius: 0 0 var(--aura-r-md, 16px) var(--aura-r-md, 16px) !important;
 }
 
-body._68Ebf3RFJvI- ._261QWxD_M8BWs5NmrMGWOa,
-body._68Ebf3RFJvI- ._2kcasJ0MSot3FaPkbInlt3 {
+/* Broadcast Control popup */
+body._68Ebf3RFJvI- .u6ngxL6bCxk- {
   background: transparent !important;
   color: var(--aura-text) !important;
 }
 
-/* ---------- 9. Game Recording Timeline (Module 58752 — always hosted in OverlayTimeline popup) ---------- */
+body._68Ebf3RFJvI- .u6ngxL6bCxk- .ztzPi4-L6uE- {
+  color: var(--aura-ov-accent) !important;
+}
+
+body._68Ebf3RFJvI- .u6ngxL6bCxk- .ue6GkB23oW0- button {
+  border-radius: var(--aura-r-pill, 9999px) !important;
+  background: var(--aura-ov-tile) !important;
+  border: 1px solid var(--aura-ov-line) !important;
+  color: var(--aura-text) !important;
+}
+
+/* ---------- 9. Game Recording Timeline (hosted in OverlayTimeline popup) ---------- */
 body._68Ebf3RFJvI- .iofOteatheA- {
   background: transparent !important;
   box-shadow: none !important;
@@ -422,21 +845,21 @@ body._68Ebf3RFJvI- ._5azSXHDuFlg- .F0xCq-AQyNM- {
 }
 
 body._68Ebf3RFJvI- .sCcf9svgzVo- {
-  box-shadow: none !important;
-}
-
-body._68Ebf3RFJvI- .j-2U-sbnQJU- {
   background: var(--aura-ov-tile) !important;
   border: 1px solid var(--aura-ov-line) !important;
-  border-radius: var(--aura-r-sm, 12px) !important;
-}
-
-body._68Ebf3RFJvI- ._3ckxIZyeOrSrQ775apezh2 {
-  background: var(--aura-ov-accent) !important;
+  border-radius: var(--aura-r-pill, 9999px) !important;
   box-shadow: none !important;
+  color: var(--aura-text) !important;
 }
 
-body._68Ebf3RFJvI- .U5rUz_v__RNtvgBIfzYPx,
+body._68Ebf3RFJvI- .sCcf9svgzVo-.kSingtKgj00- {
+  border-top: 2px solid var(--aura-ov-accent) !important;
+}
+
+body._68Ebf3RFJvI- .LiT40eBINMQ- ._0qqpqDdXvQw- .tyEjL-7RevU- {
+  color: var(--aura-ov-accent) !important;
+}
+
 body._68Ebf3RFJvI- .G0xKG1hi48I- {
   gap: 6px !important;
   align-items: center !important;
@@ -445,8 +868,8 @@ body._68Ebf3RFJvI- .G0xKG1hi48I- {
 body._68Ebf3RFJvI- ._2ArJGhBt1W8-,
 body._68Ebf3RFJvI- .l75LbX-1b6o-,
 body._68Ebf3RFJvI- .tWBkijGHh1Q-,
-body._68Ebf3RFJvI- ._3QLt_cnTY9p8pNOj9jxTxR,
-body._68Ebf3RFJvI- ._2AtQdZFU-mOGE-_3SuQKkw {
+body._68Ebf3RFJvI- .nM5rtdQDuIU-,
+body._68Ebf3RFJvI- .-Y-SLVxUA9s- {
   border-radius: var(--aura-r-pill, 9999px) !important;
   background: var(--aura-ov-tile) !important;
   border: 1px solid var(--aura-ov-line) !important;
@@ -457,8 +880,8 @@ body._68Ebf3RFJvI- ._2AtQdZFU-mOGE-_3SuQKkw {
 body._68Ebf3RFJvI- ._2ArJGhBt1W8-:hover,
 body._68Ebf3RFJvI- .l75LbX-1b6o-:hover,
 body._68Ebf3RFJvI- .tWBkijGHh1Q-:hover,
-body._68Ebf3RFJvI- ._3QLt_cnTY9p8pNOj9jxTxR:hover,
-body._68Ebf3RFJvI- ._2AtQdZFU-mOGE-_3SuQKkw:hover {
+body._68Ebf3RFJvI- .nM5rtdQDuIU-:hover,
+body._68Ebf3RFJvI- .-Y-SLVxUA9s-:hover {
   background: var(--aura-ov-tile-hover) !important;
   border-color: var(--aura-ov-line-strong) !important;
 }
@@ -475,6 +898,6 @@ body._68Ebf3RFJvI- .RQS8SEUjXBw- {
 }
 
 body._68Ebf3RFJvI- .yAvH24o4xgQ- {
-  background: var(--aura-danger, #ff6b81) !important;
+  background: var(--aura-danger, #ff7b8a) !important;
   box-shadow: none !important;
 }

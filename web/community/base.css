@@ -858,3 +858,17 @@ html:not(#aura) body:not(.profile_page) div#footer .responsive_optin_link .btnv6
   line-height: 1 !important;
   color: inherit !important;
 }
+
+/* ---------- Global Header Active Supernav Accent (matches Penumbra violet in Overlay & Web) ---------- */
+html:not(#aura) #global_header .menuitem.supernav.active,
+html:not(#aura) #global_header .menuitem.supernav.supernav_active {
+  color: var(--aura-accent, #c084fc) !important;
+  border-bottom-color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) #global_header .menuitem.supernav.active::after,
+html:not(#aura) #global_header .menuitem.supernav.supernav_active::after {
+  background: var(--aura-accent, #c084fc) !important;
+  background-color: var(--aura-accent, #c084fc) !important;
+  border-color: var(--aura-accent, #c084fc) !important;
+}
