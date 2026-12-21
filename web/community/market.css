@@ -589,3 +589,30 @@ html.responsive.DesktopUI:not(#aura) #footer {
   --footer-bg-color: transparent !important;
   background: transparent !important;
 }
+
+/* ---------- Milestone 4 Polish: Rounded Market Card Art, Clean Search Focus & Button Hover ---------- */
+html.responsive.DesktopUI:not(#aura) .iKQ8iZU8-LI- img,
+html.responsive.DesktopUI:not(#aura) ._2kqXkcIx-zE- img,
+html.responsive.DesktopUI:not(#aura) a[href*="/market/listings/"] img,
+html.responsive.DesktopUI:not(#aura) .Qv1YbBl8g5E- img {
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .gXydmc2EKLk- input.TIKXN-ViOCk-,
+html.responsive.DesktopUI:not(#aura) .uvMq4Z5tbyE- input {
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) ._4BshMU0n9Pg- {
+  margin-block: 4px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="dull"]:hover,
+html.responsive.DesktopUI:not(#aura) a[href*="/market/listings/"] button:hover {
+  border-color: var(--auc-rim-hot) !important;
+}

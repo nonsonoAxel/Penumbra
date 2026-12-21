@@ -710,3 +710,91 @@ html:not(#aura) .forum_topic_tooltip {
   box-shadow: var(--auc-shadow) !important;
   color: var(--aura-text, #f0f3f9) !important;
 }
+
+/* ---------- Milestone 4 Polish: Primary CTA, Active Subforum Pill, Paging Contrast & Reply Icon ---------- */
+html:not(#aura) .forum_newtopic_action a.btn_darkblue_white_innerfade,
+html:not(#aura) .rightcol .forum_newtopic_action a,
+html:not(#aura) .rightcol .rightbox .content a.btn_darkblue_white_innerfade {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-cta) !important;
+  background-image: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  border: 0 !important;
+  box-shadow: var(--auc-spec), var(--auc-cta-glow) !important;
+  font-weight: 700 !important;
+  transition: transform 0.16s var(--aura-ease-spring, ease), filter 0.14s ease, box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) .forum_newtopic_action a.btn_darkblue_white_innerfade:hover,
+html:not(#aura) .rightcol .forum_newtopic_action a:hover,
+html:not(#aura) .rightcol .rightbox .content a.btn_darkblue_white_innerfade:hover {
+  background: var(--auc-cta-hover) !important;
+  background-image: var(--auc-cta-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--auc-spec), 0 12px 26px -8px var(--aura-play-glow, rgba(168, 85, 247, 0.58)) !important;
+}
+
+html:not(#aura) .forum_newtopic_action a.btn_darkblue_white_innerfade > span,
+html:not(#aura) .rightcol .forum_newtopic_action a > span,
+html:not(#aura) .rightcol .rightbox .content a.btn_darkblue_white_innerfade > span {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .rightcol .rightbox_list_option {
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  margin: 2px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .rightcol .rightbox_list_option:not(.selected):hover {
+  background: var(--auc-hover) !important;
+}
+
+html:not(#aura) .rightcol .rightbox_list_option .forum_list_name a,
+html:not(#aura) .rightcol .rightbox_list_option .rightbox_list_option_content a {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .rightcol .rightbox_list_option:hover .forum_list_name a,
+html:not(#aura) .rightcol .rightbox_list_option:hover .rightbox_list_option_content a {
+  color: #ffffff !important;
+}
+
+html:not(#aura) .rightcol .rightbox_list_option.selected {
+  background: var(--auc-tab-on) !important;
+  box-shadow: inset 3px 0 0 var(--aura-accent, #c084fc), inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .rightcol .rightbox_list_option.selected .forum_list_name,
+html:not(#aura) .rightcol .rightbox_list_option.selected .forum_list_name a,
+html:not(#aura) .rightcol .rightbox_list_option.selected .rightbox_list_option_content a {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .forum_paging_summary {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 12.5px !important;
+}
+
+html:not(#aura) .forum_topic_reply_count img {
+  width: 14px !important;
+  height: 14px !important;
+  opacity: 0.7 !important;
+  margin-right: 6px !important;
+  vertical-align: middle !important;
+}

@@ -476,3 +476,121 @@ html:not(#aura) #inventory_pagecontrols .pagecounts {
   font-weight: 600 !important;
   font-variant-numeric: tabular-nums !important;
 }
+
+/* ---------- Milestone 4 Polish: Trade CTA, Context/Filter Pills, Rounded Slot Art & Inspector Contrast ---------- */
+html:not(#aura) .inventory_rightnav a.btn_darkblue_white_innerfade,
+html:not(#aura) .inventory_rightnav a[href*="tradeoffers"] {
+  background: var(--auc-cta) !important;
+  background-image: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  box-shadow: var(--auc-spec), var(--auc-cta-glow) !important;
+  font-weight: 700 !important;
+  padding: 0 18px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition: transform 0.16s var(--aura-ease-spring, ease), box-shadow 0.16s ease !important;
+}
+
+html:not(#aura) .inventory_rightnav a.btn_darkblue_white_innerfade:hover,
+html:not(#aura) .inventory_rightnav a[href*="tradeoffers"]:hover {
+  background: var(--auc-cta-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--auc-spec), 0 12px 24px -8px var(--aura-play-glow, rgba(168, 85, 247, 0.56)) !important;
+}
+
+html:not(#aura) .inventory_rightnav a.btn_darkblue_white_innerfade > span {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+/* Kill pure black #000000 context dropdown & filter button wrapper */
+html:not(#aura) .context_select_trigger,
+html:not(#aura) #contextselect_activecontext,
+html:not(#aura) button#contextselect_trigger,
+html:not(#aura) #context_selector .dselect_container .trigger,
+html:not(#aura) button.filter_tag_button,
+html:not(#aura) .filter_tag_button_ctn,
+html:not(#aura) .inventory_page_left .filter_ctn .control_container,
+html:not(#aura) #filter_tag_show_ctn {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) button#contextselect_trigger {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  padding: 0 24px 0 4px !important;
+  border-radius: var(--auc-pill) !important;
+  cursor: pointer !important;
+}
+
+html:not(#aura) #context_selector .dselect_container,
+html:not(#aura) #context_selector_ctn .dselect_container {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: var(--auc-soft) !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-pill) !important;
+  padding: 0 14px !important;
+  height: 36px !important;
+}
+
+html:not(#aura) #context_selector .dselect_container a.trigger,
+html:not(#aura) .inventory_page_left .context_name {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  line-height: 1 !important;
+  padding: 0 22px 0 4px !important;
+  height: auto !important;
+}
+
+html:not(#aura) #filter_tag_show {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  border-radius: var(--auc-pill) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) #filter_tag_show .btn_details_arrow {
+  position: static !important;
+  margin-left: 2px !important;
+  flex: none !important;
+}
+
+/* Clip item artwork cleanly to rounded slot radius (preserves 5x5 geometry & rarity border-color) */
+html:not(#aura) .itemHolder .item {
+  overflow: hidden !important;
+}
+
+html:not(#aura) .itemHolder .item img {
+  border-radius: calc(var(--auc-r-tile) - 2px) !important;
+}
+
+/* Keep inspector title crisp & high-contrast when Steam omits inline rarity color */
+html:not(#aura) #iteminfo0_item_name:not([style*="color"]),
+html:not(#aura) #iteminfo1_item_name:not([style*="color"]),
+html:not(#aura) .item_desc_description h1:not([style*="color"]) {
+  color: #ffffff !important;
+}
+
+html:not(#aura) .item_desc_content .item_desc_game_info .item_desc_game_name {
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 600 !important;
+}

@@ -1139,3 +1139,353 @@ html:not(#aura) .detailsStatsContainerRight {
   color: var(--aura-text, #f0f3f9) !important;
   font-weight: 600 !important;
 }
+
+/* ==========================================================================
+   Milestone 4 Polish — Legacy Workshop Detail + React SSR Workshop (/app/<id>/workshop/)
+   ========================================================================== */
+
+/* Legacy detail page: smoked-glass media+meta wrapper, creator card & missing vote/report icons */
+html:not(#aura) .workshop_item_header {
+  background: var(--auc-card-flat) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  padding: 20px !important;
+  margin-bottom: 18px !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .workshopItemPreviewArea {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html:not(#aura) .workshopItemControls .vertical_divider {
+  background: var(--auc-rim) !important;
+}
+
+html:not(#aura) #VoteUpBtn,
+html:not(#aura) #VoteDownBtn,
+html:not(#aura) #ReportItemBtn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) #VoteUpBtn::before,
+html:not(#aura) #VoteDownBtn::before,
+html:not(#aura) #ReportItemBtn::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-color: currentColor;
+  opacity: 0.86;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+html:not(#aura) #VoteUpBtn::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v12'/%3E%3Cpath d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v12'/%3E%3Cpath d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'/%3E%3C/svg%3E");
+}
+
+html:not(#aura) #VoteDownBtn::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 14V2'/%3E%3Cpath d='M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 14V2'/%3E%3Cpath d='M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z'/%3E%3C/svg%3E");
+}
+
+html:not(#aura) #ReportItemBtn::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cline x1='4' x2='4' y1='22' y2='15'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cline x1='4' x2='4' y1='22' y2='15'/%3E%3C/svg%3E");
+}
+
+html:not(#aura) #VoteUpBtn.toggled {
+  color: var(--auc-ingame, #2ef296) !important;
+}
+
+html:not(#aura) #VoteDownBtn.toggled {
+  color: var(--auc-danger, #fb7185) !important;
+}
+
+html:not(#aura) .workshopItemControls #FavoriteItemBtn,
+html:not(#aura) .workshopItemControls #FavoriteItemBtn .favoriteText {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding-inline: 12px !important;
+}
+
+html:not(#aura) .workshopItemControls #FavoriteItemBtn .favoriteText {
+  padding-inline: 0 !important;
+}
+
+html:not(#aura) .workshopItemControls .general_btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 30px !important;
+  padding-inline: 12px !important;
+}
+
+html:not(#aura) .creatorsBlock .friendBlock {
+  background: rgba(255, 255, 255, 0.045) !important;
+  background-image: none !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  padding: 6px 10px !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) .creatorsBlock .friendBlock:hover {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .creatorsBlock .friendBlock .playerAvatar,
+html:not(#aura) .creatorsBlock .friendBlock .playerAvatar img {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) .creatorsBlock .friendBlock .friendBlockContent {
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .creatorsBlock .friendBlock .friendSmallText {
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura) .rightDetailsBlock a,
+html:not(#aura) .workshopItemDescriptionTitle,
+html:not(#aura) .stats_table td:first-child {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .detailBox.altFooter,
+html:not(#aura) .detailBox.plain {
+  padding: 20px 22px !important;
+  box-sizing: border-box !important;
+}
+
+/* React SSR Workshop (/app/<id>/workshop/) — remap Valve SSR tokens to Obsidian + Violet */
+html.responsive.DesktopUI:not(#aura):has(> body.Mp6FkxWGdWs-) {
+  --font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  --radius-sm: 10px !important;
+  --radius-md: 14px !important;
+  --radius-lg: 20px !important;
+  --control-radius: 9999px !important;
+
+  --color-greyneutral-1: #1a1e26 !important;
+  --color-greyneutral-2: #20242d !important;
+  --color-greyneutral-3: #262b36 !important;
+  --color-greyneutral-4: #2d3340 !important;
+  --color-greyneutral-5: #323947 !important;
+  --color-greyneutral-6: #363e4d !important;
+  --color-greyneutral-7: #3f4859 !important;
+  --color-greyneutral-8: #475164 !important;
+  --color-greyneutral-9: #546076 !important;
+  --color-greyneutral-10: #727d93 !important;
+  --color-greyneutral-11: #adb6c8 !important;
+  --color-greyneutral-12: #f2f5fa !important;
+
+  --color-dull-1: #1a1e26 !important;
+  --color-dull-2: #20242d !important;
+  --color-dull-3: #262b36 !important;
+  --color-dull-4: #2d3340 !important;
+  --color-dull-5: #323947 !important;
+  --color-dull-6: #363e4d !important;
+  --color-dull-7: #3f4859 !important;
+  --color-dull-8: #475164 !important;
+  --color-dull-9: #546076 !important;
+  --color-dull-10: #727d93 !important;
+  --color-dull-11: #adb6c8 !important;
+  --color-dull-12: #f2f5fa !important;
+
+  --color-accent-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
+  --color-accent-8: var(--aura-play-bg, #a855f7) !important;
+  --color-accent-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-accent-10: var(--aura-accent, #c084fc) !important;
+  --color-accent-11: var(--aura-accent, #c084fc) !important;
+  --color-accent-12: #ffffff !important;
+
+  --color-blue-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
+  --color-blue-8: var(--aura-play-bg, #a855f7) !important;
+  --color-blue-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-blue-10: var(--aura-accent, #c084fc) !important;
+  --color-blue-11: var(--aura-accent, #c084fc) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- {
+  background-color: var(--aura-canvas, #0a0b0e) !important;
+  background-image:
+    radial-gradient(64% 480px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent), transparent 72%),
+    radial-gradient(42% 380px at 84% 36px, color-mix(in srgb, var(--aura-play-bg, #a855f7) 10%, transparent), transparent 72%) !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+/* SSR Store Page button & Show All outlined buttons -> Penumbra pills */
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- a.D8IENuW8Q7w-,
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- button.D8IENuW8Q7w- {
+  border-radius: var(--auc-pill) !important;
+  font-weight: 600 !important;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- a.D8IENuW8Q7w-.ob-nIzzquk8- {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  box-shadow: var(--auc-spec), 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.55)) !important;
+  padding-inline: 18px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- a.D8IENuW8Q7w-.ob-nIzzquk8-:hover {
+  background: var(--auc-cta-hover) !important;
+  transform: translateY(-1px);
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- button.D8IENuW8Q7w-.a-Dt3-0cU9Y- {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  padding-inline: 16px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- button.D8IENuW8Q7w-.a-Dt3-0cU9Y-:hover {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+/* SSR Top Hub tab underline & Workshop sub-nav bar */
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .UzmBdjUEGaQ-.Ldik1p0iuKE- {
+  border-bottom-color: var(--aura-accent, #c084fc) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .bt37JYoalu8- {
+  background: var(--auc-rail) !important;
+  border-radius: var(--auc-r-md) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+  padding: 4px 10px !important;
+  margin-top: 8px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .bt37JYoalu8- a.WXrKel0QHX8- {
+  border-radius: var(--auc-pill) !important;
+  border-bottom: 0 !important;
+  padding: 8px 14px !important;
+  height: auto !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .bt37JYoalu8- a.WXrKel0QHX8-:hover {
+  background: var(--auc-hover) !important;
+  color: #ffffff !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .bt37JYoalu8- a.PaiSGO8eD8Y- {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- a.eEcts-k-paY- {
+  border-radius: var(--auc-pill) !important;
+  border-color: var(--auc-rim) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  padding-inline: 14px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- a.eEcts-k-paY-:hover {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+/* SSR Carousel / Section Container, Item Cards & Rounded 12px Thumbnails */
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .wHzCuUaejBg- {
+  background: var(--auc-card-flat) !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  padding: 18px 20px !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .UNowfeldbNg- {
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden !important;
+  transition: transform 0.18s var(--aura-ease-spring, ease), box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .UNowfeldbNg-:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot), var(--auc-shadow-sm) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .CZIkT3axIG8-,
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .aspectratio_16x9 {
+  border-radius: var(--pb-r-ui, 12px) !important;
+  overflow: hidden !important;
+  background: var(--auc-field) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .CZIkT3axIG8- img,
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .aspectratio_16x9 img {
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+
+/* SSR Star Ratings -> Penumbra Violet */
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- svg.SVGIcon_Star_Filled {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+/* SSR Search Input & Announcements Panel */
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .wADIJe9yvFU-,
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- input.TIKXN-ViOCk- {
+  border-radius: var(--auc-pill) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .wADIJe9yvFU- {
+  background: var(--auc-field) !important;
+  border: 1px solid var(--auc-rim) !important;
+  padding-inline: 14px !important;
+  box-sizing: border-box !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .wADIJe9yvFU-:focus-within {
+  border-color: var(--auc-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent) !important;
+}
+
+html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .wADIJe9yvFU- input.TIKXN-ViOCk- {
+  background: transparent !important;
+  border: 0 !important;
+  font-style: normal !important;
+}

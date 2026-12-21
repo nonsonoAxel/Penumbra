@@ -953,7 +953,13 @@ body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group {
 body:is(.DesktopUI, .ModalDialogBody) .Shared_Radio_Group .RadioButton {
   background: transparent !important;
   border-radius: 9999px !important;
-  padding: 6px 13px !important;
+  padding: 7px 14px !important;
+  min-height: 36px !important;
+  line-height: 1.25 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   color: var(--aura-text-muted) !important;
@@ -1417,6 +1423,41 @@ body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSetti
   background: var(--aura-play-bg) !important;
   border-color: transparent !important;
   box-shadow: 0 4px 14px -4px var(--aura-play-glow) !important;
+}
+
+/* Override Steam's hardcoded blue (#1a9fff) sliding fill ::before inside toggles! */
+.mF7P-GaWW84-::before,
+._2Fw7gGOSCr7y9elv8iszxw::before {
+  background: var(--aura-play-bg) !important;
+  background-image: none !important;
+  border-radius: 9999px !important;
+}
+
+/* Account avatar rounded 12px & Downloads "When to update games" card polish */
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .smhvevvCFp8-.avatarHolder,
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) img.SZjygYPGg9E-.avatar {
+  border-radius: var(--pb-r-ui, 12px) !important;
+  overflow: hidden !important;
+}
+
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) .qGe1GQebZIg- {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  padding: 14px 16px !important;
+  box-sizing: border-box !important;
+}
+
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) a.PXqW0m5gUxY- {
+  color: var(--aura-accent) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg-:not(.MillenniumSettings, .MillenniumSettings *) a.PXqW0m5gUxY-:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
 }
 
 .MGJwtg4H5Gw-,

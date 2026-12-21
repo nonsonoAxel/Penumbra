@@ -14,12 +14,22 @@ body.ContextMenuPopupBody .contextMenu:not(:has(> .cmdpal--hosted)) {
   border: 0 !important;
   box-shadow: none !important;
 }
+/* Reserve 2px transparent trailing/bottom buffer so Win32 integer truncation of
+   fractional getBoundingClientRect() never clips the 1px inset rim.
+   border-box prevents bGrowToElementWidth minWidth from growing on re-open. */
+body.ContextMenuPopupBody .contextMenu:not(:has(> .cmdpal--hosted)) {
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  padding-inline-end: 2px !important;
+  padding-block-end: 2px !important;
+}
 body.ContextMenuPopupBody::before,
 body.ContextMenuPopupBody::after { display: none !important; }
 
 /* Popup menus: whole smoked fill + expressive rounded shell + inset rim (no outer border) */
 body.ContextMenuPopupBody .contextMenuContents,
 body.ContextMenuPopupBody .MenuPopup {
+  box-sizing: border-box !important;
   background: var(--aura-glass-pane) !important;
   border: 0 !important;
   border-radius: var(--aura-r-md, 16px) !important;
