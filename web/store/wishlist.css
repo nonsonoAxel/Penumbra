@@ -283,8 +283,8 @@ html:not(#aura) ._6QzykeEsckc- .LrqeL6o22aQ- > span,
 html:not(#aura) ._6QzykeEsckc- .oS2hPC3gY6k-,
 html:not(#aura) ._6QzykeEsckc- .oS2hPC3gY6k- > span,
 html:not(#aura) ._6QzykeEsckc- [class*="btn_green"] {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 80%, #ffffff 20%), var(--aura-play-bg, #a855f7)) !important;
-  background-image: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 80%, #ffffff 20%), var(--aura-play-bg, #a855f7)) !important;
+  background: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000)) !important;
+  background-image: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000)) !important;
   color: var(--aura-play-text, #ffffff) !important;
   border: 0 !important;
   border-radius: 9999px !important;
@@ -321,7 +321,7 @@ html:not(#aura) ._6QzykeEsckc- .oS2hPC3gY6k-:hover,
 html:not(#aura) ._6QzykeEsckc- [class*="btn_green"]:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
-  color: #ffffff !important;
+  color: var(--aura-play-text, #ffffff) !important;
 }
 
 /* Discount Badge inside Purchase Pill */

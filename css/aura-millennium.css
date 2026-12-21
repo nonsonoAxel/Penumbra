@@ -214,11 +214,7 @@ html .aura-studio-trigger {
   padding: 0 14px !important;
   margin-right: 8px !important;
   border-radius: 9999px !important;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--aura-play-bg, #a855f7) 84%, #ffffff 16%),
-    var(--aura-play-bg, #a855f7)
-  ) !important;
+  background: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000)) !important;
   color: var(--aura-play-text, #ffffff) !important;
   font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
   font-size: 12.5px !important;

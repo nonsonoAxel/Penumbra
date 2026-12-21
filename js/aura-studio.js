@@ -272,17 +272,18 @@
     return contrastRatio(bgHex, '#ffffff') >= contrastRatio(bgHex, darkHex) ? '#ffffff' : darkHex;
   }
 
-  function ensureContrast(h, s, startL, darkHex, minRatio = 4.6) {
+  // darkMin: ratio required when the text is dark (buttons shade their background 10% towards black)
+  function ensureContrast(h, s, startL, darkHex, minRatio = 4.6, darkMin = minRatio) {
     let l = startL;
     let bg = hslToHex(h, s, l);
     let ink = bestInk(bg, darkHex);
-    if (contrastRatio(bg, ink) >= minRatio) return [bg, ink];
+    if (contrastRatio(bg, ink) >= (ink === '#ffffff' ? minRatio : darkMin)) return [bg, ink];
     const dir = ink === '#ffffff' ? -2 : 2;
     for (let i = 0; i < 24; i++) {
       l = Math.max(18, Math.min(88, l + dir));
       bg = hslToHex(h, s, l);
       ink = bestInk(bg, darkHex);
-      if (contrastRatio(bg, ink) >= minRatio) return [bg, ink];
+      if (contrastRatio(bg, ink) >= (ink === '#ffffff' ? minRatio : darkMin)) return [bg, ink];
     }
     return [bg, ink];
   }
@@ -291,7 +292,7 @@
     const clean = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex.toLowerCase() : '#c084fc';
     const [h, s, l] = rgbToHsl(...hexToRgb(clean));
     const [accent, onAccent] = ensureContrast(h, Math.max(48, s), Math.max(62, Math.min(82, l)), hslToHex(h, Math.min(72, s), 13));
-    const [play, playText] = ensureContrast(h, Math.max(54, s), Math.max(46, Math.min(64, l - 10)), hslToHex(h, Math.min(72, s), 11));
+    const [play, playText] = ensureContrast(h, Math.max(54, s), Math.max(46, Math.min(64, l - 10)), hslToHex(h, Math.min(72, s), 11), 4.6, 5.7);
     const container = hslToHex(h, Math.min(62, Math.max(36, s * 0.72)), 23);
     const onContainer = hslToHex(h, Math.min(90, Math.max(50, s)), 93);
     const [secondary, onSecondary] = ensureContrast((h + 26) % 360, Math.max(52, s), Math.min(84, Math.max(68, l + 5)), hslToHex((h + 26) % 360, Math.min(72, s), 13));

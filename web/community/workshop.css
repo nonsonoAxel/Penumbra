@@ -1330,14 +1330,14 @@ html.responsive.DesktopUI:not(#aura):has(> body.Mp6FkxWGdWs-) {
 
   --color-accent-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
   --color-accent-8: var(--aura-play-bg, #a855f7) !important;
-  --color-accent-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-accent-9: var(--aura-play-bg, #9333ea) !important;
   --color-accent-10: var(--aura-accent, #c084fc) !important;
   --color-accent-11: var(--aura-accent, #c084fc) !important;
   --color-accent-12: #ffffff !important;
 
   --color-blue-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
   --color-blue-8: var(--aura-play-bg, #a855f7) !important;
-  --color-blue-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-blue-9: var(--aura-play-bg, #9333ea) !important;
   --color-blue-10: var(--aura-accent, #c084fc) !important;
   --color-blue-11: var(--aura-accent, #c084fc) !important;
 }

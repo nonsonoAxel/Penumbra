@@ -12,7 +12,7 @@ body.v6.rewards {
   --pts-stage-lo: color-mix(in srgb, var(--aura-surface-highest, #434c5e) 68%, #2f3340);
   --pts-stage: radial-gradient(85% 80% at 50% 42%, var(--pts-stage-hi), var(--pts-stage-lo));
   --pts-muted: color-mix(in srgb, var(--aura-text-muted, #adb6c8) 88%, #ffffff);
-  --pts-cta: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #9333ea) 82%, #ffffff), var(--aura-play-bg, #9333ea));
+  --pts-cta: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000));
   --pts-title: linear-gradient(115deg, #ffffff 30%, color-mix(in srgb, var(--aura-accent, #c084fc) 72%, #ffffff));
   background: var(--aura-canvas, #20242d) !important;
 }

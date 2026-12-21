@@ -32,8 +32,8 @@ html:not(#aura) {
   --auc-pill: 9999px;
   --auc-blur: blur(14px) saturate(1.25);
 
-  --auc-cta: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 80%, #ffffff 20%), var(--aura-play-bg, #a855f7));
-  --auc-cta-hover: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 68%, #ffffff 32%), color-mix(in srgb, var(--aura-play-bg, #a855f7) 88%, #ffffff 12%));
+  --auc-cta: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000));
+  --auc-cta-hover: linear-gradient(135deg, var(--aura-play-bg, #9333ea), var(--aura-play-bg, #9333ea));
   --auc-cta-glow: 0 10px 26px -8px var(--aura-play-glow, rgba(168, 85, 247, 0.48));
   --auc-tab-on: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent);
 

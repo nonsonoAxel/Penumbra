@@ -290,7 +290,7 @@ html:not(#aura) .yYL-OrX9PtQ-:hover {
 
 html:not(#aura) .yYL-OrX9PtQ-.r3PgsXSGPho-.FollowButton:not(.Followed) {
   border-color: transparent !important;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #9333ea) 82%, #ffffff), var(--aura-play-bg, #9333ea)) !important;
+  background: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000)) !important;
   color: var(--aura-play-text, #ffffff) !important;
 }
 

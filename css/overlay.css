@@ -906,7 +906,7 @@ html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- 
 }
 
 html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .fdFBCWalE5A- > .ukusNg84-5c-:hover {
-  background: color-mix(in srgb, var(--aura-play-bg, var(--aura-ov-accent)) 86%, #ffffff 14%) !important;
+  background: color-mix(in srgb, var(--aura-play-bg, var(--aura-ov-accent)) 90%, #000000) !important;
 }
 
 html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- ._70lOqn5GDEM- {

@@ -277,26 +277,26 @@ html.responsive.DesktopUI:not(#aura) #CommunityTemplate {
   --color-green-5: color-mix(in srgb, var(--aura-play-bg, #9333ea) 55%, var(--aura-surface-card, #2d3340)) !important;
   --color-green-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
   --color-green-8: var(--aura-play-bg, #a855f7) !important;
-  --color-green-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-green-9: var(--aura-play-bg, #9333ea) !important;
   --color-green-10: var(--aura-accent, #c084fc) !important;
   --color-green-11: var(--aura-accent, #c084fc) !important;
   --color-green-12: #ffffff !important;
 
   --color-accent-8: var(--aura-play-bg, #a855f7) !important;
-  --color-accent-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-accent-9: var(--aura-play-bg, #9333ea) !important;
   --color-accent-10: var(--aura-accent, #c084fc) !important;
   --color-accent-11: var(--aura-accent, #c084fc) !important;
 
   --color-blue-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
   --color-blue-8: var(--aura-play-bg, #a855f7) !important;
-  --color-blue-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-blue-9: var(--aura-play-bg, #9333ea) !important;
   --color-blue-10: var(--aura-accent, #c084fc) !important;
   --color-blue-11: var(--aura-accent, #c084fc) !important;
 }
 
 html.responsive.DesktopUI:not(#aura) [data-accent-color="blue"] {
   --color-accent-8: var(--aura-play-bg, #a855f7) !important;
-  --color-accent-9: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #ffffff) !important;
+  --color-accent-9: var(--aura-play-bg, #9333ea) !important;
   --color-accent-10: var(--aura-accent, #c084fc) !important;
   --color-accent-11: var(--aura-accent, #c084fc) !important;
 }

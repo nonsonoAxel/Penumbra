@@ -166,11 +166,7 @@ html[data-aura-home="steam"] .pb-home {
 }
 
 .pb-home-btn-play {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--aura-play-bg, #9333ea) 82%, #ffffff 18%),
-    var(--aura-play-bg, #9333ea)
-  );
+  background: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000));
   color: var(--aura-play-text, #ffffff);
   box-shadow: 0 10px 26px -6px var(--aura-play-glow, rgba(147, 51, 234, 0.55)), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
