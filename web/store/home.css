@@ -548,7 +548,7 @@ html:not(#aura):not(.pb-app) .carousel_container .arrow.right {
 }
 
 html:not(#aura):not(.pb-app) .carousel_container .arrow > div {
-  transform: scale(0.68) !important;
+  scale: 0.68 !important;
 }
 
 html:not(#aura):not(.pb-app) .carousel_container .arrow:hover {
@@ -907,4 +907,17 @@ html:not(#aura):not(.pb-app) .home_page_sign_in_ctn .signin_buttons_ctn a.btn_gr
 html:not(#aura):not(.pb-app) .home_page_content .home_ctn {
   padding-top: 22px !important;
   padding-bottom: 18px !important;
+}
+
+@media (max-width: 1220px) {
+  html:not(#aura):not(.pb-app) .carousel_container .arrow {
+    width: 34px !important;
+    height: 56px !important;
+  }
+  html:not(#aura):not(.pb-app) .carousel_container .arrow.left {
+    left: 8px !important;
+  }
+  html:not(#aura):not(.pb-app) .carousel_container .arrow.right {
+    right: 8px !important;
+  }
 }

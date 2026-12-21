@@ -592,3 +592,43 @@ html:not(#aura) body.search_page #search_results_loading {
   border-radius: 16px !important;
   color: var(--pb-sr-muted) !important;
 }
+
+/* ---------- Responsive (<1220px / Split-Screen Windows) ---------- */
+@media (max-width: 1220px) {
+  html:not(#aura) body.v6.search_page .page_content .leftcol.large {
+    width: calc(100% - 276px) !important;
+  }
+  html:not(#aura) body.v6.search_page .page_content .rightcol {
+    width: 260px !important;
+  }
+  html:not(#aura) body.search_page #search_resultsRows a.search_result_row {
+    gap: 10px !important;
+    padding: 8px 12px 8px 8px !important;
+  }
+  html:not(#aura) body.search_page #search_resultsRows .search_name {
+    flex: 1 1 160px !important;
+  }
+  html:not(#aura) body.search_page #search_resultsRows .search_released {
+    flex: 0 0 88px !important;
+    font-size: 11.5px !important;
+  }
+  html:not(#aura) body.search_page #search_resultsRows .search_price_discount_combined {
+    min-width: 124px !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  html:not(#aura) body.search_page #search_resultsRows a.search_result_row .search_capsule {
+    width: 100px !important;
+    height: 38px !important;
+  }
+  html:not(#aura) body.search_page #search_resultsRows .search_released {
+    display: none !important;
+  }
+  html:not(#aura) body.search_page #search_resultsRows .search_name {
+    flex: 1 1 180px !important;
+  }
+  html:not(#aura) body.search_page #search_resultsRows .search_price_discount_combined {
+    min-width: 108px !important;
+  }
+}

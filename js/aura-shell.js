@@ -180,7 +180,7 @@
     if (!nav || leftAnchorRight === null || rightClusterLeft === null) return null;
     const W = window.innerWidth;
     const left = leftAnchorRight + 10;
-    const right = rightClusterLeft - 6 - (liftedW > 0 ? liftedW + 6 : 0) - 4;
+    const right = rightClusterLeft - 8 - (liftedW > 0 ? liftedW + 8 : 0) - 4;
     const fits = navLeft ? (w) => left + w + 12 + (isUrlOff() ? 0 : 170) <= right : (w) => W / 2 - w / 2 >= left && W / 2 + w / 2 <= right;
     const forced = root.getAttribute("data-aura-header") === "icons";
 
@@ -267,9 +267,9 @@
 
     const fitted = fitNav(nav, s.width > 0 ? s.right : null, liftedW, rightClusterLeft, navLeft);
 
-    // 1. Pin lifted BottomBar ([+], [↓], [👥]) exactly 6px left of the leftmost right-side button
+    // 1. Pin lifted BottomBar ([+], [↓], [👥]) at least 8px left of the leftmost right-side button
     if (rightClusterLeft !== null) {
-      const rightOffset = Math.max(8, Math.round((window.innerWidth - rightClusterLeft + 6) * 100) / 100);
+      const rightOffset = Math.max(8, Math.round((window.innerWidth - rightClusterLeft + 8) * 100) / 100);
       setProp("--aura-bottombar-right", `${rightOffset}px`);
     }
 
@@ -278,7 +278,7 @@
     if (navLeft && !isUrlOff() && fitted && fitted.width > 0 && rightClusterLeft !== null) {
       const navR = fitted.left + fitted.width;
       const lo = navR + 12;
-      const hi = rightClusterLeft - 6 - (liftedW > 0 ? liftedW + 6 : 0) - 10;
+      const hi = rightClusterLeft - 8 - (liftedW > 0 ? liftedW + 8 : 0) - 10;
       const room = Math.floor(hi - lo);
       const key = `nl|${Math.round(lo)}|${Math.round(hi)}|${window.innerWidth}`;
       if (key !== lastUrlState) {

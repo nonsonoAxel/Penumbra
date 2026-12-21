@@ -472,7 +472,7 @@ html[data-aura-home="steam"] .pb-home {
   }
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1220px) {
   .pb-home-bento {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -481,7 +481,7 @@ html[data-aura-home="steam"] .pb-home {
   }
 }
 
-@container (max-width: 820px) {
+@container (max-width: 900px) {
   .pb-home-bento {
     grid-template-columns: minmax(0, 1fr);
   }

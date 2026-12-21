@@ -865,6 +865,23 @@ html.pb-ready .page_content_ctn > :is(.related_items_ctn, .review_ctn) > .page_c
   .pb-id { grid-template-columns: 132px minmax(0, 1fr); }
   .pb-cap { width: 132px; }
   .pb-buy, .pb-buycol { grid-column: 1 / -1; }
+  .pb-nav-a { padding: 0 11px; font-size: 12.5px; }
+}
+
+@media (max-width: 1120px) {
+  .pb-nav-stats { display: none !important; }
+  html.pb-app #pb-sec-owned #review_create {
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+  }
+  html.pb-app #pb-sec-owned #review_create .avatar_block .avatar,
+  html.pb-app #pb-sec-owned #review_create .avatar_block .avatar img {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  html.pb-app #pb-sec-owned #review_create .controls {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+  }
 }
 
 .pb-slot:empty,
