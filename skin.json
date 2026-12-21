@@ -1,7 +1,7 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.14.5",
+  "version": "0.14.6",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
   "header_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg",
   "splash_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg",
@@ -31,6 +31,7 @@
         "aura-client.css",
         "css/penumbra-sidebar.css",
         "css/penumbra-home.css",
+        "css/penumbra-dialogs.css",
         "css/aura-prefs.css",
         "css/aura-millennium.css",
         "css/penumbra-library.css"

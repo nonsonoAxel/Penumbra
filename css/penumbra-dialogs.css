@@ -1,0 +1,450 @@
+/* ==========================================================================
+   Penumbra — Game Properties, Media Manager & System Dialogs (css/penumbra-dialogs.css)
+   Colour only through --aura-* tokens, so Obsidian / OLED / Twilight follow automatically.
+   Every rule excludes Overlay Panels (body._68Ebf3RFJvI-); shared controls also
+   exclude .MillenniumSettings. The Properties rail/rows stay in aura-client.css §8.
+   Hashed classes: Steam client build 2026-12 (steamui/css). After a rehash, re-map here.
+   ========================================================================== */
+
+/* ---------- 1. Shared dialog controls ---------- */
+/* Modals carry .ModalPosition; popup windows (Properties, Servers, Non-Steam) do not. */
+body:not(._68Ebf3RFJvI-) :is(.ModalPosition, ._2udqjZxUYZ8-, .UWswVkYOJ1w-, .KxUGCcjKvz4-) .DialogCheckbox:not(.MillenniumSettings *) {
+  border-radius: 7px !important;
+  background: var(--aura-well) !important;
+  box-shadow: inset 0 0 0 1.5px var(--aura-glass-rim-strong) !important;
+}
+body:not(._68Ebf3RFJvI-) :is(.ModalPosition, ._2udqjZxUYZ8-, .UWswVkYOJ1w-, .KxUGCcjKvz4-) .DialogCheckbox:not(.Disabled, .MillenniumSettings *):hover {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--aura-accent) 60%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) :is(.ModalPosition, ._2udqjZxUYZ8-, .UWswVkYOJ1w-, .KxUGCcjKvz4-) .DialogCheckbox.Active:not(.MillenniumSettings *) {
+  background: var(--aura-play-bg) !important;
+  box-shadow: none !important;
+}
+/* Steam draws the tick with a hard-coded blue gradient stroke (hidden while unchecked) */
+body:not(._68Ebf3RFJvI-) :is(.ModalPosition, ._2udqjZxUYZ8-, .UWswVkYOJ1w-, .KxUGCcjKvz4-) .DialogCheckbox:not(.MillenniumSettings *) svg path {
+  stroke: var(--aura-play-text) !important;
+  fill: none !important;
+}
+
+body:not(._68Ebf3RFJvI-) .SQNxSZeoBHU-:not(.MillenniumSettings *) {
+  --left-track-color: var(--aura-accent) !important;
+}
+body:not(._68Ebf3RFJvI-) .SdxWUK9cfZk- .HdqP7qEXraE-,
+body:not(._68Ebf3RFJvI-) .SeIG9dGai4g-,
+body:not(._68Ebf3RFJvI-) .c2dzdtaljQE- .KFHFZmukExc-:not(.mLSHm-BiTV0-),
+body:not(._68Ebf3RFJvI-) .kZ9pCeuJ5PA-,
+body:not(._68Ebf3RFJvI-) .lTCTwzSuWec- .geY4Y2WGjNE-.o-AemyQqSJI- {
+  background-color: var(--aura-accent) !important;
+  background-image: none !important;
+}
+body:not(._68Ebf3RFJvI-) .SdxWUK9cfZk- {
+  background: var(--aura-well) !important;
+}
+
+body:not(._68Ebf3RFJvI-) :is(.ModalPosition, ._2udqjZxUYZ8-, .UWswVkYOJ1w-, .KxUGCcjKvz4-) :is(input.DialogInput, input.DialogTextInputBase):not(.MillenniumSettings *) {
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: var(--aura-well) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  color: var(--aura-text) !important;
+}
+body:not(._68Ebf3RFJvI-) :is(.ModalPosition, ._2udqjZxUYZ8-, .UWswVkYOJ1w-, .KxUGCcjKvz4-) :is(input.DialogInput, input.DialogTextInputBase):not(.MillenniumSettings *):focus {
+  border-color: var(--aura-accent) !important;
+}
+
+/* Modals drawn inside the main window (Install, Backup, confirmations) keep Steam's font otherwise */
+body.DesktopUI:not(._68Ebf3RFJvI-) .FullModalOverlay .ModalPosition_Content :not(code, pre, .MillenniumSettings, .MillenniumSettings *) {
+  font-family: var(--aura-font-sans) !important;
+}
+
+/* ---------- 2. Game Properties ---------- */
+/* Updates tab: the background-downloads text shares a flex row with its drop-down,
+   which squeezes the text and stretches the pill into an oval: stack them */
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .BS96L19566Q-:has(> .l09Ak0USSyE-) {
+  flex-direction: column !important;
+}
+/* Two-line values (title + description) need air inside the pill */
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .BS96L19566Q- > .DialogDropDown._DialogInputContainer {
+  padding-block: 6px !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody :is(a, a span, .XFZzei7uqFw-) {
+  color: var(--aura-accent) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .HAhHos-QmYs- {
+  border-top-color: var(--aura-row-rim) !important;
+}
+/* Generali: Steam Cloud usage (text only in this client build) */
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .f3DEV7o3BF4- {
+  padding: 4px 12px !important;
+  margin-top: 2px !important;
+  border-radius: 9999px !important;
+  background: var(--aura-well) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-row-rim) !important;
+  font-size: 12px !important;
+  gap: 4px;
+}
+
+/* DLC table */
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody ._3kKLl3QpdkA- {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody ._3kKLl3QpdkA- .-gPAsiRrZdw- {
+  background: var(--aura-surface-high) !important;
+  border: 0 !important;
+  color: var(--aura-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody ._3kKLl3QpdkA- .-gPAsiRrZdw-:hover {
+  color: var(--aura-text) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody ._3kKLl3QpdkA- > .Panel + .Panel > :not(.-gPAsiRrZdw-) {
+  margin: 0 !important; /* Steam spaces cells with margins, which breaks the row lines */
+  padding: 3px 8px !important;
+  box-shadow: inset 0 1px 0 var(--aura-row-rim);
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody ._3kKLl3QpdkA- > .Panel:hover > :not(.-gPAsiRrZdw-) {
+  background-color: color-mix(in srgb, var(--aura-accent) 10%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .jdXU-D7mYck- {
+  color: var(--aura-text) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .se-9SZfRYvg- img {
+  border-radius: 8px !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody :is(.s-eRtpXYBT4-, .G3FnthxRrlw-, .jX7kKYPJfsk-) {
+  color: var(--aura-text-muted) !important;
+}
+
+/* Versions & betas */
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .X1ChXI1mIQg- {
+  background: var(--aura-surface-high) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-bottom: 0 !important;
+  border-radius: var(--pb-r-ui, 12px) var(--pb-r-ui, 12px) 0 0 !important;
+  margin-bottom: 0 !important;
+  padding: 10px 0 !important;
+  color: var(--aura-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: 0 0 var(--pb-r-ui, 12px) var(--pb-r-ui, 12px) !important;
+  box-shadow: none !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- ._5riNLTXRS8c-:not(.iDc5vJOihH4-) {
+  background-color: transparent !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- ._5riNLTXRS8c-.iDc5vJOihH4- {
+  background-color: color-mix(in srgb, var(--aura-accent) 22%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- ._5riNLTXRS8c-.CJynx1dCb34- .nH9IZR2K0pI- {
+  border-left-color: var(--aura-accent) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .DGx0gnJpdBw- {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--aura-text-muted) !important;
+}
+
+/* Workshop: subscribed items */
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .LOBmvRY8yhE- .QrVCmqff7sI- {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  box-shadow: none !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .LOBmvRY8yhE- .r1D-exBStKs- {
+  background: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--aura-row-rim) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .LOBmvRY8yhE- .r1D-exBStKs-:hover {
+  background: color-mix(in srgb, var(--aura-accent) 10%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .LOBmvRY8yhE- .n1KuukhsWqM- {
+  border-radius: 8px !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .LOBmvRY8yhE- .kfjzSiefBkA- {
+  color: var(--aura-text-muted) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .LOBmvRY8yhE- .KTJaOtfvFek-:not(.b5tm4bNV9YY-) {
+  background-color: var(--aura-glass-hover) !important;
+  border-radius: 9999px !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .LOBmvRY8yhE- button.r-iJxPZmwr8-:hover {
+  background: color-mix(in srgb, var(--aura-danger) 24%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aura-danger) 55%, transparent) !important;
+  color: #ffffff !important;
+}
+
+/* Controller: detected pads box */
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .Hz0kfNgBexQ- {
+  background-color: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+body:not(._68Ebf3RFJvI-) ._2udqjZxUYZ8- .DialogBody .Hz0kfNgBexQ- .gIYZ7qOenbg-._5qe2YdcniMo- {
+  background-color: var(--aura-accent) !important;
+}
+
+/* ---------- 3. Recordings & Screenshots (Media Manager) ---------- */
+body:not(._68Ebf3RFJvI-) .ClipManager :is(.rsRuk1J11Tk-, .hNxfOE3-JHw-) {
+  border: 0 !important;
+  border-image: none !important;
+  background: color-mix(in srgb, var(--aura-surface-low) 90%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .rsRuk1J11Tk- {
+  border-bottom: 1px solid var(--aura-row-rim) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .hNxfOE3-JHw- {
+  border-top: 1px solid var(--aura-row-rim) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .ug45IMQVEzM- {
+  color: var(--aura-text) !important;
+  text-transform: none !important;
+  font-family: var(--aura-font-display) !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Toolbar, viewer and player buttons */
+body:not(._68Ebf3RFJvI-) .ClipManager .DC-f4I-fz5I- {
+  border-radius: 9999px !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim) !important;
+  color: var(--aura-text) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .DC-f4I-fz5I-.niFxGOEOod0-:is(:hover, .gpfocus):not(._1WF1Jhm8u-E-) {
+  background-color: color-mix(in srgb, var(--aura-accent) 26%, rgba(255, 255, 255, 0.06)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 55%, transparent) !important;
+  color: #ffffff !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .DC-f4I-fz5I-.niFxGOEOod0-:is(:hover, .gpfocus) :is(.gUmyoD6WNJo-, svg) {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+/* Active view toggle & primary action (Steam: #1a9fff) */
+body:not(._68Ebf3RFJvI-) .ClipManager .DC-f4I-fz5I-:is(.r9ItPneiW4k-, .Q2WWmqHd7Do-),
+body:not(._68Ebf3RFJvI-) .ClipManager .DC-f4I-fz5I-:is(.r9ItPneiW4k-, .Q2WWmqHd7Do-):is(:hover, .gpfocus) {
+  background-color: var(--aura-play-bg) !important;
+  box-shadow: 0 4px 14px -6px var(--aura-play-glow) !important;
+  color: var(--aura-play-text) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .VaFyiTEL6FQ- {
+  border-radius: 9999px !important;
+  background: var(--aura-well) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-row-rim) !important;
+}
+
+/* Media grid cards */
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo- {
+  border-radius: var(--pb-r-ui, 12px) !important;
+  border-color: var(--aura-row-rim) !important;
+  overflow: hidden !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo- :is(.aNhCjdPCVKM-, .tl6tFGYqXx0-) {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo-:hover {
+  border-color: color-mix(in srgb, var(--aura-accent) 65%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo-:is(.-PCsKG0KmF4-, .gpfocus) {
+  border-color: var(--aura-accent) !important;
+  box-shadow: 0 0 14px -2px var(--aura-play-glow) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo- .uZ8gdNKM8z8- {
+  border-radius: 7px !important;
+  background-color: rgba(10, 10, 16, 0.72) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo-.-PCsKG0KmF4- .uZ8gdNKM8z8- {
+  background-color: var(--aura-play-bg) !important;
+  box-shadow: none !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo- .uZ8gdNKM8z8- ._3PCR7-oS-OI- {
+  stroke: #ffffff !important;
+}
+/* Clip length / recording time badges */
+body:not(._68Ebf3RFJvI-) .ClipManager :is(.SFdsdWBpHvw-, .cacuUPZFlos-) {
+  padding: 1px 8px !important;
+  border-radius: 9999px !important;
+  background: rgba(10, 10, 16, 0.76) !important;
+  text-shadow: none !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .SFdsdWBpHvw- {
+  color: #ffffff !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .iUBVX-RD8-s- {
+  border-radius: 8px !important;
+}
+
+/* Empty states & list view */
+body:not(._68Ebf3RFJvI-) .ClipManager .Bu1Bm5LcsfQ- {
+  background: transparent !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager :is(.r1-tQ07YuwY-, .z-K9JZnpdAc-) {
+  color: var(--aura-text-muted) !important;
+}
+
+/* Single viewer */
+body:not(._68Ebf3RFJvI-) .ClipManager .Kgb16ZWWDP0- {
+  padding: 5px 14px 5px 8px !important;
+  margin-inline-start: 12px;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim) !important;
+  color: var(--aura-text) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .Kgb16ZWWDP0-:hover {
+  background: color-mix(in srgb, var(--aura-accent) 26%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .gechLbNbAAs- {
+  background-color: var(--aura-surface-high) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
+}
+body:not(._68Ebf3RFJvI-) .ClipManager .Vv1wqUoJ72A- .rdt9mr0PWec- {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  box-shadow: none !important;
+}
+
+/* Player controls, selection and crop frames (Steam: #1a9fff / #008ada).
+   Yellow timeline markers are Steam's clip semantics and stay as they are. */
+body:not(._68Ebf3RFJvI-) .HHh4i80U6Ig-:hover .ThZaLJwp0Wo- {
+  color: var(--aura-accent) !important;
+}
+body:not(._68Ebf3RFJvI-) .LiT40eBINMQ- .tyEjL-7RevU-:not(.lAX4xsxt5AM-, .gpfocus):hover {
+  color: var(--aura-accent) !important;
+}
+body:not(._68Ebf3RFJvI-) .nuOFpx43hCU- {
+  border-color: var(--aura-accent) !important;
+}
+body:not(._68Ebf3RFJvI-) :is(.qugr6Zt0UpU-, .SO1XLFjtCbU-):not(.rotRuUkbxFk-) {
+  background-color: color-mix(in srgb, var(--aura-accent) 16%, transparent) !important;
+  border-color: var(--aura-accent) !important;
+}
+body:not(._68Ebf3RFJvI-) .qugr6Zt0UpU-.xspvMGB5joQ-,
+body:not(._68Ebf3RFJvI-) .SO1XLFjtCbU-.WEHXDbI-0ZI- {
+  background: linear-gradient(270deg, color-mix(in srgb, var(--aura-accent) 45%, transparent), transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) .qugr6Zt0UpU-.jyaV-ixSN5g-,
+body:not(._68Ebf3RFJvI-) .SO1XLFjtCbU-.V3hcFn4-kHE- {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--aura-accent) 45%, transparent), transparent) !important;
+}
+
+/* ---------- 4. Install dialog ---------- */
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog ._2Plmbfezgpo- {
+  border: 0 !important;
+}
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .QMK6C-VoOIY- {
+  padding: 8px 14px 8px 10px !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: linear-gradient(95deg, color-mix(in srgb, var(--aura-accent) 12%, transparent), transparent 60%), var(--aura-row-fill) !important;
+  color: var(--aura-text) !important;
+}
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .QMK6C-VoOIY- img {
+  border-radius: 8px !important;
+}
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .ElrCIVFSG1A- ._1RWxG4fspZg- {
+  color: var(--aura-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+}
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .ElrCIVFSG1A- button.TmB3UsLk3g0- {
+  border-radius: 9999px !important;
+}
+/* Install can open as a fixed 540x480 popup: keep the content short enough for the buttons to show */
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .DialogCheckbox_Container .DialogToggle_Label {
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+body.ModalDialogBody:not(._68Ebf3RFJvI-) .InstallRequestDialog .DialogBodyText {
+  margin-bottom: 8px !important;
+}
+/* Drive tiles: tonal violet selection instead of the solid #1a9fff bar */
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .-L1rZRFyJLA- {
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: var(--aura-row-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-row-rim) !important;
+  color: var(--aura-text) !important;
+}
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .-L1rZRFyJLA-:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+body:not(._68Ebf3RFJvI-) .InstallRequestDialog .-L1rZRFyJLA-:is(.VWhP9TyH8qM-, .ZQNod3XvV4Y-) {
+  background: color-mix(in srgb, var(--aura-accent) 26%, var(--aura-row-fill)) !important;
+  box-shadow: inset 0 0 0 1.5px var(--aura-accent) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 5. Add Non-Steam Game ---------- */
+body:not(._68Ebf3RFJvI-) .KxUGCcjKvz4- .js9L--AlcBg- {
+  background: var(--aura-surface-high) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-bottom: 0 !important;
+  border-radius: var(--pb-r-ui, 12px) var(--pb-r-ui, 12px) 0 0 !important;
+  color: var(--aura-text-muted) !important;
+}
+body:not(._68Ebf3RFJvI-) .KxUGCcjKvz4- .uOtlrDj-4uM- {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: 0 0 var(--pb-r-ui, 12px) var(--pb-r-ui, 12px) !important;
+  box-shadow: none !important;
+}
+body:not(._68Ebf3RFJvI-) .KxUGCcjKvz4- .a7HNq2bJ93I-:hover {
+  background-color: color-mix(in srgb, var(--aura-accent) 14%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) .KxUGCcjKvz4- .a7HNq2bJ93I- img {
+  border-radius: 6px;
+}
+
+/* ---------- 6. Game Servers ---------- */
+/* Steam's active tab fill is lost under the shared pill buttons: restore it in violet */
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .ZCeaHiT0E5I- button.DialogButton:is(._2yT9ar5Sy9c-, .f84UtVcmnQI-, .xI-bEUffHfU-) {
+  background: var(--aura-play-bg) !important;
+  border-color: transparent !important;
+  color: var(--aura-play-text) !important;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .ZCeaHiT0E5I- .DialogDropDown {
+  border-radius: 9999px !important;
+  padding-inline: 16px !important;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .YNGT5LGjhuQ- {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  box-shadow: none !important;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .YNGT5LGjhuQ- .c51dWmppZ-I- {
+  background: var(--aura-surface-high) !important;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .YNGT5LGjhuQ- :is(._7oEc3G0rmPQ-, .j2RRFJ7STSs-) {
+  background: transparent !important;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .YNGT5LGjhuQ- ._7oEc3G0rmPQ- span {
+  border-left-color: var(--aura-glass-rim-strong) !important;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .YNGT5LGjhuQ- .JhS-p4HhQsI-:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .YNGT5LGjhuQ- .v5IfLnw3i0M- {
+  background: color-mix(in srgb, var(--aura-accent) 24%, transparent) !important;
+}
+/* Filter panel has a fixed height: a wrapped Poppins label pushes the first checkbox out of it */
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .DialogCheckbox_Container .DialogToggle_Label {
+  font-size: 13px !important;
+  white-space: nowrap;
+}
+body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .DialogBody .DialogDropDown {
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
