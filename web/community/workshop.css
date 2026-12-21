@@ -1060,6 +1060,12 @@ html:not(#aura) .game_area_purchase_game {
   box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
 }
 
+/* Item pages only: guides use .guideTop and never have this header */
+html:not(#aura) .workshopItemDetailsHeader {
+  box-sizing: border-box !important;
+  padding: 16px 22px !important;
+}
+
 html:not(#aura) .workshopItemDetailsHeader .workshopItemTitle {
   font-size: 28px !important;
   font-weight: 800 !important;
@@ -1491,4 +1497,46 @@ html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .wADIJe9yvFU- input.TIKXN
   background: transparent !important;
   border: 0 !important;
   font-style: normal !important;
+}
+
+/* ---------- Item detail pages (guides restyle the same header in guides.css, scoped to .guideTop) ---------- */
+html:not(#aura):has(.workshopItemDetailsHeader) .sharedfiles_item_page_header {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) .sharedfiles_item_page_header .apphub_HeaderTop {
+  background: none !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) .sharedfiles_item_page_header .apphub_WorkshopPiston {
+  display: none !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) .sharedfiles_item_page_header :is(.apphub_AppName, .breadcrumbs, .breadcrumbs a) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) .sharedfiles_item_page_header .apphub_AppName {
+  font-weight: 700 !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) .sharedfiles_item_page_header .apphub_sectionTabs {
+  margin-top: 10px !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) :is(.workshopTagsTitle, .detailsStatNumChangeNotes, .game_area_purchase_game h1 > span) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) .workshopItemDescription img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+html:not(#aura):has(.workshopItemDetailsHeader) #SubscribeItemBtn .subscribeIcon {
+  top: 50% !important;
+  inset-inline-start: 14px !important;
+  transform: translateY(-50%);
 }

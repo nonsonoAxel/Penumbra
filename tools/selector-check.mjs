@@ -2,8 +2,11 @@
 /**
  * Penumbra Selector Self-Check (dev-only triage tool for Steam class rehashes)
  *
- * Prerequisites: Steam running with remote debugging (-cef-enable-debugging, CDP on 127.0.0.1:8080).
- * Usage:
+ * Offline (no Steam needed): dead Steam classes in the client files, compared with steamui on disk
+ *   node tools/selector-check.mjs --static   # exit 1 on dead classes; --all lists every class, --json for machines
+ *                                            # --steamui=<path> / --millennium=<millennium.dll> override the locations
+ *
+ * Live modes: Steam running with remote debugging (-cef-enable-debugging, CDP on 127.0.0.1:8080).
  *   node tools/selector-check.mjs            # check currently open Steam/Store targets
  *   node tools/selector-check.mjs --nav      # navigate Library to app 1272080 and Store to /app/730 + /wishlist/ first
  *   CDP_URL=http://127.0.0.1:8080 node tools/selector-check.mjs --json
@@ -169,4 +172,9 @@ async function run() {
   }
 }
 
-run().catch((err) => { console.error(err); process.exit(1); });
+if (ARGS.has('--static')) {
+  const { runStatic } = await import('./static-check.mjs');
+  process.exitCode = runStatic(process.argv.slice(2));
+} else {
+  run().catch((err) => { console.error(err); process.exit(1); });
+}

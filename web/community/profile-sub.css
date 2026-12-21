@@ -294,7 +294,7 @@ html:not(#aura) #blotter_page #blotter_statuspost_submit {
   border-radius: var(--auc-pill) !important;
   background: var(--auc-cta) !important;
   background-image: var(--auc-cta) !important;
-  color: #ffffff !important;
+  color: var(--aura-play-text, #ffffff) !important;
   box-shadow: 0 6px 20px var(--aura-play-glow, rgba(168, 85, 247, 0.36)) !important;
   transition: transform 0.18s var(--aura-ease-spring, ease), filter 0.14s ease !important;
 }

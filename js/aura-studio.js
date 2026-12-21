@@ -143,6 +143,42 @@
       secondary: '#fcd34d',
       onSecondary: '#331d03',
     },
+    titanium: {
+      name: 'Titanium Mono',
+      mood: 'obsidian',
+      accent: '#d5dce8',
+      onAccent: '#161b26',
+      container: '#3a4456',
+      onContainer: '#f1f5f9',
+      play: '#c3ccdb',
+      playText: '#131823',
+      secondary: '#a9b6ca',
+      onSecondary: '#141a26',
+    },
+    lime: {
+      name: 'Acid Lime',
+      mood: 'cool',
+      accent: '#bef264',
+      onAccent: '#1c2b04',
+      container: '#34480f',
+      onContainer: '#f0fccf',
+      play: '#a3e635',
+      playText: '#17240a',
+      secondary: '#d9f99d',
+      onSecondary: '#1f2e06',
+    },
+    ember: {
+      name: 'Copper Ember',
+      mood: 'warm',
+      accent: '#ff9650',
+      onAccent: '#381303',
+      container: '#5e2609',
+      onContainer: '#ffe6d5',
+      play: '#f2600c',
+      playText: '#1d0800',
+      secondary: '#ffb585',
+      onSecondary: '#3a1604',
+    },
   };
 
   const DEFAULTS = Object.freeze({
@@ -157,6 +193,7 @@
     nav: 'left', // 'left' | 'center' (title-bar pill nav position)
     dynamic: false,
     list: 'left', // 'left' | 'right'
+    gameList: 'normal', // 'normal' | 'compact' (Library sidebar row height, see js/penumbra-gamelist.js)
     home: 'bento', // 'bento' | 'steam'
     whatsnew: 'hide', // 'hide' | 'show'
     ripple: true,
@@ -274,6 +311,7 @@
     out.nav = raw.nav === 'center' ? 'center' : 'left';
     if (typeof raw.dynamic === 'boolean') out.dynamic = raw.dynamic;
     if (raw.list === 'left' || raw.list === 'right') out.list = raw.list;
+    out.gameList = raw.gameList === 'compact' ? 'compact' : 'normal';
     if (raw.home === 'bento' || raw.home === 'steam') out.home = raw.home;
     if (raw.whatsnew === 'hide' || raw.whatsnew === 'show') out.whatsnew = raw.whatsnew;
     if (typeof raw.ripple === 'boolean') out.ripple = raw.ripple;
@@ -324,6 +362,7 @@
     setAttr('data-aura-url', s.urlbar, 'on');
     setAttr('data-aura-nav', s.nav, 'left');
     setAttr('data-aura-list', s.list, 'left');
+    setAttr('data-aura-gamelist', s.gameList, 'normal');
     setAttr('data-aura-home', s.home, 'bento');
     setAttr('data-aura-whatsnew', s.whatsnew, 'hide');
     tRoot.classList.toggle('aura-no-ripple', !s.ripple);

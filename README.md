@@ -18,20 +18,22 @@ and a fully redesigned community profile.
 
 ## Screenshots
 
+Taken in the Steam client set to Italian. Account details, friends and play times are placeholders.
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg" alt="Library — Game Page" width="100%"><br>
+  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/library-game.jpg" alt="Library — Game Page" width="100%"><br>
   <sub><b>Library — Game Page</b></sub>
 </p>
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/library-details.jpg" alt="Library — Media, Activity &amp; DLC" width="100%"><br>
-      <sub><b>Library — Media, Activity &amp; DLC</b></sub>
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/library-home.jpg" alt="Library — Home" width="100%"><br>
+      <sub><b>Library — Home</b></sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-app.jpg" alt="Store — Cinema App Page (/app/)" width="100%"><br>
-      <sub><b>Store — Cinema App Page (/app/)</b></sub>
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-app.jpg" alt="Store — App Page (/app/)" width="100%"><br>
+      <sub><b>Store — App Page (/app/)</b></sub>
     </td>
   </tr>
   <tr>
@@ -40,8 +42,18 @@ and a fully redesigned community profile.
       <sub><b>Store — Home</b></sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/profile.jpg" alt="Community — Profile" width="100%"><br>
-      <sub><b>Community — Profile</b></sub>
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/points-shop.jpg" alt="Points Shop" width="100%"><br>
+      <sub><b>Points Shop</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/news.jpg" alt="News Hub" width="100%"><br>
+      <sub><b>News Hub</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/aura-studio.png" alt="Aura Studio — Theme Settings" width="100%"><br>
+      <sub><b>Aura Studio — Theme Settings</b></sub>
     </td>
   </tr>
 </table>
@@ -57,16 +69,19 @@ and a fully redesigned community profile.
 - **Living Game Aura** (`js/aura-engine.js`) – samples the active game's artwork and tints accents and glow.
 - **Store** – `/app/` pages rebuilt in the profile style (`js/penumbra-app.js`, `web/store/app.css`): trailer hero,
   buy card with price in the CTA, sticky pill nav with review stats, screenshot/trailer gallery with lightbox,
-  deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled Home, Sales, Search and wishlist.
+  deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled Home, Sales, Search, wishlist, Points Shop and News Hub.
 - **Community** – redesigned profile (featured game card, stat blocks, Replay card, screenshot showcase),
-  profile sub-pages, game hubs, workshop, discussions, market and inventory.
+  profile sub-pages, game hubs, workshop, guides, discussions, market and inventory.
 - **Library** – 100% own-code Home dashboard (`js/penumbra-home.js`, `css/penumbra-home.css`: Continue Playing hero,
   Replay-style Last 2 Weeks card with total library hours, Recently Played strip), floating smoked-glass sidebar,
   collections and downloads (`css/penumbra-sidebar.css`), and game page (`js/penumbra-library.js`,
   `css/penumbra-library.css`: identity header, sticky pill nav with stats & Store button, compact achievements).
-- **Friends & chat** – status rings, rich-presence chips, rounded message bubbles.
-- **Shift+Tab overlay** – capsule top bar, glass dock and rounded panels.
-- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – surface mode, signature accent, Living Game Aura, header layout, store hero, trailer autoplay, hero background blur, community grid and performance options, library options.
+  The game list has an optional compact density (`js/penumbra-gamelist.js`, off by default).
+- **Friends & chat** – status rings, rich-presence chips, grouped rounded messages, restyled embeds, game invites and group chat.
+- **Notifications** – desktop and in-game toasts with a countdown bar and per-type accents, restyled notifications menu.
+- **Steam windows** – Settings, game Properties, Recordings & Screenshots, Install and Game Servers dialogs.
+- **Shift+Tab overlay** – side deck (left, right or classic top bar) with session time, total playtime, achievements and network status, plus rounded panels for notes, browser and timer.
+- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – nine colour presets plus a custom accent, three surfaces (Obsidian, OLED Pure, Twilight), Living Game Aura, header layout, store hero, trailer autoplay, hero background blur, community grid and performance options, library options including the compact game list.
 
 ## Install
 1. Install [Millennium](https://steambrew.app).

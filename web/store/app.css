@@ -136,6 +136,10 @@ html.pb-app body.app {
   padding-bottom: 4px;
 }
 
+.pb-crumbs .breadcrumbs, .pb-crumbs .breadcrumbs * {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
 .pb-crumbs .breadcrumbs {
   margin: 0 0 10px !important;
   padding: 0 !important;
@@ -261,9 +265,10 @@ html.pb-app body.app {
   border-radius: var(--pb-r-ui);
   font-size: 14.5px;
   font-weight: 700;
-  color: #fff !important;
+  /* play colour + its paired text colour, like the library Play button (white on the lighter accent was ~2.6:1) */
+  color: var(--aura-play-text, #fff) !important;
   text-decoration: none !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--pb-accent) 92%, #fff), color-mix(in srgb, var(--pb-accent) 82%, #000));
+  background: linear-gradient(180deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 24px -10px color-mix(in srgb, var(--pb-accent) 80%, transparent);
   transition: filter 0.15s ease, transform 0.12s ease;
 }

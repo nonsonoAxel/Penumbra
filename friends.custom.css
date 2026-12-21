@@ -538,6 +538,13 @@ html.aura-friends-js .friendListHeaderContainer a:has(.addFriendButton):not(#aur
 }
 
 .favoriteElement .playerNameQuickAccessContainer .playerName {
+  /* Steam fixes this at 50px and fades the last 15%: short names lost their last letter */
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  text-overflow: ellipsis !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   color: var(--aura-text) !important;

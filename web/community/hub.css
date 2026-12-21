@@ -1030,7 +1030,7 @@ html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .discount_pct {
   font-size: 13px !important;
   font-weight: 800 !important;
   letter-spacing: -0.01em !important;
-  color: #ffffff !important;
+  color: var(--aura-play-text, #ffffff) !important;
   background: var(--auc-cta) !important;
   font-variant-numeric: tabular-nums !important;
   border-radius: 0 !important;

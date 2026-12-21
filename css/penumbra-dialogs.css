@@ -273,6 +273,9 @@ body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo-.-PCsKG0KmF4- .uZ8gdNKM8z8- 
 body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo- .uZ8gdNKM8z8- ._3PCR7-oS-OI- {
   stroke: #ffffff !important;
 }
+body:not(._68Ebf3RFJvI-) .ClipManager ._9252NGp0Yxo-.-PCsKG0KmF4- .uZ8gdNKM8z8- ._3PCR7-oS-OI- {
+  stroke: var(--aura-play-text) !important;
+}
 /* Clip length / recording time badges */
 body:not(._68Ebf3RFJvI-) .ClipManager :is(.SFdsdWBpHvw-, .cacuUPZFlos-) {
   padding: 1px 8px !important;

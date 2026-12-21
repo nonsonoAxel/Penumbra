@@ -435,10 +435,12 @@ svg#arrowBase {
   margin: 0 !important;
 }
 
+.uht8-6ZJUF0- ._7U251swWt7s-.RQcpt2-HN6o- .SVGIcon_Button,
 .Filters ._7U251swWt7s-.Active .SVGIcon_Button {
   fill: var(--pb-accent) !important;
 }
 
+.uht8-6ZJUF0- ._7U251swWt7s-.RQcpt2-HN6o- .SVGIcon_Button [stroke-width],
 .Filters ._7U251swWt7s-.Active .SVGIcon_Button [stroke-width] {
   stroke: var(--pb-accent) !important;
 }
@@ -605,6 +607,12 @@ html[data-aura-surface="twilight"] .uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
   filter: none !important;
 }
 
+/* Full-name clone Steam draws over a clipped row on hover (Steam: slate blue) */
+.-RwMs73Mz64-.m4Uw1LHj1yE- {
+  background: var(--aura-surface-high, #363e4d) !important;
+  border-radius: var(--pb-r-sm, 10px) !important;
+}
+
 /* Installed games: crisp pure white, semibold, full-color rounded icon */
 .uht8-6ZJUF0- .-RwMs73Mz64-.j5MzeD3aTVk-,
 .uht8-6ZJUF0- .-RwMs73Mz64-.hmT7JC84x7x3iWYzUZjij {
@@ -643,6 +651,41 @@ html[data-aura-surface="twilight"] .uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
 .uht8-6ZJUF0- .-RwMs73Mz64-.cMb2tLY-QjdRohM5U6Btp {
   color: var(--pb-accent) !important;
   font-weight: 600 !important;
+}
+
+/* Compact game list (Aura Studio > Library). Row heights belong to Steam's virtualiser: js/penumbra-gamelist.js
+   lowers them and only then sets .pb-gl-compact, so rows can never shrink without the list knowing.
+   The 1ms animations are just its mount/toggle signal (animationstart), no observer needed. */
+@keyframes pb-gl-normal { from { --pb-gl: 0; } }
+@keyframes pb-gl-compact { from { --pb-gl: 1; } }
+
+.lg6-cwV02aQ- .ReactVirtualized__Grid {
+  animation: pb-gl-normal 1ms;
+}
+
+html[data-aura-gamelist="compact"] .lg6-cwV02aQ- .ReactVirtualized__Grid {
+  animation: pb-gl-compact 1ms;
+}
+
+/* Not scoped to the sidebar: Steam clones an overflowing row into <body> on hover */
+html.pb-gl-compact .-RwMs73Mz64- {
+  font-size: 12px !important;
+  line-height: 18px !important;
+}
+
+html.pb-gl-compact .-RwMs73Mz64- .UKRxXJKPRQ4- {
+  height: 20px !important;
+  padding: 1px 4px !important;
+}
+
+html.pb-gl-compact .-RwMs73Mz64- :is(.GGW11AtKLLk-, .uK-YUiFKT3c-),
+html.pb-gl-compact .-RwMs73Mz64- .uK-YUiFKT3c- svg.Kn9cozgdIBw-.Kn9cozgdIBw-.Kn9cozgdIBw- {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
+  border-radius: 4px !important;
 }
 
 /* ---------- Library Home Native Shelves, What's New & Capsules ---------- */
@@ -686,9 +729,13 @@ html[data-aura-surface="twilight"] .uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
   background: var(--pb-accent-2) !important;
 }
 
-.syOmqQrP1-0-.Play:not(.Disabled) .SVGIcon_Play,
 .HoversEnabled .syOmqQrP1-0-:hover:not(.Disabled) .SVGIcon_Play {
   fill: #fff !important;
+}
+
+.syOmqQrP1-0-.Play:not(.Disabled) .SVGIcon_Play,
+.HoversEnabled .syOmqQrP1-0-.Play:hover:not(.Disabled) .SVGIcon_Play {
+  fill: var(--aura-play-text, #fff) !important;
 }
 
 .syOmqQrP1-0-:not(.LhH5J207YUM-) {
@@ -1135,3 +1182,15 @@ body.DesktopUI,
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Long names end with an ellipsis instead of being cut at the panel edge */
+.lg6-cwV02aQ- .ReactVirtualized__Grid__innerScrollContainer > * { max-width: 100%; }
+.-RwMs73Mz64- .UKRxXJKPRQ4- > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* "Ready to play" icon next to the library shelf names: native bright blue */
+.MhmN-N-2kUI- .SVGIcon_ReadyToPlay circle { stroke: var(--pb-accent) !important; }
+.MhmN-N-2kUI- .SVGIcon_ReadyToPlay path { fill: var(--pb-accent) !important; }

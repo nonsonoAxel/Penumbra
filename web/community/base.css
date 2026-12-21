@@ -859,6 +859,42 @@ html:not(#aura) body:not(.profile_page) div#footer .responsive_optin_link .btnv6
   color: inherit !important;
 }
 
+/* Steam's newer full footer (React, inside data-featuretarget="footer"): native #000/blue slab + Motiva Sans */
+html:not(#aura) [data-featuretarget="footer"] footer {
+  --footer-bg-color: transparent !important;
+  box-sizing: border-box !important;
+  border-top: 1px solid var(--auc-rim) !important;
+  background: color-mix(in srgb, var(--aura-surface-low, #262b36) 55%, transparent) !important;
+}
+
+html:not(#aura) [data-featuretarget="footer"] footer :is(h3, p, a) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura) [data-featuretarget="footer"] footer :is(h3, a) {
+  line-height: 1.45 !important;
+}
+
+html:not(#aura) [data-featuretarget="footer"] footer h3 {
+  color: var(--aura-text, #f2f5fa) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) [data-featuretarget="footer"] footer a {
+  text-decoration: none !important;
+  transition: color 0.14s ease !important;
+}
+
+html:not(#aura) [data-featuretarget="footer"] footer a:is(:hover, :focus-visible) {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+/* The profile page paints the same footer straight on its hero ground */
+html:not(#aura) body.profile_page [data-featuretarget="footer"] footer {
+  background: transparent !important;
+}
+
 /* ---------- Global Header Active Supernav Accent (matches Penumbra violet in Overlay & Web) ---------- */
 html:not(#aura) #global_header .menuitem.supernav.active,
 html:not(#aura) #global_header .menuitem.supernav.supernav_active {
