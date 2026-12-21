@@ -1,7 +1,7 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.14.4",
+  "version": "0.14.5",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
   "header_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg",
   "splash_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg",
@@ -27,6 +27,7 @@
         "css/root-colors.css",
         "css/tokens.css",
         "css/glass-menus.css",
+        "css/penumbra-notifications.css",
         "aura-client.css",
         "css/penumbra-sidebar.css",
         "css/penumbra-home.css",
@@ -49,7 +50,12 @@
     },
     {
       "MatchRegexString": "^notificationtoasts_",
-      "TargetCss": "libraryroot.custom.css"
+      "TargetCss": [
+        "css/root-colors.css",
+        "css/tokens.css",
+        "css/aura-prefs.css",
+        "css/penumbra-notifications.css"
+      ]
     },
     {
       "MatchRegexString": "^SteamBrowser_Find$",

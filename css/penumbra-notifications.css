@@ -1,0 +1,338 @@
+/* Penumbra: Steam notifications. Single source of truth for
+   1) desktop / in-game toast windows (^notificationtoasts_)
+   2) the "Notifications Menu" popover
+   3) the titlebar bell / announcement unread state
+   Class hashes are Steam's live 12-char ones (chunk~5ad53110ba). Pure CSS.
+   No backdrop-filter and no outer shadow: these are borderless OS windows. */
+
+/* ==========================================================================
+   1. Toasts
+   ._9NF0T6xj-9g- body (283x70 or 283x90)   .CXb21c2ZXTU- shell
+   .FVX0fiKw0DU- watermark                  .PqHuV1F7Sv8- desktop template
+   ========================================================================== */
+html:has(> body._9NF0T6xj-9g-),
+body._9NF0T6xj-9g-,
+body._9NF0T6xj-9g- #popup_target {
+  background: transparent !important;
+  background-image: none !important;
+}
+body._9NF0T6xj-9g-::before,
+body._9NF0T6xj-9g-::after { display: none !important; }
+
+.CXb21c2ZXTU- {
+  --pn-accent: var(--aura-accent);
+  --pn-tint: 15%;
+  position: relative !important;
+  isolation: isolate;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--pn-accent) var(--pn-tint), var(--aura-glass-pane)),
+    var(--aura-glass-pane) 64%) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
+  color: var(--aura-text) !important;
+}
+/* 2px transparent trailing/bottom buffer: fractional DPI must not cut the rim */
+body._9NF0T6xj-9g- .CXb21c2ZXTU- {
+  width: calc(100vw - 2px) !important;
+  height: calc(100vh - 2px) !important;
+}
+
+/* Per type. Violet is the default (achievement, gift, sale, item, system). */
+.CXb21c2ZXTU-:has(.xtE8KTSnKUA-, .OBEJ2WRwdg0-, .mADH00zHEAo-) { --pn-accent: #60a5fa; }
+.CXb21c2ZXTU-:has(.wBXWQ5Q8nYo-, .-UDuPtsvRPw-) { --pn-accent: #57d996; }
+/* Rare achievement (<10% unlocked): Steam marks the art with _9jZJV0arj-M- */
+.CXb21c2ZXTU-:has(._9jZJV0arj-M-) {
+  --pn-accent: #ffbe55;
+  --pn-tint: 24%;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--pn-accent) 55%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--pn-accent) 16%, transparent) !important;
+}
+
+/* Content above the hover wash and watermark */
+.CXb21c2ZXTU- > :not(.FVX0fiKw0DU-) {
+  position: relative;
+  z-index: 1;
+}
+.CXb21c2ZXTU-::before {
+  background: radial-gradient(130% 100% at 0 0,
+    color-mix(in srgb, var(--pn-accent) 30%, transparent), transparent 70%) !important;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.CXb21c2ZXTU-:hover::before { opacity: 0.6 !important; }
+.CXb21c2ZXTU- .FVX0fiKw0DU- {
+  color: var(--pn-accent) !important;
+  opacity: 0.07 !important;
+  pointer-events: none;
+}
+.CXb21c2ZXTU-:hover .FVX0fiKw0DU- { opacity: 0.11 !important; }
+
+/* Countdown, driven by Steam's own --toast-duration (starts after its 300ms fade-in) */
+.CXb21c2ZXTU-::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  right: 16px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg,
+    var(--pn-accent), color-mix(in srgb, var(--pn-accent) 55%, #ffffff));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--pn-accent) 55%, transparent);
+  transform-origin: left center;
+  animation: pn-countdown var(--toast-duration, 0ms) linear 300ms forwards;
+  pointer-events: none;
+}
+@keyframes pn-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .CXb21c2ZXTU-::after { display: none; animation: none; }
+}
+
+/* Template box: 50px + 2x9px = 68px, the shell height */
+.CXb21c2ZXTU- .PqHuV1F7Sv8- {
+  padding: 9px 10px !important;
+  background: transparent !important;
+}
+.CXb21c2ZXTU-,
+.CXb21c2ZXTU- * {
+  font-family: var(--aura-font-sans) !important;
+}
+
+/* Footer hint of the 90px toast: 68px template + 17px + 3px = 88px shell */
+.CXb21c2ZXTU- .tli3sQrQsCs- {
+  height: 17px;
+  margin: 0 12px 3px;
+  background: transparent !important;
+  box-shadow: 0 -1px 0 var(--aura-glass-rim);
+  color: var(--aura-text-muted) !important;
+  line-height: 17px;
+}
+
+.CXb21c2ZXTU- :is(.cfYT-RvHPnk-, .LaiYugMwP9o-, .vrYocdQ3Vas-) { color: var(--aura-text) !important; }
+.CXb21c2ZXTU- .PqHuV1F7Sv8- :is(.YhW9H-T-Hto-, .t-iP8FftaO0-) {
+  color: var(--aura-text-muted) !important;
+  line-height: 15px;
+}
+.CXb21c2ZXTU- :is(.uxNRiRH0W-8-, .iq-v-asRRbU-, .mADH00zHEAo-) {
+  color: var(--aura-text) !important;
+  line-height: 15px;
+}
+.CXb21c2ZXTU- :is(.ts49d7c2wyQ-, .ZgqLrqmkqtg-, ._6e5Lw2oBEA8-, ._7afQKD77pDA-) {
+  color: var(--aura-text-muted) !important;
+}
+.CXb21c2ZXTU- :is(.X7vR4UwyQ10-, .X7vR4UwyQ10- svg, ._3ilZHvDZua4-) {
+  color: var(--pn-accent) !important;
+  fill: currentColor;
+}
+.CXb21c2ZXTU- .PqHuV1F7Sv8- .-UDuPtsvRPw- { color: #57d996 !important; font-weight: 600; }
+.CXb21c2ZXTU- .PqHuV1F7Sv8- .wBXWQ5Q8nYo- { color: color-mix(in srgb, #57d996 80%, #ffffff) !important; }
+.CXb21c2ZXTU- .PqHuV1F7Sv8- .OBEJ2WRwdg0- { color: #60a5fa !important; font-weight: 600; }
+.CXb21c2ZXTU- ._3u6u4ZH3VLQ- { color: #60a5fa !important; }
+.CXb21c2ZXTU- .eemnb-pzGzA- { color: #57d996 !important; }
+.CXb21c2ZXTU-:has(._9jZJV0arj-M-) .vrYocdQ3Vas- {
+  color: color-mix(in srgb, var(--pn-accent) 55%, #ffffff) !important;
+}
+
+/* Art: rounded 10px (the glow wrapper stays unclipped) */
+.CXb21c2ZXTU- .XA47jRZ-kl4- img,
+.CXb21c2ZXTU- .CpZizjFgqhQ-,
+.CXb21c2ZXTU- .kal6cxIxT80-,
+.CXb21c2ZXTU- .PR0KTCxNb7s- {
+  border-radius: 10px !important;
+}
+.CXb21c2ZXTU- .ZQ9KB1rwRQg- { border-radius: 9999px !important; box-shadow: none !important; }
+.CXb21c2ZXTU- .ZQ9KB1rwRQg-.online { background-color: #60a5fa !important; }
+.CXb21c2ZXTU- .ZQ9KB1rwRQg-.ingame { background-color: #57d996 !important; }
+
+/* Badges, progress, dismiss */
+.CXb21c2ZXTU- .GYEm-fQU5e0- {
+  padding: 0 7px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pn-accent) 26%, transparent);
+  color: var(--aura-text) !important;
+  font-size: 11px !important;
+  line-height: 18px;
+}
+.CXb21c2ZXTU- .SdxWUK9cfZk- { background: var(--aura-glass-hover) !important; height: 6px; }
+.CXb21c2ZXTU- .HdqP7qEXraE- { background: var(--pn-accent) !important; }
+.CXb21c2ZXTU- .jkcoKzEvvVE- {
+  z-index: 3 !important;
+  top: 6px !important;
+  inset-inline-end: 8px !important;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--aura-glass-pane) 78%, #ffffff);
+}
+.CXb21c2ZXTU- .Z-UOt0JU-rA-:hover .jkcoKzEvvVE- { display: grid !important; }
+.CXb21c2ZXTU- .jkcoKzEvvVE- svg { width: 11px !important; height: 11px !important; }
+.CXb21c2ZXTU- .jkcoKzEvvVE- path { stroke: var(--aura-text) !important; }
+.CXb21c2ZXTU- .jkcoKzEvvVE-:hover { background: var(--aura-danger) !important; }
+.CXb21c2ZXTU- .jkcoKzEvvVE-:hover path { stroke: #2a0a0f !important; }
+
+html[data-aura-surface="oled"] .CXb21c2ZXTU- {
+  --pn-tint: 11%;
+}
+
+/* ==========================================================================
+   2. Notifications Menu popover (.utQL2z8t8js-, 300px OS popup)
+   Steam measures the window: paint only, never change font size or row height.
+   ========================================================================== */
+.utQL2z8t8js-,
+body.ContextMenuPopupBody .utQL2z8t8js- {
+  background: var(--aura-glass-pane) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
+  color: var(--aura-text) !important;
+  overflow: hidden !important;
+}
+
+/* Header + "View all" pill */
+.utQL2z8t8js- .JX7h-dItcEs- {
+  box-shadow: 0 1px 0 var(--aura-glass-rim);
+}
+.utQL2z8t8js- .JX7h-dItcEs- .-fXlVm2q6Sk- {
+  color: var(--aura-text) !important;
+  font-family: var(--aura-font-sans) !important;
+  line-height: 20px;
+}
+.utQL2z8t8js- .JX7h-dItcEs- .xplDJzQRG2A- {
+  margin-inline-end: 6px;
+  background: var(--aura-glass-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim);
+  border-radius: 9999px !important;
+  color: var(--aura-text) !important;
+  font-family: var(--aura-font-sans) !important;
+  line-height: 16px;
+  transition: background 0.14s var(--aura-ease-emphasized),
+              box-shadow 0.14s var(--aura-ease-emphasized) !important;
+}
+.utQL2z8t8js- .JX7h-dItcEs- .xplDJzQRG2A-:hover {
+  background: var(--aura-glass-menu-hover) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 55%, transparent);
+}
+
+/* Slim scrollbar */
+.utQL2z8t8js- .pAjxqLDkSFs-::-webkit-scrollbar { width: 6px !important; }
+.utQL2z8t8js- .pAjxqLDkSFs-::-webkit-scrollbar-track { background: transparent !important; }
+.utQL2z8t8js- .pAjxqLDkSFs-::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+}
+.utQL2z8t8js- .pAjxqLDkSFs-::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--aura-accent) 55%, transparent) !important;
+}
+
+/* Cards (Steam: 6px above the list, 0 below; same total, split evenly) */
+.utQL2z8t8js- .NxN9YQCsfLA- { margin-block: 3px !important; }
+.utQL2z8t8js- .pgLfQtIqMKk-,
+.utQL2z8t8js- .pgLfQtIqMKk-:hover,
+.utQL2z8t8js- .TGHZjszXouA-:hover {
+  background: transparent !important;
+}
+.utQL2z8t8js- .pgLfQtIqMKk- :is(.rnSSdvjnnIY-, .WRvk-2z-S7U-, ._3GiOMfMgSIk-, .PqHuV1F7Sv8-),
+.utQL2z8t8js- .N-3dV6EGIb0- {
+  position: relative !important;
+  margin-inline: 2px !important;
+  background: var(--aura-glass-soft) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim) !important;
+  transition: background 0.14s var(--aura-ease-emphasized),
+              box-shadow 0.14s var(--aura-ease-emphasized) !important;
+}
+.utQL2z8t8js- .pgLfQtIqMKk- :is(.rnSSdvjnnIY-, .WRvk-2z-S7U-, ._3GiOMfMgSIk-, .PqHuV1F7Sv8-):hover,
+.utQL2z8t8js- .N-3dV6EGIb0-:hover {
+  background: var(--aura-glass-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
+}
+
+/* Unread: violet wash + leading bar */
+.utQL2z8t8js- .pgLfQtIqMKk- :is(._78CF9aUvUeY-, :is(.rnSSdvjnnIY-, .WRvk-2z-S7U-, ._3GiOMfMgSIk-, .PqHuV1F7Sv8-):has(.dNwwI424aTg-)) {
+  background: color-mix(in srgb, var(--aura-accent) 14%, var(--aura-glass-soft)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 34%, transparent) !important;
+}
+.utQL2z8t8js- .pgLfQtIqMKk- :is(._78CF9aUvUeY-, :is(.rnSSdvjnnIY-, .WRvk-2z-S7U-, ._3GiOMfMgSIk-, .PqHuV1F7Sv8-):has(.dNwwI424aTg-))::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--aura-accent);
+  box-shadow: 0 0 10px var(--aura-accent);
+}
+.utQL2z8t8js- .dNwwI424aTg- { filter: drop-shadow(0 0 4px var(--aura-accent)) !important; }
+.utQL2z8t8js- .dNwwI424aTg- svg { color: var(--aura-accent) !important; fill: currentColor; }
+
+/* Card text: fixed line-heights keep Poppins inside Steam's 50px rows */
+.utQL2z8t8js- .pgLfQtIqMKk- *,
+.utQL2z8t8js- .N-3dV6EGIb0- * {
+  font-family: var(--aura-font-sans) !important;
+}
+.utQL2z8t8js- .pgLfQtIqMKk- .YhW9H-T-Hto- { color: var(--aura-text-muted) !important; line-height: 15px; }
+.utQL2z8t8js- .pgLfQtIqMKk- :is(.uxNRiRH0W-8-, .vrYocdQ3Vas-, .LaiYugMwP9o-) {
+  color: var(--aura-text) !important;
+  line-height: 16px;
+}
+.utQL2z8t8js- .pgLfQtIqMKk- :is(.ts49d7c2wyQ-, .ZgqLrqmkqtg-, .mADH00zHEAo-, ._6e5Lw2oBEA8-) {
+  color: var(--aura-text-muted) !important;
+  line-height: 15px;
+}
+.utQL2z8t8js- ._4wHdhfSncuQ- { color: var(--aura-text) !important; }
+.utQL2z8t8js- :is(.X7vR4UwyQ10-, .X7vR4UwyQ10- svg) {
+  color: var(--aura-accent) !important;
+  fill: currentColor !important;
+}
+.utQL2z8t8js- .XA47jRZ-kl4- img,
+.utQL2z8t8js- .CpZizjFgqhQ-,
+.utQL2z8t8js- .kal6cxIxT80- {
+  border-radius: 10px !important;
+}
+.utQL2z8t8js- .GYEm-fQU5e0- { color: var(--aura-accent) !important; }
+.utQL2z8t8js- .SdxWUK9cfZk- { background: var(--aura-glass-hover) !important; height: 6px; }
+.utQL2z8t8js- .HdqP7qEXraE- { background: var(--aura-accent) !important; }
+
+/* Empty state (Steam owns its display: only :first-child shows) */
+.utQL2z8t8js- .CZZybaGEQkg- {
+  /* 3px less padding, returned as bottom margin: same height as Steam measured */
+  margin: 0 2px 6px;
+  padding-block: 17px;
+  border-radius: 12px;
+  background: var(--aura-glass-soft);
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim);
+  font-family: var(--aura-font-sans) !important;
+  line-height: 16px;
+}
+.utQL2z8t8js- .CZZybaGEQkg- ._8132vUkdZSw- { color: var(--aura-text) !important; }
+.utQL2z8t8js- .CZZybaGEQkg- .hKIADPYJUtg- { color: var(--aura-text-muted) !important; }
+
+/* ==========================================================================
+   3. Titlebar: bell with unread (.EsVz4cR6b1w-, was Steam green) and unread
+   announcements (.NDV3d-VNTxA-, was Steam blue)
+   ========================================================================== */
+.NrXJnE7n0oc-.EsVz4cR6b1w-,
+.g6Q-3IUe2mE-.NDV3d-VNTxA- {
+  background: color-mix(in srgb, var(--aura-accent) 24%, var(--aura-surface-low)) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 58%, transparent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--aura-accent) 32%, transparent) !important;
+  color: #fff !important;
+}
+.NrXJnE7n0oc-.EsVz4cR6b1w-:hover,
+.g6Q-3IUe2mE-.NDV3d-VNTxA-:hover {
+  background: color-mix(in srgb, var(--aura-accent) 36%, var(--aura-surface-low)) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 76%, transparent) !important;
+}
+.NrXJnE7n0oc-.EsVz4cR6b1w- .JWXZwNncFjE- { color: #fff !important; }
