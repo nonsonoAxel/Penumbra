@@ -1,0 +1,607 @@
+/* ==========================================================================
+   Penumbra — News hub, news article and community announcements
+   store /news, /news/app/<id>, /news/app/<id>/view/<gid> · community /games/<name>/announcements
+   (the same Steam event module renders all of them). Pure CSS.
+   Event-type colours, major-update gold and publisher art keep their meaning.
+   ========================================================================== */
+
+html:not(#aura) {
+  --nws-card: color-mix(in srgb, var(--aura-surface-card, #2d3340) 88%, var(--aura-canvas, #20242d));
+  --nws-card-hover: color-mix(in srgb, var(--aura-surface-high, #373e4d) 88%, var(--aura-canvas, #20242d));
+  --nws-rail: color-mix(in srgb, var(--aura-surface-low, #262b36) 92%, var(--aura-canvas, #20242d));
+  --nws-field: color-mix(in srgb, var(--aura-canvas, #20242d) 76%, #000000);
+  --nws-soft: rgba(255, 255, 255, 0.055);
+  --nws-hover: rgba(255, 255, 255, 0.09);
+  --nws-rim: rgba(255, 255, 255, 0.09);
+  --nws-rim-hot: color-mix(in srgb, var(--aura-accent, #c084fc) 46%, transparent);
+  --nws-on: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent);
+  --nws-text: var(--aura-text, #f2f5fa);
+  --nws-muted: color-mix(in srgb, var(--aura-text-muted, #adb6c8) 88%, #ffffff);
+  --nws-accent: color-mix(in srgb, var(--aura-accent, #c084fc) 82%, #ffffff);
+  --nws-wash: radial-gradient(64% 520px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 13%, transparent), transparent 74%);
+}
+
+/* ---------- 1. Canvas and font ---------- */
+html:not(#aura) .QiZCPwhEAvE-,
+html:not(#aura) .FCDwJOWV1GM- {
+  background: var(--nws-wash), var(--aura-canvas, #20242d) !important;
+}
+
+html:not(#aura) .QiZCPwhEAvE- .yDJ1-6CIoOA- {
+  background: transparent !important;
+}
+
+/* The hub's script always reserves 103px for the website's store menu. In the client that menu
+   is 0px high, so the space was empty. Real banners (app hub, log-in) are added on top of it by
+   the same script and keep their own room. */
+html.client:not(#aura) .QiZCPwhEAvE- {
+  margin-top: -101px !important;
+}
+
+html.client:not(#aura) .QiZCPwhEAvE- ._1-sUXu7fTvU- {
+  top: 0 !important;
+}
+
+html.client:not(#aura) .QiZCPwhEAvE- ._63S-hd0G758- {
+  top: -102px !important;
+}
+
+html:not(#aura) .QiZCPwhEAvE- *,
+html:not(#aura) .FCDwJOWV1GM- *,
+html:not(#aura) .vO1QeI3w9Dk- *,
+html:not(#aura) .AppPartnerEventsBanner * {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+/* ---------- 2. News hub: left rail ---------- */
+html:not(#aura) ._1-sUXu7fTvU- {
+  background: var(--nws-rail) !important;
+  box-shadow: inset -1px 0 0 var(--nws-rim) !important;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- ._4MJDHlbGuWs- {
+  opacity: 0.045 !important;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- ._1JOM9TMmvIE- .dMXRMeBnIbQ- {
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) .t-DkBN8lilM- {
+  color: var(--nws-accent) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- .DialogLabel {
+  margin-bottom: 8px !important;
+  color: var(--nws-accent) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .FR7ZKI-8vps- ._0sA1Zp8H8XE- {
+  height: auto !important;
+  min-height: 38px !important;
+  margin: 0 20px 4px 0 !important;
+  padding: 7px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+html:not(#aura) .FR7ZKI-8vps- ._0sA1Zp8H8XE-:hover {
+  background: var(--nws-hover) !important;
+}
+
+html:not(#aura) .FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA- {
+  border-color: var(--nws-rim-hot) !important;
+  background: var(--nws-on) !important;
+}
+
+html:not(#aura) .FR7ZKI-8vps- ._0sA1Zp8H8XE- ._9SxOFYZ-a9I- {
+  color: var(--nws-text) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .FR7ZKI-8vps- ._0sA1Zp8H8XE- .LURVMdGd1ko- {
+  color: var(--nws-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+html:not(#aura) .FR7ZKI-8vps- ._0sA1Zp8H8XE- .rtSzZU-QRcY- {
+  min-width: 22px;
+  box-sizing: border-box;
+  padding: 0 7px !important;
+  border-radius: 9999px !important;
+  background: var(--nws-on) !important;
+  color: var(--nws-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 22px !important;
+  text-align: center;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- input.DialogInput {
+  height: 40px !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 12px !important;
+  background: var(--nws-field) !important;
+  box-shadow: none !important;
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- input.DialogInput:focus {
+  border-color: var(--nws-rim-hot) !important;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg- {
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 0 14px !important;
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--nws-soft) !important;
+  color: var(--nws-text) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg-:hover {
+  background: var(--nws-hover) !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) ._1-sUXu7fTvU- ._1JOM9TMmvIE- ._9heTzVgNGBI- {
+  border-top-color: var(--nws-rim) !important;
+  color: var(--nws-muted) !important;
+}
+
+/* ---------- 3. News hub: sections and cards ---------- */
+/* Opaque: the day headers inherit this colour */
+html:not(#aura) .QiZCPwhEAvE- .xE9Dp6pmE08- {
+  background: var(--aura-canvas, #20242d) !important;
+}
+
+html:not(#aura) .QiZCPwhEAvE- .xE9Dp6pmE08-.SqY7DmeCIqo- {
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 86%, #000000) !important;
+}
+
+html:not(#aura) .gPGNIeRVWCQ- .AWm6RNWZdM4- {
+  color: var(--nws-text) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .gPGNIeRVWCQ- .Vi2EIPmgpxw- {
+  height: 1px !important;
+  background: var(--nws-rim) !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- .bOEXfqM27eQ- {
+  border-radius: 16px !important;
+  background: var(--nws-card) !important;
+  box-shadow: inset 0 0 0 1px var(--nws-rim) !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- .bOEXfqM27eQ-:hover {
+  background: var(--nws-card-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--nws-rim-hot) !important;
+}
+
+/* Major updates keep their gold, on the skin's surface */
+html:not(#aura) .JTFHmASEfjQ-.LnEJdWlC4Ss- .bOEXfqM27eQ- {
+  background:
+    radial-gradient(120% 140% at 0 0, rgba(222, 190, 110, 0.2), transparent 62%),
+    var(--nws-card) !important;
+  box-shadow: inset 0 0 0 1px rgba(222, 190, 110, 0.26) !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- .bOEXfqM27eQ- ._1ZYmIx0m7bo-,
+html:not(#aura) .JTFHmASEfjQ- .bOEXfqM27eQ- .fzWS9zjHBQA- {
+  border-radius: 10px !important;
+  background-color: var(--nws-field) !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- .bOEXfqM27eQ- .SlFMYJwWSU4- {
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- .bOEXfqM27eQ- .hG0eaq6y-C8-,
+html:not(#aura) .JTFHmASEfjQ- .bOEXfqM27eQ- .OHAAoz1G1I4- {
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) .C2L2kTp8KYY- {
+  color: var(--nws-text) !important;
+}
+
+/* One line each: on narrow cards both wrapped and ran over the headline */
+html:not(#aura) .JTFHmASEfjQ- .hG0eaq6y-C8- :is(.C2L2kTp8KYY-, .Posg84PD4bE-),
+html:not(#aura) .JTFHmASEfjQ- .HcQu8--ilOI- :is(.C2L2kTp8KYY-, .Posg84PD4bE-, .k2N88JaY6V0-) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html:not(#aura) .Posg84PD4bE-,
+html:not(#aura) .xsBu3BpyRkM- {
+  color: var(--nws-muted) !important;
+}
+
+html:not(#aura) .fTNya0ypDaA-,
+html:not(#aura) .ohvlfUuwWIg-.KdEmVjNtWfQ- {
+  color: var(--nws-accent) !important;
+}
+
+html:not(#aura) .LQdMT5i8LTs-.Es2eMo59RY8- svg {
+  fill: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- .CakmFSjnZaQ- span {
+  color: var(--nws-muted) !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- .CakmFSjnZaQ- .Ilo9d6Bcf60- {
+  fill: var(--nws-muted) !important;
+}
+
+html:not(#aura) .JTFHmASEfjQ- ._79iz6FtxgOc- .ozmBXi7xV-Y- svg {
+  border-radius: 7px !important;
+  background: var(--nws-hover) !important;
+  fill: var(--nws-text) !important;
+}
+
+/* ---------- 4. Buttons shared by the module ---------- */
+html:not(#aura) .yYL-OrX9PtQ- {
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--nws-soft) !important;
+  box-shadow: none !important;
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) .yYL-OrX9PtQ-:hover {
+  border-color: var(--nws-rim-hot) !important;
+  background: var(--nws-hover) !important;
+}
+
+html:not(#aura) .yYL-OrX9PtQ-.r3PgsXSGPho-.FollowButton:not(.Followed) {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #9333ea) 82%, #ffffff), var(--aura-play-bg, #9333ea)) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+/* Curator strip */
+html:not(#aura) .QiZCPwhEAvE- ._0az7EQ9Oqik- {
+  padding: 14px 12px !important;
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 86%, #000000) !important;
+  box-shadow: inset 0 0 0 1px var(--nws-rim) !important;
+}
+
+/* The one-line labels must not widen the three upcoming cards */
+html:not(#aura) .JTFHmASEfjQ- .HcQu8--ilOI- {
+  width: 0 !important;
+  min-width: 100% !important;
+}
+
+/* "Follow these curators" strip */
+html:not(#aura) .QiZCPwhEAvE- .SWQ4gmR-Kcs- {
+  border-block: 1px solid var(--nws-rim) !important;
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 86%, #000000) !important;
+}
+
+html:not(#aura) .QiZCPwhEAvE- .SWQ4gmR-Kcs- .izaCQUJJRYU- {
+  background: transparent !important;
+}
+
+/* ---------- 5. App hub header (/news/app/<id>) ---------- */
+/* Steam sizes it against the window and forgets the 300px rail: it ran past the right edge */
+html:not(#aura) .QiZCPwhEAvE- .yDJ1-6CIoOA-.LH-GwC6nGI4- ._63S-hd0G758- {
+  width: calc(100% - 300px) !important;
+}
+html:not(#aura) ._63S-hd0G758- {
+  background: var(--nws-rail) !important;
+  box-shadow: inset 0 -1px 0 var(--nws-rim) !important;
+}
+
+/* ---------- 6. Article ---------- */
+html:not(#aura) ._4OTq0--XlTY- {
+  border-radius: 20px !important;
+  background: var(--nws-card) !important;
+  box-shadow: inset 0 0 0 1px var(--nws-rim), 0 24px 60px -28px rgba(0, 0, 0, 0.8) !important;
+}
+
+html:not(#aura) ._4OTq0--XlTY- .bD0kY0dKy3k- {
+  background: transparent !important;
+}
+
+html:not(#aura) .bD0kY0dKy3k- ._3wNjVve5vqc- {
+  color: var(--nws-text) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html:not(#aura) .bD0kY0dKy3k- .ay-K0NBOIuc- {
+  color: var(--nws-muted) !important;
+  line-height: 1.45 !important;
+}
+
+html:not(#aura) .EventDetailsBody.aFhUTUuEGZ4- {
+  border-color: var(--nws-rim) !important;
+  color: color-mix(in srgb, var(--nws-text) 88%, transparent) !important;
+  line-height: 1.65 !important;
+}
+
+html:not(#aura) .EventDetailsBody.aFhUTUuEGZ4- a:not(.LinkButton, .WidgetTag) {
+  color: var(--nws-accent) !important;
+}
+
+html:not(#aura) .EventDetailsBody.aFhUTUuEGZ4- b {
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) .EventDetailsBody.aFhUTUuEGZ4- img {
+  border-radius: 12px;
+}
+
+/* Action bar: one row of pills, no box inside a box */
+html:not(#aura) .hZ-dKtI-DOE- {
+  background: rgba(0, 0, 0, 0.14) !important;
+  box-shadow: inset 0 1px 0 var(--nws-rim) !important;
+}
+
+html:not(#aura) ._48uVrbfJQEM-,
+html:not(#aura) .vmIVedNuofw-,
+html:not(#aura) .Lt6SJZ-PR1A- {
+  align-items: center !important;
+  background: transparent !important;
+}
+
+html:not(#aura) .yYL-OrX9PtQ-.DPUYf3XM-3s-.yGT3R-m6gZk- {
+  box-sizing: border-box;
+  height: 36px !important;
+  padding-block: 0 !important;
+}
+
+html:not(#aura) .OobKWZLrT2Q-,
+html:not(#aura) .zoD9wRMnlzg- {
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) ._48uVrbfJQEM- > svg,
+html:not(#aura) .kg-spn-7ESc-,
+html:not(#aura) .bEpnbOp1x2c- {
+  fill: var(--aura-accent, #c084fc) !important;
+}
+
+/* Counters: Steam nudges icon and number by hand for Motiva; centre them on the buttons */
+html:not(#aura) .OobKWZLrT2Q-,
+html:not(#aura) .zoD9wRMnlzg- {
+  display: flex !important;
+  align-items: center !important;
+  height: 36px !important;
+  margin-block: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) .OobKWZLrT2Q- > svg,
+html:not(#aura) .zoD9wRMnlzg- > svg {
+  margin-block: 0 !important;
+}
+
+html:not(#aura) .j7kT1VnCe70- * {
+  color: var(--nws-muted) !important;
+}
+
+/* Game banner: dropdown next to the follow pill */
+html:not(#aura) button._2XopQbI8Bi8-.DialogDropDown {
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--nws-soft) !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) button._2XopQbI8Bi8-.DialogDropDown:hover {
+  border-color: var(--nws-rim-hot) !important;
+  background: var(--nws-hover) !important;
+}
+
+html:not(#aura) button._2XopQbI8Bi8- .SVGIcon_DownArrowContextMenu {
+  fill: var(--nws-accent) !important;
+}
+
+html:not(#aura) .iPOPhGzC-a0-.AppPartnerEventsBanner {
+  background: var(--nws-rail) !important;
+  box-shadow: inset 0 -1px 0 var(--nws-rim) !important;
+}
+
+html:not(#aura) .ZGGCLp-BDTo- .ghYXSqVPJ-U- {
+  overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+/* ---------- 7. Other events and game widget ---------- */
+html:not(#aura) .bSRjbpQs554-.AppSummaryWidgetCtn {
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background: var(--nws-card) !important;
+}
+
+html:not(#aura) .iWO-8zu8RAA- ._6lWvo8crYSU- {
+  background: transparent !important;
+}
+html:not(#aura) .peDP6q8tSks- {
+  color: var(--nws-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .kmwFKDlqNZM- {
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--nws-soft) !important;
+}
+
+html:not(#aura) ._630lLH8fjII- {
+  border-radius: 16px !important;
+  background: var(--nws-card) !important;
+  box-shadow: 0 0 0 1px var(--nws-rim) !important;
+}
+
+html:not(#aura) ._630lLH8fjII-:hover {
+  box-shadow: 0 0 0 1px var(--nws-rim-hot) !important;
+}
+
+html:not(#aura) .FyNXXMXFmw0- {
+  color: var(--nws-muted) !important;
+}
+
+html:not(#aura) .tSbTvpNvWOQ- {
+  border-top: 1px solid var(--nws-rim) !important;
+  background: rgba(0, 0, 0, 0.18) !important;
+}
+
+html:not(#aura) .iWO-8zu8RAA- {
+  border-radius: 16px !important;
+  background: var(--nws-card) !important;
+  box-shadow: inset 0 0 0 1px var(--nws-rim) !important;
+}
+
+html:not(#aura) .LCYi5cxHqgI-.ZuMhm9DQqbw- {
+  background: var(--aura-accent, #c084fc) !important;
+}
+
+/* ---------- 8. Community announcements ---------- */
+html:not(#aura) .vO1QeI3w9Dk- {
+  border: 0 !important;
+  border-radius: 20px !important;
+  background: var(--nws-card) !important;
+  box-shadow: inset 0 0 0 1px var(--nws-rim), 0 18px 44px -26px rgba(0, 0, 0, 0.8) !important;
+}
+
+html:not(#aura) .zMH1K8bigkM- .bD0kY0dKy3k- {
+  background: transparent !important;
+}
+
+html:not(#aura) .KwOhtU9RR3w- {
+  color: var(--nws-accent) !important;
+}
+
+/* Previous / next: clear of the card they were overlapping */
+@media (min-width: 980px) {
+  html:not(#aura) .QHtC9T0nSOI- {
+    transform: translateX(34px);
+  }
+}
+
+html:not(#aura) .QHtC9T0nSOI- {
+  height: 30px !important;
+  box-sizing: border-box;
+  padding: 0 !important;
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--nws-card-hover) !important;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* ---------- 9. Hub news feed (/app/<id>/allnews) ---------- */
+html:not(#aura) #filterselect.filterselect {
+  box-sizing: border-box !important;
+  height: 32px !important;
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 12px !important;
+  background: var(--nws-field) !important;
+}
+
+html:not(#aura) #filterselect.filterselect #filterselect_activeday {
+  height: 30px !important;
+  padding-block: 0 !important;
+  color: var(--nws-text) !important;
+  line-height: 30px !important;
+}
+
+html:not(#aura) #filterselect_options .filterselect_options {
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+
+html:not(#aura) #filterselect_options .option {
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) #filterselect_options .option:hover {
+  background: var(--nws-on) !important;
+}
+
+html:not(#aura) .apphub_SectionFilter .btnv6_blue_blue_innerfade {
+  border: 1px solid var(--nws-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--nws-soft) !important;
+}
+
+html:not(#aura) .apphub_SectionFilter .btnv6_blue_blue_innerfade:hover {
+  border-color: var(--nws-rim-hot) !important;
+  background: var(--nws-hover) !important;
+}
+
+html:not(#aura) .apphub_SectionFilter .btnv6_blue_blue_innerfade > span {
+  padding: 3px 12px !important;
+  background: transparent !important;
+  color: var(--nws-text) !important;
+}
+
+html:not(#aura) .apphub_SectionFilter .apphub_FollowGameTooltip {
+  color: var(--nws-muted) !important;
+}
+
+html:not(#aura) .Announcement_Card :is(.apphub_CardContentNewsTitle, .apphub_CardContentNewsDate, .apphub_CardTextContent, .apphub_CardContentAuthorName),
+html:not(#aura) .Announcement_Card .apphub_CardTextContent * {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura) .Announcement_Card .apphub_CardContentNewsTitle {
+  color: var(--nws-text) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+html:not(#aura) .Announcement_Card :is(.apphub_CardContentNewsDate, .apphub_CardContentAuthorName) {
+  color: var(--nws-muted) !important;
+}
+
+html:not(#aura) .Announcement_Card .apphub_CardTextContent :is(.bb_h1, .bb_h2, .bb_h3) {
+  color: var(--nws-text) !important;
+  font-weight: 600 !important;
+}
+
+/* Blue pin bitmap: same drawing, violet */
+html:not(#aura) .Announcement_Card .apphub_CardPinnedIcon {
+  filter: hue-rotate(60deg) saturate(1.2);
+}

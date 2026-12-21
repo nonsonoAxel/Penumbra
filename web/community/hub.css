@@ -41,6 +41,11 @@
     margin-inline: auto !important;
     box-sizing: border-box !important;
   }
+
+  /* The filter bar sits inside the padded header: the page width pushed it out on the right */
+  html:not(#aura) .apphub_HomeHeader .apphub_SectionFilter {
+    width: auto !important;
+  }
 }
 
 /* ---------- Atmospheric Background Wash ---------- */

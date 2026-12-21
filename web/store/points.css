@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Penumbra — Points Shop (/points/, /points/shop, /points/howitworks)
+   Scoped to body.rewards. Pure CSS. Item art, event art, ownership and prices stay readable:
+   art sits on a neutral mid-tone stage (black avatar frames must stay visible on OLED too).
+   ========================================================================== */
+
+body.v6.rewards {
+  --pts-rim: var(--aura-glass-rim, rgba(255, 255, 255, 0.09));
+  --pts-rim-hot: color-mix(in srgb, var(--aura-accent, #c084fc) 46%, transparent);
+  --pts-card: color-mix(in srgb, var(--aura-surface-card, #2d3340) 90%, var(--aura-canvas, #20242d));
+  --pts-stage-hi: color-mix(in srgb, var(--aura-surface-highest, #434c5e) 45%, #5d6374);
+  --pts-stage-lo: color-mix(in srgb, var(--aura-surface-highest, #434c5e) 68%, #2f3340);
+  --pts-stage: radial-gradient(85% 80% at 50% 42%, var(--pts-stage-hi), var(--pts-stage-lo));
+  --pts-muted: color-mix(in srgb, var(--aura-text-muted, #adb6c8) 88%, #ffffff);
+  --pts-cta: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #9333ea) 82%, #ffffff), var(--aura-play-bg, #9333ea));
+  --pts-title: linear-gradient(115deg, #ffffff 30%, color-mix(in srgb, var(--aura-accent, #c084fc) 72%, #ffffff));
+  background: var(--aura-canvas, #20242d) !important;
+}
+
+/* ---------- 1. Canvas ---------- */
+body.v6.rewards .GRnRr6m2Ebs- {
+  background:
+    radial-gradient(64% 520px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 15%, transparent), transparent 74%),
+    var(--aura-canvas, #20242d) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+/* Every module re-declares Motiva Sans: hand Poppins down (page and item modal) */
+body.v6.rewards .GRnRr6m2Ebs- *,
+body.v6.rewards .fHJpsy--17U-,
+body.v6.rewards .fHJpsy--17U- * {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+/* howitworks nests two page shells: only the outer one paints */
+body.v6.rewards .GRnRr6m2Ebs- .GRnRr6m2Ebs- {
+  background: transparent !important;
+}
+
+/* Generic Steam tiles lose their blue; .tfJCTG779Zs- is real game/event art and keeps its colours */
+body.v6.rewards .tzrApHrBQDw-:not(.tfJCTG779Zs-) {
+  filter: grayscale(1) !important;
+  opacity: 0.45 !important;
+}
+
+/* ---------- 2. Titles ---------- */
+body.v6.rewards ._3z-SJMDRMwU-,
+body.v6.rewards .T5b2NUonuC8-,
+body.v6.rewards .Q7z0VMP-i2w- {
+  background-image: var(--pts-title) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  text-shadow: none !important;
+}
+
+body.v6.rewards ._3z-SJMDRMwU- {
+  text-transform: none !important;
+}
+
+body.v6.rewards .T5b2NUonuC8- {
+  font-weight: 500 !important;
+  background-image: linear-gradient(var(--pts-muted), var(--pts-muted)) !important;
+}
+
+body.v6.rewards .pGfRJrjVHOQ- {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.4 !important;
+}
+
+/* Sparkles sit on the first letter in Steam: move them clear of it */
+body.v6.rewards .MdNYC8c7zH0- {
+  color: var(--aura-accent, #c084fc) !important;
+  transform: translate(-16px, -4px);
+}
+
+body.v6.rewards .MdNYC8c7zH0- path {
+  fill: currentColor !important;
+}
+
+body.v6.rewards ._7JSvJmQTuhw- {
+  height: 34px !important;
+  padding: 0 16px !important;
+  border: 1px solid var(--pts-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--aura-glass-soft, rgba(255, 255, 255, 0.055)) !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 32px !important;
+}
+
+body.v6.rewards .Z1DSZ-P71Sw- {
+  margin-top: 6px !important;
+}
+
+/* ---------- 3. Left navigation + balance ---------- */
+body.v6.rewards .d7He2hxHNDQ- {
+  padding-bottom: 14px !important;
+  border-radius: 16px !important;
+  background: var(--pts-card) !important;
+  box-shadow: inset 0 0 0 1px var(--pts-rim), 0 18px 40px -24px rgba(0, 0, 0, 0.7) !important;
+}
+
+body.v6.rewards .e7-u3yNTyt0- {
+  color: var(--pts-muted) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  font-size: 11.5px !important;
+  line-height: 16px !important;
+}
+
+body.v6.rewards .-feX9GRQO4E- {
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+body.v6.rewards .iC89KZRmD3g- {
+  color: var(--aura-accent, #c084fc) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .FiYqYZBSUy8- {
+  margin: 1px 10px 0 !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  color: var(--pts-muted) !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+body.v6.rewards .FiYqYZBSUy8- ._2xDWkUTIe8M- {
+  padding-inline-start: 0 !important;
+  color: inherit !important;
+  font-size: 12.5px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+body.v6.rewards .FiYqYZBSUy8-:hover {
+  background: var(--aura-glass-hover, rgba(255, 255, 255, 0.09)) !important;
+  color: #ffffff !important;
+}
+
+body.v6.rewards .FiYqYZBSUy8-.sas-eCiyqL4- {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, transparent) !important;
+  box-shadow: inset 0 0 0 1px var(--pts-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+body.v6.rewards .M9tzsA3cAHE- {
+  height: 34px !important;
+  padding: 0 10px 0 30px !important;
+  border: 1px solid var(--pts-rim) !important;
+  border-radius: 10px !important;
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 76%, #000000) !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-size: 12.5px !important;
+}
+
+body.v6.rewards .M9tzsA3cAHE-::placeholder {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-style: normal !important;
+}
+
+body.v6.rewards .M9tzsA3cAHE-:focus {
+  border-color: var(--pts-rim-hot) !important;
+}
+
+body.v6.rewards .FSL2oaMz-mA- {
+  top: 7px !important;
+  left: 6px !important;
+}
+
+/* ---------- 4. Section headers ---------- */
+body.v6.rewards .JttftKE3xaE- {
+  color: var(--aura-text, #f2f5fa) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .WNyTopc2hVQ- {
+  color: var(--pts-muted) !important;
+}
+
+body.v6.rewards .fmdxSBsbXDE- .vr9rffQHDeE- {
+  background-color: var(--pts-rim) !important;
+}
+
+body.v6.rewards .AqGaS--D2n0- {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 26px !important;
+  padding: 0 12px !important;
+  border-radius: 9999px !important;
+  background: var(--aura-glass-soft, rgba(255, 255, 255, 0.055)) !important;
+  box-shadow: inset 0 0 0 1px var(--pts-rim) !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+body.v6.rewards .AqGaS--D2n0-:hover,
+body.v6.rewards .AqGaS--D2n0-:focus-visible,
+body.v6.rewards ._7JSvJmQTuhw-:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 26%, transparent) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 5. Event / game banner ---------- */
+/* The art layers are absolute and taller than their box: clip each one (after its blur) */
+body.v6.rewards .y7wLLLq2IME-,
+body.v6.rewards .AWlvgEVBunk-,
+body.v6.rewards .yu4-si75KQE- {
+  clip-path: inset(0 round 16px) !important;
+}
+
+/* Event art: Steam dims it to 65%; the scrim below already protects the title */
+body.v6.rewards .y7wLLLq2IME- {
+  filter: brightness(0.95) !important;
+}
+
+body.v6.rewards .AWlvgEVBunk- {
+  filter: blur(10px) brightness(0.9) !important;
+}
+
+body.v6.rewards .yu4-si75KQE- {
+  background: linear-gradient(180deg, rgba(8, 7, 14, 0.74) 0%, rgba(8, 7, 14, 0.3) 60%, rgba(8, 7, 14, 0.18) 100%) !important;
+}
+
+body.v6.rewards .E4DS2G3IwKU- {
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+body.v6.rewards .E4DS2G3IwKU- ._2-H2jxauhXg- {
+  color: #ffffff !important;
+  font-size: 1.9em !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.35 !important;
+}
+
+/* ---------- 6. Item cards ---------- */
+body.v6.rewards .cL3tfa-JDBE- {
+  --pts-tint: transparent;
+  border-radius: 14px !important;
+  background: var(--pts-card) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  outline: 1px solid var(--pts-rim);
+  outline-offset: -1px;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Steam tints some items in warm sand through an inline style: keep that second family recognisable */
+body.v6.rewards .cL3tfa-JDBE-[style*="117, 98, 80"] {
+  --pts-tint: rgba(223, 200, 141, 0.3);
+  outline-color: rgba(223, 200, 141, 0.26);
+}
+
+body.v6.rewards .cL3tfa-JDBE-:hover,
+body.v6.rewards .cL3tfa-JDBE-:focus-visible {
+  outline-color: var(--pts-rim-hot);
+  box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.85) !important;
+}
+
+body.v6.rewards .cL3tfa-JDBE- .w6UtE24wq8w- {
+  background: linear-gradient(150deg, transparent 45%, var(--pts-tint)), var(--pts-stage) !important;
+}
+
+body.v6.rewards .cL3tfa-JDBE- .E7oxZCRd9I0-,
+body.v6.rewards .cL3tfa-JDBE-:hover .E7oxZCRd9I0- {
+  background: var(--pts-card) !important;
+}
+
+/* Real item names: no forced capitals, no tracking; Steam's right-edge fade stays */
+body.v6.rewards .cL3tfa-JDBE- .SK7vXGSN6OY- {
+  background-image: linear-gradient(90deg, var(--aura-text, #f2f5fa) 76%, transparent) !important;
+  font-size: 12.5px !important;
+  line-height: 20px !important; /* 22.4px made the caption 82.4px: video cards sat 2.4px lower */
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .cL3tfa-JDBE- .qZsAxH6YVCA- {
+  padding-inline-end: 10px !important;
+  opacity: 1 !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+body.v6.rewards .cL3tfa-JDBE- ._1atpGrHdHs0- {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: inherit !important;
+  font-size: 11px !important;
+  letter-spacing: 0 !important;
+  line-height: 16px !important;
+}
+
+body.v6.rewards ._4MLY4ZIBmA0- {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 18px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+body.v6.rewards .N3SC-q5zo8w-,
+body.v6.rewards .fHJpsy--17U- ._0o67Oqyiv6s- {
+  border-radius: 7px !important;
+  background: transparent !important;
+}
+
+/* Owned: Steam's #5b7e0f tick is unreadable on obsidian */
+body.v6.rewards .U3HcGFQg9ak- .l1z37S64KIQ- {
+  color: #5fe39a !important;
+}
+
+body.v6.rewards .U3HcGFQg9ak- .kDSqz49I5Hw- {
+  opacity: 0.55 !important;
+}
+
+/* ---------- 7. Bundles ---------- */
+body.v6.rewards .D8D5fq7YDxI- {
+  border-radius: 16px !important;
+  background: var(--pts-stage) !important;
+  outline: 1px solid var(--pts-rim);
+  outline-offset: -1px;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.7) !important;
+}
+
+body.v6.rewards .D8D5fq7YDxI-:hover {
+  outline-color: var(--pts-rim-hot);
+}
+
+body.v6.rewards .zUSOplRwSbY- {
+  border-radius: 12px !important;
+  background: var(--pts-card) !important;
+  box-shadow: inset 0 0 0 1px var(--pts-rim), 0 8px 18px -8px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.v6.rewards .D8D5fq7YDxI- .h6Yv2ERSlls- {
+  border-radius: 7px !important;
+}
+
+body.v6.rewards ._9TnLmQSg-ik- {
+  background: var(--pts-card) !important;
+}
+
+body.v6.rewards ._9TnLmQSg-ik- ._4CmAxBaC3jc- {
+  color: var(--aura-text, #f2f5fa) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 22px !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .wxQgMJIOoJI- {
+  height: 24px !important;
+  padding: 0 8px !important;
+  border-radius: 8px !important;
+  background: var(--aura-play-bg, #9333ea) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- 8. Item detail modal ---------- */
+body.v6.rewards .ModalPosition_Content:has(.fHJpsy--17U-) {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: var(--aura-surface-low, #262b36) !important;
+  box-shadow: 0 0 0 1px var(--aura-glass-rim-strong, rgba(255, 255, 255, 0.12)), 0 40px 80px -30px #000000 !important;
+}
+
+body.v6.rewards .ModalPosition_Content:has(.fHJpsy--17U-) > .ModalPosition_TopBar {
+  display: none !important;
+}
+
+body.v6.rewards .fHJpsy--17U- {
+  background:
+    radial-gradient(90% 420px at 50% 0%, color-mix(in srgb, var(--aura-accent, #c084fc) 12%, transparent), transparent 74%),
+    var(--aura-surface-low, #262b36) !important;
+}
+
+body.v6.rewards .fHJpsy--17U- ._7yGYrPNWFCE- {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .fHJpsy--17U- .l-YzYVEVklE- {
+  color: var(--pts-muted) !important;
+}
+
+body.v6.rewards .fHJpsy--17U- .yYJfwmOKeV8- .l-YzYVEVklE- {
+  opacity: 1 !important;
+}
+
+body.v6.rewards .fHJpsy--17U- .UIFpv0JRwuo- {
+  color: var(--pts-muted) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .fHJpsy--17U- .DPoviwyhsY8- {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+body.v6.rewards ._7gfqwqcuLXw-,
+body.v6.rewards ._7gfqwqcuLXw- .Yr0QB1i2BZE- {
+  color: var(--pts-muted) !important;
+}
+
+/* Buy / cancel: the same two button levels as the rest of the store */
+body.v6.rewards .f3jq-dFbY74- {
+  border-radius: 9999px !important;
+}
+
+body.v6.rewards .f3jq-dFbY74- .dvvggF7L08Y- {
+  padding: 0 24px !important;
+  height: 46px !important;
+  background: var(--pts-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+body.v6.rewards .f3jq-dFbY74-:hover .dvvggF7L08Y- {
+  filter: brightness(1.12);
+}
+
+body.v6.rewards .uVF0d7J4pnw- {
+  height: 46px !important;
+  padding: 0 22px !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  background: var(--aura-glass-soft, rgba(255, 255, 255, 0.055)) !important;
+  box-shadow: inset 0 0 0 1px var(--pts-rim) !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-weight: 600 !important;
+}
+
+body.v6.rewards .uVF0d7J4pnw-:hover {
+  background: var(--aura-glass-hover, rgba(255, 255, 255, 0.09)) !important;
+}
+
+/* ---------- 9. How points work ---------- */
+body.v6.rewards .UQSnPv-1FwI- {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .T0ZVj-qBX-Q-,
+body.v6.rewards .T0ZVj-qBX-Q- span {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+body.v6.rewards .kY5MK0ENRFQ- {
+  text-transform: none !important;
+}
+
+body.v6.rewards .g5G4XG-6oRw- {
+  border-radius: 16px !important;
+  background: var(--pts-card) !important;
+  box-shadow: inset 0 0 0 1px var(--pts-rim) !important;
+}
+
+/* The tile picture is baked blue: keep only its light and take the hue from the accent */
+body.v6.rewards .o8gkSlk3zsY- {
+  background-color: color-mix(in srgb, var(--aura-accent, #c084fc) 30%, #1b1822) !important;
+  background-blend-mode: luminosity !important;
+  border-radius: 20px !important;
+  box-shadow: 0 30px 70px -34px #000000 !important;
+}
+
+body.v6.rewards .bveQKNyBoXY- {
+  background-color: var(--pts-card) !important;
+}
+
+body.v6.rewards .nvBBELch7DI-,
+body.v6.rewards .QUFx0RuDIhY- {
+  color: color-mix(in srgb, var(--aura-accent, #c084fc) 55%, #ffffff) !important;
+}
+
+body.v6.rewards .QmvwfMD-L9Y- {
+  fill: var(--aura-accent, #c084fc) !important;
+}
+
+body.v6.rewards .LruDduCdrIE- {
+  fill: color-mix(in srgb, var(--aura-accent, #c084fc) 36%, var(--aura-canvas, #20242d)) !important;
+}
+
+/* ---------- 10. Narrow windows: keep the rounded cards off the window edges ---------- */
+@media (max-width: 1140px) {
+  body.v6.rewards .Fif6UQy3x0E- {
+    box-sizing: border-box !important;
+    padding-inline: 12px !important;
+  }
+
+  body.v6.rewards .d7He2hxHNDQ- {
+    margin-inline-end: 18px !important;
+  }
+}

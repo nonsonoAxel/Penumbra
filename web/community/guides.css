@@ -1,0 +1,696 @@
+/* ==========================================================================
+   Penumbra — Steam Guides
+   /app/<id>/guides (list) · /sharedfiles/filedetails of a guide (detail) · /guides (landing)
+   filedetails also serves Workshop items: every detail rule hangs from .guideTop, .guide,
+   #GuideTableOfContents or body:has(.guideTop), so Workshop pages are left alone.
+   Uses the --auc-* tokens of base.css. Pure CSS.
+   ========================================================================== */
+
+html:not(#aura) {
+  --gd-muted: color-mix(in srgb, var(--aura-text-muted, #adb6c8) 88%, #ffffff);
+  --gd-accent: color-mix(in srgb, var(--aura-accent, #c084fc) 82%, #ffffff);
+}
+
+/* ---------- 1. Guide list: intro, search, side panels ---------- */
+html:not(#aura) .apphub_Guides .subtitle_ctn {
+  align-items: center !important;
+  margin-bottom: 16px !important;
+  padding: 16px 20px !important;
+  border-radius: var(--auc-r-md) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) .apphub_Guides .subtitle {
+  color: var(--gd-muted) !important;
+}
+
+html:not(#aura) .apphub_Guides .searchTextContainer {
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 42px !important;
+  margin: 0 0 12px !important;
+  padding: 0 14px 0 4px !important;
+}
+
+/* The pill is the container: the input inside is flat */
+html:not(#aura) .apphub_Guides .searchTextContainer input#appHubsSearchText {
+  flex: 1 1 auto !important;
+  position: static !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-style: normal !important;
+}
+
+html:not(#aura) .apphub_Guides .searchTextSubmitImg {
+  position: static !important;
+  flex: none !important;
+  float: none !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .apphub_Guides #rightContents .sidebar .panel {
+  margin: 0 0 12px !important;
+  padding: 16px !important;
+  border: 0 !important;
+  border-radius: var(--auc-r-md) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+/* Steam tucks this panel 14px under the square search box */
+html:not(#aura) .apphub_Guides #rightContents .sidebar .guide_category_tags {
+  top: 0 !important;
+  z-index: auto !important;
+}
+
+html:not(#aura) .apphub_Guides .guide_category_tags.collapsed {
+  height: auto !important;
+}
+
+html:not(#aura) .apphub_Guides .guide_category_tags.collapsed .rightSectionHolder {
+  display: none !important;
+}
+
+html:not(#aura) .apphub_Guides .guide_category_tags_title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+html:not(#aura) .apphub_Guides .guide_category_tags_title,
+html:not(#aura) .apphub_Guides .rightSectionTopTitle {
+  color: var(--gd-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .apphub_Guides .rightSectionBrowseBarArrow {
+  float: none !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .apphub_Guides .rightSectionDivider,
+html:not(#aura):has(.guideTop) .panel .hr {
+  height: 1px !important;
+  border: 0 !important;
+  background: var(--auc-rim) !important;
+}
+
+html:not(#aura) .apphub_Guides .rightSectionDivider {
+  position: static !important;
+  width: auto !important;
+  margin: 12px 0 !important;
+}
+
+html:not(#aura) .apphub_Guides .tag_category_desc,
+html:not(#aura) .apphub_Guides .tagSearch {
+  color: var(--gd-muted) !important;
+}
+
+html:not(#aura) .apphub_Guides .guide_category_tags label:hover {
+  color: var(--gd-accent) !important;
+}
+
+html:not(#aura) .apphub_Guides .filterOption input[type="checkbox"] {
+  accent-color: var(--aura-accent, #c084fc);
+  color-scheme: dark;
+}
+
+html:not(#aura) .apphub_Guides select.selectTagsFilter {
+  margin: 0 0 8px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 36px !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-r-tile) !important;
+  background-color: var(--auc-field) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .apphub_Guides .browseOption {
+  box-sizing: border-box !important;
+  height: 36px !important;
+  margin: 0 0 2px !important;
+  padding: 0 12px !important;
+  border-radius: var(--auc-r-tile) !important;
+  line-height: 36px !important;
+}
+
+html:not(#aura) .apphub_Guides .browseOption:hover {
+  background: var(--auc-hover) !important;
+}
+
+html:not(#aura) .apphub_Guides .browseOption.selected {
+  background: var(--auc-tab-on) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .apphub_Guides .browseOption .rightbox_list_selection_background {
+  display: none !important;
+}
+
+/* "Learn more" tile: Steam ships it as a blue bitmap */
+html:not(#aura) .apphub_Guides .guideInfo {
+  box-sizing: border-box !important;
+  inset-inline-start: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  border-radius: var(--auc-r-tile) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg, #a855f7) 48%, transparent), color-mix(in srgb, var(--aura-play-bg, #a855f7) 20%, transparent)) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .apphub_Guides .guideInfoTitle {
+  padding: 0 !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+}
+
+/* ---------- 2. Guide list: rows ---------- */
+html:not(#aura) .apphub_ContentGuides > .detailBox {
+  box-sizing: border-box !important;
+  margin-bottom: 16px !important;
+  padding: 18px !important;
+}
+
+html:not(#aura) .guides_home_section_title {
+  padding: 0 0 14px !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 26px !important;
+}
+
+html:not(#aura) .guides_home_section_title img {
+  margin-top: 5px !important;
+}
+
+html:not(#aura) .guides_home_section_desc {
+  display: block !important;
+  line-height: 1.5 !important;
+  color: var(--gd-muted) !important;
+  font-weight: 400 !important;
+}
+
+html:not(#aura) .guides_home_view_all_link {
+  padding: 0 !important;
+}
+
+html:not(#aura) .guides_home_view_all_link a {
+  padding: 0 12px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 26px !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .guides_home_view_all_link a:hover {
+  background: var(--auc-tab-on) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemCollectionContainer {
+  margin-bottom: 10px !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemCollection {
+  box-sizing: border-box !important;
+  padding: 12px !important;
+  border-radius: var(--auc-r-md) !important;
+  background: var(--auc-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemCollection:hover {
+  background: var(--auc-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemPreviewHolder {
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: var(--auc-r-tile) !important;
+  background: var(--auc-field) !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemPreviewImage {
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemDetails {
+  min-width: 0 !important;
+  margin-inline-start: 14px !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemCollection .workshopItemTitle {
+  padding: 0 !important;
+  border: 0 !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemAuthorLine,
+html:not(#aura) .apphub_ContentGuides .workshopItemCollection .workshopItemShortDesc {
+  color: var(--gd-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemAuthorName {
+  color: var(--gd-accent) !important;
+}
+
+html:not(#aura) .apphub_ContentGuides .workshopItemCollection .workshopItemShortDesc {
+  padding: 4px 0 0 !important;
+}
+
+/* ---------- 3. Guide detail: header and actions ---------- */
+/* The hub header becomes a flat strip: as a full-width card it cut the breadcrumbs */
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header {
+  padding-bottom: 14px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header .apphub_AppName {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header .apphub_sectionTabs {
+  margin-top: 12px !important;
+}
+
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header .breadcrumbs,
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header .breadcrumbs span,
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header .breadcrumbs a {
+  color: var(--gd-muted) !important;
+}
+
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header :is(.breadcrumbs, .breadcrumbs a, .breadcrumbs span) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura) .guideTop .ratingSection {
+  color: var(--gd-muted) !important;
+}
+
+html:not(#aura):has(.guideTop) .sharedfiles_item_page_header .breadcrumbs a:hover {
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .guideTop {
+  margin-top: 0 !important;
+  padding-top: 20px !important;
+}
+
+html:not(#aura) .guideTopContent {
+  padding-inline: 20px !important;
+}
+
+html:not(#aura) .guideTop .guidePreviewImage img {
+  border: 0 !important;
+  border-radius: var(--auc-r-tile) !important;
+}
+
+html:not(#aura) .guideTop .workshopItemTitle {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html:not(#aura) .guideTop .guideAuthors {
+  color: var(--gd-muted) !important;
+}
+
+html:not(#aura) .guideTopContent .dotHR {
+  border-bottom: 1px solid var(--auc-rim) !important;
+}
+
+html:not(#aura) .guideTopDescription {
+  color: color-mix(in srgb, var(--aura-text, #f0f3f9) 88%, transparent) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+html:not(#aura) .guideTop .workshopItemControls {
+  box-sizing: border-box !important;
+  max-width: none !important;
+  width: 100% !important;
+  padding: 12px 20px !important;
+  border-top: 1px solid var(--auc-rim) !important;
+  border-radius: 0 0 var(--auc-r) var(--auc-r) !important;
+  background: rgba(0, 0, 0, 0.14) !important;
+  box-shadow: none !important;
+}
+
+/* Docked at the top while scrolling: needs its own opaque surface */
+html:not(#aura) .guideTop .workshopItemControlsCtn.fixed_in_scroll .workshopItemControls {
+  max-width: 948px !important;
+  margin: 0 auto !important;
+  padding-block: 10px !important;
+  border: 0 !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+html:not(#aura) .guideTop .review_award_count {
+  color: var(--gd-muted) !important;
+}
+
+/* Every button on one 30px line (the award button came out at 40px) */
+html:not(#aura) .guideTop .workshopItemControls .general_btn {
+  box-sizing: border-box !important;
+  height: 30px !important;
+  min-height: 0 !important;
+  max-height: 30px !important;
+  padding-block: 0 !important;
+}
+
+html:not(#aura) .guideTop .workshopItemControls .general_btn > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px;
+  line-height: 1 !important;
+}
+
+html:not(#aura) .guideTop .workshopItemControls .reward_btn_icon {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  object-fit: contain;
+}
+
+/* ---------- 4. Guide detail: sections and user markup ---------- */
+html:not(#aura) .guide .subSection.detailBox,
+html:not(#aura):has(.guideTop) #profileBlock > div > .detailBox {
+  box-sizing: border-box !important;
+  margin: 0 0 14px !important;
+  padding: 20px 22px !important;
+}
+
+html:not(#aura) .guide .subSectionTitle {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+html:not(#aura) .guide .subSectionDesc {
+  color: color-mix(in srgb, var(--aura-text, #f0f3f9) 88%, transparent) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  overflow-wrap: anywhere;
+}
+
+html:not(#aura) .guide .subSectionDesc img.sharedFilePreviewImage {
+  max-width: 100% !important;
+  height: auto;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+}
+
+html:not(#aura) .guide :is(.bb_h1, .bb_h2, .bb_h3) {
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+html:not(#aura) .guide a.bb_link {
+  color: var(--gd-accent) !important;
+}
+
+html:not(#aura) .guide blockquote.bb_blockquote,
+html:not(#aura) .guide div.bb_code {
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-r-tile) !important;
+  background: var(--auc-field) !important;
+}
+
+html:not(#aura) .guide blockquote.bb_blockquote {
+  border-inline-start: 3px solid var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .guide .subSectionDesc *,
+html:not(#aura) .guideTopDescription * {
+  font-family: inherit !important;
+}
+
+html:not(#aura) .guide div.bb_code,
+html:not(#aura) .guide div.bb_code * {
+  font-family: Consolas, monospace !important;
+}
+
+/* Wide tables scroll on their own, never the card or the page */
+html:not(#aura) .guide div.bb_table {
+  display: block !important;
+  max-width: 100% !important;
+  overflow-x: auto;
+}
+
+html:not(#aura) .guide div.bb_table div.bb_table_th,
+html:not(#aura) .guide div.bb_table div.bb_table_td {
+  padding: 7px 10px !important;
+  border-color: var(--auc-rim-strong) !important;
+}
+
+html:not(#aura) .guide div.bb_table div.bb_table_th {
+  background: var(--auc-tab-on) !important;
+}
+
+/* Spoilers stay hidden until hover, but read as a chip instead of a black hole */
+html:not(#aura) .guide span.bb_spoiler {
+  border-radius: 6px !important;
+  background: var(--auc-field) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-strong) !important;
+}
+
+/* ---------- 5. Guide detail: side column ---------- */
+html:not(#aura):has(.guideTop) .panel .workshopTagsTitle {
+  color: var(--gd-muted) !important;
+}
+
+/* Tags are pills: collapse the ", " text between them */
+html:not(#aura):has(.guideTop) .panel .workshopTags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 8px !important;
+  font-size: 0 !important;
+}
+
+html:not(#aura):has(.guideTop) .panel .workshopTags a {
+  margin: 0 !important;
+}
+
+html:not(#aura):has(.guideTop) .panel .workshopTagsTitle {
+  flex-basis: 100% !important;
+  font-size: 12px !important;
+}
+
+html:not(#aura) #GuideTableOfContents {
+  box-sizing: border-box !important;
+  width: 295px !important;
+}
+
+html:not(#aura) #GuideTableOfContents .hr {
+  display: none !important;
+}
+
+html:not(#aura) #GuideTableOfContents .rightbox_list_option {
+  height: auto !important;
+  margin-top: 2px !important;
+  line-height: 1.5 !important;
+}
+
+html:not(#aura) #GuideTableOfContents .guideSubSectionSelectionLink {
+  color: var(--gd-muted) !important;
+  font-size: 13px !important;
+}
+
+html:not(#aura) #GuideTableOfContents .rightbox_list_option.selected .guideSubSectionSelectionLink {
+  background: var(--auc-tab-on) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+/* ---------- 6. Guide detail: comments ---------- */
+html:not(#aura):has(.guideTop) .commentthread_area .commentthread_header {
+  align-items: center !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html:not(#aura):has(.guideTop) .commentthread_subscribe_checkbox {
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: 4px !important;
+}
+
+html:not(#aura):has(.guideTop) .commentthread_subscribe_hint_q {
+  color: var(--gd-accent) !important;
+}
+
+html:not(#aura):has(.guideTop) :is(.commentthread_comment_avatar, .commentthread_user_avatar).playerAvatar {
+  border-radius: 9px !important;
+}
+
+html:not(#aura):has(.guideTop) :is(.commentthread_comment_avatar, .commentthread_user_avatar) img {
+  border-radius: 8px !important;
+}
+
+html:not(#aura):has(.guideTop) .commentthread_textarea::placeholder {
+  color: var(--gd-muted) !important;
+  opacity: 0.8;
+}
+
+/* ---------- 7. Landing page (/guides) ---------- */
+html:not(#aura) .main_content:has(> .page_top) {
+  margin-top: 24px !important;
+  background: transparent !important;
+}
+
+/* The artwork is one blue bitmap: keep the drawing, drop the blue */
+html:not(#aura) .main_content > .page_top {
+  overflow: hidden !important;
+  border-radius: var(--auc-r) !important;
+  background-color: var(--aura-play-bg, #9333ea) !important;
+  background-blend-mode: luminosity !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-strong), inset 0 0 0 999px rgba(16, 12, 28, 0.5) !important;
+}
+
+html:not(#aura) .page_top :is(.page_title, .page_desc),
+html:not(#aura) .main_content > .section_header {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura) .page_top .page_title {
+  font-size: 42px !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html:not(#aura) .page_top .page_desc {
+  font-size: 20px !important;
+}
+
+html:not(#aura) .page_top .num_guides_section {
+  margin-inline-end: 18px !important;
+  padding: 8px 14px !important;
+  border-radius: var(--auc-r-tile) !important;
+}
+
+html:not(#aura) .main_content > .section_header {
+  margin: 32px 0 14px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .main_content > .section_body {
+  padding: 20px 18px !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+html:not(#aura) .section_body .section_body_title,
+html:not(#aura) .page_footer .footer_section_title {
+  color: var(--gd-accent) !important;
+}
+
+html:not(#aura) .section_body .preview_image img {
+  filter: grayscale(1);
+  max-width: 100% !important;
+  border-radius: 10px !important;
+}
+
+html:not(#aura) .section_body :is(.small_caption, .medium_caption, .medium_caption a, .large_caption, .guide_author, .guide_author a, .played_apps, .played_apps_title, .instructions_title, .instructions_text) {
+  color: var(--gd-muted) !important;
+}
+
+html:not(#aura) .section_body .guide_example {
+  box-sizing: border-box !important;
+  width: calc(50% - 5px) !important;
+  height: auto !important;
+  min-height: 70px !important;
+  margin: 0 5px 8px 0 !important;
+  padding: 8px !important;
+  border: 0 !important;
+  border-radius: var(--auc-r-tile) !important;
+}
+
+html:not(#aura) .section_body :is(.guide_example, .caption_with_bg, .played_apps) {
+  background: var(--auc-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) .section_body .guide_example:hover {
+  background: var(--auc-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .section_body .guide_example .guide_preview_image {
+  margin-inline-end: 10px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+}
+
+html:not(#aura) .section_body :is(.caption_with_bg, .played_apps) {
+  border-radius: var(--auc-r-tile) !important;
+}
+
+html:not(#aura) .section_body .hr {
+  border-bottom: 1px solid var(--auc-rim) !important;
+}
+
+html:not(#aura) .main_content > .page_footer {
+  border-top: 0 !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}

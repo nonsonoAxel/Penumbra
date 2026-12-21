@@ -1228,8 +1228,11 @@ html:not(#aura) .workshopItemControls #FavoriteItemBtn .favoriteText {
   padding-inline: 12px !important;
 }
 
+/* Steam stacks three labels and hides two at zero height: as a flex row they stretched the pill to 310px */
 html:not(#aura) .workshopItemControls #FavoriteItemBtn .favoriteText {
+  display: block !important;
   padding-inline: 0 !important;
+  text-align: center !important;
 }
 
 html:not(#aura) .workshopItemControls .general_btn {

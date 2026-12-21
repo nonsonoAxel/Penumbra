@@ -1,7 +1,7 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.14.7",
+  "version": "0.14.8",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
   "header_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg",
   "splash_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg",
@@ -135,6 +135,14 @@
       "TargetCss": "web/store/search.css"
     },
     {
+      "MatchRegexString": "^https://store\\.steampowered\\.com/points(?:[/?#].*)?$",
+      "TargetCss": "web/store/points.css"
+    },
+    {
+      "MatchRegexString": "^https://(?:store\\.steampowered\\.com/news|steamcommunity\\.com/(?:app/\\d+/allnews|(?:games|ogg)/[^/?#]+/(?:announcements|partnerevents)))(?:[/?#].*)?$",
+      "TargetCss": "web/store/news.css"
+    },
+    {
       "MatchRegexString": "^https://(?:store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))|steamcommunity\\.com(?!/+(?:[Ll]ogin|[Oo]penid|[Tt]radeoffer|[Oo]auth)(?:[/?#]|$)))(?:[/?#].*)?$",
       "TargetJs": "js/aura-web-live.js"
     },
@@ -165,6 +173,10 @@
     {
       "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:workshop|sharedfiles)(?:[/?#].*)?|app/\\d+/workshop.*|(?:id|profiles)/[^/?#]+/myworkshopfiles.*)$",
       "TargetCss": "web/community/workshop.css"
+    },
+    {
+      "MatchRegexString": "^https://steamcommunity\\.com/(?:(?:app/\\d+/)?guides|sharedfiles/filedetails)(?:[/?#].*)?$",
+      "TargetCss": "web/community/guides.css"
     },
     {
       "MatchRegexString": "^https://steamcommunity\\.com/(?:discussions(?:[/?#].*)?|(?:app/\\d+|groups/[^/?#]+)/(?:discussions|tradingforum|eventcomments).*)$",
