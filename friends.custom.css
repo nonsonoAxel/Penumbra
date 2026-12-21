@@ -1397,8 +1397,6 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   border: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: var(--aura-r-lg, 18px) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
-  backdrop-filter: var(--aura-glass-blur) !important;
 }
 
 .chatWindow .chatHeader .chatHeaderGradient {
@@ -1473,7 +1471,6 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 ._3qYm9oxf8MdyvQDJgbfCrF ._10OzYaCdn7cgVMec9ozEJG {
   top: -12px !important;
   inset-inline-end: 8px !important;
-  right: auto !important;
   margin-right: 0 !important;
   padding: 3px 6px !important;
   gap: 4px !important;
@@ -1557,11 +1554,12 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
   display: inline-block !important;
   max-width: min(560px, 100%) !important;
   box-sizing: border-box !important;
-  margin-block: 3px !important;
+  margin-block: 2px !important;
   padding: 8px 13px !important;
+  overflow-wrap: anywhere !important;
   background: var(--aura-fr-bubble) !important;
   border: 1px solid var(--aura-glass-rim) !important;
-  border-radius: var(--pb-r-ui, 12px) !important;
+  border-radius: var(--aura-msg-top, var(--pb-r-ui, 12px)) var(--pb-r-ui, 12px) var(--pb-r-ui, 12px) var(--aura-msg-bottom, var(--pb-r-ui, 12px)) !important;
   color: var(--aura-text) !important;
   font-size: 13.5px !important;
   line-height: 1.45 !important;
@@ -1571,7 +1569,7 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 .chatWindow .msg.isCurrentUser:not(.serverMsg, .ChatMsgSlashEmote) .msgText:not(:has(.chatImageContainer, .ChatMessageInvite, .BBCodeImageWrapper, .ChatMessageOpenGraph)) {
   background: var(--aura-fr-bubble-own) !important;
   border-color: var(--aura-fr-bubble-own-line) !important;
-  border-radius: var(--pb-r-ui, 12px) !important;
+  border-radius: var(--aura-msg-top, var(--pb-r-ui, 12px)) var(--pb-r-ui, 12px) var(--pb-r-ui, 12px) var(--aura-msg-bottom, var(--pb-r-ui, 12px)) !important;
   box-shadow: 0 2px 12px color-mix(in srgb, var(--aura-accent) 10%, transparent) !important;
 }
 
@@ -1851,10 +1849,21 @@ textarea[class*="chatTextarea"] {
   padding: 2px !important;
 }
 
-.ScrollToBottomButton {
+.chatWindow .ScrollToBottomButton {
+  z-index: 13 !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+.chatWindow .ScrollToBottomButton > span {
+  margin-bottom: 6px !important;
+  padding: 5px 14px !important;
   border-radius: 9999px !important;
-  background: var(--aura-glass-hover) !important;
+  background: var(--aura-surface-high) !important;
   border: 1px solid var(--aura-glass-rim-strong) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4) !important;
+  color: var(--aura-text) !important;
+  font-size: 12px !important;
 }
 
 /* Group chat member list */
@@ -1967,4 +1976,494 @@ body:not(.ContextMenuPopupBody) .contextMenu .Picker .SectionTitle {
 
 .contextMenu .Picker .ItemList > .Item:hover {
   background: var(--aura-glass-menu-hover) !important;
+}
+
+/* ==========================================================================
+   M8 — Chat & Group Chat polish
+   ========================================================================== */
+
+/* ---------- Tabs: a single tab may grow, so status icons don't eat the name ---------- */
+.ChatTabs.OneTab .CKeTo7GUttw- {
+  width: auto !important;
+  min-width: 189px !important;
+  max-width: min(300px, 100%) !important;
+}
+
+/* ---------- Message stream: grouping, own vs other ---------- */
+.chatWindow .ChatMessageBlock > .msg + .msg {
+  --aura-msg-top: 5px;
+}
+
+.chatWindow .ChatMessageBlock > .msg:has(+ .msg) {
+  --aura-msg-bottom: 5px;
+}
+
+.chatWindow .ChatSpeaker.isCurrentUser .speakerName {
+  color: var(--aura-accent) !important;
+}
+
+.chatWindow .speakerStatus {
+  border-radius: 9999px !important;
+}
+
+.chatWindow .msg pre {
+  margin: 0 !important;
+  white-space: pre-wrap !important;
+  font-size: 12px !important;
+}
+
+.chatWindow .spoilerMsgText {
+  border-color: var(--aura-glass-rim-strong) !important;
+  border-radius: 8px !important;
+  background: var(--aura-well) !important;
+}
+
+.chatWindow .msg.serverMsg .msgText {
+  color: var(--aura-text-muted) !important;
+}
+
+/* ---------- Date, time-gap and unread separators ---------- */
+.chatWindow .msg.timeDivision {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-block: 8px !important;
+  text-align: center !important;
+}
+
+.chatWindow .msg.timeDivision > .preHorizDivider,
+.chatWindow .msg.timeDivision > .horizDivider {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 12px !important;
+  height: 1px !important;
+  margin: 0 !important;
+}
+
+.chatWindow .msg.timeDivision.time_passes > .preHorizDivider,
+.chatWindow .msg.timeDivision.time_passes > .horizDivider {
+  height: 0 !important;
+  border: 0 !important;
+  border-top: 1px dashed var(--aura-glass-rim-strong) !important;
+  background: none !important;
+}
+
+.chatWindow .msg.timeDivision.time_passes {
+  gap: 0 !important;
+}
+
+.chatWindow .msg.timeDivision.new_messages {
+  color: var(--aura-accent) !important;
+  font-weight: 600 !important;
+}
+
+.chatWindow .msg.timeDivision.new_messages > .preHorizDivider,
+.chatWindow .msg.timeDivision.new_messages > .horizDivider {
+  background: color-mix(in srgb, var(--aura-accent) 55%, transparent) !important;
+}
+
+/* ---------- Typing state ---------- */
+.chatWindow .FriendChatTypingNotification {
+  padding: 18px 16px 5px !important;
+  background: linear-gradient(0deg, var(--aura-surface-low) 0 14px, transparent 90%) !important;
+  color: var(--aura-text-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+}
+
+.chatWindow .FriendChatTypingNotification::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin-inline-end: 7px !important;
+  vertical-align: 1px !important;
+  border-radius: 50% !important;
+  background: var(--aura-accent) !important;
+}
+
+/* keep the scroll pill above the typing line while it shows */
+.chatWindow .FriendChatTypingNotification.FriendIsTyping ~ .ScrollToBottomButton > span {
+  margin-bottom: 24px !important;
+}
+
+/* ---------- Link, store and media embeds ---------- */
+.chatWindow .msg div.ChatMessageOpenGraph,
+.chatWindow .msg div.SteamPublishedFile,
+.chatWindow .msg .BBCodeOEmbedComponent {
+  box-sizing: border-box !important;
+  max-width: 560px !important;
+  margin: 4px 0 !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  background: var(--aura-glass-card) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
+  border-radius: var(--aura-r-md, 12px) !important;
+}
+
+.chatWindow .msg .OpenGraphImgContainer {
+  border-radius: 10px !important;
+}
+
+.chatWindow .msg .ChatMessageOpenGraph_Title {
+  color: var(--aura-text) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+}
+
+.chatWindow .msg .ChatMessageOpenGraph_Title:hover {
+  color: var(--aura-accent) !important;
+}
+
+.chatWindow .msg .ChatMessageOpenGraph_Description {
+  color: var(--aura-text-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.chatWindow .msg .OpenGraphMessageURL,
+.chatWindow .msg .OpenGraphMessageURL_full {
+  background: none !important;
+  color: var(--aura-text-muted) !important;
+}
+
+.chatWindow .msg .OpenGraphMessageURL {
+  font-size: 10.5px !important;
+}
+
+.chatWindow .chatVideoContainer,
+.chatWindow .BBCodeYouTubeComponent_Sizer {
+  overflow: hidden !important;
+  border-radius: var(--aura-r-md, 12px) !important;
+}
+
+/* ---------- Game, group and voice invites ---------- */
+.chatWindow .ChatMessageInvite {
+  box-sizing: border-box !important;
+  max-width: 460px !important;
+  padding: 4px !important;
+}
+
+.chatWindow .ChatMessageInvite .leftInviteContainer,
+.chatWindow .ChatMessageInvite .rightInviteContainer {
+  min-width: 0 !important;
+  padding: 10px !important;
+}
+
+.chatWindow .ChatMessageInvite .rightInviteContainerContent {
+  margin-inline-end: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+.chatWindow .ChatMessageInvite .productName {
+  color: var(--aura-text) !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.chatWindow .ChatMessageInvite .invitedTimeLabel {
+  color: var(--aura-text-muted) !important;
+  inset-inline-end: 12px !important;
+  bottom: 5px !important;
+}
+
+.chatWindow .ChatMessageInvite .DialogButton.Secondary,
+.chatWindow .ChatMessageInvite .inviteButtonDeclineVoice {
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim-strong) !important;
+  color: var(--aura-text) !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 560px) {
+  .chatWindow .ChatMessageInvite.gameInviteMsg {
+    flex-direction: column !important;
+    min-width: 0 !important;
+  }
+
+  .chatWindow .ChatMessageInvite.gameInviteMsg > :is(.leftInviteContainer, .rightInviteContainer) {
+    flex: none !important;
+    width: auto !important;
+  }
+
+  .chatWindow .msg .OpenGraphContent .OpenGraphImgContainer {
+    float: none !important;
+    max-width: 100% !important;
+    margin: 0 0 6px !important;
+  }
+}
+
+/* ---------- 1:1 voice strip ---------- */
+.chatWindow .OneOnOneVoiceRoomControls {
+  background: var(--aura-glass-glass) !important;
+  border-bottom: 1px solid var(--aura-glass-rim) !important;
+}
+
+/* ---------- Active speaker (voice channel, member list, 1:1 voice) ---------- */
+:is(.chatRoomGroupNavColumn, .MemberListColumn, .OneOnOneVoiceRoomControls) .friend.speaking .avatarHolder img.avatar {
+  filter: none !important;
+  box-shadow: 0 0 0 2px var(--aura-fr-ingame), 0 0 10px color-mix(in srgb, var(--aura-fr-ingame) 55%, transparent) !important;
+}
+
+/* ---------- Group header ---------- */
+.chatWindow .chatHeader .chatRoomGroupHeader {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.chatWindow .chatHeader .chatRoomGroupHeaderNameandTag {
+  min-width: 0 !important;
+}
+
+.chatWindow .chatHeader .chatRoomGroupHeaderName {
+  color: var(--aura-text) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+.chatWindow .chatHeader .chatRoomGroupHeaderTagline {
+  margin: 0 !important;
+  color: var(--aura-text-muted) !important;
+  font-size: 12px !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+}
+
+.chatWindow .chatHeader .chatRoomGroupControls {
+  flex-shrink: 0 !important;
+}
+
+.chatWindow .chatHeader .chatRoomButton {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 0 0 6px !important;
+  border-radius: 50% !important;
+  background: var(--aura-glass-soft) !important;
+  border: 1px solid var(--aura-glass-rim) !important;
+}
+
+.chatWindow .chatHeader .chatRoomButton:hover {
+  background: var(--aura-glass-hover) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
+}
+
+/* ---------- Channel list ---------- */
+.chatRoomGroupNavColumn .ChannelTypeTitle {
+  color: var(--aura-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel {
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+}
+
+.chatRoomGroupNavColumn:not(.chatRoomGroupNavCollapsed) .chatRoomTextChannelsGroup .chatRoomTextChannel {
+  margin: 1px 6px !important;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel:hover {
+  background: var(--aura-glass-hover) !important;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel.ActiveTextChannel {
+  background: color-mix(in srgb, var(--aura-accent) 18%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 38%, transparent) !important;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelUnreadNumber {
+  border-radius: 9999px !important;
+  background: var(--aura-accent) !important;
+  color: var(--aura-on-accent) !important;
+  font-weight: 700 !important;
+}
+
+.chatRoomGroupNavColumn:not(.chatRoomGroupNavCollapsed) .chatRoomVoiceChannel {
+  box-sizing: border-box !important;
+  width: auto !important;
+  margin: 3px 6px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--aura-glass-rim) !important;
+  border-radius: var(--aura-r-md, 12px) !important;
+}
+
+.chatRoomGroupNavColumn:not(.chatRoomGroupNavCollapsed) .chatRoomVoiceChannel.ActiveVoiceChannel {
+  background: color-mix(in srgb, var(--aura-fr-ingame) 9%, var(--aura-glass-soft)) !important;
+  border-color: color-mix(in srgb, var(--aura-fr-ingame) 36%, transparent) !important;
+}
+
+.chatRoomGroupNavColumn .activeVoiceControls {
+  background: none !important;
+  border: 0 !important;
+  border-top: 1px solid var(--aura-glass-rim) !important;
+  border-image: none !important;
+}
+
+.chatRoomGroupNavColumn .activeVoiceButtons {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+.chatRoomGroupNavColumn .VoiceControlPanelButton {
+  border: 1px solid var(--aura-glass-rim) !important;
+  border-radius: 8px !important;
+  background: var(--aura-glass-soft) !important;
+  color: var(--aura-text) !important;
+}
+
+.chatRoomGroupNavColumn .VoiceControlPanelButton:hover {
+  background: var(--aura-glass-hover) !important;
+}
+
+.chatRoomGroupNavColumn .VoiceControlPanelButton.chatEndVoiceChat {
+  color: var(--aura-danger) !important;
+  border-color: color-mix(in srgb, var(--aura-danger) 40%, transparent) !important;
+}
+
+/* ---------- Member list (rows are virtualised: colour only, no size changes) ---------- */
+.MemberListColumn .friend {
+  border-radius: 10px !important;
+}
+
+.MemberListColumn .friend:hover {
+  background: var(--aura-glass-hover) !important;
+}
+
+.MemberListColumn .friendGroup .groupName {
+  color: var(--aura-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.MemberListColumn .socialInputContainer input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 24px !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--aura-glass-rim) !important;
+  border-radius: 9999px !important;
+  background: var(--aura-well) !important;
+  color: var(--aura-text) !important;
+  font-size: 12px !important;
+  outline: none !important;
+}
+
+.MemberListColumn .socialInputContainer input:focus {
+  border-color: color-mix(in srgb, var(--aura-accent) 60%, transparent) !important;
+}
+
+/* ---------- Create-chat / invite-to-group dialogs ---------- */
+:is(.CreateChatDialog, .ChatRoomGroupInviteDialog) .DialogHighlight {
+  color: var(--aura-accent) !important;
+}
+
+:is(.CreateChatDialog, .ChatRoomGroupInviteDialog) .DialogListBuilderInput ._DialogInputContainer {
+  border: 1px solid var(--aura-glass-rim-strong) !important;
+  border-radius: var(--aura-r-md, 12px) !important;
+  background: var(--aura-well) !important;
+}
+
+:is(.CreateChatDialog, .ChatRoomGroupInviteDialog) .DialogListBuilderInput ._DialogInputContainer:focus-within {
+  border-color: color-mix(in srgb, var(--aura-accent) 62%, transparent) !important;
+}
+
+.FriendPicker_SuggestedFriend .friend {
+  border-radius: 10px !important;
+}
+
+.FriendPicker_SuggestedFriend:hover .friend,
+.FriendPicker_Focus .FriendPicker_SuggestedFriend.Focus {
+  background: var(--aura-glass-hover) !important;
+  border-radius: 10px !important;
+}
+
+/* ---------- Emoticon picker: accent pill replaces Steam's blue tab underline ---------- */
+.contextMenu .Picker .Tab {
+  border-bottom-color: transparent !important;
+}
+
+/* ---------- Chat fit & alignment ---------- */
+/* Poppins is taller than Motiva: Steam's 12px status line cuts descenders */
+.CKeTo7GUttw- .-rLUGeiOB5k- {
+  height: 14px !important;
+  line-height: 14px !important;
+  margin-top: -2px !important;
+}
+
+/* Real name next to a nickname: Steam's #666 is unreadable on the violet tab */
+.CKeTo7GUttw- .eOmjO6XkTx4- {
+  color: var(--aura-text-muted) !important;
+}
+
+.chatWindow .msgText a:not(.OpenGraphImgContainer, .ChatMessageOpenGraph_Title) {
+  border-bottom-color: color-mix(in srgb, var(--aura-accent) 50%, transparent) !important;
+}
+
+/* Steam's square placeholder shows behind the rounded picture */
+.chatWindow .BBCodeImageWrapper {
+  background: transparent !important;
+}
+
+.chatWindow .chatHeader .chatRoomGroupHeaderName {
+  margin-inline-start: 0 !important;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannel,
+.chatRoomGroupNavColumn .chatRoomVoiceChannelNameContainer {
+  align-items: center !important;
+}
+
+.chatRoomGroupNavColumn :is(.chatRoomTextChannelIcon, .chatRoomVoiceChannelIcon) {
+  display: flex !important;
+  align-items: center !important;
+  margin-block: 0 !important;
+}
+
+.chatRoomGroupNavColumn:not(.chatRoomGroupNavCollapsed) .chatRoomTextChannelIcon {
+  margin-inline-end: 6px !important;
+}
+
+.chatRoomGroupNavColumn :is(.chatRoomTextChannelName, .chatRoomVoiceChannelName) {
+  margin-block: 0 !important;
+}
+
+.chatRoomGroupNavColumn:not(.chatRoomGroupNavCollapsed) .chatRoomVoiceChannelIcon {
+  margin-inline-end: -6px !important;
+}
+
+.chatRoomGroupNavColumn .VoiceControlPanelButton {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Long member names: ellipsis instead of a horizontal scrollbar */
+.MemberListColumn .ChatRoomMemberScrollList_List {
+  overflow-x: hidden !important;
+}
+
+.MemberListColumn .friend .labelHolder {
+  flex: 1 1 0 !important;
+  overflow: hidden !important;
+}
+
+.MemberListColumn .friend .DiM-YEuAiRQ- {
+  min-width: 0 !important;
+  margin-inline-end: 0 !important;
+  text-overflow: ellipsis !important;
 }
