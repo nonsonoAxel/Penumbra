@@ -41,6 +41,8 @@
       navAct: 'Activity',
       navFriends: 'Friends',
       navDlc: 'DLC',
+      navStore: 'Store',
+      navStoreTitle: 'Open Store page',
       tierL: 'Legendary',
       tierE: 'Epic',
       tierR: 'Rare',
@@ -111,6 +113,8 @@
       navAct: 'Attività',
       navFriends: 'Amici',
       navDlc: 'DLC',
+      navStore: 'Negozio',
+      navStoreTitle: 'Apri pagina del Negozio',
       tierL: 'Leggendario',
       tierE: 'Epico',
       tierR: 'Raro',
@@ -260,6 +264,7 @@
     cards: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/></svg>',
     shots: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>',
     news: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>',
+    store: '<svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
     trophy: '<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>',
     left: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
     right: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
@@ -814,8 +819,17 @@
     const heroImg = safeImgUrl(rawHero);
     if (appid && heroImg) heroUrlCache.set(appid, heroImg);
     const hltbRaw = appid ? hltbData(appid, ov) : null;
+    const numId = Number(appid) || 0;
+    const isRealSteamApp = Boolean(
+      numId > 0 &&
+      numId < 2147483648 &&
+      ov &&
+      !ov.BIsShortcut?.() &&
+      Number(ov.app_type) !== 1073741824
+    );
     return {
       appid,
+      isRealSteamApp,
       name: ov?.display_name || '',
       cover,
       minutes: Number(ov?.minutes_playtime_forever || 0),
@@ -912,12 +926,15 @@
     }
     items.sort((a, b) => (a.col !== b.col ? a.col - b.col : a.order - b.order));
     const stats = navStats(d);
-    const sig = `${d.appid}|${items.map((i) => `${i.id}:${i.count || ''}`).join(',')}|${stats}`;
+    const storeBtn = d.isRealSteamApp
+      ? `<span class="pb-nav-sep" aria-hidden="true"></span><button type="button" class="pb-nav-a pb-nav-store" data-pb-act="store" data-pb-appid="${esc(String(d.appid))}" title="${esc(t('navStoreTitle'))}">${ICON.store}<span>${esc(t('navStore'))}</span></button>`
+      : '';
+    const sig = `${d.appid}|${d.isRealSteamApp ? 1 : 0}|${items.map((i) => `${i.id}:${i.count || ''}`).join(',')}|${stats}`;
     if (nav.dataset.pbSig === sig) return false;
     nav.dataset.pbSig = sig;
-    const on = nav.querySelector('.pb-nav-a.is-on')?.dataset.pbNav || 'top';
+    const on = nav.querySelector('.pb-nav-a[data-pb-nav].is-on')?.dataset.pbNav || 'top';
     nav.innerHTML = `<div class="pb-nav-tabs">${items.map((it) =>
-      `<button type="button" class="pb-nav-a${it.id === on ? ' is-on' : ''}" data-pb-nav="${esc(it.id)}">${it.icon}<span>${esc(it.label)}</span>${it.count ? `<em>${esc(it.count)}</em>` : ''}</button>`).join('')}</div>${stats}`;
+      `<button type="button" class="pb-nav-a${it.id === on ? ' is-on' : ''}" data-pb-nav="${esc(it.id)}">${it.icon}<span>${esc(it.label)}</span>${it.count ? `<em>${esc(it.count)}</em>` : ''}</button>`).join('')}</div>${storeBtn}${stats}`;
     return true;
   }
 
@@ -1459,7 +1476,16 @@
   }
 
   function onNavClick(e) {
-    const btn = e.target.closest('.pb-nav-a');
+    const storeBtn = e.target.closest('.pb-nav-store');
+    if (storeBtn) {
+      const sid = validId(storeBtn.dataset.pbAppid || activeAppId || routeAppId());
+      if (sid) {
+        const urlApi = W.SteamClient?.['URL'] || window.SteamClient?.['URL'];
+        try { urlApi?.ExecuteSteamURL(`steam://store/${sid}`); } catch {}
+      }
+      return;
+    }
+    const btn = e.target.closest('.pb-nav-a[data-pb-nav]');
     if (!btn) return;
     const nav = btn.closest('.pb-lib-nav');
     const page = nav.closest(SEL.page);
@@ -1474,7 +1500,7 @@
       const y = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - nav.offsetHeight - 90;
       scroller.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
-    for (const b of nav.querySelectorAll('.pb-nav-a')) b.classList.toggle('is-on', b === btn);
+    for (const b of nav.querySelectorAll('.pb-nav-a[data-pb-nav]')) b.classList.toggle('is-on', b === btn);
   }
 
   function renderEmphasis(right, d) {
@@ -1619,7 +1645,7 @@
     const scrollTop = scroller.scrollTop;
     const navH = nav.offsetHeight || 48;
     const singleCol = window.innerWidth <= 1100;
-    const links = [...nav.querySelectorAll('.pb-nav-a')];
+    const links = [...nav.querySelectorAll('.pb-nav-a[data-pb-nav]')];
     const items = [];
     for (const b of links) {
       const id = b.dataset.pbNav;

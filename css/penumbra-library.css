@@ -557,6 +557,25 @@ html.pb-lib .Aq5NYlWgszU-._6Skb7ujdQCY- .-hiWGIFEsJs- > .HAmKIz4fv-I- { height: 
   color: #fff;
 }
 
+.pb-nav-sep {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.pb-lib-nav .pb-nav-store {
+  flex: none;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.pb-lib-nav .pb-nav-store:hover {
+  color: #fff;
+  background: color-mix(in srgb, var(--pb-accent) 24%, rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-accent) 48%, transparent);
+}
+
 .pb-nav-stats {
   display: flex;
   align-items: center;

@@ -466,26 +466,28 @@ html:not(#aura) .community_home_sort_buttons {
 html:not(#aura) .apphub_HomeHeader {
   position: relative !important;
   overflow: visible !important;
-  margin-top: 22px !important;
+  margin-top: 20px !important;
   margin-bottom: 16px !important;
-  padding: 26px 28px 18px !important;
-  border-radius: var(--auc-r-xl) !important;
-  border: 1px solid transparent !important;
+  padding: 22px 24px 16px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--aura-surface-card, #0e111b) 35%, transparent) 0%, color-mix(in srgb, var(--aura-surface-card, #0c0f18) 90%, transparent) 100%) padding-box,
-    linear-gradient(180deg, color-mix(in srgb, var(--aura-accent, #c084fc) 44%, rgba(255, 255, 255, 0.14)), rgba(255, 255, 255, 0.08)) border-box !important;
-  box-shadow: var(--auc-spec), var(--auc-shadow) !important;
+    linear-gradient(180deg, rgba(16, 19, 29, 0.72) 0%, rgba(12, 14, 22, 0.94) 52%, rgba(11, 13, 20, 0.97) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 22px 48px -22px rgba(0, 0, 0, 0.85) !important;
 }
 
-/* Optional crisp library hero art injected by js/aura-community.js */
+/* Optional crisp library hero art injected by js/aura-community.js — masked to top band only */
 html:not(#aura) .apphub_HomeHeader[data-aura-hub-art]::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto 0;
+  height: 220px;
   z-index: 0;
-  border-radius: inherit;
-  background: var(--aura-hub-art) center 25% / cover no-repeat;
-  opacity: 0.36;
+  border-radius: 21px 21px 0 0;
+  background: var(--aura-hub-art) center 28% / cover no-repeat;
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
   pointer-events: none;
 }
 
@@ -502,55 +504,222 @@ html:not(#aura) .apphub_HomeHeader .apphub_HomeHeaderContent {
 
 html:not(#aura) .apphub_HomeHeader .apphub_HeaderStandardTop,
 html:not(#aura) .apphub_HomeHeader .apphub_HeaderTop {
-  padding: 0 0 16px 0 !important;
+  padding: 0 0 14px 0 !important;
   margin: 0 !important;
   background: transparent !important;
   background-image: none !important;
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
-  gap: 14px !important;
+  gap: 14px 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
 }
 
-/* Keep icon + game title on the left and Store Page button on the right (Steam puts .apphub_OtherSiteInfo first in DOM) */
+/* Keep icon + game title on the left and Store Page + ext buttons on the right */
 html:not(#aura) .apphub_HomeHeader .apphub_AppDetails {
   order: -1;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
 }
 
 html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo {
   float: none !important;
-  margin-inline-start: auto;
+  margin-inline-start: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo > a,
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo > button {
+  height: 36px !important;
+  min-height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo > a:hover,
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo > button:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 24%, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo > a > span {
+  padding: 0 16px !important;
+  line-height: 1 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo > a > img,
+html:not(#aura) .apphub_HomeHeader .apphub_OtherSiteInfo > a > svg {
+  margin: 0 !important;
 }
 
 html:not(#aura) .apphub_HomeHeader .apphub_HeaderTop > div[style*="clear"] {
-  flex-basis: 100%;
-  height: 0;
+  display: none !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_AppIcon {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
 }
 
 html:not(#aura) .apphub_AppIcon img {
+  display: block !important;
+  width: 44px !important;
+  height: 44px !important;
   border-radius: 12px !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
 }
 
 html:not(#aura) .apphub_HomeHeader .apphub_AppName {
-  font-size: 32px !important;
+  font-size: 28px !important;
   font-weight: 800 !important;
   letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
   color: #ffffff !important;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65) !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72) !important;
   padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
 }
 
-/* Emerald Live Players Pill */
+/* Docked full-width glass pill tab rail inside Game Hub header */
+html:not(#aura) .apphub_HomeHeader .apphub_sectionTabs {
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  margin: 2px 0 0 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-rail) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_sectionTab {
+  height: 32px !important;
+  padding: 0 14px !important;
+  font-size: 12.5px !important;
+  color: rgba(214, 221, 234, 0.8) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_sectionTab.active {
+  height: 32px !important;
+  padding: 0 15px !important;
+  color: #ffffff !important;
+}
+
+/* ---------- HeaderBottom: Unified Friends + Live Players + Actions Strip ---------- */
+html:not(#aura) .apphub_HomeHeader .apphub_HeaderBottom {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 16px !important;
+  min-height: 0 !important;
+  padding: 12px 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_HeaderBottom > div[style*="clear"],
+html:not(#aura) .apphub_HomeHeader .pipe_separator {
+  display: none !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_recentFriendsArea {
+  order: 1 !important;
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  min-height: 0 !important;
+  font-size: 12.5px !important;
+  color: rgba(226, 232, 244, 0.86) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_recentFriendsArea:empty {
+  display: none !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_Stats {
+  order: 2 !important;
+  float: none !important;
+  margin-inline-start: auto !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 12.5px !important;
+  color: rgba(214, 221, 234, 0.82) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_Stats > span.responsive_hidden {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  line-height: 1.2 !important;
+}
+
+/* Emerald Live Players Pill — overrides Steam's inherited line-height: 68px */
+html:not(#aura) .apphub_HomeHeader .apphub_NumInApp,
 html:not(#aura) .apphub_NumInApp {
   display: inline-flex !important;
   align-items: center !important;
   gap: 7px !important;
-  padding: 4px 12px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: none !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  float: none !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
   border-radius: var(--auc-pill) !important;
-  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 14%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--auc-ingame, #2ef296) 32%, transparent) !important;
-  color: var(--auc-ingame) !important;
+  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 14%, rgba(10, 22, 18, 0.72)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--auc-ingame, #2ef296) 36%, transparent) !important;
+  color: var(--auc-ingame, #2ef296) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important;
@@ -560,16 +729,414 @@ html:not(#aura) .apphub_NumInApp::before {
   content: "";
   width: 7px;
   height: 7px;
+  flex: 0 0 7px;
   border-radius: var(--auc-pill);
-  background: var(--auc-ingame);
-  box-shadow: 0 0 8px var(--auc-ingame);
+  background: var(--auc-ingame, #2ef296);
+  box-shadow: 0 0 8px var(--auc-ingame, #2ef296);
   animation: auc-live-pulse 2.2s ease-in-out 3;
+}
+
+/* Subtle glass chips for Chat, Follow & Stats dropdown */
+html:not(#aura) .apphub_HomeHeader .apphub_Chat {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  height: 28px !important;
+  line-height: 1 !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+  color: rgba(226, 232, 244, 0.84) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_Chat a {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  height: auto !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_Chat a:hover {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_Stats a.apphub_FollowLink,
+html:not(#aura) .apphub_HomeHeader .apphub_Stats span.responsive_hidden > a,
+html:not(#aura) .apphub_HomeHeader .apphub_Stats span.responsive_hidden > .follow_btn,
+html:not(#aura) .apphub_HomeHeader .apphub_Stats span.responsive_hidden > [id*="follow" i],
+html:not(#aura) .apphub_HomeHeader .apphub_Stats span.responsive_hidden > [id*="Follow"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 28px !important;
+  line-height: 1 !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+  color: #eef1f8 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_Stats a.apphub_FollowLink:hover,
+html:not(#aura) .apphub_HomeHeader .apphub_Stats span.responsive_hidden > a:hover,
+html:not(#aura) .apphub_HomeHeader .apphub_Stats span.responsive_hidden > [id*="follow" i]:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_Stats span.responsive_hidden > span.responsive_hidden {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  position: relative !important;
+  height: 28px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+  color: #eef1f8 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect img {
+  width: 13px !important;
+  height: 13px !important;
+  opacity: 0.82 !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .statsselect_text {
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect #statsselect_arrow {
+  position: static !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  border-left: 4px solid transparent !important;
+  border-right: 4px solid transparent !important;
+  border-top: 4px solid rgba(238, 241, 248, 0.78) !important;
+  margin-left: 1px !important;
+}
+
+html:not(#aura) .apphub_HomeHeader #statsselect_options {
+  z-index: 40 !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect_options {
+  background: rgba(18, 21, 31, 0.96) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
+  padding: 5px !important;
+  color: #eef1f8 !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect_options div.option {
+  height: 30px !important;
+  line-height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  color: rgba(238, 241, 248, 0.9) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader div.statsselect_options div.option:hover {
+  background: var(--auc-tab-on) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_friend_block_row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
 }
 
 html:not(#aura) .apphub_recentFriendsArea .playerAvatar {
   border-radius: var(--auc-pill) !important;
-  margin-left: -6px;
-  box-shadow: 0 0 0 2px var(--aura-surface-card, #2d3340) !important;
+  margin-left: 0 !important;
+  overflow: hidden !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+  background: none !important;
+}
+
+html:not(#aura) .apphub_recentFriendsArea .playerAvatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: var(--auc-pill) !important;
+  object-fit: cover !important;
+}
+
+html:not(#aura) .apphub_recentFriendsArea .apphub_friend_block_more,
+html:not(#aura) .apphub_recentFriendsArea .apphub_more_friends {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 8px !important;
+  border-radius: var(--auc-pill) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: rgba(238, 241, 248, 0.88) !important;
+}
+
+/* ---------- Game Spotlight / Store Info Card (.apphub_StoreInfoHeader) ---------- */
+html:not(#aura) .apphub_HomeHeader .apphub_StoreInfoHeader {
+  display: grid !important;
+  grid-template-columns: 276px minmax(0, 1fr) !important;
+  grid-template-rows: 1fr auto !important;
+  column-gap: 20px !important;
+  row-gap: 12px !important;
+  align-items: start !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 14px 0 0 0 !important;
+  padding: 14px 16px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.032) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StoreInfoHeader > div[style*="clear"] {
+  display: none !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StoreAppLogo {
+  grid-column: 1 !important;
+  grid-row: 1 / 3 !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 460 / 215 !important;
+  object-fit: cover !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+  display: block !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StoreAppText {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  color: rgba(238, 241, 248, 0.86) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  padding: 2px 0 0 0 !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StoreAppData {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  float: none !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-self: end !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice {
+  position: static !important;
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(11, 13, 20, 0.82) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .discount_pct {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: 100% !important;
+  padding: 0 11px !important;
+  line-height: 1 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  color: #ffffff !important;
+  background: var(--auc-cta) !important;
+  font-variant-numeric: tabular-nums !important;
+  border-radius: 0 !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .discount_prices,
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .discount_prices_no_percentage {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  padding: 0 12px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .discount_original_price {
+  position: static !important;
+  top: auto !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: rgba(173, 182, 200, 0.72) !important;
+  text-decoration: line-through !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .discount_final_price,
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .price {
+  position: static !important;
+  top: auto !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_StorePrice .price {
+  padding: 0 14px !important;
+}
+
+html:not(#aura) .apphub_HomeHeader #app_header_view_store_page_btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) .apphub_HomeHeader #app_header_view_store_page_btn:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 26%, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px var(--auc-rim-hot) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader #app_header_view_store_page_btn > span {
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+
+/* Bottom subtitle strip inside header */
+html:not(#aura) .apphub_HomeHeader .apphub_AllContentText {
+  margin: 14px 0 0 0 !important;
+  padding: 12px 0 0 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+  font-size: 12px !important;
+  color: var(--aura-text-muted, #9aa4b8) !important;
+}
+
+html:not(#aura) .apphub_HomeHeader .apphub_MostPopularLink {
+  color: var(--aura-accent, #c084fc) !important;
+  cursor: help;
+}
+
+@media (max-width: 720px) {
+  html:not(#aura) .apphub_HomeHeader .apphub_StoreInfoHeader {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+  }
+
+  html:not(#aura) .apphub_HomeHeader .apphub_StoreAppLogo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    max-width: 340px !important;
+  }
+
+  html:not(#aura) .apphub_HomeHeader .apphub_StoreAppText {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  html:not(#aura) .apphub_HomeHeader .apphub_StoreAppData {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
 }
 
 /* Hub Filter Bar: r16 rounded toolbar (NOT a deformed pill!) */
