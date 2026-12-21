@@ -1,7 +1,7 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
   "header_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg",
   "splash_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg",
@@ -114,6 +114,14 @@
     {
       "MatchRegexString": "^https://store\\.steampowered\\.com/wishlist(?:[/?#].*)?$",
       "TargetCss": "web/store/wishlist.css"
+    },
+    {
+      "MatchRegexString": "^https://store\\.steampowered\\.com/(?:(?:sale|specials|category|charts|explore|newshub|genre|tags|curators)(?:[/?#].*)?|[?#].*)?$",
+      "TargetCss": "web/store/home.css"
+    },
+    {
+      "MatchRegexString": "^https://store\\.steampowered\\.com/search(?:[/?#].*)?$",
+      "TargetCss": "web/store/search.css"
     },
     {
       "MatchRegexString": "^https://(?:store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))|steamcommunity\\.com(?!/+(?:[Ll]ogin|[Oo]penid|[Tt]radeoffer|[Oo]auth)(?:[/?#]|$)))(?:[/?#].*)?$",

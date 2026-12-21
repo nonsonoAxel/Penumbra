@@ -1,0 +1,594 @@
+/* ==========================================================================
+   Penumbra — Store Search Page (web/store/search.css)
+   Pure CSS redesign matching Penumbra's obsidian smoked-glass grammar.
+   Strict match: https://store.steampowered.com/search...
+   Preserves Store sub-nav ([data-featuretarget="store-menu-v7"], [role="navigation"].Panel).
+   ========================================================================== */
+
+:root {
+  --pb-sr-canvas: var(--aura-canvas, #0b0d14);
+  --pb-sr-card: color-mix(in srgb, var(--aura-surface-card, #11141f) 84%, transparent);
+  --pb-sr-card-solid: color-mix(in srgb, var(--aura-surface-card, #11141f) 94%, var(--aura-canvas, #0b0d14));
+  --pb-sr-card-high: color-mix(in srgb, var(--aura-surface-high, #1a1e2e) 92%, transparent);
+  --pb-sr-low: color-mix(in srgb, var(--aura-surface-low, #0e111a) 92%, transparent);
+  --pb-sr-rim: rgba(255, 255, 255, 0.08);
+  --pb-sr-rim-strong: rgba(255, 255, 255, 0.14);
+  --pb-sr-rim-hot: color-mix(in srgb, var(--aura-accent, #c084fc) 44%, transparent);
+  --pb-sr-spec: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --pb-sr-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.78);
+  --pb-sr-r: var(--pb-r, 18px);
+  --pb-sr-r-ui: var(--pb-r-ui, 12px);
+  --pb-sr-accent: var(--aura-accent, #c084fc);
+  --pb-sr-badge-bg: var(--aura-play-bg, #9333ea);
+  --pb-sr-badge-text: var(--aura-play-text, #ffffff);
+  --pb-sr-muted: var(--aura-text-muted, #adb6c8);
+}
+
+/* ---------- 1. Obsidian Canvas ---------- */
+html:not(#aura) body.v6.search_page,
+html:not(#aura) body.search_page {
+  background-color: var(--pb-sr-canvas) !important;
+  background-image:
+    radial-gradient(62% 420px at 50% 0%, color-mix(in srgb, var(--pb-sr-accent) 16%, transparent), transparent 72%),
+    radial-gradient(38% 320px at 85% 40px, color-mix(in srgb, var(--pb-sr-badge-bg) 10%, transparent), transparent 72%) !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html:not(#aura) body.search_page .page_header_ctn.search {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding-top: 18px !important;
+  padding-bottom: 4px !important;
+  margin-bottom: 12px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+html:not(#aura) body.search_page .page_header_ctn.search h2.pageheader {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html:not(#aura) body.search_page .page_header_ctn.search .termcontainer,
+html:not(#aura) body.search_page .page_header_ctn.search #termsnone {
+  margin-top: 4px !important;
+}
+
+html:not(#aura) body.search_page .page_header_ctn.search .pagesubheader {
+  color: var(--pb-sr-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) body.search_page .breadcrumbs {
+  color: var(--pb-sr-muted) !important;
+}
+
+html:not(#aura) body.search_page .breadcrumbs a {
+  color: var(--aura-text, #f2f5fa) !important;
+}
+
+/* ---------- 2. Top Search & Sort Toolbar ---------- */
+html:not(#aura) body.search_page .search_results_container .searchbar,
+html:not(#aura) body.search_page .searchbar {
+  background: var(--pb-sr-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-sr-rim) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--pb-sr-spec), var(--pb-sr-shadow) !important;
+  padding: 12px 14px !important;
+  margin-bottom: 12px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+html:not(#aura) body.search_page .searchbar .searchbar_left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 1 1 320px !important;
+  min-width: 0 !important;
+}
+
+html:not(#aura) body.search_page .searchbar input#term,
+html:not(#aura) body.search_page .searchbar input[type="text"] {
+  background: var(--pb-sr-low) !important;
+  border: 1px solid var(--pb-sr-rim-strong) !important;
+  border-radius: var(--pb-sr-r-ui) !important;
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  box-shadow: none !important;
+  flex: 1 1 auto !important;
+  min-width: 140px !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+html:not(#aura) body.search_page .searchbar input#term:focus,
+html:not(#aura) body.search_page .searchbar input[type="text"]:focus {
+  border-color: var(--pb-sr-rim-hot) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pb-sr-accent) 22%, transparent) !important;
+  outline: none !important;
+}
+
+html:not(#aura) body.search_page .searchbar .searchbar_left button[type="submit"],
+html:not(#aura) body.search_page .searchbar .btnv6_blue_hoverfade,
+html:not(#aura) body.search_page .searchbar .btn_small {
+  background: var(--pb-sr-badge-bg) !important;
+  background-image: none !important;
+  color: var(--pb-sr-badge-text) !important;
+  border: 0 !important;
+  border-radius: var(--pb-sr-r-ui) !important;
+  height: 36px !important;
+  padding: 0 18px !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--pb-sr-badge-bg) 38%, transparent) !important;
+  cursor: pointer !important;
+  transition: filter 0.14s ease, transform 0.14s ease !important;
+}
+
+html:not(#aura) body.search_page .searchbar .searchbar_left button[type="submit"] > span,
+html:not(#aura) body.search_page .searchbar .btnv6_blue_hoverfade > span {
+  background: transparent !important;
+  background-image: none !important;
+  color: inherit !important;
+  padding: 0 !important;
+  line-height: 36px !important;
+}
+
+html:not(#aura) body.search_page .searchbar .searchbar_left button[type="submit"]:hover {
+  filter: brightness(1.1) !important;
+}
+
+/* Sort dropdown (#sort_by_dselect_container) */
+html:not(#aura) body.search_page .searchbar .sortbox {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  float: none !important;
+  margin-left: auto !important;
+}
+
+html:not(#aura) body.search_page .searchbar .sortbox .label {
+  color: var(--pb-sr-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+html:not(#aura) body.search_page #sort_by_dselect_container .trigger,
+html:not(#aura) body.search_page .dselect_container .trigger {
+  background: var(--pb-sr-low) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-sr-rim-strong) !important;
+  border-radius: var(--pb-sr-r-ui) !important;
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  height: 34px !important;
+  line-height: 32px !important;
+  padding: 0 32px 0 12px !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) body.search_page #sort_by_dselect_container .trigger:hover,
+html:not(#aura) body.search_page .dselect_container .trigger:hover {
+  border-color: var(--pb-sr-rim-hot) !important;
+}
+
+html:not(#aura) body.search_page .dropcontainer ul,
+html:not(#aura) body.search_page #sort_by_droplist {
+  background: var(--pb-sr-card-solid) !important;
+  border: 1px solid var(--pb-sr-rim-strong) !important;
+  border-radius: var(--pb-sr-r-ui) !important;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.85) !important;
+  padding: 4px !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) body.search_page .dropcontainer ul li a,
+html:not(#aura) body.search_page #sort_by_droplist li a {
+  border-radius: 8px !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12.5px !important;
+  padding: 6px 10px !important;
+}
+
+html:not(#aura) body.search_page .dropcontainer ul li a:hover,
+html:not(#aura) body.search_page #sort_by_droplist li a:hover,
+html:not(#aura) body.search_page #sort_by_droplist li a.highlighted_selection {
+  background: color-mix(in srgb, var(--pb-sr-accent) 24%, transparent) !important;
+  color: #fff !important;
+}
+
+/* ---------- 3. Active Filter Tag Pills (.searchtag) & Results Count ---------- */
+html:not(#aura) body.search_page #search_results_filtered_warning_persistent,
+html:not(#aura) body.search_page .search_results_count {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--pb-sr-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12.5px !important;
+  padding: 4px 2px !important;
+}
+
+html:not(#aura) body.search_page #searchtag_tmpl {
+  display: none !important;
+}
+
+html:not(#aura) body.search_page .searchtag:not(#searchtag_tmpl),
+html:not(#aura) body.search_page #search_tag_header .searchtag:not(#searchtag_tmpl) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: color-mix(in srgb, var(--pb-sr-accent) 18%, var(--pb-sr-card)) !important;
+  border: 1px solid color-mix(in srgb, var(--pb-sr-accent) 44%, transparent) !important;
+  border-radius: 9999px !important;
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 4px 10px 4px 12px !important;
+}
+
+html:not(#aura) body.search_page .searchtag .btn {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9999px !important;
+  width: 16px !important;
+  height: 16px !important;
+  background-position: center !important;
+}
+
+html:not(#aura) body.search_page .searchtag .btn:hover {
+  background-color: color-mix(in srgb, var(--aura-danger, #ff7b8a) 65%, transparent) !important;
+}
+
+html:not(#aura) body.search_page .search_rule {
+  display: none !important;
+}
+
+/* ---------- 4. Search Result Rows (Elevated Dark-Glass Cards) ---------- */
+html:not(#aura) body.search_page #search_resultsRows a.search_result_row {
+  display: flex !important;
+  align-items: center !important;
+  background: var(--pb-sr-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-sr-rim) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--pb-sr-spec), 0 8px 20px -14px rgba(0, 0, 0, 0.72) !important;
+  margin-bottom: 8px !important;
+  padding: 8px 14px 8px 8px !important;
+  height: auto !important;
+  min-height: 62px !important;
+  box-sizing: border-box !important;
+  gap: 14px !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.16s var(--aura-ease-emphasized, ease) !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows a.search_result_row:hover {
+  background: var(--pb-sr-card-high) !important;
+  border-color: var(--pb-sr-rim-hot) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--pb-sr-spec), 0 0 0 1px color-mix(in srgb, var(--pb-sr-accent) 24%, transparent), 0 14px 28px -16px rgba(0, 0, 0, 0.82) !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows a.search_result_row .search_capsule {
+  flex: 0 0 auto !important;
+  width: 120px !important;
+  height: 45px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #0b0d14 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows a.search_result_row .search_capsule img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows a.search_result_row .responsive_search_name_combined {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  gap: 12px !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .search_name {
+  flex: 1 1 240px !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .search_name .title {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  display: block !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .search_released {
+  flex: 0 0 108px !important;
+  width: auto !important;
+  color: var(--pb-sr-muted) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .search_reviewscore {
+  flex: 0 0 32px !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .search_price_discount_combined {
+  flex: 0 0 auto !important;
+  min-width: 150px !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .discount_block.search_discount_block {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .discount_pct {
+  background: var(--pb-sr-badge-bg) !important;
+  color: var(--pb-sr-badge-text) !important;
+  border-radius: 8px !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  padding: 4px 8px !important;
+  line-height: 1.15 !important;
+  min-width: 44px !important;
+  text-align: center !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--pb-sr-badge-bg) 35%, transparent) !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .discount_prices {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  background: transparent !important;
+  padding: 0 !important;
+  min-width: 66px !important;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .discount_original_price {
+  color: var(--pb-sr-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  text-decoration: line-through !important;
+}
+
+html:not(#aura) body.search_page #search_resultsRows .discount_final_price {
+  color: #fff !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+/* ---------- 5. Right Filter Sidebar (#additional_search_options) ---------- */
+html:not(#aura) body.search_page #additional_search_options,
+html:not(#aura) body.search_page .search_results_container .rightcol {
+  background: transparent !important;
+}
+
+html:not(#aura) body.search_page #additional_search_options .block,
+html:not(#aura) body.search_page .search_results_container .rightcol .block.search_collapse_block {
+  background: var(--pb-sr-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-sr-rim) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--pb-sr-spec), var(--pb-sr-shadow) !important;
+  margin-bottom: 12px !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) body.search_page .search_results_container .rightcol .block_header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 11px 14px !important;
+}
+
+html:not(#aura) body.search_page .search_results_container .rightcol .block_content {
+  background: transparent !important;
+  padding: 8px 10px 10px !important;
+}
+
+html:not(#aura) body.search_page .tab_filter_control_row {
+  border-radius: 10px !important;
+  padding: 4px 8px !important;
+  margin-bottom: 2px !important;
+  color: var(--pb-sr-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12.5px !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+html:not(#aura) body.search_page .tab_filter_control_row:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #fff !important;
+}
+
+html:not(#aura) body.search_page .tab_filter_control_row.checked {
+  background: color-mix(in srgb, var(--pb-sr-accent) 20%, transparent) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-sr-accent) 36%, transparent) !important;
+}
+
+html:not(#aura) body.search_page .tab_filter_control_row .tab_filter_control_checkbox {
+  border-radius: 5px !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: var(--pb-sr-low) !important;
+}
+
+html:not(#aura) body.search_page .tab_filter_control_row.checked .tab_filter_control_checkbox {
+  background: var(--pb-sr-accent) !important;
+  border-color: var(--pb-sr-accent) !important;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--pb-sr-accent) 50%, transparent) !important;
+}
+
+html:not(#aura) body.search_page .tab_filter_control_count {
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-size: 11px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Filter tag search input inside sidebar */
+html:not(#aura) body.search_page .search_results_container .rightcol input[type="text"],
+html:not(#aura) body.search_page #TagFilter_Name {
+  background: var(--pb-sr-low) !important;
+  border: 1px solid var(--pb-sr-rim-strong) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12px !important;
+  padding: 5px 10px !important;
+}
+
+/* Price Range Slider (#price_range) */
+html:not(#aura) body.search_page #price_range,
+html:not(#aura) body.search_page input[type="range"]#price_range {
+  accent-color: var(--pb-sr-accent) !important;
+  background: transparent !important;
+}
+
+html:not(#aura) body.search_page input[type="range"]#price_range::-webkit-slider-runnable-track {
+  height: 6px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(90deg, var(--pb-sr-accent), color-mix(in srgb, var(--pb-sr-badge-bg) 80%, #fff 20%)) !important;
+}
+
+html:not(#aura) body.search_page input[type="range"]#price_range::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-top: -5px !important;
+  border-radius: 9999px !important;
+  background: #fff !important;
+  border: 2px solid var(--pb-sr-accent) !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pb-sr-accent) 60%, transparent) !important;
+}
+
+html:not(#aura) body.search_page #price_range_display {
+  color: #fff !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+}
+
+/* ---------- 6. Pagination Pills ---------- */
+html:not(#aura) body.search_page .search_pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: 14px 0 24px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+html:not(#aura) body.search_page .search_pagination_left {
+  color: var(--pb-sr-muted) !important;
+  font-size: 12.5px !important;
+}
+
+html:not(#aura) body.search_page .search_pagination_right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+html:not(#aura) body.search_page .search_pagination_right a,
+html:not(#aura) body.search_page .search_pagination_right .pagebtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  background: var(--pb-sr-card) !important;
+  border: 1px solid var(--pb-sr-rim) !important;
+  border-radius: 9px !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura) body.search_page .search_pagination_right a:hover,
+html:not(#aura) body.search_page .search_pagination_right .pagebtn:hover {
+  background: var(--pb-sr-card-high) !important;
+  border-color: var(--pb-sr-rim-hot) !important;
+  color: #fff !important;
+}
+
+html:not(#aura) body.search_page .search_pagination_right .pagebtn.active,
+html:not(#aura) body.search_page .search_pagination_right > *:not(a):not(.pagebtn):not(.ellipsis) {
+  background: var(--pb-sr-badge-bg) !important;
+  border-color: transparent !important;
+  color: var(--pb-sr-badge-text) !important;
+}
+
+html:not(#aura) body.search_page .search_results_none,
+html:not(#aura) body.search_page #search_results_loading {
+  background: var(--pb-sr-card) !important;
+  border: 1px solid var(--pb-sr-rim) !important;
+  border-radius: 16px !important;
+  color: var(--pb-sr-muted) !important;
+}

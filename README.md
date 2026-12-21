@@ -57,7 +57,7 @@ and a fully redesigned community profile.
 - **Living Game Aura** (`js/aura-engine.js`) – samples the active game's artwork and tints accents and glow.
 - **Store** – `/app/` pages rebuilt in the profile style (`js/penumbra-app.js`, `web/store/app.css`): trailer hero,
   buy card with price in the CTA, sticky pill nav with review stats, screenshot/trailer gallery with lightbox,
-  deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled wishlist.
+  deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled Home, Sales, Search and wishlist.
 - **Community** – redesigned profile (featured game card, stat blocks, Replay card, screenshot showcase),
   profile sub-pages, game hubs, workshop, discussions, market and inventory.
 - **Library** – 100% own-code Home dashboard (`js/penumbra-home.js`, `css/penumbra-home.css`: Continue Playing hero,

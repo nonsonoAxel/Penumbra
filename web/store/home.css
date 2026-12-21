@@ -1,0 +1,910 @@
+/* ==========================================================================
+   Penumbra — Store Home, Sales, Specials & Category Hubs (web/store/home.css)
+   Pure CSS redesign matching Penumbra's obsidian smoked-glass grammar.
+   Strict allowlist: /, /sale/, /specials, /category/, /charts, /explore,
+   /newshub, /genre/, /tags/, /curators. Never matches /app/, /wishlist,
+   /checkout, /login, /account, /cart, /twofactor, /join, /mobileconf, /phone.
+   Preserves Store sub-nav ([data-featuretarget="store-menu-v7"], [role="navigation"].Panel).
+   ========================================================================== */
+
+:root {
+  --pb-store-canvas: var(--aura-canvas, #0b0d14);
+  --pb-store-card: color-mix(in srgb, var(--aura-surface-card, #11141f) 84%, transparent);
+  --pb-store-card-solid: color-mix(in srgb, var(--aura-surface-card, #11141f) 94%, var(--aura-canvas, #0b0d14));
+  --pb-store-card-high: color-mix(in srgb, var(--aura-surface-high, #1a1e2e) 90%, transparent);
+  --pb-store-low: color-mix(in srgb, var(--aura-surface-low, #0e111a) 90%, transparent);
+  --pb-store-rim: rgba(255, 255, 255, 0.08);
+  --pb-store-rim-strong: rgba(255, 255, 255, 0.14);
+  --pb-store-rim-hot: color-mix(in srgb, var(--aura-accent, #c084fc) 44%, transparent);
+  --pb-store-spec: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --pb-store-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.78);
+  --pb-store-r: var(--pb-r, 18px);
+  --pb-store-r-ui: var(--pb-r-ui, 12px);
+  --pb-store-accent: var(--aura-accent, #c084fc);
+  --pb-store-badge-bg: var(--aura-play-bg, #9333ea);
+  --pb-store-badge-text: var(--aura-play-text, #ffffff);
+  --pb-store-muted: var(--aura-text-muted, #adb6c8);
+}
+
+/* ---------- 1. Obsidian Canvas & Seamless Sale Takeover Backdrop ---------- */
+html:not(#aura):not(.pb-app) body.v6,
+html:not(#aura):not(.pb-app) body.responsive_page,
+html:not(#aura):not(.pb-app) body.home_page_body_ctn,
+html:not(#aura):not(.pb-app) body.sale_page,
+html:not(#aura):not(.pb-app) body.SalePage,
+html:not(#aura):not(.pb-app) body.browse_page {
+  background-color: var(--pb-store-canvas) !important;
+  background-image:
+    radial-gradient(64% 460px at 50% 0%, color-mix(in srgb, var(--pb-store-accent) 16%, transparent), transparent 72%),
+    radial-gradient(40% 360px at 82% 40px, color-mix(in srgb, var(--pb-store-badge-bg) 10%, transparent), transparent 72%) !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+html:not(#aura):not(.pb-app) .responsive_page_frame,
+html:not(#aura):not(.pb-app) .responsive_page_content,
+html:not(#aura):not(.pb-app) .responsive_page_template_content,
+html:not(#aura):not(.pb-app) .home_page_body_ctn,
+html:not(#aura):not(.pb-app) .home_page_content_takeunder,
+html:not(#aura):not(.pb-app) .page_content_ctn,
+html:not(#aura):not(.pb-app) .home_ctn,
+html:not(#aura):not(.pb-app) .home_ctn.apps_recommended_by_curators_ctn,
+html:not(#aura):not(.pb-app) .home_ctn.home_content_ctn,
+html:not(#aura):not(.pb-app) #StoreTemplate {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Remove harsh flat blue slabs below/between home sections */
+html:not(#aura):not(.pb-app) .home_page_col_wrapper,
+html:not(#aura):not(.pb-app) .home_page_content,
+html:not(#aura):not(.pb-app) .home_page_content_ctn,
+html:not(#aura):not(.pb-app) .discovery_queue_ctn,
+html:not(#aura):not(.pb-app) .home_page_sign_in_ctn,
+html:not(#aura):not(.pb-app) .home_tab_content,
+html:not(#aura):not(.pb-app) .tab_content_ctn,
+html:not(#aura):not(.pb-app) .home_tab_bg_ctn,
+html:not(#aura):not(.pb-app) .home_tab_section {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Seasonal Sale takeover banner (top of Store Home): preserve Steam's native absolute positioning, keep artwork vivid & softly feather edges on ultrawide screens */
+html:not(#aura):not(.pb-app) .page_background_holder {
+  background-color: transparent !important;
+  -webkit-mask-image:
+    linear-gradient(180deg, #000 0%, #000 76%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%) !important;
+  -webkit-mask-composite: source-in !important;
+  mask-image:
+    linear-gradient(180deg, #000 0%, #000 76%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%) !important;
+  mask-composite: intersect !important;
+}
+
+html:not(#aura):not(.pb-app) .page_background_holder::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: auto 0 0 0 !important;
+  height: clamp(96px, 24%, 160px) !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--pb-store-canvas) 48%, transparent) 58%,
+    var(--pb-store-canvas) 100%
+  ) !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_body_ctn.has_takeover .fullscreen-bg::after,
+html:not(#aura):not(.pb-app) .sale_header_container::after,
+html:not(#aura):not(.pb-app) [class*="salepage_SalePageHeader"]::after,
+html:not(#aura):not(.pb-app) [class*="salebanner_Background"]::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: auto 0 0 0 !important;
+  height: clamp(96px, 24%, 160px) !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--pb-store-canvas) 48%, transparent) 58%,
+    var(--pb-store-canvas) 100%
+  ) !important;
+  z-index: 1 !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_body_ctn.has_takeover .fullscreen-bg {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+}
+
+html:not(#aura):not(.pb-app) .home_page_body_ctn.has_takeover .fullscreen-bg video,
+html:not(#aura):not(.pb-app) .home_page_body_ctn.has_takeover .fullscreen-bg img {
+  -webkit-mask-image:
+    linear-gradient(180deg, #000 0%, #000 76%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, #000 0%, #000 76%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Sale takeunder / strip banner below hero */
+html:not(#aura):not(.pb-app) .home_page_takeunder_link {
+  border-radius: var(--pb-store-r-ui) !important;
+  overflow: hidden !important;
+  box-shadow: var(--pb-store-spec), 0 0 0 1px var(--pb-store-rim), var(--pb-store-shadow) !important;
+}
+
+/* Kill harsh blue Steam footer & deep slab backgrounds */
+html:not(#aura):not(.pb-app) #footer,
+html:not(#aura):not(.pb-app) #footer_spacer {
+  background: var(--pb-store-low) !important;
+  border-top: 1px solid var(--pb-store-rim) !important;
+}
+
+html:not(#aura):not(.pb-app) #footer .rule {
+  border-top-color: var(--pb-store-rim) !important;
+}
+
+/* ---------- 2. Left Gutter Sidebar (.home_page_gutter) ---------- */
+html:not(#aura):not(.pb-app) .home_page_gutter {
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  box-shadow: var(--pb-store-spec), var(--pb-store-shadow) !important;
+  padding: 14px 12px !important;
+  box-sizing: border-box !important;
+  margin-top: 8px !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_gutter_block {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_gutter_block:last-child {
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+html:not(#aura):not(.pb-app) .gutter_header,
+html:not(#aura):not(.pb-app) .home_page_gutter h2 {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 6px !important;
+}
+
+html:not(#aura):not(.pb-app) .gutter_item {
+  color: var(--pb-store-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  padding: 4px 8px !important;
+  border-radius: 8px !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .gutter_item:hover {
+  color: #fff !important;
+  background: color-mix(in srgb, var(--pb-store-accent) 18%, transparent) !important;
+}
+
+html:not(#aura):not(.pb-app) .gutter_giftcard img,
+html:not(#aura):not(.pb-app) .home_page_gutter .gutter_item img {
+  border-radius: 8px !important;
+}
+
+/* ---------- 3. Section Titles & Pill Action Buttons ---------- */
+html:not(#aura):not(.pb-app) .home_page_content h2,
+html:not(#aura):not(.pb-app) .home_ctn h2,
+html:not(#aura):not(.pb-app) .sale_section_header,
+html:not(#aura):not(.pb-app) [class*="salepage_SectionTitle"],
+html:not(#aura):not(.pb-app) [class*="sale_sectiontitle"] {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_content h2 .note,
+html:not(#aura):not(.pb-app) .home_ctn h2 .note,
+html:not(#aura):not(.pb-app) .home_page_content .subtext {
+  color: var(--pb-store-muted) !important;
+  font-weight: 500 !important;
+}
+
+/* "See all" / "Vedi tutto" / section right buttons & outline buttons */
+html:not(#aura):not(.pb-app) .home_page_content h2 .right a,
+html:not(#aura):not(.pb-app) .home_ctn h2 .right a,
+html:not(#aura):not(.pb-app) .btnv6_white_transparent,
+html:not(#aura):not(.pb-app) .btnv6_white_transparent > span,
+html:not(#aura):not(.pb-app) .btnv6_blue_blue_innerfade,
+html:not(#aura):not(.pb-app) .btnv6_blue_blue_innerfade > span,
+html:not(#aura):not(.pb-app) .btn_small_tall.btnv6_white_transparent,
+html:not(#aura):not(.pb-app) .btn_small_tall.btnv6_white_transparent > span,
+html:not(#aura):not(.pb-app) .big_button,
+html:not(#aura):not(.pb-app) .button_row a {
+  border-radius: var(--pb-store-r-ui) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_content h2 .right a,
+html:not(#aura):not(.pb-app) .home_ctn h2 .right a,
+html:not(#aura):not(.pb-app) .btnv6_white_transparent,
+html:not(#aura):not(.pb-app) .btnv6_blue_blue_innerfade,
+html:not(#aura):not(.pb-app) .big_button {
+  background: var(--pb-store-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim-strong) !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  box-shadow: var(--pb-store-spec) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .btnv6_white_transparent > span,
+html:not(#aura):not(.pb-app) .btnv6_blue_blue_innerfade > span {
+  background: transparent !important;
+  background-image: none !important;
+  color: inherit !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_content h2 .right a:hover,
+html:not(#aura):not(.pb-app) .home_ctn h2 .right a:hover,
+html:not(#aura):not(.pb-app) .btnv6_white_transparent:hover,
+html:not(#aura):not(.pb-app) .btnv6_blue_blue_innerfade:hover,
+html:not(#aura):not(.pb-app) .big_button:hover {
+  background: color-mix(in srgb, var(--pb-store-accent) 20%, var(--pb-store-card-high)) !important;
+  border-color: var(--pb-store-rim-hot) !important;
+  color: #fff !important;
+}
+
+/* Primary/Browse big buttons at bottom of Store Home */
+html:not(#aura):not(.pb-app) .home_page_content .big_buttons .big_button {
+  border-radius: var(--pb-store-r-ui) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pb-store-accent) 18%, var(--pb-store-card)), var(--pb-store-card)) !important;
+}
+
+/* ---------- 4. Home Smoked-Glass Containers & Modules ---------- */
+html:not(#aura):not(.pb-app) .home_page_content .home_ctn.tab_container,
+html:not(#aura):not(.pb-app) .home_page_content .special_offers_ctn,
+html:not(#aura):not(.pb-app) .home_page_content .spotlight_ctn,
+html:not(#aura):not(.pb-app) .home_page_content .home_deep_dive_ctn,
+html:not(#aura):not(.pb-app) .home_page_content .marketing_message_inner,
+html:not(#aura):not(.pb-app) .home_page_content .steam_deck_banner,
+html:not(#aura):not(.pb-app) .home_page_content .giftcard_banner,
+html:not(#aura):not(.pb-app) .home_page_content .discovery_queue_overlay_bg,
+html:not(#aura):not(.pb-app) .home_page_content .home_page_sign_in_ctn .signin_buttons_ctn,
+html:not(#aura):not(.pb-app) .home_page_content .home_hardware_banner,
+html:not(#aura):not(.pb-app) .home_page_content .deep_discounts_ctn,
+html:not(#aura):not(.pb-app) .home_page_content .home_ctn > .carousel_container.spotlight,
+html:not(#aura):not(.pb-app) .home_page_content .community_recommendations_by_steam_labs_ctn .carousel_container,
+html:not(#aura):not(.pb-app) .home_page_content .under10_ctn .carousel_container,
+html:not(#aura):not(.pb-app) .home_page_content .home_ctn.under10,
+html:not(#aura):not(.pb-app) .home_page_content .home_ctn.discounts_ctn,
+html:not(#aura):not(.pb-app) .home_page_content .home_specials_grid,
+html:not(#aura):not(.pb-app) .home_page_content .home_page_content_block,
+html:not(#aura):not(.pb-app) .home_page_content .home_discovery_queue_ctn,
+html:not(#aura):not(.pb-app) .home_page_content .discovery_queue_ctn .discovery_queue_static,
+html:not(#aura):not(.pb-app) .ctn_background,
+html:not(#aura):not(.pb-app) .featured_special_deals .ctn_background {
+  background: var(--pb-store-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  box-shadow: var(--pb-store-spec), var(--pb-store-shadow) !important;
+  box-sizing: border-box !important;
+}
+
+/* "Send a Gift Card" / "Invia un buono regalo" floating button — kill bright blue Steam gradient */
+html:not(#aura):not(.pb-app) a.home_gift_card_link,
+html:not(#aura):not(.pb-app) .home_gift_card_link.seasonal {
+  background: color-mix(in srgb, var(--aura-surface-card, #11141f) 90%, transparent) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim-strong) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  box-shadow: var(--pb-store-spec), 0 10px 24px -14px rgba(0, 0, 0, 0.8) !important;
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+html:not(#aura):not(.pb-app) a.home_gift_card_link:hover,
+html:not(#aura):not(.pb-app) .home_gift_card_link.seasonal:hover {
+  background: color-mix(in srgb, var(--pb-store-accent) 22%, var(--pb-store-card-high)) !important;
+  border-color: var(--pb-store-rim-hot) !important;
+  color: #fff !important;
+}
+
+/* Home 2026 carousel capsules inside "90% di sconto o più" / "Offerte per te" */
+html:not(#aura):not(.pb-app) .home_featured_ctn .home_pagecontent_ctn,
+html:not(#aura):not(.pb-app) .home_pagecontent_ctn .carousel_container {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html:not(#aura):not(.pb-app) .home_pagecontent_ctn .store_capsule,
+html:not(#aura):not(.pb-app) .sale_paged_carousel_ctn .capsule {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tab_button {
+  color: var(--pb-store-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tab_button:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tab_button.active {
+  background: color-mix(in srgb, var(--pb-store-accent) 24%, transparent) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-store-accent) 44%, transparent) !important;
+}
+
+/* Home promo / deep discount / spotlight blocks */
+html:not(#aura):not(.pb-app) .spotlight_content,
+html:not(#aura):not(.pb-app) .home_area_spotlight .spotlight_content,
+html:not(#aura):not(.pb-app) .specials_target .store_capsule .discount_block,
+html:not(#aura):not(.pb-app) .ds_options,
+html:not(#aura):not(.pb-app) .home_specials_ctn .dailydeal_ctn {
+  background: var(--pb-store-card-solid) !important;
+  background-image: none !important;
+  border-radius: 0 0 var(--pb-store-r-ui) var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .home_area_spotlight,
+html:not(#aura):not(.pb-app) .dailydeal_ctn,
+html:not(#aura):not(.pb-app) .special_offers .store_capsule,
+html:not(#aura):not(.pb-app) .store_capsule,
+html:not(#aura):not(.pb-app) .home_marketing_message,
+html:not(#aura):not(.pb-app) .curated_app_link,
+html:not(#aura):not(.pb-app) .sale_capsule,
+html:not(#aura):not(.pb-app) .browse_tag_item,
+html:not(#aura):not(.pb-app) .content_hub_capsule_ctn,
+html:not(#aura):not(.pb-app) .home_category_carousel .category_block {
+  border-radius: var(--pb-store-r-ui) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  background: var(--pb-store-card-solid) !important;
+  background-image: none !important;
+  box-shadow: var(--pb-store-spec), 0 10px 24px -16px rgba(0, 0, 0, 0.72) !important;
+  transition: transform 0.18s var(--aura-ease-emphasized, ease), border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .home_area_spotlight:hover,
+html:not(#aura):not(.pb-app) .dailydeal_ctn:hover,
+html:not(#aura):not(.pb-app) .special_offers .store_capsule:hover,
+html:not(#aura):not(.pb-app) .store_capsule:hover,
+html:not(#aura):not(.pb-app) .home_marketing_message:hover,
+html:not(#aura):not(.pb-app) .sale_capsule:hover,
+html:not(#aura):not(.pb-app) .content_hub_capsule_ctn:hover {
+  transform: translateY(-2px);
+  border-color: var(--pb-store-rim-hot) !important;
+  box-shadow: var(--pb-store-spec), 0 0 0 1px color-mix(in srgb, var(--pb-store-accent) 26%, transparent), 0 16px 32px -18px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Strip raw blue backgrounds inside capsule footers */
+html:not(#aura):not(.pb-app) .store_capsule .discount_block,
+html:not(#aura):not(.pb-app) .dailydeal_desc,
+html:not(#aura):not(.pb-app) .dailydeal_desc_ctn,
+html:not(#aura):not(.pb-app) .spotlight_body,
+html:not(#aura):not(.pb-app) .spotlight_body .spotlight_title,
+html:not(#aura):not(.pb-app) .home_marketing_message .discount_block,
+html:not(#aura):not(.pb-app) .tab_preview_container .tags,
+html:not(#aura):not(.pb-app) .home_specials_grid .discount_block {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Featured & Recommended Main Carousel (.store_main_capsule) */
+html:not(#aura):not(.pb-app) .home_cluster_ctn {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura):not(.pb-app) .store_main_capsule {
+  border-radius: var(--pb-store-r) !important;
+  overflow: hidden !important;
+  background: var(--pb-store-card-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim-strong) !important;
+  box-shadow: var(--pb-store-spec), 0 22px 48px -22px rgba(0, 0, 0, 0.88) !important;
+}
+
+html:not(#aura):not(.pb-app) .store_main_capsule .info {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--aura-surface-card, #11141f) 96%, #000 4%), color-mix(in srgb, var(--aura-canvas, #0b0d14) 98%, transparent)) !important;
+  background-image: none !important;
+}
+
+html:not(#aura):not(.pb-app) .store_main_capsule .app_name > div {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura):not(.pb-app) .store_main_capsule .screenshots > div > div {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura):not(.pb-app) .store_main_capsule .reason .main.default,
+html:not(#aura):not(.pb-app) .store_main_capsule .reason .additional {
+  color: var(--pb-store-muted) !important;
+}
+
+/* Rounded images inside home & category capsules */
+html:not(#aura):not(.pb-app) .home_area_spotlight img,
+html:not(#aura):not(.pb-app) .store_capsule .capsule img,
+html:not(#aura):not(.pb-app) .tab_item_cap_img,
+html:not(#aura):not(.pb-app) .home_marketing_message img,
+html:not(#aura):not(.pb-app) .category_icon img {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+/* ---------- 5. Discount Badges & Price Chips (Cohesive Penumbra Violet) ---------- */
+html:not(#aura):not(.pb-app) .discount_pct,
+html:not(#aura):not(.pb-app) .discount_block .discount_pct,
+html:not(#aura):not(.pb-app) .bundle_base_discount,
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSaleDiscountBox"],
+html:not(#aura):not(.pb-app) [class*="StoreSaleDiscountBox"],
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_DiscountPct"] {
+  background: var(--pb-store-badge-bg) !important;
+  background-image: none !important;
+  color: var(--pb-store-badge-text) !important;
+  border-radius: 8px !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  padding: 2px 7px !important;
+  line-height: 1.35 !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--pb-store-badge-bg) 35%, transparent) !important;
+}
+
+html:not(#aura):not(.pb-app) .discount_prices,
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSalePriceBox"],
+html:not(#aura):not(.pb-app) [class*="StoreSalePriceBox"],
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSalePriceWidgetContainer"] {
+  background: rgba(8, 10, 16, 0.72) !important;
+  border-radius: 8px !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura):not(.pb-app) .discount_block .discount_prices {
+  padding: 2px 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html:not(#aura):not(.pb-app) .discount_block {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: transparent !important;
+}
+
+html:not(#aura):not(.pb-app) .discount_original_price,
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreOriginalPrice"] {
+  color: var(--pb-store-muted) !important;
+  font-size: 11px !important;
+  text-decoration: line-through !important;
+}
+
+html:not(#aura):not(.pb-app) .discount_final_price,
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSalePriceBox"] {
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ---------- 6. Floating Glass Carousel Arrows & Violet Pagination Dots ---------- */
+html:not(#aura):not(.pb-app) .carousel_container .arrow {
+  width: 36px !important;
+  height: 68px !important;
+  padding: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: color-mix(in srgb, var(--aura-surface-card, #11141f) 82%, transparent) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim-strong) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  box-shadow: var(--pb-store-spec), 0 10px 24px -10px rgba(0, 0, 0, 0.8) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+  backdrop-filter: blur(12px) saturate(1.2) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .carousel_container .arrow.left {
+  left: -52px !important;
+}
+
+html:not(#aura):not(.pb-app) .carousel_container .arrow.right {
+  right: -52px !important;
+}
+
+html:not(#aura):not(.pb-app) .carousel_container .arrow > div {
+  transform: scale(0.68) !important;
+}
+
+html:not(#aura):not(.pb-app) .carousel_container .arrow:hover {
+  background: color-mix(in srgb, var(--pb-store-accent) 28%, var(--aura-surface-high, #1a1e2e)) !important;
+  border-color: var(--pb-store-rim-hot) !important;
+  transform: translateY(-50%) scale(1.04) !important;
+}
+
+html:not(#aura):not(.pb-app) .carousel_thumbs > div {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-radius: 9999px !important;
+  height: 7px !important;
+  width: 14px !important;
+  transition: background-color 0.16s ease, width 0.16s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .carousel_thumbs > div:hover {
+  background: rgba(255, 255, 255, 0.48) !important;
+}
+
+html:not(#aura):not(.pb-app) .carousel_thumbs > div.focus {
+  background: var(--pb-store-accent) !important;
+  width: 24px !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pb-store-accent) 55%, transparent) !important;
+}
+
+/* ---------- 7. Home Tab Strip (.home_tabs_row) & Focused Preview Pane ---------- */
+html:not(#aura):not(.pb-app) .home_tabs_row_ctn {
+  background: transparent !important;
+  margin-bottom: 10px !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tabs_row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  background: var(--pb-store-low) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: 14px !important;
+  padding: 5px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tab {
+  background: transparent !important;
+  border-radius: 10px !important;
+  border: 0 !important;
+  margin: 0 !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tab .tab_content {
+  background: transparent !important;
+  color: var(--pb-store-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 7px 14px !important;
+  border-radius: 10px !important;
+  border: 0 !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tab:hover .tab_content {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html:not(#aura):not(.pb-app) .home_tab.active .tab_content {
+  background: color-mix(in srgb, var(--pb-store-accent) 24%, transparent) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-store-accent) 44%, transparent) !important;
+}
+
+/* Tab game rows (.tab_item) — eliminate harsh #95bcd3 light-blue focus slab */
+html:not(#aura):not(.pb-app) .tab_content_items {
+  background: transparent !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_item {
+  background: var(--pb-store-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  margin-bottom: 6px !important;
+  box-shadow: var(--pb-store-spec) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_item:hover {
+  background: var(--pb-store-card-high) !important;
+  border-color: var(--pb-store-rim-strong) !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_item.focus {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pb-store-accent) 24%, var(--pb-store-card-solid)), var(--pb-store-card-solid) 68%) !important;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--pb-store-accent) 24%, var(--pb-store-card-solid)), var(--pb-store-card-solid) 68%) !important;
+  border-color: var(--pb-store-rim-hot) !important;
+  box-shadow: var(--pb-store-spec), 0 0 0 1px color-mix(in srgb, var(--pb-store-accent) 26%, transparent) !important;
+  margin-right: 0 !important;
+  padding-right: 12px !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_item .tab_item_name,
+html:not(#aura):not(.pb-app) .tab_item.focus .tab_item_name {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_item .tab_item_details,
+html:not(#aura):not(.pb-app) .tab_item.focus .tab_item_details,
+html:not(#aura):not(.pb-app) .tab_item .tab_item_top_tags,
+html:not(#aura):not(.pb-app) .tab_item.focus .tab_item_top_tags {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_see_more {
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  color: var(--pb-store-muted) !important;
+  padding: 10px 14px !important;
+}
+
+/* Right-hand focused tab preview pane */
+html:not(#aura):not(.pb-app) .home_tabs_ctn .home_rightcol,
+html:not(#aura):not(.pb-app) .tab_preview_container {
+  background: var(--pb-store-card-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  box-shadow: var(--pb-store-spec), var(--pb-store-shadow) !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_preview h2 {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_preview .tab_review_summary {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: 10px !important;
+  color: var(--aura-text, #f2f5fa) !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_preview .tags > a,
+html:not(#aura):not(.pb-app) .home_hover .app_tag,
+html:not(#aura):not(.pb-app) .hover_tag_row .app_tag {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: 9999px !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  padding: 2px 9px !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_preview .screenshot {
+  border-radius: 10px !important;
+  border: 1px solid var(--pb-store-rim) !important;
+}
+
+/* ---------- 8. React Sale / Specials / Category / Charts / Explore Pages ---------- */
+html:not(#aura):not(.pb-app) [id^="SaleSection_"],
+html:not(#aura):not(.pb-app) [class*="salepage_SaleSectionContainer"],
+html:not(#aura):not(.pb-app) [class*="sale_page_section"],
+html:not(#aura):not(.pb-app) [class*="contenthubspecials_"],
+html:not(#aura):not(.pb-app) .sale_page_background,
+html:not(#aura):not(.pb-app) .SaleBackgroundCtn {
+  background-color: transparent !important;
+}
+
+html:not(#aura):not(.pb-app) .sale_page_background [class*="salepage_SectionContainer"],
+html:not(#aura):not(.pb-app) [class*="saleitembrowser_SaleItemBrowserContainer"],
+html:not(#aura):not(.pb-app) [class*="saleitembrowser_FacetedBrowseItems"],
+html:not(#aura):not(.pb-app) [class*="partnereventshared_EventSection"] {
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  box-shadow: var(--pb-store-spec), var(--pb-store-shadow) !important;
+}
+
+/* Seasonal Sale 2026 sections (kills hard flat #284661 blue header & trailer slabs) */
+html:not(#aura):not(.pb-app) body.sale_page_background [class*="SaleSectionCtn"].text_section [class*="SaleSectionForCustomCSS"],
+html:not(#aura):not(.pb-app) body.sale_page_background [class*="SaleSectionCtn"].trailercarousel > div:first-child,
+html:not(#aura):not(.pb-app) body.sale_page_background [class*="SaleSectionCtn"].items > [class*="SaleSectionForCustomCSS"] {
+  background: color-mix(in srgb, var(--aura-surface-card, #11141f) 88%, transparent) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  box-shadow: var(--pb-store-spec), var(--pb-store-shadow) !important;
+  overflow: hidden !important;
+  margin-block: 10px !important;
+}
+
+html:not(#aura):not(.pb-app) body.sale_page_background [class*="SaleSectionCtn"].trailercarousel {
+  background: transparent !important;
+}
+
+/* Keep Sale hero artwork vivid at top; softly blend bottom edge into obsidian */
+html:not(#aura):not(.pb-app) body.sale_page_background ._1KwVY7BX6rU- {
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+html:not(#aura):not(.pb-app) body.sale_page_background .SaleSectionCtn.text_section [class*="SaleTextCtn"] {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 700 !important;
+}
+
+/* Soften translucent blue overlay inside Sale trailer carousel */
+html:not(#aura):not(.pb-app) body.sale_page_background .NH1MEWmeFeg- {
+  background: color-mix(in srgb, var(--aura-canvas, #0b0d14) 55%, transparent) !important;
+}
+
+/* Sale card bottom bar & wishlist star button */
+html:not(#aura):not(.pb-app) body.sale_page_background [class*="SaleSectionCtn"] [class*="SaleItemBrowser"] button,
+html:not(#aura):not(.pb-app) body.sale_page_background [class*="WishlistButton"] {
+  border-radius: 10px !important;
+}
+
+html:not(#aura):not(.pb-app) body.sale_page_background [class*="SaleSectionCtn"] [class*="AppTag"],
+html:not(#aura):not(.pb-app) body.sale_page_background .trailercarousel a[href*="/tags/"] {
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  color: var(--aura-text, #f2f5fa) !important;
+}
+
+/* Sale / Category game cards (React StoreSaleWidget) */
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSaleWidgetContainer"],
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_SaleItemBrowserRow"],
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSaleWidgetOuterContainer"] {
+  background: var(--pb-store-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  box-shadow: var(--pb-store-spec), 0 10px 24px -16px rgba(0, 0, 0, 0.72) !important;
+  overflow: hidden !important;
+  transition: transform 0.16s var(--aura-ease-emphasized, ease), border-color 0.15s ease !important;
+}
+
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSaleWidgetContainer"]:hover,
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_SaleItemBrowserRow"]:hover {
+  transform: translateY(-2px);
+  border-color: var(--pb-store-rim-hot) !important;
+}
+
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSaleWidgetTitle"] {
+  color: #fff !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSaleWidgetTags"] a,
+html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_WidgetTag"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 9999px !important;
+  color: var(--pb-store-muted) !important;
+}
+
+/* React Sale tab pills */
+html:not(#aura):not(.pb-app) [class*="saleitembrowser_Tab"] [role="tab"],
+html:not(#aura):not(.pb-app) [class*="salepage_Tab"] {
+  border-radius: 10px !important;
+  color: var(--pb-store-muted) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura):not(.pb-app) [class*="saleitembrowser_Tab"] [role="tab"][aria-selected="true"],
+html:not(#aura):not(.pb-app) [class*="salepage_Tab"][class*="Active"] {
+  background: color-mix(in srgb, var(--pb-store-accent) 24%, transparent) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-store-accent) 44%, transparent) !important;
+}
+
+/* ---------- 9. Hover Previews (.home_hover, #global_hover) ---------- */
+html:not(#aura):not(.pb-app) #global_hover,
+html:not(#aura):not(.pb-app) #global_hover .hover_box,
+html:not(#aura):not(.pb-app) .home_hover,
+html:not(#aura):not(.pb-app) .hover_box {
+  background: color-mix(in srgb, var(--aura-surface-low, #0f121c) 96%, transparent) !important;
+  background-image: none !important;
+  border: 1px solid var(--pb-store-rim-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--pb-store-spec), 0 22px 48px -16px rgba(0, 0, 0, 0.88) !important;
+  color: var(--aura-text, #f2f5fa) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+}
+
+html:not(#aura):not(.pb-app) #global_hover .hover_arrow,
+html:not(#aura):not(.pb-app) .hover_arrow {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7)) brightness(0.32) saturate(0.6) !important;
+}
+
+html:not(#aura):not(.pb-app) #global_hover .hover_title,
+html:not(#aura):not(.pb-app) .home_hover .hover_title {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura):not(.pb-app) #global_hover .hover_release,
+html:not(#aura):not(.pb-app) #global_hover .hover_review_summary,
+html:not(#aura):not(.pb-app) #global_hover .hover_body,
+html:not(#aura):not(.pb-app) .home_hover .hover_release,
+html:not(#aura):not(.pb-app) .home_hover .hover_body {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) #global_hover .hover_review_summary {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: 10px !important;
+  padding: 6px 8px !important;
+}
+
+html:not(#aura):not(.pb-app) #global_hover .hover_screenshots > div {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* ---------- 10. Category / Browse Cards & Discovery Queue ---------- */
+html:not(#aura):not(.pb-app) .browse_tag_row .tag_capsule,
+html:not(#aura):not(.pb-app) .category_carousel .content_hub_carousel_item,
+html:not(#aura):not(.pb-app) .discovery_queue_ctn .dq_item {
+  border-radius: var(--pb-store-r-ui) !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura):not(.pb-app) .discovery_queue_ctn .begin_exploring {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pb-store-badge-bg) 88%, #fff 12%), var(--pb-store-badge-bg)) !important;
+  color: var(--pb-store-badge-text) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--pb-store-badge-bg) 65%, transparent) !important;
+}
+
+html:not(#aura):not(.pb-app) .discovery_queue_ctn .begin_exploring::after {
+  display: none !important;
+}
+
+html:not(#aura):not(.pb-app) .home_page_sign_in_ctn .signin_buttons_ctn a.btn_green_white_innerfade,
+html:not(#aura):not(.pb-app) .home_page_sign_in_ctn .signin_buttons_ctn a.btn_green_steamui {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+/* Subtle responsive spacing polish */
+html:not(#aura):not(.pb-app) .home_page_content .home_ctn {
+  padding-top: 22px !important;
+  padding-bottom: 18px !important;
+}
