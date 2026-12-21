@@ -75,12 +75,6 @@ body:not(.ContextMenuPopupBody) :is(button, input, textarea, select),
   backdrop-filter: blur(26px) saturate(1.2) !important;
 }
 
-/* Glass Dusk active (#gd-art in body): Steam's opaque wrappers step aside so the art/ground bleeds under
-   the glass header, sidebar, home/game page and bottom bar. Without Glass Dusk they keep --aura-canvas. */
-html.gd-has-art :is(.q3O-Z2poN58-, .q3O-Z2poN58-.yykO4xP2AMw-, ._0lzIwZNAQxg-, .XE0-5ReyAJc-) {
-  background: transparent !important;
-}
-
 /* Bottom bar lifted cleanly into the 56px top header (no bar at bottom of Steam) */
 body.DesktopUI .BottomBarContainer,
 body.DesktopUI .DzHIT5Uwdts-,
@@ -854,13 +848,13 @@ html.aura-dnd .VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnoo
   gap: 0 !important;
 }
 
-/* §2–§6 (dock, sidebar, game hub, bento, home) → css/legacy/aura-library-pre-dusk.css: the library is Glass Dusk (css/dusk-library.css). */
+/* §2–§6 (sidebar, home, shelves, collections) are owned by css/penumbra-sidebar.css and css/penumbra-home.css. */
 
 /* ==========================================================================
    7. DOWNLOADS & MODAL DIALOGS
    ========================================================================== */
 
-/* Glass Dusk ground: smoked gradient + faint Signature Accent glow (a dialog window is opaque: nothing to blur) */
+/* Smoked-glass ground: gradient + faint Signature Accent glow (a dialog window is opaque: nothing to blur) */
 body.ModalDialogBody:not(._68Ebf3RFJvI-):not(._68Ebf3RFJvI-),
 body.ModalDialogBody:not(._68Ebf3RFJvI-):not(._68Ebf3RFJvI-) * {
   font-family: var(--aura-font-sans) !important;

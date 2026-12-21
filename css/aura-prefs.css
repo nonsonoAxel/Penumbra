@@ -28,9 +28,9 @@ html:root[data-aura-surface="oled"] {
   --aura-row-fill: rgba(255, 255, 255, 0.028);
   --aura-row-rim: rgba(255, 255, 255, 0.075);
   --aura-well: rgba(0, 0, 0, 0.45);
-  --gd-glass: #000000;
-  --gd-card: #060606;
-  --gd-night: #000000;
+  --pb-glass: #000000;
+  --pb-card: #060606;
+  --pb-night: #000000;
 }
 
 html[data-aura-surface="oled"] body.DesktopUI::before {
@@ -39,10 +39,6 @@ html[data-aura-surface="oled"] body.DesktopUI::before {
 
 html[data-aura-surface="oled"] body.DesktopUI::after {
   background: none !important;
-}
-
-html[data-aura-surface="oled"] body.DesktopUI > #gd-art {
-  display: none !important;
 }
 
 html[data-aura-surface="oled"] .uht8-6ZJUF0- > .jsz9DAW75D8-,
@@ -63,7 +59,7 @@ html[data-aura-surface="oled"] .TeJUR2Ktcfk- {
   background: rgba(0, 0, 0, 0.86) !important;
 }
 
-html[data-aura-surface="oled"] .gd-cont-body > small {
+html[data-aura-surface="oled"] .pb-home-pill:not(.is-running) {
   background: color-mix(in srgb, var(--aura-accent) 18%, #000000) !important;
 }
 
@@ -102,9 +98,9 @@ html:root[data-aura-surface="twilight"] {
   --aura-glass-ground:
     radial-gradient(85% 48% at 50% -10%, rgba(124, 138, 255, 0.24), transparent 68%),
     #0b0d26;
-  --gd-glass: #12163f;
-  --gd-card: #171c4a;
-  --gd-night: #0c1038;
+  --pb-glass: #12163f;
+  --pb-card: #171c4a;
+  --pb-night: #0c1038;
 }
 
 html[data-aura-surface="twilight"] body.DesktopUI::before {
@@ -127,16 +123,12 @@ html[data-aura-surface="twilight"] .TeJUR2Ktcfk- {
 }
 
 /* ---------- Library Home: Steam Classic override ---------- */
-html:root[data-aura-home="steam"] {
-  --gd-home: steam;
-}
-
-html[data-aura-home="steam"] .gd-home {
+html[data-aura-home="steam"] .pb-home {
   display: none !important;
 }
 
 /* ---------- Library What's New Shelf: Show override ---------- */
-html[data-aura-whatsnew="show"] .Ts7QPz3pNsA- .Body.InnerContainer > div:has(.txLryFC2Jig-) {
+html[data-aura-whatsnew="show"] .Ts7QPz3pNsA- .InnerContainer > div:has(> .txLryFC2Jig-) {
   display: block !important;
 }
 

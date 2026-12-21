@@ -1175,7 +1175,7 @@ html:not(.pb-app) .game_area_features_list_ctn .game_area_details_specs_ctn .lab
 }
 
 /* ==========================================================================
-   Glass Dusk material (pass 2026-12-10) — paint only: no size, position or overflow changes
+   Smoked-glass material (pass 2026-12-10) — paint only: no size, position or overflow changes
    (cinema hero, auto-hide sub-nav and Home carousel untouched; the carousel capsules and
    .tab_item stay solid so sliding slides never show through each other).
    ========================================================================== */
@@ -1213,7 +1213,7 @@ html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_o
   border-color: var(--aura-glass-rim) !important;
 }
 
-/* Store drop-downs / popups (account, language, wishlist ▾, purchase options): Expressive rounded Glass Dusk menu */
+/* Store drop-downs / popups (account, language, wishlist ▾, purchase options): Expressive rounded smoked-glass menu */
 .popup_block_new .popup_body,
 .popup_menu,
 #search_suggestion_contents {

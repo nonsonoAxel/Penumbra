@@ -187,7 +187,7 @@
 
   }
 
-  // Library home/game page/list belong to Glass Dusk (vendor/glass-dusk/js/dusk.js): ripple only on header tabs + dialog buttons
+  // Library home/game page/list belong to Penumbra (penumbra-home.js / penumbra-library.js): ripple only on header tabs + dialog buttons
   function onPointerDown(e) {
     if (isOverlayDoc() || root.classList.contains("aura-no-ripple")) return;
     const target = e.target?.closest?.(

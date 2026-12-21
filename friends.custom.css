@@ -30,7 +30,7 @@
   --aura-fr-bubble-own-line: color-mix(in srgb, var(--aura-accent) 38%, transparent);
 }
 
-/* ---------- Canvas, Glass Dusk Ground & Typography ---------- */
+/* ---------- Canvas, Smoked-Glass Ground & Typography ---------- */
 html:not(.aura-ov):not(:has(> body._68Ebf3RFJvI-)):not(:has(> body.ContextMenuPopupBody)):not(:has(> body.DesktopToastContainer)) {
   background: var(--aura-canvas) !important;
 }

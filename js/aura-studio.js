@@ -357,10 +357,6 @@
         `--aura-on-secondary:${pal.onSecondary};` +
         `--aura-play-glow:rgba(${pr},${pg},${pb},0.42);` +
         `--aura-dynamic-glow:rgba(${ar},${ag},${ab},0.28);` +
-        `--gd-house:${pal.accent};` +
-        `--gd-accent:${pal.accent};` +
-        `--gd-accent-2:${pal.play};` +
-        `--gd-accent-ink:${pal.onAccent};` +
         `}`;
     } else {
       tRoot.removeAttribute('data-aura-p');

@@ -3,11 +3,8 @@
 @import url("css/tokens.css");
 @import url("css/glass-menus.css");
 @import url("aura-client.css");
-@import url("vendor/glass-dusk/css/root.css");
-@import url("vendor/glass-dusk/css/steam.css");
-@import url("css/aura-dusk-bridge.css");
-@import url("vendor/glass-dusk/css/options/list-left.css");
-@import url("vendor/glass-dusk/css/options/accent-fixed.css");
+@import url("css/penumbra-sidebar.css");
+@import url("css/penumbra-home.css");
 @import url("css/aura-prefs.css");
 @import url("css/aura-millennium.css");
 @import url("css/penumbra-library.css");

@@ -60,8 +60,10 @@ and a fully redesigned community profile.
   deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled wishlist.
 - **Community** – redesigned profile (featured game card, stat blocks, Replay card, screenshot showcase),
   profile sub-pages, game hubs, workshop, discussions, market and inventory.
-- **Library** – Glass Dusk home dashboard and game list; game page reworked by Penumbra
-  (`js/penumbra-library.js`, `css/penumbra-library.css`): identity header, sticky pill nav with stats, compact achievements.
+- **Library** – 100% own-code Home dashboard (`js/penumbra-home.js`, `css/penumbra-home.css`: Continue Playing hero,
+  Replay-style Last 2 Weeks card with total library hours, Recently Played strip), floating smoked-glass sidebar,
+  collections and downloads (`css/penumbra-sidebar.css`), and game page (`js/penumbra-library.js`,
+  `css/penumbra-library.css`: identity header, sticky pill nav with stats & Store button, compact achievements).
 - **Friends & chat** – status rings, rich-presence chips, rounded message bubbles.
 - **Shift+Tab overlay** – capsule top bar, glass dock and rounded panels.
 - **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – surface mode, signature accent, Living Game Aura, header layout, store hero, trailer autoplay, hero background blur, community grid and performance options, library options.
@@ -73,14 +75,11 @@ and a fully redesigned community profile.
 3. Select **Penumbra** in Millennium → Themes and restart Steam.
 
 ## Credits
-Penumbra bundles and adapts work from other open-source Steam themes. Their licenses are kept next to the code.
+Penumbra's UI code is 100% own-code. The only bundled third-party library and font keep their original licenses next to the files.
 
 | Part | Source | Author | License |
 |---|---|---|---|
-| Library home, game list and library styling (`vendor/glass-dusk/`, `css/dusk-library.css`) | [Glass Dusk](https://github.com/Yareli0i/glass-dusk) v2.0.12 | **Yareli** (Italian translation by MakinDay) | MIT – `vendor/glass-dusk/LICENSE` |
 | Store trailer streaming (`vendor/hls/hls.min.js`) | [hls.js](https://github.com/video-dev/hls.js) | **Dailymotion** and contributors | Apache 2.0 – `vendor/hls/LICENSE` |
-
-Files changed inside `vendor/` are marked with `[Aura Expressive]` or `[Penumbra]` comments.
 
 **Fonts**
 - [Poppins](https://fonts.google.com/specimen/Poppins) – Indian Type Foundry, SIL Open Font License 1.1 (`css/fonts/`).
