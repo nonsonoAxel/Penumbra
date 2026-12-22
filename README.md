@@ -16,6 +16,11 @@ and a fully redesigned community profile.
 
 </div>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/eclipse.webp" alt="The startup eclipse: a cat on the moon, Christmas snow, Halloween bats, then Steam opens" width="100%"><br>
+  <sub><b>Startup eclipse</b></sub>
+</p>
+
 ## Screenshots
 
 Taken in the Steam client set to Italian. Account details, friends and play times are placeholders.

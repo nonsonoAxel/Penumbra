@@ -2,6 +2,15 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.1.2',
+    date: '2026-12-22',
+    title: { en: 'Clear sky', it: 'Cielo pulito' },
+    items: [
+      ['fix', { en: 'No more thin line at the top of the startup eclipse.', it: 'Niente più riga sottile in alto durante l’eclissi di avvio.' }],
+      ['fix', { en: 'Game descriptions show symbols such as & correctly.', it: 'Le descrizioni dei giochi mostrano bene simboli come &.' }],
+    ],
+  },
+  {
     version: '1.1.1',
     date: '2026-12-22',
     title: { en: 'Kind words', it: 'Parole gentili' },

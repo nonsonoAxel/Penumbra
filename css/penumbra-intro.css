@@ -26,17 +26,19 @@ html.MillenniumWindow_MainSteamWindow:not([data-pb-intro])::before {
 @keyframes pb-intro-failsafe { to { visibility: hidden; } }
 
 /* Steam draws the Store/Community page above everything in the window and sizes it from this box: keep it one line high,
-   at full width so the page still builds its desktop layout, until the eclipse opens. */
+   above the window's edge, at full width so the page still builds its desktop layout, until the eclipse opens. */
 html[data-pb-intro="hold"] .BrowserWrapper {
   height: 1px !important;
   min-height: 0 !important;
   max-height: 1px !important;
   flex: none !important;
+  position: relative !important;
+  top: -200px !important;
 }
 
 /* Same box while the cover is up, before the script; an animation so that it ends by itself with the cover */
 html.MillenniumWindow_MainSteamWindow:not([data-pb-intro]) .BrowserWrapper { animation: pb-intro-box 12s step-end; }
-@keyframes pb-intro-box { from { height: 1px; min-height: 0; max-height: 1px; flex: none; } }
+@keyframes pb-intro-box { from { height: 1px; min-height: 0; max-height: 1px; flex: none; position: relative; top: -200px; } }
 
 .pb-intro {
   --pb-orb: clamp(180px, 24vmin, 300px);

@@ -541,6 +541,8 @@
   // Store page facts, LRU + sessionStorage
   const storeCache = makeLRU(CACHE_CAP, 'pb-store-');
   const storeInflight = new Map();
+  // The store sends this text HTML-encoded. The parsed document is inert (no scripts, no loads); esc() still runs on output.
+  const plainText = (s) => (s ? new DOMParser().parseFromString(String(s), 'text/html').body.textContent.trim() : '');
   // Non-Steam shortcuts have generated ids from 2^31 up: the store knows nothing about them, never ask
   const isShortcutId = (appid) => Number(appid) >= 2147483648;
   function storeFacts(appid) {
@@ -558,7 +560,7 @@
       .then((j) => {
         const d = j?.[sid]?.data;
         const facts = d ? {
-          desc: d.short_description || '',
+          desc: plainText(d.short_description),
           devs: Array.isArray(d.developers) ? d.developers : [],
           pubs: Array.isArray(d.publishers) ? d.publishers : [],
           release: d.release_date?.date || '',
