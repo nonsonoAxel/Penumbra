@@ -2,6 +2,14 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.1.3',
+    date: '2026-12-22',
+    title: { en: 'Room for buttons', it: 'Spazio ai pulsanti' },
+    items: [
+      ['fix', { en: 'The window that asks to exit a game from the overlay is no longer too small: text and buttons fit.', it: 'La finestra che chiede se uscire dal gioco, aperta dall’overlay, non è più troppo piccola: testo e pulsanti ci stanno.' }],
+    ],
+  },
+  {
     version: '1.1.2',
     date: '2026-12-22',
     title: { en: 'Clear sky', it: 'Cielo pulito' },

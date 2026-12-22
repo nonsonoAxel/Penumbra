@@ -153,6 +153,17 @@ body.DesktopUI .FullModalOverlay button.DialogButton:disabled {
   opacity: 0.48 !important;
 }
 
+/* Steam sizes a pop-out dialog ("Exit game?") from a hidden copy laid out in this window, then shows it in a
+   window styled by aura-client.css: same font and button border here, or the window comes out too small. */
+body.DesktopUI > div[style*="visibility: hidden"],
+body.DesktopUI > div[style*="visibility: hidden"] * {
+  font-family: var(--aura-font-sans) !important;
+}
+
+body.DesktopUI > div[style*="visibility: hidden"] button.DialogButton {
+  border: 1px solid transparent !important;
+}
+
 /* ---------- 4. 3-Island Floating Top HUD ----------
    3-column CSS Grid keeps the center logo centered, prevents left/right pill clipping
    (e.g. "Esci dal gioco"), and guarantees >= 280px for the Game Recording Timeline slot. */
