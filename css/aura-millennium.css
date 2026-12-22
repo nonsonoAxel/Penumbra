@@ -9,7 +9,6 @@ html .MillenniumSettings {
   --MillenniumTextColor-Normal: var(--aura-text, #f0f3f9);
   --MillenniumTextColor-Muted: var(--aura-text-muted, #8b94a6);
   --MillenniumControls-BorderRadius: 12px;
-  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
   border-top: 0 !important;
 }
 

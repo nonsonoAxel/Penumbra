@@ -346,13 +346,7 @@ html:not(#aura) #filter_control {
 }
 
 html:not(#aura) #filter_tag_show {
-  height: 36px !important;
-  padding: 0 16px !important;
-  border-radius: var(--auc-pill) !important;
-  background: var(--auc-soft) !important;
   border: 0 !important;
-  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
-  color: var(--aura-text, #f0f3f9) !important;
   font-weight: 600 !important;
 }
 

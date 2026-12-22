@@ -23,8 +23,6 @@
   --aura-fr-away-tint: color-mix(in srgb, var(--aura-fr-away) 14%, rgba(255, 255, 255, 0.03));
   --aura-fr-offline-tint: rgba(255, 255, 255, 0.09);
 
-  --aura-fr-chip-bg: color-mix(in srgb, var(--aura-accent) 12%, transparent);
-  --aura-fr-chip-line: color-mix(in srgb, var(--aura-accent) 36%, transparent);
   --aura-fr-bubble: rgba(255, 255, 255, 0.06);
   --aura-fr-bubble-own: color-mix(in srgb, var(--aura-accent) 18%, rgba(255, 255, 255, 0.03));
   --aura-fr-bubble-own-line: color-mix(in srgb, var(--aura-accent) 38%, transparent);

@@ -139,7 +139,8 @@
   }
   document.addEventListener("keydown", onKeyDown);
 
-  // Observe Steam SPA navigation for game page changes ONLY in the main Steam window
+  // Observe Steam SPA navigation for game page changes ONLY in the main Steam window, and ONLY while the
+  // dynamic accent is on (default: off): with it off scanForHero() has nothing to do
   const isMainWindow =
     root.classList.contains("MillenniumWindow_MainSteamWindow") ||
     /^Steam$/i.test((document.title || "").trim());
@@ -168,8 +169,9 @@
     watchedScope = scope;
   }
 
-  function initMainObserver() {
-    if (disposed || !isMainWindow || !document.body) return;
+  function startWatch() {
+    if (disposed || !isMainWindow || !document.body || guardTimer !== null) return;
+    if (root.classList.contains("aura-no-dynamic")) return;
     rebindScope();
     scanForHero();
     guardTimer = setInterval(() => {
@@ -181,10 +183,18 @@
     }, 2000);
   }
 
-  if (isMainWindow) {
-    if (document.body) initMainObserver();
-    else document.addEventListener("DOMContentLoaded", initMainObserver, { once: true });
+  function stopWatch() {
+    if (scanTimer !== null) clearTimeout(scanTimer);
+    if (guardTimer !== null) clearInterval(guardTimer);
+    scanTimer = null;
+    guardTimer = null;
+    observer?.disconnect();
+    watchedScope = null;
+  }
 
+  if (isMainWindow) {
+    if (document.body) startWatch();
+    else document.addEventListener("DOMContentLoaded", startWatch, { once: true });
   }
 
   // Library home/game page/list belong to Penumbra (penumbra-home.js / penumbra-library.js): ripple only on header tabs + dialog buttons
@@ -213,9 +223,11 @@
       root.classList.toggle("aura-no-dynamic", !on);
       lastHeroSrc = "";
       if (!on) {
+        stopWatch();
         root.style.removeProperty("--aura-dynamic-accent");
         root.style.removeProperty("--aura-dynamic-glow");
       } else {
+        startWatch();
         scanForHero();
       }
     },
@@ -223,10 +235,8 @@
 
   window.__AURA_ENGINE_CLEANUP__ = () => {
     disposed = true;
-    if (scanTimer !== null) clearTimeout(scanTimer);
-    if (guardTimer !== null) clearInterval(guardTimer);
-    observer?.disconnect();
-    document.removeEventListener("DOMContentLoaded", initMainObserver);
+    stopWatch();
+    document.removeEventListener("DOMContentLoaded", startWatch);
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("pointerdown", onPointerDown);
     delete window.__AURA_ENGINE__;

@@ -570,14 +570,6 @@
     return null;
   }
 
-  function readStat(bar, re) {
-    if (!bar) return '';
-    for (const s of bar.querySelectorAll(SEL.stat)) {
-      if (re.test(txt(s.querySelector(SEL.statLabel)))) return txt(s.querySelector(SEL.statValue));
-    }
-    return '';
-  }
-
   // HowLongToBeat: only for app_type === 1 (game), LRU + sessionStorage + deduped with plugin
   const hltbCache = makeLRU(CACHE_CAP, 'pb-hltb-');
   const hltbInflight = new Map();

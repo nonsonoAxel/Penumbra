@@ -201,7 +201,6 @@
 
   // Mirrors skin.json Conditions: setWebCondition refuses anything else before touching Core_ChangeCondition or PLUGIN_LIST
   const WEB_ALLOWED = Object.freeze({
-    'Extended Hero Video (/app/)': new Set(['Extended', 'Classic']),
     'Trailer Autoplay (/app/)': new Set(['On', 'Cover only']),
     'Hero Background Blur (/app/)': new Set(['Sharp', 'Blurred']),
     'Community Hub Masonry': new Set(['Bento 4 columns', 'Steam grid']),
@@ -210,7 +209,6 @@
   });
 
   const WEB_DEFAULTS = Object.freeze({
-    'Extended Hero Video (/app/)': 'Extended',
     'Trailer Autoplay (/app/)': 'On',
     'Hero Background Blur (/app/)': 'Sharp',
     'Community Hub Masonry': 'Bento 4 columns',
@@ -358,7 +356,6 @@
       tRoot.removeAttribute('data-aura-ov-dock');
       setAttr('data-aura-surface', s.surface, 'obsidian');
     }
-    tRoot.removeAttribute('data-aura-radius');
     setAttr('data-aura-header', s.header, 'normal');
     setAttr('data-aura-url', s.urlbar, 'on');
     setAttr('data-aura-nav', s.nav, 'left');
@@ -753,7 +750,7 @@
     const drawer = document.querySelector('.MillenniumDesktopSidebar_Content');
     if (drawer && !drawer.querySelector('[data-aura-studio]')) {
       const text = drawer.textContent || '';
-      if (/Penumbra|Aura Expressive|Extended Hero Video|Community Hub Masonry|Video Hero esteso|Masonry Community/i.test(text)) {
+      if (/Penumbra|Aura Expressive|Community Hub Masonry|Masonry Community/i.test(text)) {
         const banner = drawer.ownerDocument.createElement('div');
         banner.className = 'aura-studio-sidebar-banner';
         banner.dataset.auraStudio = 'banner';

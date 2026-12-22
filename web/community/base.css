@@ -6,7 +6,6 @@
    ========================================================================== */
 
 html:not(#aura) {
-  --auc-card: color-mix(in srgb, var(--aura-surface-card, #2d3340) 68%, transparent);
   --auc-card-dense: color-mix(in srgb, var(--aura-surface-card, #2d3340) 88%, var(--aura-canvas, #20242d));
   --auc-card-solid: linear-gradient(
     180deg,
@@ -39,11 +38,8 @@ html:not(#aura) {
 
   --auc-ingame: #2ef296;
   --auc-online: #5cc2ff;
-  --auc-away: #ff9f43;
-  --auc-offline: #687082;
   --auc-danger: #fb7185;
 
-  --auc-w: var(--aura-page-w, min(1240px, calc(100vw - 48px)));
   --auc-wide: min(calc(100vw - 56px), 1480px);
   --auc-read: var(--auc-wide);
 }

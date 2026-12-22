@@ -91,12 +91,8 @@
   --aura-r-sm: var(--pb-r-ui);
   --aura-r-md: var(--pb-r-ui);
   --aura-r-lg: var(--pb-r);
-  --aura-r-xl: 20px;
   --aura-r-island: 20px;
-  --aura-r-rail: 26px;
   --aura-r-pill: 9999px;
-
-  --aura-gap: 0px;
 
   --aura-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --aura-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
@@ -139,14 +135,6 @@
   --aura-row-rim: rgba(255, 255, 255, 0.09);
   --aura-well: rgba(0, 0, 0, 0.28);
   --aura-web-glass: color-mix(in srgb, var(--aura-glass-pane) 86%, transparent);
-
-  --aura-shadow-island: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --aura-shadow-float: 0 14px 36px rgba(0, 0, 0, 0.6);
-}
-
-@keyframes aura-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
 }
 
 @keyframes aura-ripple {

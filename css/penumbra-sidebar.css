@@ -4,10 +4,31 @@
    zero stacked island backdrop-filters).
    ========================================================================== */
 
+/* Exact Steam classes on purpose. Millennium expands a readable name into `:is(.Name, .hash)`, which Chromium cannot index:
+   it then tests the rule on every element of the window. Steam names used in this file, for the next class rehash:
+   StoreHover saimp1leTRY-, LibraryHome -Jz-lDb1AVM-, FocusNavigationRoot WNvEFTxTLLs-,
+   ForceOpaqueBackground yykO4xP2AMw-, OuterFrame sVA9AvgOey4-, BottomBarContainer DzHIT5Uwdts-,
+   AppDetailsOverviewPanel tDK2Pg6-zpk-, AppDetailsSectionContainer EbDIB4Z1fD4-,
+   ActivityFeedContainer zt9a8XZk-Pw-, StickyHeaderShadow D9tzc6towgs-, Backdrop Qk5VHyLKkwI-,
+   CollectionsButton YNaQwPd6Wdg-, CollectionBar hEcCeULwT0M-, CollectionIcon WSMokySCNX8-,
+   CollectionIconBox BMkCriv0PH4-, FilterBucketLabel MYcc8hqNR6Q-, SearchBucketLabel _8UPb3REhkXI-,
+   FilterStoreTag orHQuifzZa4-, AlertButton hhLsBRPeYJU-, ZoomInButton FzV4c9KiF74-,
+   FeaturedItemHeader znZVns7iV38-, LibraryItemIcons Hlk3M-NVptM-, RecentGameFooter tl3IX5nnQlU-,
+   FooterBlurImage TJ3t3DUoIlU-, PlayedRecent TWe-fCnvkV0-, PlayedTotal vUYEotW5MJo-,
+   AppPortraitBanner lQZUTlSqfik-, FriendsBar Tw8K34-7yGg-, IconsRestCount nw-EpTdRmF0-,
+   CollectionOptions dRimiGcGOyM-, PageButtons mKdoxb-zfGs-, AppPortraitHover Gh-km6u37dw-,
+   AppTitleContainer cHB7mF6FWdI-, PartnerEventRowCapsule_Container mWdALOLaxxc-,
+   PartnerEventRowCapsule_TextTitle g94c1CBeTlQ-, EventSummaryContainer _3tZX7A6YJ4s-,
+   ControlSection xrOiSU9R97s-, EventBackgroundBlur V-UPj6R9FQU-, VoteContainer _48uVrbfJQEM-,
+   DiscussContainer Lt6SJZ-PR1A-, ShareContainer vmIVedNuofw-, DiscussionButton yGT3R-m6gZk-,
+   VoteCount OobKWZLrT2Q-, DiscussionCount zoD9wRMnlzg-, ScrollButton QHtC9T0nSOI-, GameArt KdR0M-oN1oY-,
+   CollectionImage pHJzrOSjRdY-, ItemListWrapper NO8c6DUrNZo-, HeroAndLogo DDHgFeLf04o-, Dragging Ino1qLGiKRo-,
+   SectionList PIL45o0G4NE-, DragOver MnuiyCnSeUc-, StatusLine YSD4b7y6ZCc-,
+   SearchBar ZLajUQluJY0- / M0pBDlYp5GI-
+*/
 :root {
   --pb-accent: var(--aura-accent, #c084fc);
   --pb-accent-2: var(--aura-play-bg, #9333ea);
-  --pb-accent-ink: var(--aura-on-accent, #2a0a4f);
   --pb-ink: var(--aura-text, #f0f3f9);
   --pb-ink-soft: rgba(240, 243, 249, 0.78);
   --pb-ink-faint: var(--aura-text-muted, #8b94a6);
@@ -25,14 +46,15 @@
 }
 
 /* ---------- Typography Consistency ---------- */
-.StoreHover,
-.StoreHover *,
+.saimp1leTRY-,
+.saimp1leTRY- *,
 .OMX-rn-oGME-,
 .OMX-rn-oGME- *,
 .uht8-6ZJUF0- .SearchBar,
-.uht8-6ZJUF0- .SearchBar *,
-.LibraryHome,
-.LibraryHome *,
+.uht8-6ZJUF0- .ZLajUQluJY0- *,
+.uht8-6ZJUF0- .M0pBDlYp5GI- *,
+.-Jz-lDb1AVM-,
+.-Jz-lDb1AVM- *,
 .pb-home,
 .pb-home * {
   font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
@@ -62,10 +84,10 @@ body.DesktopUI::after {
 /* Transparent Steam wrappers so islands float cleanly over the canvas */
 body.DesktopUI,
 #popup_target,
-.FocusNavigationRoot,
+.WNvEFTxTLLs-,
 .Wrapper,
-.ForceOpaqueBackground,
-.OuterFrame,
+.yykO4xP2AMw-,
+.sVA9AvgOey4-,
 .XE0-5ReyAJc-,
 .HlxcAb-IEBU-,
 .Library,
@@ -74,21 +96,21 @@ body.DesktopUI,
 .uht8-6ZJUF0- .Container,
 .OnJ8dHEJeWk-,
 ._5vCM-W9orgY-,
-.LibraryHome,
-.LibraryHome .Container.Panel,
+.-Jz-lDb1AVM-,
+.-Jz-lDb1AVM- .Container.Panel,
 .UFY-KpUxpp8-,
 .J0tG1UwH-N8-,
-.BottomBarContainer,
+.DzHIT5Uwdts-,
 .BottomBar,
 .Ts7QPz3pNsA-,
 .Ts7QPz3pNsA- > .Container,
 .Ts7QPz3pNsA- .Body.InnerContainer,
-.AppDetailsOverviewPanel,
-.AppDetailsOverviewPanel > .Container,
+.tDK2Pg6-zpk-,
+.tDK2Pg6-zpk- > .Container,
 .pPDrGEY0Zu4-,
 .pPDrGEY0Zu4-.Panel,
-.AppDetailsSectionContainer.Panel,
-.ActivityFeedContainer .Panel,
+.EbDIB4Z1fD4-.Panel,
+.zt9a8XZk-Pw- .Panel,
 .GameStat,
 .GameStat.Panel,
 .PlayBar,
@@ -109,8 +131,8 @@ body.DesktopUI,
   z-index: 1;
 }
 
-.StickyHeaderShadow,
-.Backdrop {
+.D9tzc6towgs-,
+.Qk5VHyLKkwI- {
   display: none !important;
 }
 
@@ -281,15 +303,15 @@ html[data-aura-list="right"] .O6-bj2KvXcU-._5MjQ6JiK-t4-::before {
   background-color: var(--pb-accent) !important;
 }
 
-.uht8-6ZJUF0- .OMX-rn-oGME- .CollectionsButton {
+.uht8-6ZJUF0- .OMX-rn-oGME- .YNaQwPd6Wdg- {
   flex: 0 0 auto !important;
 }
 
-.CollectionsButton .CollectionBar {
+.YNaQwPd6Wdg- .hEcCeULwT0M- {
   background: transparent !important;
 }
 
-.uht8-6ZJUF0- .CollectionsButton .Bar.CollectionButton {
+.uht8-6ZJUF0- .YNaQwPd6Wdg- .Bar.CollectionButton {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -303,15 +325,15 @@ html[data-aura-list="right"] .O6-bj2KvXcU-._5MjQ6JiK-t4-::before {
   transition: background 0.14s var(--aura-ease-emphasized, ease) !important;
 }
 
-.uht8-6ZJUF0- .CollectionsButton .Bar.CollectionButton:hover {
+.uht8-6ZJUF0- .YNaQwPd6Wdg- .Bar.CollectionButton:hover {
   background: rgba(255, 255, 255, 0.11) !important;
 }
 
-.uht8-6ZJUF0- .CollectionsButton .Bar.CollectionButton.Selected {
+.uht8-6ZJUF0- .YNaQwPd6Wdg- .Bar.CollectionButton.Selected {
   background: color-mix(in srgb, var(--pb-accent) 22%, rgba(255, 255, 255, 0.04)) !important;
 }
 
-.CollectionsButton .CollectionIcon {
+.YNaQwPd6Wdg- .WSMokySCNX8- {
   width: 13px !important;
   height: 13px !important;
   padding: 0 !important;
@@ -321,7 +343,7 @@ html[data-aura-list="right"] .O6-bj2KvXcU-._5MjQ6JiK-t4-::before {
   grid-template-rows: 5px 5px !important;
 }
 
-.CollectionsButton .CollectionIconBox {
+.YNaQwPd6Wdg- .BMkCriv0PH4- {
   width: 5px !important;
   height: 5px !important;
   margin: 0 !important;
@@ -330,8 +352,8 @@ html[data-aura-list="right"] .O6-bj2KvXcU-._5MjQ6JiK-t4-::before {
   opacity: 0.8;
 }
 
-.CollectionsButton .Bar.CollectionButton:hover .CollectionIconBox,
-.CollectionsButton .Bar.CollectionButton.Selected .CollectionIconBox {
+.YNaQwPd6Wdg- .Bar.CollectionButton:hover .BMkCriv0PH4-,
+.YNaQwPd6Wdg- .Bar.CollectionButton.Selected .BMkCriv0PH4- {
   opacity: 1;
 }
 
@@ -546,11 +568,11 @@ html[data-aura-list="right"] .FUKKf8hvFls- {
   transform-origin: 100% 0 !important;
 }
 
-.FUKKf8hvFls- :is(.FilterBucketLabel, .SearchBucketLabel) {
+.FUKKf8hvFls- :is(.MYcc8hqNR6Q-, ._8UPb3REhkXI-) {
   color: var(--pb-ink-soft) !important;
 }
 
-.FUKKf8hvFls- .FilterStoreTag {
+.FUKKf8hvFls- .orHQuifzZa4- {
   background: color-mix(in srgb, var(--pb-accent) 28%, transparent) !important;
   color: var(--pb-ink) !important;
   border-radius: 999px !important;
@@ -558,6 +580,12 @@ html[data-aura-list="right"] .FUKKf8hvFls- {
 
 ._0zrNKN0XxSI- {
   color: var(--pb-ink) !important;
+}
+
+/* Steam keeps its "Syncing library..." notice mounted at height 0 forever and its dots keep animating `content`:
+   one style recalc per frame (~345/s on a 360 Hz screen) while the window is idle. Stop them only while collapsed. */
+.jsz9DAW75D8- > div[style*="height: 0px"] > ._-2x4XVenlVs- .gy9j6sJ39P4-::after {
+  animation: none !important;
 }
 
 /* ---------- Game List Items & Collection Headers ---------- */
@@ -696,15 +724,15 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   color: var(--pb-ink) !important;
 }
 
-.AlertButton {
+.hhLsBRPeYJU- {
   border-radius: 999px !important;
 }
 
-.ZoomInButton {
+.FzV4c9KiF74- {
   border-radius: 8px !important;
 }
 
-.FeaturedItemHeader {
+.znZVns7iV38- {
   color: var(--pb-accent) !important;
 }
 
@@ -743,24 +771,24 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   inset-inline-end: 8px !important;
 }
 
-.LibraryItemIcons {
+.Hlk3M-NVptM- {
   justify-content: flex-start !important;
   gap: 4px;
 }
 
-._8yMpZzQWXLQ-.LhH5J207YUM- .LibraryItemIcons {
+._8yMpZzQWXLQ-.LhH5J207YUM- .Hlk3M-NVptM- {
   justify-content: flex-end !important;
 }
 
-.RecentGameFooter {
+.tl3IX5nnQlU- {
   background-color: color-mix(in srgb, var(--pb-night) 92%, transparent) !important;
 }
 
-.RecentGameFooter .FooterBlurImage {
+.tl3IX5nnQlU- .TJ3t3DUoIlU- {
   opacity: 0.85 !important;
 }
 
-.RecentGameFooter::after {
+.tl3IX5nnQlU-::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -769,7 +797,7 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--aura-canvas, #0a0b0e) 92%, transparent)) !important;
 }
 
-.RecentGameFooter .PlaytimeDetails.Header {
+.tl3IX5nnQlU- .PlaytimeDetails.Header {
   padding-inline-start: 42px !important;
   color: var(--pb-ink-faint) !important;
   font-size: 11px !important;
@@ -777,8 +805,8 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   letter-spacing: 0.12em !important;
 }
 
-.RecentGameFooter .PlaytimeDetails.PlayedRecent,
-.RecentGameFooter .PlaytimeDetails.PlayedTotal {
+.tl3IX5nnQlU- .PlaytimeDetails.TWe-fCnvkV0-,
+.tl3IX5nnQlU- .PlaytimeDetails.vUYEotW5MJo- {
   color: var(--pb-ink-soft) !important;
 }
 
@@ -790,7 +818,7 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   color: var(--pb-ink-faint) !important;
 }
 
-.AppPortraitBanner {
+.lQZUTlSqfik- {
   background: color-mix(in srgb, var(--aura-surface-low, #0f1115) 92%, transparent) !important;
   color: var(--pb-accent) !important;
   border-radius: 0 0 8px 8px !important;
@@ -798,7 +826,7 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   letter-spacing: 0.1em !important;
 }
 
-.FriendsBar .IconsRestCount {
+.Tw8K34-7yGg- .nw-EpTdRmF0- {
   background: color-mix(in srgb, var(--aura-surface-low, #0f1115) 92%, transparent) !important;
   border-radius: var(--pb-r-sm, 10px) !important;
 }
@@ -813,14 +841,14 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
 }
 
 /* Shelf headers & dropdowns */
-:is(.MhmN-N-2kUI-, .CollectionOptions) .DialogDropDown {
+:is(.MhmN-N-2kUI-, .dRimiGcGOyM-) .DialogDropDown {
   padding: 2px 8px 2px 12px !important;
   border-radius: 999px !important;
   background: rgba(255, 255, 255, 0.06) !important;
   border: 1px solid var(--pb-line) !important;
 }
 
-:is(.MhmN-N-2kUI-, .CollectionOptions) .DialogDropDown_CurrentDisplay {
+:is(.MhmN-N-2kUI-, .dRimiGcGOyM-) .DialogDropDown_CurrentDisplay {
   padding: 0 4px 0 0 !important;
 }
 
@@ -836,7 +864,7 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   transform: translate(calc(-50% + 2px), -10px);
 }
 
-.MhmN-N-2kUI- .PageButtons svg {
+.MhmN-N-2kUI- .mKdoxb-zfGs- svg {
   box-sizing: border-box;
   padding: 5px;
   width: 24px;
@@ -844,26 +872,26 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
 }
 
 /* StoreHover & AppPortraitHover popovers */
-.StoreHover {
+.saimp1leTRY- {
   color: var(--pb-ink-soft) !important;
 }
 
-.StoreHover *:not(.game_review_summary) {
+.saimp1leTRY- *:not(.game_review_summary) {
   color: var(--pb-ink-soft) !important;
   font-family: inherit !important;
 }
 
-.StoreHover :is(h1, h2, h3, h4, h5, .hover_title) {
+.saimp1leTRY- :is(h1, h2, h3, h4, h5, .hover_title) {
   color: var(--pb-ink) !important;
 }
 
-.AppPortraitHover {
+.Gh-km6u37dw- {
   background: color-mix(in srgb, var(--pb-card) 96%, #000) !important;
   border-radius: var(--pb-r-ui, 12px) !important;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -18px rgba(0, 0, 0, 0.85) !important;
 }
 
-.AppPortraitHover .AppTitleContainer {
+.Gh-km6u37dw- .cHB7mF6FWdI- {
   background: transparent !important;
 }
 
@@ -881,12 +909,12 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   font-weight: 600 !important;
 }
 
-.txLryFC2Jig- .PartnerEventRowCapsule_Container > div {
+.txLryFC2Jig- .mWdALOLaxxc- > div {
   border-radius: var(--pb-r-ui, 12px) !important;
   overflow: hidden;
 }
 
-.txLryFC2Jig- .PartnerEventRowCapsule_TextTitle {
+.txLryFC2Jig- .g94c1CBeTlQ- {
   color: var(--pb-ink) !important;
   font-weight: 600 !important;
 }
@@ -910,11 +938,11 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   color: var(--pb-ink-soft) !important;
 }
 
-.txLryFC2Jig- .PartnerEventRowCapsule_Container.HoversEnabled:hover .EventSummaryContainer {
+.txLryFC2Jig- .mWdALOLaxxc-.HoversEnabled:hover ._3tZX7A6YJ4s- {
   background-color: color-mix(in srgb, var(--pb-glass) 78%, transparent) !important;
 }
 
-.txLryFC2Jig- .PartnerEventRowCapsule_Container.HoversEnabled:hover ._3WDDgKauxfw- {
+.txLryFC2Jig- .mWdALOLaxxc-.HoversEnabled:hover ._3WDDgKauxfw- {
   color: var(--pb-accent) !important;
 }
 
@@ -945,7 +973,7 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
 }
 
 /* ---------- News / PartnerEvent Viewer ---------- */
-.ControlSection + div > .PartnerEvent {
+.xrOiSU9R97s- + div > .PartnerEvent {
   background-color: color-mix(in srgb, var(--pb-card) 96%, #000) !important;
   background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)) !important;
   border: 1px solid var(--pb-line) !important;
@@ -954,87 +982,87 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   overflow: clip;
 }
 
-.ControlSection + div > .PartnerEvent > img:first-child {
+.xrOiSU9R97s- + div > .PartnerEvent > img:first-child {
   border-radius: 0 !important;
   background: none !important;
 }
 
-.ControlSection + div > .PartnerEvent .EventBackgroundBlur {
+.xrOiSU9R97s- + div > .PartnerEvent .V-UPj6R9FQU- {
   opacity: 0.08 !important;
 }
 
-.ControlSection + div > .PartnerEvent > div:has(> div > .EventDetailTitle) {
+.xrOiSU9R97s- + div > .PartnerEvent > div:has(> div > .EventDetailTitle) {
   box-shadow: none !important;
   border-bottom: 1px solid var(--pb-line);
 }
 
-.ControlSection + div > .PartnerEvent > div > div:has(> .EventDetailTitle) {
+.xrOiSU9R97s- + div > .PartnerEvent > div > div:has(> .EventDetailTitle) {
   background: none !important;
 }
 
-.ControlSection + div > .PartnerEvent .EventType {
+.xrOiSU9R97s- + div > .PartnerEvent .EventType {
   color: var(--pb-accent) !important;
 }
 
-.ControlSection + div > .PartnerEvent .EventDetailTitle {
+.xrOiSU9R97s- + div > .PartnerEvent .EventDetailTitle {
   color: var(--pb-ink) !important;
   font-weight: 600 !important;
 }
 
-.ControlSection + div > .PartnerEvent > .Container.Panel {
+.xrOiSU9R97s- + div > .PartnerEvent > .Container.Panel {
   background: none !important;
   border-top: 1px solid var(--pb-line);
 }
 
-.ControlSection + div > .PartnerEvent .VoteContainer,
-.ControlSection + div > .PartnerEvent .DiscussContainer,
-.ControlSection + div > .PartnerEvent .ShareContainer {
+.xrOiSU9R97s- + div > .PartnerEvent ._48uVrbfJQEM-,
+.xrOiSU9R97s- + div > .PartnerEvent .Lt6SJZ-PR1A-,
+.xrOiSU9R97s- + div > .PartnerEvent .vmIVedNuofw- {
   background: var(--pb-soft) !important;
   border-radius: var(--pb-r-ui, 12px) !important;
 }
 
-.ControlSection + div > .PartnerEvent .DiscussionButton {
+.xrOiSU9R97s- + div > .PartnerEvent .yGT3R-m6gZk- {
   background: rgba(255, 255, 255, 0.09) !important;
   border-radius: 999px !important;
   box-shadow: none !important;
   color: var(--pb-ink) !important;
 }
 
-.ControlSection + div > .PartnerEvent .DiscussionButton:hover {
+.xrOiSU9R97s- + div > .PartnerEvent .yGT3R-m6gZk-:hover {
   background: rgba(255, 255, 255, 0.16) !important;
 }
 
-.ControlSection + div > .PartnerEvent .VoteCount,
-.ControlSection + div > .PartnerEvent .DiscussionCount {
+.xrOiSU9R97s- + div > .PartnerEvent .OobKWZLrT2Q-,
+.xrOiSU9R97s- + div > .PartnerEvent .zoD9wRMnlzg- {
   color: var(--pb-accent) !important;
 }
 
-.ControlSection + div > .PartnerEvent .VoteCount svg,
-.ControlSection + div > .PartnerEvent .VoteCount svg *,
-.ControlSection + div > .PartnerEvent .DiscussionCount svg,
-.ControlSection + div > .PartnerEvent .DiscussionCount svg * {
+.xrOiSU9R97s- + div > .PartnerEvent .OobKWZLrT2Q- svg,
+.xrOiSU9R97s- + div > .PartnerEvent .OobKWZLrT2Q- svg *,
+.xrOiSU9R97s- + div > .PartnerEvent .zoD9wRMnlzg- svg,
+.xrOiSU9R97s- + div > .PartnerEvent .zoD9wRMnlzg- svg * {
   fill: var(--pb-accent) !important;
 }
 
-.ControlSection .CloseButton,
-.ControlSection .ScrollButton,
+.xrOiSU9R97s- .CloseButton,
+.xrOiSU9R97s- .QHtC9T0nSOI-,
 .AchievementsPageContainer > .CloseButton {
   background: var(--pb-card) !important;
   border: 1px solid var(--pb-line) !important;
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.8) !important;
 }
 
-.ControlSection .ScrollButton {
+.xrOiSU9R97s- .QHtC9T0nSOI- {
   border-radius: 999px !important;
 }
 
-.ControlSection .ScrollButton.GameArt {
+.xrOiSU9R97s- .QHtC9T0nSOI-.KdR0M-oN1oY- {
   border-radius: var(--pb-r-sm, 10px) !important;
   overflow: hidden;
 }
 
-.ControlSection .CloseButton:hover,
-.ControlSection .ScrollButton:hover,
+.xrOiSU9R97s- .CloseButton:hover,
+.xrOiSU9R97s- .QHtC9T0nSOI-:hover,
 .AchievementsPageContainer > .CloseButton:hover {
   background: linear-gradient(var(--pb-hover), var(--pb-hover)), var(--pb-card) !important;
 }
@@ -1060,7 +1088,7 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   border-color: color-mix(in srgb, var(--pb-accent) 42%, rgba(255, 255, 255, 0.12)) !important;
 }
 
-.OnJ8dHEJeWk- .CollectionImage {
+.OnJ8dHEJeWk- .pHJzrOSjRdY- {
   border-radius: var(--pb-r, 18px) !important;
   overflow: hidden;
 }
@@ -1069,14 +1097,14 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
 .kBw3oxuz7a0-,
 .kBw3oxuz7a0-.Panel,
 .kBw3oxuz7a0- .-XITyBpX2sc-,
-.kBw3oxuz7a0- .ItemListWrapper,
-.kBw3oxuz7a0- .ItemListWrapper > div,
+.kBw3oxuz7a0- .NO8c6DUrNZo-,
+.kBw3oxuz7a0- .NO8c6DUrNZo- > div,
 .kBw3oxuz7a0- .bUnE1y97uIw-.Panel {
   background: transparent !important;
   background-image: none !important;
 }
 
-.kBw3oxuz7a0- .HeroAndLogo.Empty {
+.kBw3oxuz7a0- .DDHgFeLf04o-.Empty {
   background-image: none !important;
   background: var(--pb-soft) !important;
   border-radius: var(--pb-r-ui, 12px) !important;
@@ -1107,18 +1135,18 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-.kBw3oxuz7a0- .JrWOCrOivs0-.Dragging {
+.kBw3oxuz7a0- .JrWOCrOivs0-.Ino1qLGiKRo- {
   background: color-mix(in srgb, var(--pb-card) 96%, #000) !important;
   border-radius: var(--pb-r-ui, 12px) !important;
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
 }
 
-.kBw3oxuz7a0- .SectionList.DropOption {
+.kBw3oxuz7a0- .PIL45o0G4NE-.DropOption {
   border-color: color-mix(in srgb, var(--pb-accent) 45%, transparent) !important;
   border-radius: var(--pb-r-ui, 12px) !important;
 }
 
-.kBw3oxuz7a0- .SectionList.DropOption.DragOver {
+.kBw3oxuz7a0- .PIL45o0G4NE-.DropOption.MnuiyCnSeUc- {
   background: color-mix(in srgb, var(--pb-accent) 18%, transparent) !important;
   background-image: none !important;
 }
@@ -1135,7 +1163,7 @@ body.DesktopUI,
   border-radius: 999px !important;
 }
 
-.DownloadStatus .StatusLine,
+.DownloadStatus .YSD4b7y6ZCc-,
 .DownloadStatus .Status {
   color: var(--pb-ink-soft) !important;
 }

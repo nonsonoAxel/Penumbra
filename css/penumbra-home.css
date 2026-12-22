@@ -11,10 +11,6 @@
   font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif);
 }
 
-html[data-aura-home="steam"] .pb-home {
-  display: none !important;
-}
-
 /* ---------- Row 1: Hero Bento Grid ---------- */
 .pb-home-bento {
   display: grid;

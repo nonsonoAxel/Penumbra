@@ -142,7 +142,6 @@ html.pb-app body.app {
 
 .pb-crumbs .breadcrumbs {
   margin: 0 0 10px !important;
-  padding: 0 !important;
   font-size: 12px !important;
   color: rgba(255, 255, 255, 0.62) !important;
 }
@@ -219,7 +218,6 @@ html.pb-app body.app {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 34px;
 }
 
 .pb-k {
@@ -235,13 +233,6 @@ html.pb-app body.app {
   font-weight: 700;
   color: #0b1f12;
   background: #4ade80;
-}
-
-.pb-final {
-  font-size: 24px;
-  font-weight: 700;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
 }
 
 .pb-price s,
@@ -301,8 +292,6 @@ html.pb-app body.app {
 
 .pb-queue #queueActionsCtn {
   display: flex !important;
-  flex-wrap: wrap;
-  gap: 6px;
   padding: 0 !important;
   margin: 0 !important;
   background: none !important;
@@ -332,9 +321,7 @@ html.pb-app body.app {
 
 .pb-queue :is(.queue_control_button, #ignoreBtn) span {
   padding: 0 12px !important;
-  line-height: 30px !important;
   background: none !important;
-  font-size: 12px !important;
 }
 
 /* ---------- Pill nav ---------- */
@@ -594,14 +581,12 @@ html.pb-app body.app {
 
 #pb-sec-buy .game_area_purchase_game {
   position: relative;
-  padding: 16px 18px !important;
   border-radius: var(--pb-r-ui)!important;
   background: rgba(255, 255, 255, 0.035) !important;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
 }
 
 #pb-sec-buy .game_area_purchase_game :is(h1, h2.title) {
-  margin: 0 140px 4px 0 !important;
   font: 700 16px/1.35 var(--aura-font-sans, "Poppins", sans-serif) !important;
   color: #fff !important;
 }
@@ -1238,8 +1223,6 @@ html.pb-ready .related_items_ctn .btnv6_blue_hoverfade {
 /* ---------- Queue buttons + Ignore flyout ---------- */
 .pb-queue .queue_btn_menu { position: relative !important; }
 .pb-queue .queue_menu_arrow {
-  width: 30px !important;
-  height: 30px !important;
   padding: 0 !important;
   display: grid !important;
   place-items: center;
@@ -1560,7 +1543,6 @@ html.pb-app body { overflow-x: clip; }
 .pb-nav.is-stuck { box-shadow: none; z-index: 9000 !important; }
 .pb-nav.is-stuck::before { opacity: 1; }
 .pb-nav-buy { display: none; align-items: center; gap: 14px; margin-left: auto; padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, 0.08); }
-.pb-nav-buy .pb-final { font-size: 17px; }
 .pb-nav-buy .pb-cta { height: 36px; padding: 0 18px; border: 0; cursor: pointer; font-family: inherit; }
 .pb-nav.is-stuck .pb-nav-stats { display: none; }
 .pb-nav.is-stuck .pb-nav-buy { display: flex; }

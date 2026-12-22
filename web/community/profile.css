@@ -1069,7 +1069,6 @@ html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-counts 
   align-items: center !important;
   gap: 4px !important;
   margin: 0 !important;
-  padding: 3px 8px !important;
   border-radius: var(--auc-pill, 9999px) !important;
   background: rgba(255, 255, 255, 0.05) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;

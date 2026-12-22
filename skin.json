@@ -1,7 +1,7 @@
 {
   "name": "Penumbra",
   "author": "nonsonoAxel",
-  "version": "0.14.10",
+  "version": "1.0.0",
   "description": "Dark smoked-glass Steam skin for Millennium: floating islands, violet signature accent, cinematic store pages, redesigned profile, library and friends.",
   "header_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg",
   "splash_image": "https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/splash.jpg",
@@ -196,23 +196,6 @@
     }
   ],
   "Conditions": {
-    "Extended Hero Video (/app/)": {
-      "description": "Extends the background trailer and hero art behind Overview, Screenshots and Trailers on Store game pages.",
-      "tab": "Store & Community",
-      "section": "Store",
-      "default": "Extended",
-      "values": {
-        "Extended": {},
-        "Classic": {
-          "TargetCss": {
-            "affects": [
-              "^https://store\\.steampowered\\.com/app/\\d+.*$"
-            ],
-            "src": "css/options/web-hero-classic.css"
-          }
-        }
-      }
-    },
     "Trailer Autoplay (/app/)": {
       "description": "Automatically plays the muted background trailer on Store game pages.",
       "tab": "Store & Community",
