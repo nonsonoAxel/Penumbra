@@ -227,13 +227,8 @@
     }
   }
 
-  function dottedIp(n) {
-    if (!n || typeof n !== 'number' || n <= 0) return '';
-    return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
-  }
-
   function readPersona() {
-    const out = { offline: false, presence: '', ip: '' };
+    const out = { offline: false, presence: '' };
     try {
       const self = W.friendStore && W.friendStore.self;
       const p = self && self.persona;
@@ -243,7 +238,6 @@
       }
       if (typeof p.BIsOfflineMode === 'function' && p.BIsOfflineMode()) out.offline = true;
       out.presence = String(p.rich_presence_string || p.m_strGameExtraInfo || '').trim();
-      out.ip = dottedIp(p.m_unGameServerIP);
     } catch (e) {
       /* ignore */
     }
@@ -417,7 +411,7 @@
     const sdr = q(OV_SEL.netStatus);
     const hasSdr = !!sdr && sdr.textContent.trim().length > 0;
     const p = readPersona();
-    const line = [p.presence, p.ip].filter(Boolean).join(' · ');
+    const line = p.presence;
     setText(refs.netLine, line);
     refs.netLine.hidden = !line;
     refs.net.setAttribute('data-sdr', hasSdr ? '1' : '0');

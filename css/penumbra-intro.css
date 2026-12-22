@@ -9,14 +9,19 @@
   initial-value: 0px;
 }
 
-/* Cover until the script decides. Hides itself if the script never runs. */
+html { --pb-intro-css: 1; } /* js/penumbra-intro.js reads it: this file is in */
+
+/* Cover until the script decides, looking like the empty sky the eclipse starts from. First file of the theme to load
+   (skin.json), so a slow start never shows the skin half built. Hides itself if the script never runs. */
 html.MillenniumWindow_MainSteamWindow:not([data-pb-intro])::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 2147483000;
-  background: color-mix(in srgb, var(--aura-canvas, #20242d) 45%, #000);
-  animation: pb-intro-failsafe 1.5s step-end forwards;
+  background:
+    radial-gradient(60vmax 44vmax at 50% 44%, color-mix(in srgb, var(--aura-play-bg, #9333ea) 20%, transparent), transparent 70%),
+    color-mix(in srgb, var(--aura-canvas, #20242d) 45%, #000);
+  animation: pb-intro-failsafe 12s step-end forwards;
 }
 @keyframes pb-intro-failsafe { to { visibility: hidden; } }
 
@@ -28,6 +33,10 @@ html[data-pb-intro="hold"] .BrowserWrapper {
   max-height: 1px !important;
   flex: none !important;
 }
+
+/* Same box while the cover is up, before the script; an animation so that it ends by itself with the cover */
+html.MillenniumWindow_MainSteamWindow:not([data-pb-intro]) .BrowserWrapper { animation: pb-intro-box 12s step-end; }
+@keyframes pb-intro-box { from { height: 1px; min-height: 0; max-height: 1px; flex: none; } }
 
 .pb-intro {
   --pb-orb: clamp(180px, 24vmin, 300px);
@@ -50,18 +59,18 @@ html[data-pb-intro="hold"] .BrowserWrapper {
 
 /* Light low in the sky, by time of day (js: data-when). The theme colour stays in charge above it. */
 .pb-intro-horizon {
-  --pb-glow: transparent;
   position: absolute;
   inset: 58% -12% -42%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--pb-glow) 38%, transparent), color-mix(in srgb, var(--pb-glow) 12%, transparent) 55%, transparent);
   opacity: 0;
   animation: pb-intro-horizon 2200ms ease-out forwards;
 }
-.pb-intro[data-when="morning"] .pb-intro-horizon { --pb-glow: #ff9e7a; }
-.pb-intro[data-when="noon"] .pb-intro-horizon { --pb-glow: #7cc4ff; }
-.pb-intro[data-when="afternoon"] .pb-intro-horizon { --pb-glow: #ffc46b; }
-.pb-intro[data-when="evening"] .pb-intro-horizon { --pb-glow: #ff6f91; }
-.pb-intro[data-when="night"] .pb-intro-horizon { --pb-glow: #3f5bd8; }
+/* The hour colours the sun, corona and rays. The ring and the exit stay in the theme colour. */
+.pb-intro[data-when="morning"] { --pb-glow: #ff9e7a; --pb-light: #ffb08a; --pb-deep: #e0567a; }
+.pb-intro[data-when="noon"] { --pb-glow: #7cc4ff; --pb-light: #8fd0ff; --pb-deep: #2f7fe0; }
+.pb-intro[data-when="afternoon"] { --pb-glow: #ffc46b; --pb-light: #ffcf7a; --pb-deep: #e0812a; }
+.pb-intro[data-when="evening"] { --pb-glow: #ff6f91; --pb-light: #ff8fb0; --pb-deep: #a63ad0; }
+.pb-intro[data-when="night"] { --pb-glow: #3f5bd8; --pb-light: #93a8ff; --pb-deep: #3a45c8; }
 @keyframes pb-intro-horizon {
   from { opacity: 0; transform: translateY(14%); }
   to { opacity: 1; transform: none; }
@@ -129,9 +138,9 @@ html[data-pb-intro="hold"] .BrowserWrapper {
 .pb-intro-corona {
   inset: -95% !important;
   background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--aura-accent, #c084fc) 85%, #fff) 33%,
-    color-mix(in srgb, var(--aura-accent, #c084fc) 48%, transparent) 40%,
-    color-mix(in srgb, var(--aura-play-bg, #9333ea) 22%, transparent) 60%,
+    color-mix(in srgb, var(--pb-light) 85%, #fff) 33%,
+    color-mix(in srgb, var(--pb-light) 48%, transparent) 40%,
+    color-mix(in srgb, var(--pb-deep) 22%, transparent) 60%,
     transparent 100%);
   opacity: 0;
   animation: pb-intro-corona 2050ms cubic-bezier(0.3, 0, 0.2, 1) forwards;
@@ -148,11 +157,11 @@ html[data-pb-intro="hold"] .BrowserWrapper {
 .pb-intro-rays {
   inset: -150% !important;
   background: conic-gradient(from 20deg,
-    transparent 0 4%, color-mix(in srgb, var(--aura-accent, #c084fc) 60%, transparent) 9%, transparent 15% 27%,
-    color-mix(in srgb, var(--aura-accent, #c084fc) 42%, transparent) 33%, transparent 38% 47%,
-    color-mix(in srgb, #fff 34%, var(--aura-accent, #c084fc)) 53%, transparent 59% 71%,
-    color-mix(in srgb, var(--aura-accent, #c084fc) 48%, transparent) 77%, transparent 83% 90%,
-    color-mix(in srgb, var(--aura-play-bg, #9333ea) 60%, transparent) 95%, transparent 100%);
+    transparent 0 4%, color-mix(in srgb, var(--pb-light) 60%, transparent) 9%, transparent 15% 27%,
+    color-mix(in srgb, var(--pb-light) 42%, transparent) 33%, transparent 38% 47%,
+    color-mix(in srgb, #fff 34%, var(--pb-light)) 53%, transparent 59% 71%,
+    color-mix(in srgb, var(--pb-light) 48%, transparent) 77%, transparent 83% 90%,
+    color-mix(in srgb, var(--pb-deep) 60%, transparent) 95%, transparent 100%);
   -webkit-mask-image: radial-gradient(closest-side, transparent 24%, rgba(0, 0, 0, 0.6) 26%, rgba(0, 0, 0, 0.2) 48%, transparent 88%);
   mask-image: radial-gradient(closest-side, transparent 24%, rgba(0, 0, 0, 0.6) 26%, rgba(0, 0, 0, 0.2) 48%, transparent 88%);
   opacity: 0;
@@ -166,7 +175,7 @@ html[data-pb-intro="hold"] .BrowserWrapper {
 
 /* One soft wave when the ring lights up */
 .pb-intro-wave {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 70%, #fff), 0 0 30px 2px color-mix(in srgb, var(--aura-accent, #c084fc) 45%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pb-light) 70%, #fff), 0 0 30px 2px color-mix(in srgb, var(--pb-light) 45%, transparent);
   opacity: 0;
   animation: pb-intro-wave 1500ms 1500ms cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
 }
@@ -176,7 +185,7 @@ html[data-pb-intro="hold"] .BrowserWrapper {
 }
 
 .pb-intro-sun {
-  background: radial-gradient(circle at 42% 38%, #fff, color-mix(in srgb, var(--aura-accent, #c084fc) 60%, #fff) 45%, var(--aura-accent, #c084fc) 100%);
+  background: radial-gradient(circle at 42% 38%, #fff, color-mix(in srgb, var(--pb-light) 60%, #fff) 45%, var(--pb-light) 100%);
   opacity: 0;
   animation: pb-intro-sun 560ms ease-out forwards;
 }
@@ -227,7 +236,26 @@ html[data-pb-intro="hold"] .BrowserWrapper {
   opacity: 0;
   animation: pb-intro-mark 760ms 1640ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
-.pb-intro-mark svg { width: 44%; height: 44%; }
+.pb-intro-mark > * { grid-area: 1 / 1; }
+.pb-intro-mark svg { width: 44%; height: 44%; transition: opacity 260ms ease-out; }
+.pb-intro-mark.has-face svg { opacity: 0; }
+/* The user's avatar fills the moon; the shaded edge keeps it part of the eclipse */
+.pb-intro-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  animation: pb-intro-face 320ms ease-out;
+}
+.pb-intro-mark.has-face::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 calc(var(--pb-orb) * 0.12) rgba(0, 0, 0, 0.55);
+}
+@keyframes pb-intro-face { from { opacity: 0; } }
 
 .pb-intro-text {
   position: absolute;
@@ -270,6 +298,178 @@ html[data-pb-intro="hold"] .BrowserWrapper {
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 
+/* ---- Surprises (js: EGGS), one at most. Times are set after totality, when the sky is at its darkest. ---- */
+[class^="pb-egg-"], [class^="pb-sky-"] { position: absolute; pointer-events: none; }
+[class^="pb-egg-"] svg, [class^="pb-sky-"] svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.pb-egg-star {
+  left: var(--pb-x);
+  top: var(--pb-y);
+  width: clamp(140px, 15vw, 280px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pb-light) 60%, transparent) 60%, #fff);
+  opacity: 0;
+  animation: pb-egg-star 1000ms 2150ms cubic-bezier(0.3, 0.1, 0.5, 1) forwards;
+}
+.pb-egg-star.is-right { left: auto; right: var(--pb-x); --pb-turn: 156deg; }
+@keyframes pb-egg-star {
+  0% { opacity: 0; transform: rotate(var(--pb-turn, 24deg)) translateX(-60%) scaleX(0.2); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--pb-turn, 24deg)) translateX(110%) scaleX(1); }
+}
+
+.pb-egg-pad {
+  left: calc(var(--pb-x) + 2%);
+  top: var(--pb-y);
+  width: clamp(130px, 21vmin, 260px);
+  aspect-ratio: 110 / 80;
+  transform: rotate(-9deg);
+  opacity: 0;
+  animation: pb-egg-in 900ms 1300ms ease-out forwards;
+}
+.pb-egg-pad.is-right { left: auto; right: calc(var(--pb-x) + 2%); transform: rotate(8deg); }
+.pb-egg-pad path {
+  stroke: color-mix(in srgb, var(--pb-light) 70%, #fff);
+  stroke-width: 0.7;
+  stroke-opacity: 0.55;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pb-egg-draw 1500ms 1700ms ease-in-out forwards;
+}
+.pb-egg-pad circle { fill: #fff; }
+@keyframes pb-egg-in { to { opacity: 0.9; } }
+@keyframes pb-egg-draw { to { stroke-dashoffset: 0; } }
+
+.pb-egg-aurora {
+  inset: -8% -10% 38%;
+  background:
+    radial-gradient(38% 46% at 22% 44%, rgba(61, 230, 160, 0.46), transparent 72%),
+    radial-gradient(34% 38% at 47% 26%, rgba(64, 214, 190, 0.34), transparent 72%),
+    radial-gradient(34% 44% at 68% 32%, rgba(74, 170, 255, 0.32), transparent 72%),
+    radial-gradient(34% 50% at 90% 46%, rgba(160, 110, 255, 0.4), transparent 72%);
+  -webkit-mask-image: linear-gradient(98deg, #000 0, rgba(0, 0, 0, 0.5) 9%, #000 15%, rgba(0, 0, 0, 0.7) 21%, rgba(0, 0, 0, 0.95) 32%, rgba(0, 0, 0, 0.45) 41%, #000 49%, rgba(0, 0, 0, 0.6) 58%, rgba(0, 0, 0, 0.9) 63%, rgba(0, 0, 0, 0.5) 74%, #000 84%, rgba(0, 0, 0, 0.6) 93%, #000);
+  mask-image: linear-gradient(98deg, #000 0, rgba(0, 0, 0, 0.5) 9%, #000 15%, rgba(0, 0, 0, 0.7) 21%, rgba(0, 0, 0, 0.95) 32%, rgba(0, 0, 0, 0.45) 41%, #000 49%, rgba(0, 0, 0, 0.6) 58%, rgba(0, 0, 0, 0.9) 63%, rgba(0, 0, 0, 0.5) 74%, #000 84%, rgba(0, 0, 0, 0.6) 93%, #000);
+  opacity: 0;
+  animation: pb-egg-aurora 4200ms 1100ms ease-in-out forwards;
+}
+@keyframes pb-egg-aurora {
+  0% { opacity: 0; transform: translateX(-4%) skewX(-6deg) scaleY(0.8); }
+  35% { opacity: 1; }
+  100% { opacity: 0.85; transform: translateX(4%) skewX(7deg) scaleY(1.06); }
+}
+
+/* Behind the moon in the page order: it climbs out from behind the disc */
+.pb-egg-cat {
+  inset: auto auto 97.5% 50% !important;
+  width: 36%;
+  aspect-ratio: 72 / 64;
+  margin-left: -16%;
+  border-radius: 0 !important;
+  transform: translateY(120%);
+  opacity: 0; /* the moon is not there to hide it yet */
+  animation: pb-egg-cat 700ms 2150ms cubic-bezier(0.3, 1.3, 0.5, 1) forwards;
+}
+@keyframes pb-egg-cat {
+  1% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.pb-cat-body { fill: #07070b; }
+.pb-cat-tail {
+  stroke: #07070b;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-origin: 48px 62px;
+  animation: pb-cat-tail 900ms 2500ms ease-in-out infinite alternate;
+}
+@keyframes pb-cat-tail { from { transform: rotate(-7deg); } to { transform: rotate(13deg); } }
+.pb-cat-eyes {
+  fill: color-mix(in srgb, var(--pb-light) 40%, #fff);
+  transform-origin: 32px 25px;
+  animation: pb-cat-blink 1500ms 2600ms linear infinite;
+}
+@keyframes pb-cat-blink { 0%, 38%, 50%, 100% { transform: none; } 44% { transform: scaleY(0.1); } }
+
+.pb-egg-ufo {
+  left: 0;
+  top: var(--pb-y);
+  width: clamp(38px, 5vmin, 64px);
+  aspect-ratio: 64 / 34;
+  transform: translateX(-120%);
+  animation: pb-egg-ufo 2500ms 1400ms cubic-bezier(0.35, 0.2, 0.65, 0.8) forwards;
+}
+.pb-egg-ufo.is-right { animation-direction: reverse; animation-fill-mode: both; }
+@keyframes pb-egg-ufo {
+  0% { transform: translate(-120%, 0) rotate(8deg); }
+  30% { transform: translate(28vw, 26px) rotate(-5deg); }
+  55% { transform: translate(50vw, -14px) rotate(6deg); }
+  80% { transform: translate(80vw, 16px) rotate(-6deg); }
+  100% { transform: translate(104vw, -10px) rotate(-10deg); }
+}
+
+/* ---- Holiday skies (js: SKIES) ---- */
+.pb-sky-snow {
+  left: 0;
+  right: 0;
+  top: -100%;
+  height: 200%;
+  background-size: 610px 50%;
+  background-image:
+    radial-gradient(9px 9px at 12% 8%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent),
+    radial-gradient(6px 6px at 34% 27%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent),
+    radial-gradient(11px 11px at 58% 14%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent),
+    radial-gradient(7px 7px at 81% 39%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent),
+    radial-gradient(8px 8px at 22% 55%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent),
+    radial-gradient(6px 6px at 69% 66%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent),
+    radial-gradient(10px 10px at 45% 82%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent),
+    radial-gradient(7px 7px at 92% 90%, #fff 18%, rgba(255, 255, 255, 0.35) 48%, transparent);
+  opacity: 0.75;
+  animation: pb-sky-snow 11s linear infinite;
+}
+.pb-sky-snow.is-far { background-size: 370px 25%; opacity: 0.3; animation-duration: 19s; }
+@keyframes pb-sky-snow { to { transform: translateY(50%); } }
+
+.pb-sky-burst {
+  width: clamp(120px, 21vmin, 260px);
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: pb-sky-burst 1250ms ease-out infinite;
+}
+.pb-sky-burst path { stroke: var(--pb-spark); stroke-width: 1.3; stroke-linecap: round; }
+.pb-sky-burst:nth-of-type(5n) { --pb-spark: #ffd166; left: 9%; top: 11%; animation-delay: 1500ms; }
+.pb-sky-burst:nth-of-type(5n + 1) { --pb-spark: #ff7aa8; left: 77%; top: 8%; animation-delay: 1850ms; }
+.pb-sky-burst:nth-of-type(5n + 2) { --pb-spark: #7ee0ff; left: 24%; top: 36%; width: 14vmin; animation-delay: 2200ms; }
+.pb-sky-burst:nth-of-type(5n + 3) { --pb-spark: #b79bff; left: 68%; top: 34%; width: 15vmin; animation-delay: 2500ms; }
+.pb-sky-burst:nth-of-type(5n + 4) { --pb-spark: #8dffb0; left: 88%; top: 38%; width: 12vmin; animation-delay: 2050ms; }
+@keyframes pb-sky-burst {
+  0% { opacity: 0; transform: scale(0.1); }
+  18% { opacity: 1; }
+  60% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1) translateY(6%); }
+}
+
+.pb-intro.is-spooky { --pb-glow: #ff7a1a; --pb-light: #ffa24d; --pb-deep: #c2410c; }
+.pb-sky-bat {
+  left: 0;
+  width: clamp(44px, 6.5vmin, 84px);
+  aspect-ratio: 64 / 28;
+  transform: translateX(-140%);
+  animation: pb-sky-bat 2600ms linear infinite;
+}
+.pb-sky-bat svg { animation: pb-sky-flap 190ms ease-in-out infinite alternate; }
+.pb-sky-bat path { fill: #7a2f0a; stroke: var(--pb-light); stroke-opacity: 0.75; stroke-width: 0.9; }
+.pb-sky-bat:nth-of-type(4n) { top: 24%; animation-delay: 1100ms; }
+.pb-sky-bat:nth-of-type(4n + 1) { top: 15%; width: 4.6vmin; animation-delay: 1500ms; }
+.pb-sky-bat:nth-of-type(4n + 2) { top: 32%; width: 5.4vmin; animation-delay: 1750ms; }
+.pb-sky-bat:nth-of-type(4n + 3) { top: 11%; animation-delay: 2100ms; }
+@keyframes pb-sky-bat {
+  0% { transform: translate(-140%, 0); }
+  30% { transform: translate(30vw, -34px); }
+  60% { transform: translate(62vw, 22px); }
+  100% { transform: translate(106vw, -40px); }
+}
+@keyframes pb-sky-flap { from { transform: scaleY(1); } to { transform: scaleY(0.62); } }
+
 /* Exit: the ring opens and Steam shows through the hole */
 .pb-intro.is-out {
   pointer-events: none;
@@ -293,7 +493,7 @@ html[data-pb-intro="hold"] .BrowserWrapper {
   from { --pb-hole: 0px; }
   to { --pb-hole: 125vmax; }
 }
-.pb-intro.is-out :is(.pb-intro-mark, .pb-intro-text, .pb-intro-ver) {
+.pb-intro.is-out :is(.pb-intro-mark, .pb-intro-text, .pb-intro-ver, .pb-egg-cat) {
   opacity: 0;
   transition: opacity 180ms ease-out;
   animation: none;

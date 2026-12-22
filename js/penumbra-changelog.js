@@ -2,6 +2,20 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.1.1',
+    date: '2026-12-22',
+    title: { en: 'Kind words', it: 'Parole gentili' },
+    items: [
+      ['new', { en: 'Your avatar is now at the centre of the startup eclipse.', it: 'Al centro dell’eclissi di avvio ora c’è il tuo avatar.' }],
+      ['new', { en: 'The startup eclipse greets you on many more holidays, with their own lines. Easter is worked out every year.', it: 'L’eclissi di avvio ti saluta in tutte le festività, con frasi dedicate. Pasqua e Carnevale si calcolano ogni anno.' }],
+      ['new', { en: 'The light of the eclipse changes with the hour: dawn, midday blue, gold, sunset and moonlight.', it: 'La luce dell’eclissi cambia con l’ora: alba, azzurro di mezzogiorno, oro, tramonto e luce di luna.' }],
+      ['new', { en: 'Christmas, New Year and Halloween have their own sky. On other days keep an eye on it: now and then something passes by.', it: 'Natale, Capodanno e Halloween hanno un cielo tutto loro. Negli altri giorni tienilo d’occhio: ogni tanto passa qualcosa.' }],
+      ['fix', { en: 'A slow start no longer shows the skin half loaded.', it: 'Un avvio lento non mostra più la skin caricata a metà.' }],
+      ['fix', { en: 'Activity on some game pages no longer stays hidden, and an error at startup can no longer hide the Store.', it: 'L’attività di alcune pagine gioco non resta più nascosta, e un errore all’avvio non può più nascondere il Negozio.' }],
+      ['better', { en: 'Many more lines for every time of day and for the weekend, and recent ones do not come back right away.', it: 'Tante frasi in più per ogni momento della giornata e per il weekend, e quelle viste da poco non tornano subito.' }],
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-12-22',
     title: { en: 'Eclipse', it: 'Eclissi' },

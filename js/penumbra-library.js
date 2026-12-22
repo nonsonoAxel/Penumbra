@@ -541,9 +541,12 @@
   // Store page facts, LRU + sessionStorage
   const storeCache = makeLRU(CACHE_CAP, 'pb-store-');
   const storeInflight = new Map();
+  // Non-Steam shortcuts have generated ids from 2^31 up: the store knows nothing about them, never ask
+  const isShortcutId = (appid) => Number(appid) >= 2147483648;
   function storeFacts(appid) {
     const sid = validId(appid);
     if (!sid) return null;
+    if (isShortcutId(sid)) return { none: true };
     if (storeCache.has(appid)) return storeCache.get(appid);
     const v = storeCache.loadSS(appid);
     if (v) { storeCache.set(appid, v); return v; }
@@ -645,6 +648,7 @@
   function newsData(appid) {
     const sid = validId(appid);
     if (!sid) return null;
+    if (isShortcutId(sid)) return [];
     if (newsCache.has(appid)) return newsCache.get(appid);
     const v = newsCache.loadSS(appid);
     if (v) { newsCache.set(appid, v); return v; }
@@ -1317,7 +1321,11 @@
           const hasUnknownText = Boolean(curFeed && /\S/.test(curFeed.textContent || ''));
           const hasMedia = Boolean(curFeed && curFeed.querySelector('img, video, canvas, svg'));
           if (curFeed && !hasUnknownText && !hasMedia) sec.dataset.pbFill = 'empty';
-          else delete sec.dataset.pbFill;
+          else {
+            // Nothing we can read: leave Steam's own feed alone, one try per game
+            sec.dataset.pbFill = 'failed';
+            sec.dataset.pbFillApp = String(ownerApp);
+          }
           renderAct(sec);
         }
       }
@@ -1331,6 +1339,7 @@
     const entries = actEntries(feed);
     // A card marked empty must come back as soon as Steam's feed shows any group, entry, text or media
     if (sec.dataset.pbFill === 'empty' && (entries.length || feed.querySelector(SEL.actGroup) || /\S/.test(feed.textContent || '') || feed.querySelector('img, video, canvas, svg'))) delete sec.dataset.pbFill;
+    if (sec.dataset.pbFill === 'failed' && sec.dataset.pbFillApp !== String(activeAppId)) delete sec.dataset.pbFill;
     let actNewlyReady = false;
     if (entries.length) {
       stopFillAct();
