@@ -81,7 +81,7 @@ Taken in the Steam client set to Italian. Account details, friends and play time
 - **Notifications** – desktop and in-game toasts with a countdown bar and per-type accents, restyled notifications menu.
 - **Steam windows** – Settings, game Properties, Recordings & Screenshots, Install and Game Servers dialogs.
 - **Shift+Tab overlay** – side deck (left, right or classic top bar) with session time, total playtime, achievements and network status, plus rounded panels for notes, browser and timer.
-- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – nine colour presets plus a custom accent, three surfaces (Obsidian, OLED Pure, Twilight), Living Game Aura, header layout, store hero, trailer autoplay, hero background blur, community grid and performance options, library options including the compact game list.
+- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – nine colour presets plus a custom accent, three surfaces (Obsidian, OLED Pure, Twilight), Living Game Aura, header layout, trailer autoplay, hero background blur, community grid and performance options, library options including the compact game list.
 
 ## Install
 1. Install [Millennium](https://steambrew.app).

@@ -146,11 +146,11 @@ body:not(.ContextMenuPopupBody) .contextMenuItem.Play {
   box-shadow: 0 0 0 1px var(--aura-glass-rim-strong), 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
   overflow: hidden !important;
 }
-.AWM2T-sfNd0- .DropDownItems {
+.AWM2T-sfNd0- :is(.DropDownItems, .v-diYmvQeTY-) {
   border-radius: var(--aura-r-sm, 12px) !important;
   color: var(--aura-text-muted) !important;
 }
-.AWM2T-sfNd0- .DropDownItems:is(:hover, :focus) {
+.AWM2T-sfNd0- :is(.DropDownItems, .v-diYmvQeTY-):is(:hover, :focus) {
   background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }

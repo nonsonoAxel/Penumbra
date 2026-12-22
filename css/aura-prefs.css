@@ -136,3 +136,8 @@ html[data-aura-whatsnew="show"] .Ts7QPz3pNsA- .InnerContainer > div:has(> .txLry
 html.aura-no-ripple .aura-ripple-dot {
   display: none !important;
 }
+
+/* Steam paints its own grey gradient on the Home, game and Collections panes: drop it so OLED and Twilight show through */
+html:is([data-aura-surface="oled"], [data-aura-surface="twilight"]) :is(._4jbG0oe2QO4-, .shMQ9aPAAXY-, .v-FPNUwrkrc-, .rOIqmU9Ripo-, .ZgWB4b-NxaM-) {
+  background: transparent !important;
+}
