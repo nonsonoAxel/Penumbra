@@ -197,6 +197,7 @@
     home: 'bento', // 'bento' | 'steam'
     whatsnew: 'hide', // 'hide' | 'show'
     ripple: true,
+    intro: 'eclipse', // 'eclipse' | 'off' (startup animation, see js/penumbra-intro.js)
   });
 
   // Mirrors skin.json Conditions: setWebCondition refuses anything else before touching Core_ChangeCondition or PLUGIN_LIST
@@ -314,6 +315,7 @@
     if (raw.home === 'bento' || raw.home === 'steam') out.home = raw.home;
     if (raw.whatsnew === 'hide' || raw.whatsnew === 'show') out.whatsnew = raw.whatsnew;
     if (typeof raw.ripple === 'boolean') out.ripple = raw.ripple;
+    out.intro = raw.intro === 'off' ? 'off' : 'eclipse';
     return out;
   }
 
@@ -455,7 +457,8 @@
 
   // Store/Community pages are another origin (no access to this localStorage): push the palette into
   // Millennium RootColors, which Millennium injects into every webkit page as <style id="RootColors">.
-  const ROOT_SYNC_KEY = 'aura-rootcolors-synced-v2';
+  // Per theme folder: Millennium stores RootColors per theme, so one shared marker would skip the sync after a theme switch
+  const ROOT_SYNC_KEY = `aura-rootcolors-synced-v3:${THEME_FOLDER}`;
   const ROOT_BASE_KEY = 'aura-rootcolors-obsidian-v2';
   const SURFACE_VARS = ['--aura-canvas', '--aura-surface', '--aura-surface-low', '--aura-surface-card', '--aura-surface-high', '--aura-surface-highest', '--aura-outline', '--aura-text-muted'];
   // Mirrors css/aura-prefs.css; missing keys fall back to the Obsidian baseline
@@ -570,10 +573,10 @@
     return uiLoadPromise;
   }
 
-  async function openStudio(doc) {
+  async function openStudio(doc, tab) {
     try {
       const ui = await ensureStudioUi();
-      ui?.open?.(doc || document);
+      ui?.open?.(doc || document, tab);
     } catch (err) {
       console.warn('[Aura Studio]', err);
     }

@@ -862,3 +862,84 @@ html.aura-studio-popup .aura-studio-head {
   outline: 2px solid var(--aura-accent, #c084fc);
   outline-offset: 2px;
 }
+
+/* ---------- Startup animation row ---------- */
+.aura-control-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+
+/* ---------- What's new ---------- */
+.aura-news {
+  display: grid;
+  gap: 14px;
+}
+.aura-news-release {
+  padding: 20px 22px 8px;
+  border-radius: 18px;
+  background: var(--aura-row-fill, rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 0 0 1px var(--aura-row-rim, rgba(255, 255, 255, 0.08));
+}
+.aura-news-release.is-latest {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--aura-play-bg) 24%, transparent), transparent 62%), var(--aura-row-fill, rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 34%, transparent);
+}
+.aura-news-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.aura-news-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--aura-text);
+}
+.aura-news-head time {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--aura-text-muted);
+}
+.aura-news-ver {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--aura-play-bg);
+  color: var(--aura-play-text);
+}
+.aura-news-release:not(.is-latest) .aura-news-ver {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--aura-text);
+}
+.aura-news-release ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aura-news-release li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 11px 0;
+}
+.aura-news-release li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.aura-news-release p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--aura-text);
+}
+.aura-news-kind {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--aura-text-muted);
+}
+.aura-news-kind.is-new { color: var(--aura-accent); }
+.aura-news-kind.is-better { color: #6ee7b7; }
+.aura-news-kind.is-fix { color: #fcd34d; }

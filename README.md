@@ -64,6 +64,8 @@ Taken in the Steam client set to Italian. Account details, friends and play time
 </p>
 
 ## Features
+- **Startup eclipse** (`js/penumbra-intro.js`) – a short eclipse in your theme colours opens onto Steam, with a greeting and a
+  sky that follow the time of day. Click or press a key to skip it, or turn it off in Aura Studio > Appearance.
 - **Floating islands shell** – header, sidebar and main pane float as rounded glass islands; the bottom bar
   controls (add game, downloads, friends) are lifted into the header as icon pills.
 - **Living Game Aura** (`js/aura-engine.js`) – samples the active game's artwork and tints accents and glow.

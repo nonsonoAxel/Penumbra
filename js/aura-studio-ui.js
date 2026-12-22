@@ -96,7 +96,19 @@
       webPerfBal: 'Balanced',
       webPerfFast: 'Ultra Fast',
       webPerfKw: 'performance blur chip ultra fast workshop hub',
-      brandSub: 'Version 1.0.0 · Studio',
+      introTitle: 'Startup animation',
+      introDesc: 'An eclipse in your colors while Steam gets ready. Click or press a key to skip it.',
+      introKw: 'startup animation intro eclipse splash boot',
+      introPlay: 'Preview',
+      introAria: 'Startup animation',
+      tabNews: 'What’s new',
+      tabNewsSub: 'What changed in Penumbra, release by release.',
+      newsLoading: 'Loading…',
+      newsError: 'Release notes could not be loaded.',
+      kind_new: 'New',
+      kind_better: 'Improved',
+      kind_fix: 'Fixed',
+      brandSub: 'Version 1.1.0 · Studio',
       searchPlaceholder: 'Search settings…',
       resetAll: 'Reset all',
       confirmReset: 'Confirm reset',
@@ -223,7 +235,19 @@
       webPerfBal: 'Bilanciato',
       webPerfFast: 'Ultra Fast',
       webPerfKw: 'performance blur chip ultra fast workshop hub',
-      brandSub: 'Versione 1.0.0 · Studio',
+      introTitle: 'Animazione di avvio',
+      introDesc: 'Un’eclissi nei tuoi colori mentre Steam si prepara. Clicca o premi un tasto per saltarla.',
+      introKw: 'avvio animazione intro eclissi splash',
+      introPlay: 'Anteprima',
+      introAria: 'Animazione di avvio',
+      tabNews: 'Novità',
+      tabNewsSub: 'Cosa è cambiato in Penumbra, versione per versione.',
+      newsLoading: 'Caricamento…',
+      newsError: 'Impossibile caricare le novità.',
+      kind_new: 'Nuovo',
+      kind_better: 'Migliorato',
+      kind_fix: 'Corretto',
+      brandSub: 'Versione 1.1.0 · Studio',
       searchPlaceholder: 'Cerca impostazioni…',
       resetAll: 'Ripristina tutto',
       confirmReset: 'Conferma ripristino',
@@ -295,6 +319,7 @@
     { id: 'library', label: t('tabLibrary'), title: t('tabLibrary'), sub: t('tabLibrarySub'), icon: ICONS.library },
     { id: 'web', label: t('tabWeb'), title: t('tabWebTitle'), sub: t('tabWebSub'), icon: ICONS.globe },
     { id: 'shortcuts', label: t('tabShortcuts'), title: t('tabShortcutsTitle'), sub: t('tabShortcutsSub'), icon: ICONS.bolt },
+    { id: 'news', label: t('tabNews'), title: t('tabNews'), sub: t('tabNewsSub'), icon: ICONS.spark },
   ];
 
   const MOODS = [
@@ -376,6 +401,25 @@
       desc: t('ripDesc'),
       keywords: t('ripKw'),
       render: (doc, cfg) => makeSwitch(doc, cfg.ripple, (v) => API.set('ripple', v), t('ripAria')),
+    },
+    {
+      tab: 'appearance',
+      id: 'intro',
+      icon: ICONS.spark,
+      title: t('introTitle'),
+      desc: t('introDesc'),
+      keywords: t('introKw'),
+      render: (doc, cfg) => {
+        const box = el(doc, 'div', 'aura-control-group');
+        if (window.__PB_INTRO__) {
+          const btn = el(doc, 'button', 'aura-action-btn', t('introPlay'));
+          btn.type = 'button';
+          btn.addEventListener('click', () => window.__PB_INTRO__.play(doc));
+          box.appendChild(btn);
+        }
+        box.appendChild(makeSwitch(doc, cfg.intro !== 'off', (v) => API.set('intro', v ? 'eclipse' : 'off'), t('introAria')));
+        return box;
+      },
     },
     {
       tab: 'library',
@@ -532,6 +576,7 @@
       ['aura-studio-tok', '../css/tokens.css'],
       ['aura-studio-prefs-css', '../css/aura-prefs.css'],
       ['aura-studio-css', '../css/aura-studio.css'],
+      ['aura-studio-intro-css', '../css/penumbra-intro.css'],
     ];
     for (const [id, rel] of sheets) {
       if (targetDoc.getElementById(id)) continue;
@@ -575,8 +620,22 @@
     return btn;
   }
 
-  function mountStudio(container, doc, mode, onClose) {
-    let tabId = 'appearance';
+  // Release notes (js/penumbra-changelog.js) load on first use
+  let notesPromise = null;
+  function loadNotes() {
+    notesPromise ??= new Promise((resolve, reject) => {
+      if (window.__PENUMBRA_CHANGELOG__) return resolve(window.__PENUMBRA_CHANGELOG__);
+      const s = document.createElement('script');
+      s.src = API.assetUrl('penumbra-changelog.js');
+      s.addEventListener('load', () => resolve(window.__PENUMBRA_CHANGELOG__ || []), { once: true });
+      s.addEventListener('error', () => { notesPromise = null; reject(new Error('penumbra-changelog.js')); }, { once: true });
+      (document.head || document.documentElement).appendChild(s);
+    });
+    return notesPromise;
+  }
+
+  function mountStudio(container, doc, mode, onClose, startTab) {
+    let tabId = TABS.some((x) => x.id === startTab) ? startTab : 'appearance';
     let query = '';
     let resetArmed = false;
     let resetTimer = 0;
@@ -910,6 +969,36 @@
       body.appendChild(sec2);
     }
 
+    function renderNews() {
+      const host = el(doc, 'div', 'aura-news');
+      host.appendChild(el(doc, 'div', 'aura-empty-search', t('newsLoading')));
+      body.appendChild(host);
+      loadNotes().then((notes) => {
+        if (!mounted || !host.isConnected) return;
+        host.textContent = '';
+        const pick = (v) => v[LANG] || v.en;
+        notes.forEach((rel, i) => {
+          const card = el(doc, 'section', `aura-news-release${i ? '' : ' is-latest'}`);
+          const head = el(doc, 'div', 'aura-news-head');
+          head.append(
+            el(doc, 'span', 'aura-news-ver', rel.version),
+            el(doc, 'h3', '', pick(rel.title)),
+            el(doc, 'time', '', new Date(`${rel.date}T12:00`).toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' }))
+          );
+          const list = el(doc, 'ul', '');
+          for (const [kind, text] of rel.items) {
+            const li = el(doc, 'li', '');
+            li.append(el(doc, 'span', `aura-news-kind is-${kind}`, t(`kind_${kind}`)), el(doc, 'p', '', pick(text)));
+            list.appendChild(li);
+          }
+          card.append(head, list);
+          host.appendChild(card);
+        });
+      }).catch(() => {
+        if (host.isConnected) host.firstChild.textContent = t('newsError');
+      });
+    }
+
     function renderBody() {
       const cfg = API.get();
       if (doc.activeElement?.classList?.contains('aura-color-input') && body.querySelector('.aura-mood-box')) {
@@ -964,6 +1053,8 @@
         renderSpecList(t('layoutDashboard'), SETTINGS_SPEC.filter((s) => s.tab === 'library'), cfg);
       } else if (tab.id === 'web') {
         renderWebSection();
+      } else if (tab.id === 'news') {
+        renderNews();
       } else {
         renderShortcutsSection();
       }
@@ -1083,7 +1174,7 @@
     }
   }
 
-  function openOverlayFallback(targetDoc) {
+  function openOverlayFallback(targetDoc, tab) {
     const doc = targetDoc || document;
     injectStylesheets(doc);
     const backdrop = el(doc, 'div', 'aura-studio-backdrop');
@@ -1091,7 +1182,7 @@
     backdrop.setAttribute('aria-modal', 'true');
     backdrop.setAttribute('aria-label', 'Aura Studio');
 
-    const teardown = mountStudio(backdrop, doc, 'overlay', close);
+    const teardown = mountStudio(backdrop, doc, 'overlay', close, tab);
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) close();
     });
@@ -1110,7 +1201,7 @@
     };
   }
 
-  function open(targetDoc) {
+  function open(targetDoc, tab) {
     // Single instance: focus existing popup window if open, ignore rapid double-clicks
     if (activeSession) {
       try { activeSession.win?.focus?.(); } catch {}
@@ -1135,7 +1226,7 @@
           injectStylesheets(popDoc);
           API.applyToDocument(popDoc, API.get());
 
-          const teardown = mountStudio(hostEl, popDoc, 'popup', close);
+          const teardown = mountStudio(hostEl, popDoc, 'popup', close, tab);
           try { popWin?.focus?.(); } catch {}
 
           activeSession = {
@@ -1177,7 +1268,7 @@
       }
     }
 
-    openOverlayFallback(targetDoc || document);
+    openOverlayFallback(targetDoc || document, tab);
   }
 
   window.__AURA_STUDIO_UI__ = { open, close };

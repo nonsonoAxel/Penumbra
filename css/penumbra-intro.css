@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Penumbra Eclipse: startup animation (js/penumbra-intro.js, main window only; Aura Studio loads it for its preview).
+   Theme files reach the window about 0.7 s after Steam first draws it: the cover starts here, it cannot start sooner.
+   Only transform, opacity and one mask animate; the whole layer is removed when it ends.
+   ========================================================================== */
+@property --pb-hole {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Cover until the script decides. Hides itself if the script never runs. */
+html.MillenniumWindow_MainSteamWindow:not([data-pb-intro])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: color-mix(in srgb, var(--aura-canvas, #20242d) 45%, #000);
+  animation: pb-intro-failsafe 1.5s step-end forwards;
+}
+@keyframes pb-intro-failsafe { to { visibility: hidden; } }
+
+/* Steam draws the Store/Community page above everything in the window and sizes it from this box: keep it one line high,
+   at full width so the page still builds its desktop layout, until the eclipse opens. */
+html[data-pb-intro="hold"] .BrowserWrapper {
+  height: 1px !important;
+  min-height: 0 !important;
+  max-height: 1px !important;
+  flex: none !important;
+}
+
+.pb-intro {
+  --pb-orb: clamp(180px, 24vmin, 300px);
+  --pb-sky: color-mix(in srgb, var(--aura-canvas, #20242d) 45%, #000);
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  color: var(--aura-text, #f2f5fa);
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", sans-serif);
+  background:
+    radial-gradient(60vmax 44vmax at 50% 44%, color-mix(in srgb, var(--aura-play-bg, #9333ea) 20%, transparent), transparent 70%),
+    var(--pb-sky);
+}
+
+/* Held until the window has a free frame: at boot the first ones are dropped */
+.pb-intro:not(.is-on) * { animation-play-state: paused; }
+
+/* Light low in the sky, by time of day (js: data-when). The theme colour stays in charge above it. */
+.pb-intro-horizon {
+  --pb-glow: transparent;
+  position: absolute;
+  inset: 58% -12% -42%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pb-glow) 38%, transparent), color-mix(in srgb, var(--pb-glow) 12%, transparent) 55%, transparent);
+  opacity: 0;
+  animation: pb-intro-horizon 2200ms ease-out forwards;
+}
+.pb-intro[data-when="morning"] .pb-intro-horizon { --pb-glow: #ff9e7a; }
+.pb-intro[data-when="noon"] .pb-intro-horizon { --pb-glow: #7cc4ff; }
+.pb-intro[data-when="afternoon"] .pb-intro-horizon { --pb-glow: #ffc46b; }
+.pb-intro[data-when="evening"] .pb-intro-horizon { --pb-glow: #ff6f91; }
+.pb-intro[data-when="night"] .pb-intro-horizon { --pb-glow: #3f5bd8; }
+@keyframes pb-intro-horizon {
+  from { opacity: 0; transform: translateY(14%); }
+  to { opacity: 1; transform: none; }
+}
+
+.pb-intro-stars {
+  position: absolute;
+  inset: -4%;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 27% 71%, #fff, transparent),
+    radial-gradient(1.8px 1.8px at 38% 14%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 61% 84%, #fff, transparent),
+    radial-gradient(1.7px 1.7px at 72% 24%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 84% 58%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 91% 12%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 7% 82%, #fff, transparent);
+  animation: pb-intro-stars 4200ms 700ms ease-out forwards;
+}
+.pb-intro-stars.is-far {
+  background-image:
+    radial-gradient(1px 1px at 5% 46%, #fff, transparent),
+    radial-gradient(1px 1px at 18% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 21% 38%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 88%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 7%, #fff, transparent),
+    radial-gradient(1px 1px at 66% 68%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 41%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 90%, #fff, transparent),
+    radial-gradient(1px 1px at 96% 74%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 31%, #fff, transparent);
+  animation: pb-intro-stars-far 4200ms 1000ms ease-out forwards;
+}
+/* Stars come out as the light goes, brightest at totality */
+@keyframes pb-intro-stars {
+  0% { opacity: 0; transform: scale(1); }
+  24% { opacity: 0.85; }
+  38% { opacity: 0.5; }
+  54% { opacity: 0.8; }
+  100% { opacity: 0.6; transform: scale(1.05); }
+}
+@keyframes pb-intro-stars-far {
+  0% { opacity: 0; transform: scale(1); }
+  30% { opacity: 0.55; }
+  46% { opacity: 0.32; }
+  62% { opacity: 0.55; }
+  100% { opacity: 0.4; transform: scale(1.025); }
+}
+
+.pb-intro-orb {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: var(--pb-orb);
+  height: var(--pb-orb);
+  margin: calc(var(--pb-orb) / -2) 0 0 calc(var(--pb-orb) / -2);
+}
+.pb-intro-orb > * {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.pb-intro-corona {
+  inset: -95% !important;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--aura-accent, #c084fc) 85%, #fff) 33%,
+    color-mix(in srgb, var(--aura-accent, #c084fc) 48%, transparent) 40%,
+    color-mix(in srgb, var(--aura-play-bg, #9333ea) 22%, transparent) 60%,
+    transparent 100%);
+  opacity: 0;
+  animation: pb-intro-corona 2050ms cubic-bezier(0.3, 0, 0.2, 1) forwards;
+}
+@keyframes pb-intro-corona {
+  0% { opacity: 0; transform: scale(0.7); }
+  35% { opacity: 0.35; transform: scale(0.82); }
+  72% { opacity: 0.4; transform: scale(0.84); }
+  84% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0.82; transform: scale(1); }
+}
+
+/* Streamers: they open at totality and keep turning slowly */
+.pb-intro-rays {
+  inset: -150% !important;
+  background: conic-gradient(from 20deg,
+    transparent 0 4%, color-mix(in srgb, var(--aura-accent, #c084fc) 60%, transparent) 9%, transparent 15% 27%,
+    color-mix(in srgb, var(--aura-accent, #c084fc) 42%, transparent) 33%, transparent 38% 47%,
+    color-mix(in srgb, #fff 34%, var(--aura-accent, #c084fc)) 53%, transparent 59% 71%,
+    color-mix(in srgb, var(--aura-accent, #c084fc) 48%, transparent) 77%, transparent 83% 90%,
+    color-mix(in srgb, var(--aura-play-bg, #9333ea) 60%, transparent) 95%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 24%, rgba(0, 0, 0, 0.6) 26%, rgba(0, 0, 0, 0.2) 48%, transparent 88%);
+  mask-image: radial-gradient(closest-side, transparent 24%, rgba(0, 0, 0, 0.6) 26%, rgba(0, 0, 0, 0.2) 48%, transparent 88%);
+  opacity: 0;
+  animation: pb-intro-rays 4200ms 1440ms cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
+}
+@keyframes pb-intro-rays {
+  0% { opacity: 0; transform: scale(0.6) rotate(-14deg); }
+  16% { opacity: 1; }
+  100% { opacity: 0.75; transform: scale(1.06) rotate(16deg); }
+}
+
+/* One soft wave when the ring lights up */
+.pb-intro-wave {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 70%, #fff), 0 0 30px 2px color-mix(in srgb, var(--aura-accent, #c084fc) 45%, transparent);
+  opacity: 0;
+  animation: pb-intro-wave 1500ms 1500ms cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
+}
+@keyframes pb-intro-wave {
+  0% { opacity: 0.75; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.6); }
+}
+
+.pb-intro-sun {
+  background: radial-gradient(circle at 42% 38%, #fff, color-mix(in srgb, var(--aura-accent, #c084fc) 60%, #fff) 45%, var(--aura-accent, #c084fc) 100%);
+  opacity: 0;
+  animation: pb-intro-sun 560ms ease-out forwards;
+}
+@keyframes pb-intro-sun {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: none; }
+}
+
+.pb-intro-moon {
+  inset: -0.6% !important;
+  background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--pb-sky) 84%, #fff), var(--pb-sky) 62%);
+  transform: translate(118%, -34%);
+  animation: pb-intro-moon 1500ms 120ms cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+}
+@keyframes pb-intro-moon { to { transform: none; } }
+
+.pb-intro-ring {
+  box-shadow: 0 0 0 2px #fff, 0 0 26px 3px color-mix(in srgb, var(--aura-accent, #c084fc) 80%, #fff);
+  opacity: 0;
+  animation: pb-intro-ring 1100ms 1480ms ease-out forwards;
+}
+@keyframes pb-intro-ring {
+  0% { opacity: 0; }
+  22% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+/* Last bead of light on the rim, just before totality */
+.pb-intro-bead {
+  inset: auto !important;
+  left: 6% !important;
+  top: 74% !important;
+  width: 14%;
+  height: 14%;
+  background: radial-gradient(closest-side, #fff 18%, color-mix(in srgb, var(--aura-accent, #c084fc) 60%, transparent) 45%, transparent);
+  opacity: 0;
+  animation: pb-intro-bead 950ms 1290ms ease-out forwards;
+}
+@keyframes pb-intro-bead {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; transform: scale(2.6); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.pb-intro-mark {
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: pb-intro-mark 760ms 1640ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.pb-intro-mark svg { width: 44%; height: 44%; }
+
+.pb-intro-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(44% + var(--pb-orb) * 0.5 + clamp(34px, 6vmin, 72px));
+  text-align: center;
+}
+.pb-intro-hello {
+  font-size: clamp(22px, 3.2vmin, 38px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  animation: pb-intro-rise 640ms 1880ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.pb-intro-line {
+  margin-top: 10px;
+  font-size: clamp(14px, 1.9vmin, 21px);
+  color: var(--aura-text-muted, #adb6c8);
+  opacity: 0;
+  animation: pb-intro-rise 640ms 2060ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.pb-intro-ver {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(20px, 3.4vmin, 40px);
+  text-align: center;
+  font-size: clamp(11px, 1.3vmin, 14px);
+  color: var(--aura-text-muted, #adb6c8);
+  opacity: 0;
+  animation: pb-intro-rise 640ms 2260ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes pb-intro-mark {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pb-intro-rise {
+  from { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Exit: the ring opens and Steam shows through the hole */
+.pb-intro.is-out {
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent var(--pb-hole), #000 calc(var(--pb-hole) + 2px));
+  mask-image: radial-gradient(circle at 50% 44%, transparent var(--pb-hole), #000 calc(var(--pb-hole) + 2px));
+  animation: pb-intro-open 900ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+/* Light on the rim of the hole */
+.pb-intro.is-out::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%,
+    transparent var(--pb-hole),
+    #fff calc(var(--pb-hole) + 3px),
+    color-mix(in srgb, var(--aura-accent, #c084fc) 75%, transparent) calc(var(--pb-hole) + 9px),
+    color-mix(in srgb, var(--aura-play-bg, #9333ea) 30%, transparent) calc(var(--pb-hole) + 60px),
+    transparent calc(var(--pb-hole) + 190px));
+}
+@keyframes pb-intro-open {
+  from { --pb-hole: 0px; }
+  to { --pb-hole: 125vmax; }
+}
+.pb-intro.is-out :is(.pb-intro-mark, .pb-intro-text, .pb-intro-ver) {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+  animation: none;
+}
+
+.pb-intro.is-plain { animation: pb-intro-fade 260ms ease-out forwards; -webkit-mask-image: none; mask-image: none; }
+@keyframes pb-intro-fade { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-intro *,
+  .pb-intro-stars { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}
