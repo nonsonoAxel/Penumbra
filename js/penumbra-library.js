@@ -474,47 +474,6 @@
     try { return dateFmtShort ? dateFmtShort.format(new Date(t * 1000)) : ''; } catch { return ''; }
   }
 
-  // Dedupe GetHltbData calls with the hltb-for-millennium plugin (shared promise LRU, restored on cleanup)
-  const hltbRawCache = makeLRU(CACHE_CAP);
-  let origCallServerMethod = null;
-  let wrappedMillennium = null;
-  function installHltbDedupe() {
-    try {
-      const M = W.Millennium;
-      if (!M || typeof M.callServerMethod !== 'function' || M.callServerMethod.__pbDedupe) return;
-      origCallServerMethod = M.callServerMethod;
-      wrappedMillennium = M;
-      const wrapped = function (plugin, method, args) {
-        if (plugin === 'hltb-for-millennium' && method === 'GetHltbData' && args && !args.force_refresh) {
-          const aid = Number(args.app_id) || 0;
-          if (aid > 0) {
-            const hit = hltbRawCache.get(aid);
-            if (hit) return hit;
-            const p = Promise.resolve(origCallServerMethod.call(M, plugin, method, args)).catch((err) => {
-              hltbRawCache.delete(aid);
-              throw err;
-            });
-            hltbRawCache.set(aid, p);
-            return p;
-          }
-        }
-        return origCallServerMethod.apply(M, arguments);
-      };
-      wrapped.__pbDedupe = true;
-      M.callServerMethod = wrapped;
-    } catch {}
-  }
-  function removeHltbDedupe() {
-    try {
-      if (wrappedMillennium && origCallServerMethod && wrappedMillennium.callServerMethod?.__pbDedupe) {
-        wrappedMillennium.callServerMethod = origCallServerMethod;
-      }
-    } catch {}
-    origCallServerMethod = null;
-    wrappedMillennium = null;
-  }
-  installHltbDedupe();
-
   // Coalesce async fetch completions so cards render together in one pass without staggered pop-in
   let activeAppId = 0;
   let readyAppId = 0;
@@ -575,13 +534,14 @@
     return null;
   }
 
-  // HowLongToBeat: only for app_type === 1 (game), LRU + sessionStorage + deduped with plugin
+  // HowLongToBeat: only for app_type === 1 (game), LRU + sessionStorage. No overview yet, or a non-Steam shortcut: no call
   const hltbCache = makeLRU(CACHE_CAP, 'pb-hltb-');
   const hltbInflight = new Map();
   function hltbData(appid, ov) {
     const sid = validId(appid);
     if (!sid) return null;
-    if (ov && Number(ov.app_type) !== 1) return { none: true };
+    if (!ov) return null;
+    if (isShortcutId(sid) || Number(ov.app_type) !== 1) return { none: true };
     if (hltbCache.has(appid)) return hltbCache.get(appid);
     const cached = hltbCache.loadSS(appid);
     if (cached) { hltbCache.set(appid, cached); return cached; }
@@ -2100,7 +2060,6 @@
     bootMo?.disconnect();
     ro.disconnect();
     roShots.disconnect();
-    removeHltbDedupe();
     if (boot) clearInterval(boot);
     if (timer) clearTimeout(timer);
     if (raf) cancelAnimationFrame(raf);

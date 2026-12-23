@@ -148,15 +148,14 @@ async function run() {
     report.push({ surface: 'store', skipped: true, note: 'No store.steampowered.com target open (pass --nav to open one)' });
   }
 
+  const anyFail = report.some((s) => !s.skipped && (s.error || !s.ok));
   if (JSON_OUT) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    let anyFail = false;
     for (const s of report) {
       if (s.skipped) { console.log(`\n=== ${s.surface} === [SKIPPED] ${s.note}`); continue; }
-      if (s.error) { console.log(`\n=== ${s.surface} === [ERROR] ${s.error}`); anyFail = true; continue; }
+      if (s.error) { console.log(`\n=== ${s.surface} === [ERROR] ${s.error}`); continue; }
       const status = s.ok ? 'OK' : `FAIL (${s.missingRequired.join(', ')})`;
-      if (!s.ok) anyFail = true;
       console.log(`\n=== ${s.surface} === [${status}]${s.appid ? ` appid=${s.appid}` : ''}${s.url ? ` ${s.url}` : ''}`);
       for (const [k, v] of Object.entries(s.results || {})) {
         const mark = v.count > 0 ? 'OK  ' : v.required ? 'MISS' : 'opt ';
@@ -168,8 +167,8 @@ async function run() {
       const total = Object.keys(s.results || {}).length;
       console.log(`  Matched ${matched}/${total} mapped selectors${!ARGS.has('--all') ? ' (pass --all to print matched entries)' : ''}`);
     }
-    process.exit(anyFail ? 1 : 0);
   }
+  process.exitCode = anyFail ? 1 : 0;
 }
 
 if (ARGS.has('--static')) {

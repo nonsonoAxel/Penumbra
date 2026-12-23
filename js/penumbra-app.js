@@ -553,16 +553,21 @@
     return wrapEl.childElementCount ? wrapEl : null;
   }
 
+  // First number in the text. Some currencies group thousands with a space ("17 999₸"); Swiss prices write no cents as "--"
+  const NUM_RE = /\d(?:[\d.,\s]*\d)?(?:[.,]--)?/;
   const cents = (p) => {
-    const m = String(p).match(/\d[\d.,]*/);
+    const m = String(p).match(NUM_RE);
     if (!m) return NaN;
-    const raw = m[0].replace(/[.,](?=\d{3}\b)/g, '');
+    const raw = m[0].replace(/\s|[.,]--/g, '').replace(/[.,](?=\d{3}(?!\d))/g, '');
     return Math.round(Number(raw.replace(',', '.')) * 100);
   };
+  // Same style as `like`: thousands separator, decimals only when the currency shows them
   const money = (c, like) => {
-    const dec = /,\d{2}\b/.test(like) ? ',' : '.';
-    const n = (c / 100).toFixed(2).replace('.', dec);
-    return like.replace(/\d[\d.,]*/, n);
+    const num = like.match(NUM_RE)?.[0] || '';
+    const dec = num.match(/([.,])(?:\d{2}|--)$/)?.[1];
+    const grp = num.match(/\d([.,\s])\d{3}(?!\d)/)?.[1] || '';
+    const [int, frac] = (c / 100).toFixed(dec ? 2 : 0).split('.');
+    return like.replace(NUM_RE, int.replace(/\B(?=(?:\d{3})+$)/g, grp) + (dec ? dec + frac : ''));
   };
 
   function readLow() {
@@ -582,7 +587,7 @@
     const save = d.orig && d.final ? cents(d.orig) - cents(d.final) : NaN;
     const until = d.until.replace(/^[^!]*!\s*/, '').replace(/\.$/, '');
     card.innerHTML =
-      `<div class="pb-deal-top"><span class="pb-deal-k">${esc(save > 0 ? t('youSave') : t('onSale'))}</span><b class="pb-deal-save">${esc(save > 0 ? money(save, d.final) : d.final)}</b><span class="pb-deal-pct">${esc(d.pct)}</span></div>` +
+      `<div class="pb-deal-top"><span class="pb-deal-k">${esc(save > 0 ? t('youSave') : t('onSale'))}</span><b class="pb-deal-save">${esc(save > 0 ? money(save, d.orig) : d.final)}</b><span class="pb-deal-pct">${esc(d.pct)}</span></div>` +
       '<dl class="pb-deal-rows">' +
       (until ? `<div><dt>${esc(t('ends'))}</dt><dd>${esc(until.replace(/^.*?(?:termina|ends)\s+(il giorno |in data |il |on )?/i, ''))}</dd></div>` : '') +
       `<div class="pb-deal-low" hidden><dt>${esc(t('historicalLow'))}</dt><dd></dd></div>` +
