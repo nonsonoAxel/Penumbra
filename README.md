@@ -74,7 +74,7 @@ These [Millennium plugins](https://steambrew.app/plugins) work with Penumbra wit
 <details>
 <summary><b>Full list</b></summary>
 
-- **Window** – header, sidebar and pages float as rounded glass panels. Add game, downloads and friends move up into the header.
+- **Window** – header, sidebar and pages float as rounded glass panels. Add game, downloads and friends move up into the header. The header can also become a slim icon bar on the left.
 - **Library** – home page, game pages, sidebar, collections and downloads. The game list also has a compact mode.
 - **Store** – game pages, home, sales, search, wishlist, Points Shop and news. Game pages have a gallery with trailers and screenshots, and a compact list of editions.
 - **Community** – profiles, game hubs, workshop, guides, discussions, market and inventory.
@@ -83,7 +83,7 @@ These [Millennium plugins](https://steambrew.app/plugins) work with Penumbra wit
 - **Steam windows** – Settings, game Properties, Recordings & Screenshots, Install and Game Servers.
 - **Shift+Tab overlay** – a side deck or the classic top bar, with session time, total playtime, achievements and network status. Notes, browser and timer match.
 - **Color** – accents and glow can follow the artwork of the game you are looking at.
-- **Settings** – header layout, trailer autoplay, background blur, community grid, performance and library options.
+- **Settings** – bar position, header layout, trailer autoplay, background blur, community grid, performance and library options.
 
 </details>
 

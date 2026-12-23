@@ -1,0 +1,581 @@
+/* ==========================================================================
+   Penumbra — Side bar (Aura Studio "Bar position" = Left)
+   Loaded by js/aura-shell.js only while the option is on. js/penumbra-rail.js names Steam's elements
+   (data-pb-rail = place, data-pb-face = visible square) and sets html.pb-rail; without it nothing here applies.
+   No blur, no layout animation: hover moves an icon with `translate` and fades its label.
+
+   Steam places a menu from the box of the element that opens it (left edge, then below or above).
+   Those elements are points just outside the bar here, so menus open beside their icon, also above the Store page,
+   which Steam draws over everything on its right.
+
+   Steam classes used, for the next rehash: active page _1CKlUMeUypQ-, unread bell EsVz4cR6b1w-, unread news NDV3d-VNTxA-,
+   Steam tooltip _4XPgNWVf7Kk-, lifted bar tips XdrecRFvT7Y- / qg0CaUcZgx0-, avatar holder smhvevvCFp8-, avatar SZjygYPGg9E-,
+   disabled arrow bCgE577BMXA-, downloads: button kQa4r1iuV-g-, running fj8XXJopHfk-, its text YSD4b7y6ZCc-, words QrVkgXNtTlA-,
+   percentage FlX-tslhafk-, update notice JZ8485HPDBE-
+   ========================================================================== */
+html.pb-rail {
+  --pb-rail-x: 10px;
+  --pb-rail-w: 60px;
+  --pb-rail-end: calc(var(--pb-rail-x) + var(--pb-rail-w));
+  --pb-strip: 36px;
+  --pb-tile: 42px; /* height of a square */
+  --pb-tile-w: 50px;
+  --pb-gap: 2px;
+  --pb-step: calc(var(--pb-tile) + var(--pb-gap));
+  /* from the left of a square to 6px outside the bar: where menus open */
+  --pb-out: calc(var(--pb-tile-w) + 11px);
+}
+
+/* ---------- Page area ---------- */
+html.pb-rail.pb-rail [data-pb-rail="page"] {
+  margin: var(--pb-strip) 0 0 var(--pb-rail-end) !important;
+}
+
+/* Store and Community: Steam sizes its native page from this box */
+html.pb-rail.pb-rail [data-pb-rail="web"] {
+  width: calc(100% - var(--pb-rail-x)) !important;
+  margin-left: var(--pb-rail-x) !important;
+}
+
+/* ---------- The bar: same island as the game list ---------- */
+html.pb-rail.pb-rail [data-pb-rail="bar"] {
+  position: fixed !important;
+  top: 10px !important;
+  bottom: 16px !important;
+  left: var(--pb-rail-x) !important;
+  z-index: 40 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: var(--pb-rail-w) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 4px !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--aura-surface-low) 94%, var(--aura-accent) 6%),
+    color-mix(in srgb, var(--aura-surface-low) 98%, #000000 2%)
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.065) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px -16px rgba(0, 0, 0, 0.72) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-app-region: drag;
+}
+
+html.pb-rail[data-aura-surface="oled"] [data-pb-rail="bar"] {
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Strip above the page: moves the window */
+html.pb-rail.pb-rail [data-pb-rail="bar"]::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: var(--pb-rail-end) !important;
+  right: 0 !important;
+  z-index: -1 !important;
+  height: var(--pb-strip) !important;
+  -webkit-app-region: drag;
+}
+
+html.pb-rail.pb-rail :is([data-pb-rail="group"], [data-pb-rail="cluster"]) {
+  display: contents !important;
+}
+
+/* ---------- Squares ---------- */
+html.pb-rail.pb-rail [data-pb-face] {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: var(--pb-tile-w) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: var(--pb-tile) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  letter-spacing: 0 !important;
+  color: var(--aura-text-muted) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  outline: none !important;
+  -webkit-app-region: no-drag !important;
+  transition: background-color var(--aura-t-fast) var(--aura-ease-emphasized), color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face]:hover {
+  color: var(--aura-text) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face]:focus-visible {
+  color: var(--aura-text) !important;
+  box-shadow: 0 0 0 2px var(--aura-dynamic-accent) !important;
+}
+
+/* Icon and label. The label shows on hover and focus: the icon makes room for it. */
+html.pb-rail.pb-rail [data-pb-face] :is(svg, img),
+html.pb-rail.pb-rail [data-pb-face="go"]::before {
+  transition: translate var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-label]::after {
+  content: attr(data-pb-label) !important;
+  position: absolute !important;
+  inset: auto 0 4px 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+  color: var(--aura-text) !important;
+  font: 600 9px/12px var(--aura-font-sans) !important;
+  letter-spacing: -0.01em !important;
+  text-align: center !important;
+  text-overflow: clip !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  opacity: 0;
+  pointer-events: none !important;
+  transition: opacity var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-label]:is(:hover, :focus-visible)::after {
+  opacity: 1 !important;
+}
+
+html.pb-rail.pb-rail [data-pb-label]:is(:hover, :focus-visible) :is(svg, img),
+html.pb-rail.pb-rail [data-pb-face="go"]:is(:hover, :focus-visible)::before {
+  translate: 0 -6px !important;
+}
+
+/* ---------- Steam menu and pages ---------- */
+/* The element Steam measures: a point outside the bar, level with the top of its square */
+html.pb-rail.pb-rail :is([data-pb-rail="steam"], [data-pb-rail="go"]) {
+  position: relative !important;
+  left: var(--pb-out) !important;
+  display: block !important;
+  flex: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 0 var(--pb-step) !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.pb-rail.pb-rail :is([data-pb-rail="steam"], [data-pb-rail="go"]) [data-pb-face] {
+  position: absolute !important;
+  top: 0 !important;
+  left: calc(-1 * var(--pb-out)) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="steam"] {
+  order: 1;
+  align-self: flex-start !important;
+  margin-bottom: calc(var(--pb-step) + 9px) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="steam"] {
+  color: var(--aura-text) !important;
+  font-size: 0 !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="steam"] svg {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+}
+
+/* Hairline between the Steam menu and the pages */
+html.pb-rail.pb-rail [data-pb-rail="nav"]::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 15px;
+  width: 20px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.pb-rail.pb-rail [data-pb-rail="nav"] {
+  position: relative !important;
+  order: 2;
+  display: flex !important;
+  flex: none !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  width: var(--pb-tile-w) !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="go"] {
+  display: block !important;
+  padding: 24px 1px 0 !important;
+  overflow: hidden !important;
+  color: transparent !important;
+  font: 600 9px/12px var(--aura-font-sans) !important;
+  letter-spacing: -0.01em !important;
+  text-align: center !important;
+  text-overflow: ellipsis !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="nav"] > [data-pb-rail="go"] > [data-pb-face="go"]::before {
+  position: absolute !important;
+  top: calc(50% - 9px) !important;
+  left: calc(50% - 9px) !important;
+  width: 18px !important;
+  height: 18px !important;
+  background-color: var(--aura-text-muted) !important;
+  transform: none !important;
+  -webkit-mask-size: 18px 18px !important;
+  mask-size: 18px 18px !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="go"]:is(:hover, :focus-visible) {
+  color: var(--aura-text) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="nav"] > [data-pb-rail="go"] > [data-pb-face="go"]:hover::before {
+  background-color: var(--aura-text) !important;
+}
+
+/* The page you are on: same tonal pill as the header */
+html.pb-rail.pb-rail [data-pb-rail="go"]._1CKlUMeUypQ- > [data-pb-face="go"] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--aura-dynamic-accent) 16%, transparent), color-mix(in srgb, var(--aura-dynamic-accent) 26%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--aura-dynamic-accent) 42%, transparent) !important;
+  box-shadow: 0 4px 16px var(--aura-dynamic-glow) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="go"]._1CKlUMeUypQ- > [data-pb-face="go"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--aura-dynamic-accent) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="nav"] > [data-pb-rail="go"]._1CKlUMeUypQ- > [data-pb-face="go"]::before {
+  background-color: var(--aura-dynamic-accent) !important;
+}
+
+/* The ripple is cut for the header's pill */
+html.pb-rail [data-pb-rail="go"] > .aura-ripple-dot {
+  display: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="space"] {
+  order: 10;
+  flex: 1 1 0 !important;
+  width: 1px !important;
+}
+
+/* ---------- Foot: news, notifications, theme | add, downloads, friends | account ---------- */
+html.pb-rail.pb-rail [data-pb-rail="cluster"] > * {
+  order: 20;
+  flex: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="cluster"] > :is([data-pb-rail="news"], [data-pb-rail="bell"], [data-pb-rail="account"]) {
+  position: relative !important;
+  display: block !important;
+  width: var(--pb-tile-w) !important;
+  height: var(--pb-tile) !important;
+  margin: 0 0 var(--pb-gap) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="news"] { order: 21; }
+html.pb-rail.pb-rail [data-pb-rail="bell"] { order: 22; }
+
+/* Steam's tooltip would be cut by the Store page; the label takes its place */
+html.pb-rail.pb-rail [data-pb-rail] > ._4XPgNWVf7Kk-,
+html.pb-rail.pb-rail [data-pb-rail="dockbar"] :is(.XdrecRFvT7Y-, .qg0CaUcZgx0-, .kQa4r1iuV-g- > .QrVkgXNtTlA-) {
+  display: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="drop"] {
+  position: absolute !important;
+  top: 0 !important;
+  left: var(--pb-out) !important;
+  display: block !important;
+  /* Steam lines up the right edges of the notifications (302px wide) and their opener */
+  width: 302px !important;
+  height: 0 !important;
+}
+
+/* Taller than any screen: no room below, so the account menu opens upwards, from the bottom of its square */
+html.pb-rail.pb-rail [data-pb-rail="account"] > [data-pb-rail="drop"] {
+  top: 100% !important;
+  width: 0 !important;
+  height: 9999px !important;
+  pointer-events: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="drop"] > div {
+  position: static !important;
+  display: block !important;
+  height: 0 !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="drop"] [data-pb-face] {
+  position: absolute !important;
+  top: 0 !important;
+  left: calc(-1 * var(--pb-out)) !important;
+  pointer-events: auto !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="account"] [data-pb-face] {
+  top: calc(-1 * var(--pb-tile)) !important;
+}
+
+/* Steam gives each of these icons its own grey and offset */
+html.pb-rail.pb-rail [data-pb-face] :is(div, svg) {
+  overflow: visible !important;
+  color: inherit !important;
+}
+
+html.pb-rail.pb-rail :is([data-pb-face="add"], [data-pb-face="friends"]) > div {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Something unread: accent icon and a dot */
+html.pb-rail.pb-rail [data-pb-face]:is(.EsVz4cR6b1w-, .NDV3d-VNTxA-) {
+  color: var(--aura-dynamic-accent) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face]:is(.EsVz4cR6b1w-, .NDV3d-VNTxA-)::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aura-dynamic-accent);
+  box-shadow: 0 0 0 2px var(--aura-surface-low), 0 0 10px var(--aura-dynamic-accent);
+}
+
+html.pb-rail.pb-rail #aura-studio-hb.aura-header-studio-btn {
+  order: 23;
+  width: var(--pb-tile-w) !important;
+  height: var(--pb-tile) !important;
+  /* room for the lifted bar: add, downloads, friends */
+  margin: 0 0 calc(3 * var(--pb-step) + var(--pb-gap)) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 12px !important;
+}
+
+html.pb-rail.pb-rail #aura-studio-hb.aura-header-studio-btn:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.pb-rail.pb-rail #aura-studio-hb.aura-header-studio-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--aura-dynamic-accent) !important;
+}
+
+html.pb-rail.pb-rail #aura-studio-hb svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+/* Steam's own bottom bar: another branch of the page, so it is laid over the room left above the account */
+html.pb-rail.pb-rail body [data-pb-rail="dock"] {
+  position: fixed !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: calc(21px + var(--pb-step)) !important;
+  left: calc(var(--pb-rail-x) + 5px) !important;
+  z-index: 50 !important;
+  display: block !important;
+  width: var(--pb-tile-w) !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.pb-rail.pb-rail body [data-pb-rail="dock"] > [data-pb-rail="dockbar"] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--pb-gap) !important;
+  width: var(--pb-tile-w) !important;
+  height: auto !important;
+}
+
+/* Steam's update notice (drawn in aura-client.css): in the strip, where the Store page cannot cover it */
+html.pb-rail.pb-rail body [data-pb-rail="dock"] > div:not([data-pb-rail]) {
+  position: fixed !important;
+  top: 2px !important;
+  left: calc(var(--pb-rail-end) + 90px) !important;
+  right: 190px !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="dock"] .JZ8485HPDBE- {
+  margin: 0 auto !important;
+}
+
+html.pb-rail.pb-rail :is([data-pb-face="add"], [data-pb-face="downloads"], [data-pb-face="friends"]) svg {
+  width: 18px !important;
+  height: 18px !important;
+  -webkit-mask-size: 17px 17px !important;
+  mask-size: 17px 17px !important;
+}
+
+/* A download is running: Steam shows the game's icon and a progress line; on hover the percentage replaces the name */
+html.pb-rail.pb-rail [data-pb-face="downloads"]:has(.fj8XXJopHfk-)::after {
+  display: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="downloads"] .YSD4b7y6ZCc- {
+  position: absolute !important;
+  inset: auto 0 8px 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  opacity: 0;
+  transition: opacity var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="downloads"]:is(:hover, :focus-visible) .YSD4b7y6ZCc- {
+  opacity: 1;
+}
+
+html.pb-rail.pb-rail [data-pb-face="downloads"] .YSD4b7y6ZCc- > .QrVkgXNtTlA- {
+  display: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="downloads"] .YSD4b7y6ZCc- > .FlX-tslhafk- {
+  display: block !important;
+  color: var(--aura-text) !important;
+  font: 600 9px/12px var(--aura-font-sans) !important;
+}
+
+/* No connection: aura-client.css draws a crossed arrow */
+html.pb-rail.pb-rail [data-pb-face="downloads"] .kQa4r1iuV-g-::before {
+  transition: translate var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="downloads"]:is(:hover, :focus-visible) .kQa4r1iuV-g-::before {
+  translate: 0 -6px !important;
+}
+
+/* Account: the picture, with the online status as its ring */
+html.pb-rail.pb-rail [data-pb-rail="cluster"] > [data-pb-rail="account"] {
+  order: 30;
+  margin: 0 !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="account"] {
+  font-size: 0 !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="account"] > :not(.smhvevvCFp8-) {
+  display: none !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="account"] > .smhvevvCFp8- {
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 0 2px var(--aura-surface-low), 0 0 0 3.5px color-mix(in srgb, var(--aura-st) var(--aura-st-b), rgba(255, 255, 255, 0.16)) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-face="account"] .SZjygYPGg9E- {
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 10px !important;
+}
+
+html.pb-rail.pb-rail.aura-dnd [data-pb-face="account"]::after {
+  position: absolute !important;
+  right: 1px;
+  bottom: 1px;
+}
+
+/* ---------- Strip above the page ---------- */
+html.pb-rail.pb-rail [data-pb-rail="window"] {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  height: var(--pb-strip) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="window"] :is(.title-area, .title-area-children, .title-bar-actions) {
+  height: var(--pb-strip) !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="cluster"] > :is([data-pb-rail="vr"], [data-pb-rail="bigPicture"]) {
+  position: fixed !important;
+  top: 4px !important;
+  right: 106px !important;
+  height: 28px !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="cluster"] > [data-pb-rail="vr"] {
+  right: 138px !important;
+}
+
+html.pb-rail.pb-rail :is([data-pb-face="vr"], [data-pb-face="bigPicture"], [data-pb-face="back"], [data-pb-face="forward"]) {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+}
+
+html.pb-rail.pb-rail :is([data-pb-rail="back"], [data-pb-rail="forward"]) {
+  position: fixed !important;
+  top: 4px !important;
+  left: calc(var(--pb-rail-end) + 10px) !important;
+  padding: 7px !important;
+}
+
+html.pb-rail.pb-rail [data-pb-rail="forward"] {
+  left: calc(var(--pb-rail-end) + 42px) !important;
+}
+
+html.pb-rail.pb-rail :is([data-pb-rail="back"], [data-pb-rail="forward"]).bCgE577BMXA- {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Address of web pages, centred on the page */
+html.pb-rail.pb-rail body [data-pb-rail="url"],
+html.pb-rail.pb-rail body [data-pb-rail="url"]:is(:hover, :focus-within) {
+  top: 4px !important;
+  left: calc(50% + var(--pb-rail-end) / 2) !important;
+  width: min(520px, calc(100vw - var(--pb-rail-end) - 380px)) !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  border-radius: 9px !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------- Low windows (Steam allows 600px) ---------- */
+@media (max-height: 680px) {
+  html.pb-rail {
+    --pb-tile: 38px;
+    --pb-gap: 0px;
+  }
+
+  html.pb-rail.pb-rail [data-pb-face="go"] { padding-top: 23px !important; }
+  html.pb-rail.pb-rail [data-pb-label]::after { bottom: 2px !important; }
+}

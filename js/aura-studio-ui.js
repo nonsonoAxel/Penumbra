@@ -38,6 +38,10 @@
       dockDesc: 'Dock the Shift+Tab command deck (clock, session, playtime, achievements, network, exit) on the left or right side, or keep the classic top bar.',
       dockKw: 'overlay shift tab deck plancia dock side left right top hud telemetry',
       dockTop: 'Top',
+      barTitle: 'Bar position',
+      barDesc: 'Top is the classic header. Left is a side bar of icons that leaves more height to every page: names show when you point at them.',
+      barKw: 'bar position header side left top vertical rail sidebar icons navigation',
+      topOnly: 'Only applies to the bar at the top.',
       headerTitle: 'Header',
       headerDesc: 'Labels next to icons in the center capsule. Normal switches to icons only when space runs short.',
       headerKw: 'header capsule labels icons text top bar',
@@ -45,6 +49,7 @@
       headerIcons: 'Icons only',
       urlTitle: 'URL in Header',
       urlDesc: 'Show or hide the URL bar (with reload and extensions) in the header. Off frees space; Store search moves right. Store changes apply after restarting Steam.',
+      urlDescLeft: 'Show or hide the URL bar (with reload and extensions) above web pages.',
       urlKw: 'url address bar header search store hide',
       navTitle: 'Navigation position',
       navDesc: 'Where Store, Library, Community and Profile sit. Left: right after Steam and settings buttons, with URL centered. Center: navigation centered and URL on the left.',
@@ -108,7 +113,7 @@
       kind_new: 'New',
       kind_better: 'Improved',
       kind_fix: 'Fixed',
-      brandSub: 'Version 1.1.6 · Studio',
+      brandSub: 'Version 1.2.0 · Studio',
       searchPlaceholder: 'Search settings…',
       resetAll: 'Reset all',
       confirmReset: 'Confirm reset',
@@ -177,6 +182,10 @@
       dockDesc: 'Aggancia la plancia Shift+Tab (orologio, sessione, ore di gioco, obiettivi, rete, esci) a sinistra o a destra, oppure mantieni la barra classica in alto.',
       dockKw: 'overlay shift tab plancia dock lato sinistra destra alto hud telemetria',
       dockTop: 'In alto',
+      barTitle: 'Posizione della barra',
+      barDesc: 'In alto è l’header classico. A sinistra diventa una barra verticale di sole icone, che lascia più altezza a ogni pagina: i nomi compaiono passandoci sopra.',
+      barKw: 'posizione barra header laterale lato sinistra alto verticale colonna icone navigazione',
+      topOnly: 'Vale solo con la barra in alto.',
       headerTitle: 'Header',
       headerDesc: 'Etichette accanto alle icone nella capsula centrale. Con Normale le etichette passano a sole icone da sole quando manca spazio.',
       headerKw: 'header capsula etichette icone testo barra superiore',
@@ -184,6 +193,7 @@
       headerIcons: 'Solo icone',
       urlTitle: 'URL nell’header',
       urlDesc: 'Mostra o nasconde la barra URL (con aggiorna ed estensioni) nell’header. Off libera lo spazio; la ricerca del Negozio si sposta a destra. Per il Negozio serve riavviare Steam.',
+      urlDescLeft: 'Mostra o nasconde la barra URL (con aggiorna ed estensioni) sopra le pagine web.',
       urlKw: 'url barra indirizzo header ricerca negozio nascondi',
       navTitle: 'Posizione navigazione',
       navDesc: 'Dove stanno Negozio, Libreria, Comunità e Profilo. Sinistra: subito dopo i pulsanti Steam e impostazioni, con l’URL al centro. Centro: la navigazione al centro e l’URL a sinistra.',
@@ -247,7 +257,7 @@
       kind_new: 'Nuovo',
       kind_better: 'Migliorato',
       kind_fix: 'Corretto',
-      brandSub: 'Versione 1.1.6 · Studio',
+      brandSub: 'Versione 1.2.0 · Studio',
       searchPlaceholder: 'Cerca impostazioni…',
       resetAll: 'Ripristina tutto',
       confirmReset: 'Conferma ripristino',
@@ -359,7 +369,17 @@
     },
     {
       tab: 'appearance',
+      id: 'bar',
+      icon: ICONS.sidebar,
+      title: t('barTitle'),
+      desc: t('barDesc'),
+      keywords: t('barKw'),
+      render: (doc, cfg) => makeBarPicker(doc, cfg.bar),
+    },
+    {
+      tab: 'appearance',
       id: 'header',
+      topOnly: true,
       icon: ICONS.layers,
       title: t('headerTitle'),
       desc: t('headerDesc'),
@@ -372,12 +392,14 @@
       icon: ICONS.layers,
       title: t('urlTitle'),
       desc: t('urlDesc'),
+      descLeft: t('urlDescLeft'),
       keywords: t('urlKw'),
       render: (doc, cfg) => makeSegmented(doc, [['on', 'On'], ['off', 'Off']], cfg.urlbar, (v) => API.set('urlbar', v)),
     },
     {
       tab: 'appearance',
       id: 'navpos',
+      topOnly: true,
       icon: ICONS.layers,
       title: t('navTitle'),
       desc: t('navDesc'),
@@ -526,6 +548,25 @@
       btn.type = 'button';
       btn.setAttribute('aria-pressed', String(currentVal === val));
       btn.addEventListener('click', () => onChange(val));
+      box.appendChild(btn);
+    }
+    return box;
+  }
+
+  // Two small drawings of the window: bar at the top, bar on the left
+  function makeBarPicker(doc, current) {
+    const box = el(doc, 'div', 'aura-bar-pick');
+    box.setAttribute('role', 'group');
+    for (const [val, label] of [['top', t('dockTop')], ['left', t('left')]]) {
+      const btn = el(doc, 'button', `is-${val}`);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(current === val));
+      const view = el(doc, 'span', 'aura-bar-view');
+      const bar = el(doc, 'span', 'aura-bar-line');
+      bar.append(el(doc, 'i'), el(doc, 'i'), el(doc, 'i'));
+      view.append(bar, el(doc, 'span', 'aura-bar-list'), el(doc, 'span', 'aura-bar-page'));
+      btn.append(view, el(doc, 'span', 'aura-bar-name', label));
+      btn.addEventListener('click', () => API.set('bar', val));
       box.appendChild(btn);
     }
     return box;
@@ -840,7 +881,13 @@
       sec.appendChild(sh);
       const card = el(doc, 'div', 'aura-studio-card');
       for (const item of specs) {
-        card.appendChild(makeRow(doc, item.icon, item.title, item.desc, item.render(doc, cfg)));
+        const control = item.render(doc, cfg);
+        const side = cfg.bar === 'left';
+        const off = side && item.topOnly;
+        if (off) for (const btn of control.querySelectorAll('button')) btn.disabled = true;
+        const row = makeRow(doc, item.icon, item.title, off ? t('topOnly') : (side && item.descLeft) || item.desc, control);
+        if (off) row.classList.add('is-off');
+        card.appendChild(row);
       }
       sec.appendChild(card);
       body.appendChild(sec);

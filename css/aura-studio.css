@@ -685,6 +685,100 @@ html.aura-studio-popup .aura-studio-head {
   box-shadow: 0 4px 12px -4px var(--aura-play-glow, rgba(168, 85, 247, 0.55));
 }
 
+/* A row the current layout does not use */
+.aura-setting-row.is-off :is(.aura-icon-tile, .aura-setting-title, .aura-seg) {
+  opacity: 0.42;
+}
+
+.aura-setting-row.is-off button {
+  pointer-events: none;
+}
+
+/* Bar position: two small windows */
+.aura-bar-pick {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.aura-bar-pick button {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.aura-bar-view {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 54px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--aura-canvas, #171a20) 82%, #000000);
+  transition: border-color 0.14s ease, box-shadow 0.16s ease;
+}
+
+.aura-bar-pick button:hover .aura-bar-view {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.aura-bar-pick button[aria-pressed="true"] .aura-bar-view {
+  border-color: var(--aura-accent, #c084fc);
+  box-shadow: 0 0 0 1px var(--aura-accent, #c084fc), 0 8px 20px -12px var(--aura-accent, #c084fc);
+}
+
+.aura-bar-pick button:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 45%, transparent);
+}
+
+.aura-bar-line,
+.aura-bar-list,
+.aura-bar-page {
+  position: absolute;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.aura-bar-line {
+  display: flex;
+  gap: 3px;
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, transparent);
+}
+
+.aura-bar-line i {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 1.5px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.aura-bar-line i:first-child {
+  background: var(--aura-accent, #c084fc);
+}
+
+.is-top .aura-bar-line { inset: 5px 5px auto; height: 4px; padding: 2px 3px; }
+.is-top .aura-bar-list { inset: 16px auto 5px 5px; width: 18px; }
+.is-top .aura-bar-page { inset: 16px 5px 5px 26px; }
+
+.is-left .aura-bar-line { inset: 5px auto 5px 5px; width: 4px; padding: 3px 2px; flex-direction: column; }
+.is-left .aura-bar-list { inset: 9px auto 5px 16px; width: 18px; }
+.is-left .aura-bar-page { inset: 9px 5px 5px 37px; }
+
+.aura-bar-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--aura-text-muted, #8b94a6);
+}
+
+.aura-bar-pick button[aria-pressed="true"] .aura-bar-name {
+  color: #ffffff;
+}
+
 /* M3 Pill Switch */
 .aura-switch {
   all: unset;

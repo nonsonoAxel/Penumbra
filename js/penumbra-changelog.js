@@ -2,6 +2,16 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.2.0',
+    date: '2026-12-23',
+    title: { en: 'On the side', it: 'Di lato' },
+    items: [
+      ['new', { en: 'The bar at the top can move to the left as a slim column of icons, so every page gets more height. Point at an icon to read its name. Find it in Appearance, Bar position.', it: 'La barra in alto può spostarsi a sinistra e diventare una colonna sottile di icone, così ogni pagina ha più altezza. Passa su un’icona per leggerne il nome. La trovi in Aspetto, Posizione della barra.' }],
+      ['fix', { en: 'The Steam update notice no longer covers the header, and its buttons respond to clicks.', it: 'L’avviso di aggiornamento di Steam non copre più l’header e i suoi pulsanti rispondono ai clic.' }],
+      ['fix', { en: 'When Steam has no connection, the words no longer run over the buttons in the header. You see a crossed arrow instead.', it: 'Quando Steam non ha connessione, la scritta non finisce più sopra i pulsanti dell’header. Al suo posto c’è una freccia barrata.' }],
+    ],
+  },
+  {
     version: '1.1.6',
     date: '2026-12-23',
     title: { en: 'New moon', it: 'Luna nuova' },

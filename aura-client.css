@@ -288,6 +288,7 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
 ._--1xTZwIX4E- .HlivdmRReCw- .XdrecRFvT7Y-,
 ._--1xTZwIX4E- .sefPSwJDinI- ._3wJnTtcTLEp0R7eQj_mK8Y,
 ._--1xTZwIX4E- .sefPSwJDinI- .qg0CaUcZgx0-,
+._--1xTZwIX4E- .sefPSwJDinI- .kQa4r1iuV-g- > .QrVkgXNtTlA-,
 ._--1xTZwIX4E- .h6ztqgqtW-M- .XdrecRFvT7Y- {
   position: absolute !important;
   top: 40px !important;
@@ -303,6 +304,7 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   color: var(--aura-text) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
+  text-transform: none !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
@@ -316,8 +318,86 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
 ._--1xTZwIX4E- .HlivdmRReCw-:hover .XdrecRFvT7Y-,
 ._--1xTZwIX4E- .sefPSwJDinI-:hover ._3wJnTtcTLEp0R7eQj_mK8Y,
 ._--1xTZwIX4E- .sefPSwJDinI-:hover .qg0CaUcZgx0-,
+._--1xTZwIX4E- .sefPSwJDinI-:hover .kQa4r1iuV-g- > .QrVkgXNtTlA-,
 ._--1xTZwIX4E- .h6ztqgqtW-M-:hover .XdrecRFvT7Y- {
   opacity: 1 !important;
+}
+
+/* No connection: Steam puts plain words in place of the icon and they ran over the buttons beside it.
+   Crossed arrow here, the words are the tooltip above. */
+.sefPSwJDinI- > .kQa4r1iuV-g-:has(> .QrVkgXNtTlA-)::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v3m0 5v3l-2.2-2.2M16.5 10.5l-1.6 1.6M5 19h11M4 4l16 16'/%3E%3C/svg%3E") center / 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v3m0 5v3l-2.2-2.2M16.5 10.5l-1.6 1.6M5 19h11M4 4l16 16'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+/* Steam's update notice (checking, download, restart) lives in the lifted bar: one line, left of the [+] button.
+   It covered the navigation, and its buttons got no clicks because the bar lets the pointer through.
+   Closed = "height: 0px" inline: no width, and no hole in the window's drag area. */
+.DzHIT5Uwdts- > div:not(._--1xTZwIX4E-) {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: clamp(280px, calc(100vw - 1050px), 560px) !important; /* the room between navigation and [+] */
+  max-height: 32px !important;
+  margin: 0 8px 0 0 !important;
+}
+
+.DzHIT5Uwdts- > div:not(._--1xTZwIX4E-)[style*="height: 0px"] {
+  width: 0 !important;
+  margin: 0 !important;
+}
+
+.DzHIT5Uwdts- > div:not([style*="height: 0px"]) > .JZ8485HPDBE- {
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+}
+
+.DzHIT5Uwdts- .JZ8485HPDBE- {
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  height: 32px !important;
+  padding: 0 4px 0 11px !important;
+  border-radius: var(--aura-r-pill) !important;
+}
+
+.DzHIT5Uwdts- .nGFwjG-TisA- {
+  gap: 14px !important;
+  height: 30px !important;
+  min-height: 0 !important;
+}
+
+.DzHIT5Uwdts- .TNVPWMxhRBU- {
+  align-items: center !important;
+  min-width: 0 !important;
+}
+
+.DzHIT5Uwdts- .-NdQ8sks9nQ- {
+  overflow: hidden !important;
+  font-size: 12px !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.DzHIT5Uwdts- .S6M81TaVF1U- { min-width: 0 !important; margin-left: 9px !important; }
+.DzHIT5Uwdts- .M13yBLsqs70- { flex: none !important; width: 18px !important; }
+.DzHIT5Uwdts- .kv0usV61TEw- { font-size: 5px !important; }
+.DzHIT5Uwdts- .IV8SieACeB4- { min-width: 200px !important; }
+
+/* second line of a notice */
+.DzHIT5Uwdts- :is(._1Z284NFB-0U-, .dGvAsbe00mo-) {
+  display: none !important;
+}
+
+.DzHIT5Uwdts- .hhLsBRPeYJU- {
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  white-space: nowrap !important;
 }
 
 /* Only the glass fill above: no extra translucent/glow layers on the bar or its row */

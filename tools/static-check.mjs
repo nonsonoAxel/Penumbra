@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const THEME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LAZY = ['js/aura-studio-ui.js', 'css/aura-studio.css']; // loaded by js/aura-studio.js, not by skin.json
+const LAZY = ['js/aura-studio-ui.js', 'css/aura-studio.css', 'js/penumbra-rail.js', 'css/penumbra-rail.css']; // loaded by js/aura-studio.js and js/aura-shell.js, not by skin.json
 const OWN = /^(?:pb|aura|is|has|t)-|^Millennium|^millennium|^cmdpal/; // our classes and Millennium's own UI
 
 const HASH = /(?<![\w-])_?[A-Za-z0-9_-]{11}-(?![\w-])/g; // current Steam format, e.g. e7kJUePEtDg-

@@ -14,6 +14,8 @@
   // Clean up any previous instance if Millennium reloads the skin without restarting Steam
   try { window.__AURA_SHELL_CLEANUP__?.(); } catch {}
 
+  // Millennium loads this as a module, where currentScript is null
+  const SELF_SRC = document.currentScript?.src || [...document.scripts].find((el) => /\/js\/aura-shell\.js(?:[?#]|$)/.test(el.src))?.src || "";
   const root = document.documentElement;
   if (
     !root.classList.contains("MillenniumWindow_MainSteamWindow") &&
@@ -32,8 +34,27 @@
     rightCluster: ".lTKivHuJlDM-, .vhl-71y9Fbg-",
     liftedContainer: ".DzHIT5Uwdts-",
     liftedBar: "._--1xTZwIX4E-",
+    // Side bar only (js/penumbra-rail.js)
+    barRow: ".oLRWSnXHl10-",
+    barMenus: ".wea-05Lcymo-",
+    barSpacer: ".ssydBOE1yxE-",
+    steamFace: ".Z66xkr0wN6Q-",
+    navArrow: ".qMSrq2IijdQ-",
+    navActive: "._1CKlUMeUypQ-",
+    windowControls: "._4YWFTMJvaL0-",
+    page: ".XE0-5ReyAJc-",
+    webHost: ".AG1LMhd36Ls-",
+    news: ".g6Q-3IUe2mE-",
+    bell: "._56LqNWkTRfo-",
+    bellFace: ".NrXJnE7n0oc-",
+    account: ".VqBHOVNze5M-",
+    vr: ".W0GGATzCRKQ-",
+    bigPicture: "._-7-qiduVay0-",
+    add: ".HlivdmRReCw-",
+    downloads: ".sefPSwJDinI-",
+    friends: ".h6ztqgqtW-M-",
   });
-  const SHELL_OPTIONAL = new Set(["urlBar"]);
+  const SHELL_OPTIONAL = new Set(["urlBar", "navActive", "news", "bell", "bellFace", "account", "vr", "bigPicture"]);
   window.__AURA_SHELL_SEL__ = SHELL_SEL;
   window.__AURA_SHELL_SELFCHECK__ = () => {
     const results = {};
@@ -175,6 +196,38 @@
     return cachedNavLeftCss;
   };
 
+  // Aura Studio "Bar position" = Left: the bar's script and style load on first use, so the normal header pays nothing for them
+  const isRailWanted = () => root.getAttribute("data-aura-bar") === "left";
+  let railLoad = null;
+  function loadRail() {
+    if (railLoad || !SELF_SRC) return;
+    const add = (tag, props) => new Promise((resolve, reject) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.addEventListener("load", resolve, { once: true });
+      node.addEventListener("error", () => { node.remove(); reject(new Error(props.src || props.href)); }, { once: true });
+      (document.head || root).appendChild(node);
+    });
+    railLoad = Promise.all([
+      document.getElementById("pb-rail-css") || add("link", { id: "pb-rail-css", rel: "stylesheet", href: new URL("../css/penumbra-rail.css", SELF_SRC).href }),
+      window.__PB_RAIL__ || add("script", { src: new URL("penumbra-rail.js", SELF_SRC).href }),
+    ]).then(() => { railReady = true; schedule(); }, (err) => { railLoad = null; console.warn("[Penumbra] side bar", err); });
+  }
+  let railReady = false;
+
+  // True once the side bar is drawn: the header has nothing left to measure
+  function layoutRail() {
+    if (!railReady) { loadRail(); return false; }
+    if (!window.__PB_RAIL__?.mount(SHELL_SEL, LANG)) return false;
+    root.classList.remove("aura-nav-icons", "aura-nav-shift", "aura-urlbar-inflow");
+    lastNavIcons = lastNavShift = null;
+    lastUrlState = "";
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+      resizeObserver = watchedAccount = watchedLifted = watchedNav = watchedSteam = watchedStudio = null;
+    }
+    return true;
+  }
+
   // Centred / nav-left capsule: cached widths, toggle classes ONLY on state change, returns resolved { left, width } so caller avoids extra GBCR reflow
   function fitNav(nav, leftAnchorRight, liftedW, rightClusterLeft, navLeft) {
     if (!nav || leftAnchorRight === null || rightClusterLeft === null) return null;
@@ -250,6 +303,7 @@
     if (!steam || !nav) {
       root.setAttribute("data-aura-shell-fallback", "1");
       root.classList.remove("aura-nav-icons", "aura-nav-shift");
+      window.__PB_RAIL__?.unmount();
       return;
     }
     if (root.hasAttribute("data-aura-shell-fallback")) root.removeAttribute("data-aura-shell-fallback");
@@ -257,6 +311,9 @@
     const navLeft = isNavLeft();
     attachHeaderObservers(topbar, liftedCtn);
     const studioBtn = ensureStudioHeaderButton(steam);
+    if (isRailWanted()) {
+      if (layoutRail()) return;
+    } else window.__PB_RAIL__?.unmount();
 
     // Batch all geometry reads BEFORE writes (zero forced synchronous layout on resize)
     const rightClusterLeft = getRightClusterLeft(account);
@@ -351,6 +408,11 @@
     });
   }
 
+  // The side bar follows the window with CSS alone
+  function onResize() {
+    if (!root.classList.contains("pb-rail")) schedule();
+  }
+
   function onNavClick(event) {
     const target = event.target instanceof Element ? event.target : null;
     if (!target || target.closest(SHELL_SEL.navLabel)) return;
@@ -379,8 +441,9 @@
       }, 15000);
     }
     attrObserver = new MutationObserver(() => { cachedNavLeftCss = null; lastUrlState = ""; root.classList.remove("aura-urlbar-inflow"); schedule(); });
-    attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header", "data-aura-url", "data-aura-nav"] });
-    window.addEventListener("resize", schedule, { passive: true });
+    attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header", "data-aura-url", "data-aura-nav", "data-aura-bar"] });
+    if (isRailWanted()) loadRail();
+    window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("load", schedule);
     document.fonts?.ready?.then(schedule);
     schedule();
@@ -443,7 +506,8 @@
     bootObserver?.disconnect();
     document.removeEventListener("DOMContentLoaded", start);
     document.removeEventListener("click", onNavClick);
-    window.removeEventListener("resize", schedule);
+    window.removeEventListener("resize", onResize);
+    window.__PB_RAIL__?.unmount();
     window.removeEventListener("load", schedule);
     document.getElementById(STUDIO_BTN_ID)?.remove();
   };
