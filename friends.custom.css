@@ -589,10 +589,89 @@ body.in_global_drag .quickAccessFriends.emptyQuickAccess.hintDismissed {
 }
 
 .socialTabContainer > .friendTab > .tabLabel,
-.socialTabContainer > #recent-chats-tab-host,
 .socialTabContainer > #nk-chats-tab {
   display: none !important;
 }
+
+/* Recent Chats plugin: its tab becomes a round button after the search. The plugin opens and closes the panel on click */
+.socialTabContainer > #recent-chats-tab-host {
+  display: grid !important;
+  place-items: center !important;
+  place-content: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 0 0 8px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--aura-glass-rim) !important;
+  border-radius: 50% !important;
+  background: var(--aura-glass-soft) !important;
+  color: var(--aura-text-muted) !important;
+  box-shadow: none !important;
+  -webkit-app-region: no-drag;
+}
+.socialTabContainer > #recent-chats-tab-host::before { content: none !important; }
+.socialTabContainer > #recent-chats-tab-host::after {
+  content: "" !important;
+  position: static !important;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-8 8H4l2.2-3.3A8 8 0 1 1 21 12zM9 10.5h8M9 14h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.socialTabContainer > #recent-chats-tab-host:hover {
+  border-color: var(--aura-glass-rim-strong) !important;
+  background: var(--aura-glass-hover) !important;
+  color: var(--aura-text) !important;
+}
+.socialTabContainer > #recent-chats-tab-host:focus-visible { outline: 2px solid var(--aura-accent) !important; outline-offset: 2px; }
+.socialTabContainer > #recent-chats-tab-host.activeTab {
+  border-color: var(--aura-accent) !important;
+  background: color-mix(in srgb, var(--aura-accent) 28%, transparent) !important;
+  color: #fff !important;
+}
+
+/* Panel open: Steam hides the friends search, a title takes its place; the plugin's own search follows below */
+html[data-recent-chats-open] .socialTabContainer::before {
+  content: "Chat";
+  flex: 1 1 auto;
+  padding-left: 2px;
+  color: var(--aura-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+html[data-recent-chats-open] .socialTabContainer > #recent-chats-tab-host { margin-left: auto !important; }
+#recent-chats-panel-host .rcp-toolbar { gap: 8px; padding: 0 12px 8px !important; background: none !important; box-shadow: none !important; }
+#recent-chats-panel-host .rcp-search-form { height: 34px !important; padding: 0 !important; background: none !important; }
+#recent-chats-panel-host .rcp-search-container { height: 34px !important; padding: 0 !important; border: 0 !important; background: none !important; }
+#recent-chats-panel-host input.rcp-search {
+  height: 34px !important;
+  padding: 0 30px 0 14px !important;
+  border: 1px solid var(--aura-glass-rim) !important;
+  border-radius: var(--aura-r-pill) !important;
+  background: var(--aura-glass-soft) !important;
+  box-shadow: none !important;
+  color: var(--aura-text) !important;
+  font-size: 12.5px !important;
+  font-style: normal !important;
+  outline: none !important;
+}
+#recent-chats-panel-host input.rcp-search:focus { border-color: var(--aura-accent) !important; }
+#recent-chats-panel-host input.rcp-search::placeholder { color: var(--aura-text-muted) !important; font-style: normal !important; }
+#recent-chats-panel-host .rcp-refresh {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  border: 1px solid var(--aura-glass-rim) !important;
+  border-radius: 50% !important;
+  background: var(--aura-glass-soft) !important;
+  color: var(--aura-text-muted) !important;
+}
+#recent-chats-panel-host .rcp-refresh:hover { background: var(--aura-glass-hover) !important; color: var(--aura-text) !important; }
+/* Time and unread badge at the end of the row; the whole row opens the chat, so our chat button would repeat it */
+#recent-chats-panel-host .rcp-row .rcp-meta { order: 5; flex: none; max-width: none; }
+#recent-chats-panel-host .rcp-row .aura-friend-actions { display: none !important; }
 
 .socialTabContainer .friendsTabButtonsContainer {
   flex: 1 1 100% !important;

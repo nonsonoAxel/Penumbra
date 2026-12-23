@@ -253,10 +253,10 @@ html.pb-lib .e7kJUePEtDg- > .HXrEg6CEJKI- {
 html.pb-lib .i9KcRmbfbvg- .DV5pu4qeJ1o- { display: none !important; }
 .pb-lib-status-pill.pb-req { color: #ffd86b; box-shadow: inset 0 0 0 1px rgba(255, 216, 107, 0.45); }
 
-.pb-lib-status-pill.pb-gift { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
-.pb-lib-status-pill.pb-gift:hover { background: rgba(38, 43, 58, 0.92); }
-.pb-lib-status-pill.pb-gift:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }
-.pb-lib-status-pill.pb-gift svg { width: 14px; height: 14px; flex: none; fill: none; stroke: color-mix(in srgb, var(--pb-accent) 70%, #fff); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pb-lib-status-pill.pb-plug { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+.pb-lib-status-pill.pb-plug:hover { background: rgba(38, 43, 58, 0.92); }
+.pb-lib-status-pill.pb-plug:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }
+.pb-lib-status-pill.pb-plug svg { width: 14px; height: 14px; flex: none; fill: none; stroke: color-mix(in srgb, var(--pb-accent) 70%, #fff); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .pb-lib-title {
   margin: 0 0 8px !important;
@@ -645,6 +645,7 @@ html.pb-lib .aqfOaplliDM- .HXrEg6CEJKI- {
   padding: 8px 0 28px !important;
 }
 
+html.pb-lib .aqfOaplliDM- .HXrEg6CEJKI- > .kfyQ13Ys17s-,
 html.pb-lib .aqfOaplliDM- .HXrEg6CEJKI- > ._55I3oyLe33U-,
 html.pb-lib .aqfOaplliDM- .HXrEg6CEJKI- > .LcjeGTqjtIs- {
   display: contents !important;
@@ -1148,27 +1149,22 @@ html.pb-lib [data-pb-sec="community"] .gBdJVA30Ado- .z2BHBESSYMM- { display: non
 html.pb-lib [data-pb-sec="postgame"] { position: relative; background: var(--pb-card) !important; border-radius: var(--pb-r) !important; box-shadow: var(--pb-shadow) !important; padding: 14px 16px !important; overflow: hidden; contain: layout paint style; }
 html.pb-lib [data-pb-sec="postgame"] .eKkZxjHwX84- { box-sizing: border-box; width: 100% !important; display: flex !important; align-items: center; justify-content: space-between; margin: 0 0 12px !important; padding: 0 !important; background: none !important; min-height: 28px; }
 html.pb-lib [data-pb-sec="postgame"] ._1ZDATBOMXwQ- { font-size: 15px !important; font-weight: 700 !important; color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; }
-html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040- {
-  position: static !important;
-  inset: auto !important;
-  transform: none !important;
-  margin: 0 0 0 auto !important;
-  flex: none;
+/* Close, plus Steam's two arrows when the summary does not fit */
+html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040- { position: static !important; inset: auto !important; transform: none !important; margin: 0 0 0 auto !important; flex: none; display: flex !important; align-items: center; gap: 6px; }
+html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040- > * {
   display: grid !important;
   place-items: center !important;
-  line-height: 0 !important;
   width: 28px !important;
   height: 28px !important;
-  min-width: 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
   border-radius: var(--pb-r-btn) !important;
   background: rgba(255, 255, 255, 0.07) !important;
   color: #fff;
+  line-height: 0 !important;
   cursor: pointer;
 }
-html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040-:hover { background: rgba(255, 255, 255, 0.14) !important; }
-html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040- > * { display: grid !important; place-items: center; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; }
+html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040- > :hover { background: rgba(255, 255, 255, 0.14) !important; }
 html.pb-lib [data-pb-sec="postgame"] .SdyOJ8PQ040- svg { display: block !important; margin: 0 auto !important; width: 14px !important; height: 14px !important; }
 html.pb-lib [data-pb-sec="postgame"] img { border-radius: var(--pb-r-ui); object-fit: cover; }
 html.pb-lib [data-pb-sec="postgame"] .bahuH5nU7yw-,
@@ -1192,6 +1188,13 @@ html.pb-lib [data-pb-sec="notice"] :is(button, [role="button"], .DialogButton):l
 html.pb-lib [data-pb-sec="notice"] [class*="lose"] { position: absolute !important; top: 8px; right: 10px; width: 24px !important; height: 24px !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; border: 0 !important; border-radius: var(--pb-r-btn) !important; background: rgba(255, 255, 255, 0.07) !important; }
 html.pb-lib [data-pb-sec="notice"] :is(button, [role="button"], .DialogButton):last-child svg { width: 12px !important; height: 12px !important; color: #fff !important; }
 html.pb-lib [data-pb-sec="notice"] .svRjR-auwQQ- { position: absolute !important; top: 50% !important; right: 12px !important; transform: translateY(-50%); width: 24px !important; height: 24px !important; display: grid !important; place-items: center; border-radius: var(--pb-r-btn) !important; background: rgba(255, 255, 255, 0.07) !important; }
+html.pb-lib [data-pb-sec="notice"] > .TDiW6NuDzJQ- { display: flex !important; align-items: center; gap: 8px; }
+html.pb-lib [data-pb-sec="notice"] > .TDiW6NuDzJQ- > ._6lzaHtGEaQw- { align-self: center; margin: 0 !important; }
+/* Playtest invites: its button is an action, not a close cross */
+html.pb-lib [data-pb-sec="notice"]:has(> .RNzzk5kTqKg-) { padding-right: 14px !important; }
+html.pb-lib [data-pb-sec="notice"] > .RNzzk5kTqKg- { flex-wrap: wrap; justify-content: space-between; }
+html.pb-lib [data-pb-sec="notice"] > .RNzzk5kTqKg- > button:last-child { position: static !important; display: inline-flex !important; align-items: center; gap: 6px; width: auto !important; height: 28px !important; padding: 0 12px !important; background: rgba(255, 255, 255, 0.12) !important; font-size: 12px !important; font-weight: 600 !important; }
+html.pb-lib [data-pb-sec="notice"] > .RNzzk5kTqKg- > button:last-child svg { margin: 0 !important; }
 
 /* ---------- Responsive breakpoints ---------- */
 @media (max-width: 2200px) {
@@ -1239,7 +1242,7 @@ html.pb-lib [data-pb-sec="review"] .kbUgrLXElZY- { font-size: 12px !important; c
 html.pb-lib [data-pb-sec="review"] .MSV4QYG7EVg- { display: flex !important; flex-wrap: wrap; gap: 6px; margin: 0 !important; padding: 0 !important; background: none !important; }
 html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) { display: inline-flex !important; align-items: center; gap: 6px; height: 28px !important; min-width: 0 !important; margin: 0 !important; padding: 0 12px !important; border: 0 !important; border-radius: var(--pb-r-btn) !important; background: rgba(255, 255, 255, 0.07) !important; box-shadow: none !important; color: #fff !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important; cursor: pointer; }
 html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-):hover { background: rgba(255, 255, 255, 0.14) !important; }
-html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) > span { display: block; line-height: 1; }
+html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) > span { display: block; line-height: 1; padding: 0 !important; }
 /* The thumb path fills ~60% of Steam's 409px viewBox: oversize the svg so the glyph reads 16px, keep a 16px layout box */
 html.pb-lib [data-pb-sec="review"] :is(button, [role="button"], .EyKhYMC02pU-) svg { display: block; flex: none; position: static !important; inset: auto !important; transform: none !important; width: 27px !important; height: 27px !important; margin: -5px !important; fill: currentColor; }
 

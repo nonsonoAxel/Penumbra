@@ -209,6 +209,11 @@
     sectionPanel: '.pPDrGEY0Zu4-',
     sectionTitle: 'h2 .JGvla4ojsWc-',
     featured: '.DZe7GzEXXpM-',
+    // Notices above the sections: one shared wrapper, one child each
+    spots: '.kfyQ13Ys17s-',
+    spotReview: '.uSPWpZWGB-M-',
+    spotSummary: '.bahuH5nU7yw-',
+    spotNotice: '.TDiW6NuDzJQ-',
     // Play-bar stats
     stat: '.pcJlQbCSw0s-',
     statLabel: '.uTs6uvkNsJc-',
@@ -259,6 +264,7 @@
 
   const ICON = {
     gift: '<svg viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5zM12 7h4.5A2.5 2.5 0 1 0 14 4.5z"/></svg>',
+    disk: '<svg viewBox="0 0 24 24"><path d="M5.5 5h13L22 13v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5zM2 13h20M6 16.5h.01M10 16.5h.01"/></svg>',
     over: '<svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h12"/></svg>',
     ach: '<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 21h8M10 17h4v4h-4z"/></svg>',
     friends: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -716,24 +722,25 @@
       observeSpan(sec);
       if (!found[key]) found[key] = sec;
     }
-    for (const el of c.querySelectorAll(`:scope > *, :scope > ${SEL.left} > *, :scope > ${SEL.right} > *`)) {
+    for (const el of c.querySelectorAll(`:scope > *, :scope > ${SEL.spots} > *, :scope > ${SEL.left} > *, :scope > ${SEL.right} > *`)) {
       const ds = el.dataset;
       const curSec = ds.pbSec;
       if (curSec && curSec !== 'loose') continue;
-      if (el.matches(`${SEL.left}, ${SEL.right}, ${SEL.section}, .pb-lib-card`)) continue;
+      if (el.matches(`${SEL.spots}, ${SEL.left}, ${SEL.right}, ${SEL.section}, .pb-lib-card`)) continue;
       const raw = el.textContent || '';
       const len = raw.length;
-      if (/riepilogo post partita|post-game summary/i.test(raw)) {
+      const has = (sel) => el.matches(sel) || el.querySelector(sel);
+      if (has(SEL.spotSummary)) {
         ds.pbSec = 'postgame'; ds.pbCol = '1'; ds.pbOrder = '5';
         observeSpan(el);
         continue;
       }
-      if (len < 400 && /consiglieresti questo gioco|would you recommend this game/i.test(raw)) {
+      if (has(SEL.spotReview)) {
         ds.pbSec = 'review'; ds.pbCol = '1'; ds.pbOrder = '7';
         observeSpan(el);
         continue;
       }
-      if (len < 400 && /aggiunto al tuo account|added to your account/i.test(raw)) {
+      if (has(SEL.spotNotice) || (len < 400 && /aggiunto al tuo account|added to your account/i.test(raw))) {
         ds.pbSec = 'notice'; ds.pbCol = '2'; ds.pbOrder = '45';
         observeSpan(el);
         continue;
@@ -771,6 +778,15 @@
     const tip = (n.getAttribute('aria-label') || '').slice(`${label}, ${date}. `.length).trim();
     // No giver recorded: the tooltip is an instruction, too long for a pill
     return { text: !tip || /^(click|clicca) /i.test(tip) ? label : tip, title: `${tip || label} · ${date}` };
+  }
+
+  // Size on Disk plugin: same story. Its stat has exactly this inline style (Player Count adds a colour); clicks open what the plugin opens
+  const SIZE_SEL = `${SEL.stat}[style="cursor: pointer;"]`;
+  let sizeNode = null;
+  function readSize(bar) {
+    sizeNode = bar?.querySelector(SIZE_SEL) || null;
+    const text = txt(sizeNode?.querySelector(SEL.statValue));
+    return /\d/.test(text) ? { text, title: `${txt(sizeNode.querySelector(SEL.statLabel))}: ${text}` } : null;
   }
 
   function readGameData(page, main, bar) {
@@ -833,6 +849,7 @@
       heroImg,
       req: txt(main?.querySelector(SEL.heroReq)),
       gift: readGift(bar),
+      size: readSize(bar),
     };
   }
 
@@ -880,7 +897,7 @@
     if (d.deckLabel) chips.push(`<span class="pb-chip">Steam Deck: ${esc(d.deckLabel)}</span>`);
     for (const x of (f?.feats || []).slice(0, 3)) chips.push(`<span class="pb-chip">${esc(x)}</span>`);
     const capKey = [d.appid, ...d.covers].join('|');
-    const sig = [capKey, d.name, metaLine, d.installed, d.req, d.gift?.title, chips.join('')].join('|');
+    const sig = [capKey, d.name, metaLine, d.installed, d.req, d.size?.title, d.gift?.title, chips.join('')].join('|');
     if (el.dataset.pbSig === sig) return;
     el.dataset.pbSig = sig;
     // Same cover: keep the node, so late store facts do not load the image again
@@ -889,14 +906,16 @@
     el.innerHTML =
       '<div class="pb-lib-id-main">' +
         `<div class="pb-lib-id-top"><span class="pb-lib-status-pill${d.installed ? ' is-inst' : ''}">${esc(d.installed ? t('installed') : t('inLibrary'))}</span>` +
+        (d.size ? `<button type="button" class="pb-lib-status-pill pb-plug pb-size" title="${esc(d.size.title)}">${ICON.disk}<span>${esc(d.size.text)}</span></button>` : '') +
         (d.req ? `<span class="pb-lib-status-pill pb-req">${esc(d.req)}</span>` : '') +
-        (d.gift ? `<button type="button" class="pb-lib-status-pill pb-gift" title="${esc(d.gift.title)}">${ICON.gift}<span>${esc(d.gift.text)}</span></button>` : '') +
+        (d.gift ? `<button type="button" class="pb-lib-status-pill pb-plug pb-gift" title="${esc(d.gift.title)}">${ICON.gift}<span>${esc(d.gift.text)}</span></button>` : '') +
         '</div>' +
         `<h1 class="pb-lib-title">${esc(d.name || t('gameFallback'))}</h1>` +
         (metaLine ? `<div class="pb-lib-meta">${esc(metaLine)}</div>` : '') +
         (chips.length ? `<div class="pb-chips">${chips.join('')}</div>` : '') +
       '</div>';
     el.prepend(cap);
+    el.querySelector('.pb-size')?.addEventListener('click', () => sizeNode?.click());
     el.querySelector('.pb-gift')?.addEventListener('click', (e) => {
       const target = e.target.closest('svg') ? giftNode?.firstElementChild : giftNode?.querySelector(SEL.statLabel);
       target?.click();
@@ -1963,7 +1982,7 @@
   window.addEventListener('resize', onResize, { passive: true });
 
   const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows, .pb-page-ghost';
-  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}, ${SEL.heroReq}`;
+  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}, ${SIZE_SEL}, ${SEL.heroReq}, ${SEL.spotReview}, ${SEL.spotSummary}, ${SEL.spotNotice}`;
   const WATCHED_TARGET_SEL = `${SEL.left}, ${SEL.right}, ${SEL.content}, ${SEL.actFeed}, ${SEL.commGrid}, ${SEL.shotsTrack}`;
 
   let watchedHost = null;

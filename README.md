@@ -90,6 +90,19 @@ Taken in the Steam client set to Italian. Account details, friends and play time
 - **Shift+Tab overlay** – side deck (left, right or classic top bar) with session time, total playtime, achievements and network status, plus rounded panels for notes, browser and timer.
 - **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – nine colour presets plus a custom accent, three surfaces (Obsidian, OLED Pure, Twilight), Living Game Aura, header layout, trailer autoplay, hero background blur, community grid and performance options, library options including the compact game list.
 
+## Supported plugins
+Penumbra is developed and tested with these [Millennium plugins](https://steambrew.app/plugins). They work out of the box,
+with nothing to set up in the theme. All of them are optional: without a plugin, only its own information is missing.
+
+| Plugin | In Penumbra |
+|---|---|
+| [Extendium](https://github.com/BossSloth/Extendium) | With the SteamDB extension, Store pages show the all-time low in the deal card |
+| [Gratitude](https://github.com/BlythT/Gratitude-Millennium-Plugin) | A pill on the game page shows who gave you the game; click it for the details |
+| [HLTB for Steam](https://github.com/jcdoll/hltb-millennium-plugin) | HowLongToBeat times in their own card, in the library and in the Store |
+| [Player Count](https://github.com/swindlesmccoop/playercount-badge) | Live player count next to your playtime on the game page |
+| [Recent Chats](https://github.com/Alex979/Steam-Recent-Chats-plugin) | A chat button next to the friends search opens your recent conversations, in the style of the theme |
+| [Size on Disk](https://github.com/k0d13/steam-size-on-disk) | A pill on the game page shows the space used; click it for the installed files |
+
 ## Install
 1. Install [Millennium](https://steambrew.app).
 2. Clone or download this repository into `Steam/millennium/themes/Penumbra`.
