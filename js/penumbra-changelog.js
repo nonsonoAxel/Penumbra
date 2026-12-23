@@ -2,6 +2,14 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.1.6',
+    date: '2026-12-23',
+    title: { en: 'New moon', it: 'Luna nuova' },
+    items: [
+      ['new', { en: 'Penumbra has its own icon, an eclipse in your accent color. You see it here in the settings, and at startup if you have no Steam avatar.', it: 'Penumbra ha un’icona tutta sua, un’eclissi nel colore che hai scelto. La vedi qui nelle impostazioni, e all’avvio se non hai un avatar su Steam.' }],
+    ],
+  },
+  {
     version: '1.1.5',
     date: '2026-12-23',
     title: { en: 'Room for everyone', it: 'Un posto per tutti' },

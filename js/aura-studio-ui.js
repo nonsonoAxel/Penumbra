@@ -108,7 +108,7 @@
       kind_new: 'New',
       kind_better: 'Improved',
       kind_fix: 'Fixed',
-      brandSub: 'Version 1.1.5 · Studio',
+      brandSub: 'Version 1.1.6 · Studio',
       searchPlaceholder: 'Search settings…',
       resetAll: 'Reset all',
       confirmReset: 'Confirm reset',
@@ -247,7 +247,7 @@
       kind_new: 'Nuovo',
       kind_better: 'Migliorato',
       kind_fix: 'Corretto',
-      brandSub: 'Versione 1.1.5 · Studio',
+      brandSub: 'Versione 1.1.6 · Studio',
       searchPlaceholder: 'Cerca impostazioni…',
       resetAll: 'Ripristina tutto',
       confirmReset: 'Conferma ripristino',
@@ -311,7 +311,7 @@
     video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
     grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
     key: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>`,
-    penumbra: `<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 5.2h4.8l2.9 3.5-2.4 2.6L3.5 5.2Z" fill="#fff"/><path d="M10 5.2h4l-2 2.4-2-2.4Z" fill="var(--aura-accent,#c084fc)"/><path d="M15.8 5.2h4.7L9.8 16.5h2.8l1.8 2.3H3.5L15.8 5.2Z" fill="#fff"/><path d="M13.1 14.4 15.4 12l5.1 6.8h-4.1l-3.3-4.4Z" fill="var(--aura-accent,#c084fc)"/></svg>`,
+    penumbra: `<svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="pb-mark-studio" x1="3" y1="5" x2="22" y2="18" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="#fff"/><stop offset=".5" style="stop-color:var(--aura-accent,#c084fc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--aura-accent,#c084fc) 35%,#0b0a12)"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#pb-mark-studio)"/><circle cx="13.3" cy="12.65" r="9.15" fill="#050409"/></svg>`,
   };
 
   const TABS = [

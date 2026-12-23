@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/logo.png" alt="Penumbra logo" width="96">
+
 ### Steam, redesigned from the library to the overlay
 
 Penumbra gives the library, Store, profiles, friends and Steam's own windows one dark glass style.

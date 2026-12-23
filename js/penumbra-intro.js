@@ -21,8 +21,8 @@
   const shared = (() => { try { return window.opener || window; } catch { return window; } })();
   const IT = /^it/i.test(String(shared.LocalizationManager?.m_strLanguage || navigator.language || ''));
   const MARK =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 5.2h4.8l2.9 3.5-2.4 2.6L3.5 5.2Z" fill="#fff"/><path d="M10 5.2h4l-2 2.4-2-2.4Z" fill="var(--aura-accent,#c084fc)"/>' +
-    '<path d="M15.8 5.2h4.7L9.8 16.5h2.8l1.8 2.3H3.5L15.8 5.2Z" fill="#fff"/><path d="M13.1 14.4 15.4 12l5.1 6.8h-4.1l-3.3-4.4Z" fill="var(--aura-accent,#c084fc)"/></svg>';
+    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="pb-mark-intro" x1="3" y1="5" x2="22" y2="18" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="#fff"/><stop offset=".5" style="stop-color:var(--aura-accent,#c084fc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--aura-accent,#c084fc) 35%,#0b0a12)"/></linearGradient></defs>' +
+    '<circle cx="12" cy="12" r="11" fill="url(#pb-mark-intro)"/><circle cx="13.3" cy="12.65" r="9.15" fill="#050409"/></svg>';
 
   const settings = () => { try { return JSON.parse(localStorage.getItem('aura-settings-v1') || '{}') || {}; } catch { return {}; } };
   const version = () => { try { return String(shared.PLUGIN_LIST?.core?.activeTheme?.data?.version || ''); } catch { return ''; } };

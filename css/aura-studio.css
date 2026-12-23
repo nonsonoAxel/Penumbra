@@ -146,8 +146,9 @@ html.aura-studio-popup .aura-studio-head {
 }
 
 .aura-studio-mark svg {
-  width: 21px;
-  height: 21px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--aura-accent, #c084fc) 60%, transparent));
 }
 
 .aura-studio-brand-text {
