@@ -2,6 +2,17 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.1.5',
+    date: '2026-12-23',
+    title: { en: 'Room for everyone', it: 'Un posto per tutti' },
+    items: [
+      ['new', { en: 'With the Size on Disk plugin, the game page shows how much space a game takes. Click it for the installed files.', it: 'Con il plugin Size on Disk, la pagina del gioco mostra quanto spazio occupa. Un clic apre i file installati.' }],
+      ['new', { en: 'With the Recent Chats plugin, a button next to the friends search opens your latest conversations.', it: 'Con il plugin Recent Chats, un pulsante accanto alla ricerca degli amici apre le ultime conversazioni.' }],
+      ['fix', { en: 'On the game page, the review question no longer breaks when the post-game summary is there too. The same goes for new DLC and playtest notices.', it: 'Nella pagina del gioco la richiesta di recensione non si rompe più quando c’è anche il riepilogo post partita. Lo stesso vale per gli avvisi di nuovi DLC e playtest.' }],
+      ['fix', { en: 'In narrow windows, the arrows of the post-game summary no longer sit on top of the close button.', it: 'Nelle finestre strette, le frecce del riepilogo post partita non finiscono più sopra la X.' }],
+    ],
+  },
+  {
     version: '1.1.4',
     date: '2026-12-23',
     title: { en: 'Unwrapped', it: 'Regali scartati' },
