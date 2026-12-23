@@ -577,10 +577,11 @@
     const price = txt(top?.querySelector('b'));
     if (!/\d/.test(price)) return null;
     const line = txt(top.parentElement?.querySelector('.steamdb_prices_bottom'));
-    const raw = (line.match(/(?:last )?on ([^(]+)/) || [])[1]?.trim() || '';
+    const raw = (line.match(/\bon ([^(]+)/) || [])[1]?.trim() || '';
     const dt = raw ? new Date(raw) : null;
     const last = dt && !isNaN(dt) ? dt.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }) : raw;
-    return { price, times: (line.match(/(\d+)\s+times/) || [])[1] || '', last };
+    // SteamDB writes in the browser's language: only English is read, any other is shown as it is, without "(3 days ago)"
+    return { price, times: (line.match(/(\d+)\s+times/) || [])[1] || '', last, note: raw ? '' : line.replace(/\s*\([^()]*\)(?!.*\()/, '') };
   }
 
   function dealCard(d) {
@@ -602,7 +603,7 @@
       row.hidden = false;
       row.classList.toggle('is-at', at);
       $('dd', row).innerHTML =
-        (at ? `<b>${esc(t('lowestEver'))}</b>` : esc(low.price)) + (low.last ? `<small>${esc(t('seenOn')(at, low.last, Number(low.times) || 0))}</small>` : '');
+        (at ? `<b>${esc(t('lowestEver'))}</b>` : esc(low.price)) + (low.last || low.note ? `<small>${esc(low.last ? t('seenOn')(at, low.last, Number(low.times) || 0) : low.note)}</small>` : '');
     };
     card._update();
     return card;

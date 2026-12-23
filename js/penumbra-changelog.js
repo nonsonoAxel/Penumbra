@@ -2,6 +2,14 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.2.1',
+    date: '2026-12-23',
+    title: { en: 'In every language', it: 'In ogni lingua' },
+    items: [
+      ['fix', { en: 'In the Store, the all-time low from the SteamDB extension now shows its date when SteamDB is not in English too.', it: 'Nel Negozio, il minimo storico dell’estensione SteamDB ora mostra la data anche quando SteamDB non è in inglese.' }],
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-12-23',
     title: { en: 'On the side', it: 'Di lato' },

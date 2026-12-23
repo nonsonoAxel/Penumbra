@@ -32,7 +32,7 @@ Cover, Play button and stats stay together at the top. Achievements, news, DLC a
 <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/game.jpg" alt="Game page with cover, Play button, achievements and an enlarged HowLongToBeat card" width="100%">
 
 ## The price and the deal at a glance
-Store pages open with the trailer. The price is on the Buy button, and one card shows what you save, when the sale ends and the all-time low.
+Store pages open with the trailer. The price is on the Buy button, and one card shows what you save and when the sale ends, plus the all-time low if you use the SteamDB extension.
 
 <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/store.jpg" alt="Store page with the Buy button and the deal card enlarged" width="100%">
 
