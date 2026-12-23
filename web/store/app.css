@@ -1699,14 +1699,13 @@ html.pb-app .game_area_dlc_row + .game_area_dlc_row { border-top: 1px solid var(
 
 /* ---------- "La tua attivita'": stats buttons in the card header, then the review composer (avatar + one box: text, options, vote and publish) ---------- */
 html.pb-app #pb-sec-owned :is(hr, .game_area_play_stats > hr) { display: none !important; }
-html.pb-app #pb-sec-owned { position: relative; }
-html.pb-app #pb-sec-owned .game_area_play_stats { position: static !important; border-top: 0 !important; margin-top: 0 !important; }
-@media (max-width: 1120px) {
-  html.pb-app #pb-sec-owned #review_create { margin-top: 14px !important; }
-}
+html.pb-app #pb-sec-owned { position: relative; --pb-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 10h4v11H2zM8 10l4-8c1.6 0 2.7 1.3 2.4 2.8L13.6 9H20c1.3 0 2.1 1.1 1.9 2.3l-1.4 7.6c-.2 1.1-1 1.8-2.1 1.8H8z'/%3E%3C/svg%3E"); }
+html.pb-app #pb-sec-owned .game_area_play_stats { position: static !important; max-width: none !important; border-top: 0 !important; margin-top: 0 !important; }
+/* #pb-app: these must beat the two-id reset above */
+#pb-app #pb-sec-owned .game_area_play_stats .details_block:not(.hours_played) { margin-bottom: 14px !important; }
 html.pb-app #pb-sec-owned .details_block a { margin: 0 !important; font-family: var(--aura-font-sans, "Poppins", sans-serif) !important; font-size: 12px !important; }
-@media (min-width: 1121px) {
-  html.pb-app #pb-sec-owned .game_area_play_stats > .details_block:not(.hours_played) { position: absolute; top: 13px; right: 18px; margin: 0 !important; }
+@media (min-width: 760px) {
+  #pb-app #pb-sec-owned .game_area_play_stats .details_block:not(.hours_played) { position: absolute; top: 13px; right: 18px; margin: 0 !important; }
 }
 html.pb-app #pb-sec-owned #review_create {
   display: grid !important;
@@ -1716,7 +1715,7 @@ html.pb-app #pb-sec-owned #review_create {
   max-width: none !important;
   padding: 0 !important;
 }
-html.pb-app #pb-sec-owned #review_create > h2 { grid-column: 1 / -1; margin: 0 0 2px !important; padding: 0 !important; border: 0 !important; font-size: 14px !important; font-weight: 600 !important; }
+html.pb-app #pb-sec-owned #review_create > h2 { grid-column: 1 / -1; margin: 0 0 2px !important; padding: 0 190px 0 0 !important; border: 0 !important; font-size: 14px !important; font-weight: 600 !important; }
 html.pb-app #pb-sec-owned #review_create > p#review_describe { grid-column: 1 / -1; margin: 0 0 14px !important; color: var(--pb-muted) !important; font-size: 12.5px !important; line-height: 1.5; }
 html.pb-app #pb-sec-owned #review_create > .avatar_block { grid-column: 1; height: auto !important; }
 html.pb-app #pb-sec-owned #review_create .avatar_block .avatar { float: none; width: 48px; height: 48px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; border-radius: var(--pb-r-ui); overflow: hidden; }
@@ -1744,7 +1743,7 @@ html.pb-app #pb-sec-owned #review_create :is(.review_controls, .review_controls_
 html.pb-app #pb-sec-owned #review_create .review_controls { display: flex; flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 10px 22px; padding: 12px 16px !important; border-top: 1px solid var(--pb-rim) !important; }
 html.pb-app #pb-sec-owned #review_create .review_controls_subctn { display: contents !important; }
 html.pb-app #pb-sec-owned #review_create .controlblock { display: flex !important; float: none !important; align-items: center; gap: 8px; margin: 0 !important; padding: 0 !important; color: var(--aura-text, #f2f5fa); font-size: 12.5px; line-height: 1.4; }
-html.pb-app #pb-sec-owned #review_create .controlblock.formattinghelp { margin-left: auto !important; }
+html.pb-app #pb-sec-owned #review_create .controlblock.formattinghelp { position: absolute; top: 1px; right: 0; }
 html.pb-app #pb-sec-owned #review_create .controltext { color: var(--pb-muted); }
 /* Vote on the left, publish on the right */
 html.pb-app #pb-sec-owned #review_create .review_controls_row { display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 12px 16px !important; border-top: 1px solid var(--pb-rim) !important; }
@@ -1757,7 +1756,19 @@ html.pb-app #pb-sec-owned #review_create .dselect_container :is(.trigger, .activ
   color: #fff !important; font: 600 12px/32px var(--aura-font-sans, "Poppins", sans-serif) !important; text-align: left; box-shadow: none !important; cursor: pointer;
 }
 html.pb-app #pb-sec-owned #review_create .dselect_container :is(.trigger:hover, .activetrigger) { background-color: rgba(255, 255, 255, 0.14) !important; }
-html.pb-app #pb-sec-owned #review_create input[type="checkbox"] { accent-color: var(--pb-accent); width: 16px; height: 16px; margin: 0; flex: none; }
+html.pb-app #pb-sec-owned #review_create .dselect_container .trigger::after { content: none !important; } /* Steam's own arrow */
+/* Open menu: Steam places .dropcontainer (a popover) under the button, the list hangs from it */
+html.pb-app #pb-sec-owned #review_create .dropcontainer { margin: 0; border: 0 !important; }
+html.pb-app #pb-sec-owned #review_create .dropcontainer > ul.dropdownvisible {
+  top: 4px !important; left: 0 !important; box-sizing: border-box; width: 100% !important; min-width: max-content; max-height: 264px; padding: 5px !important; overflow: hidden auto;
+  border-radius: var(--pb-r-ui); background: #262b36 !important; box-shadow: inset 0 0 0 1px var(--pb-rim), 0 14px 34px rgba(0, 0, 0, 0.5) !important;
+}
+html.pb-app #pb-sec-owned #review_create .dropcontainer li a { padding: 0 10px !important; border-radius: 7px; background: none !important; color: var(--aura-text, #f2f5fa) !important; font: 500 12.5px/30px var(--aura-font-sans, "Poppins", sans-serif) !important; text-decoration: none; }
+html.pb-app #pb-sec-owned #review_create .dropcontainer li a:is(:hover, .highlighted_selection) { background: color-mix(in srgb, var(--pb-accent) 26%, transparent) !important; color: #fff !important; }
+html.pb-app #pb-sec-owned #review_create input[type="checkbox"] { appearance: none; width: 17px; height: 17px; margin: 0; flex: none; border: 0; border-radius: 5px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28); cursor: pointer; }
+html.pb-app #pb-sec-owned #review_create input[type="checkbox"]:hover { box-shadow: inset 0 0 0 1.5px var(--pb-accent); }
+html.pb-app #pb-sec-owned #review_create input[type="checkbox"]:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }
+html.pb-app #pb-sec-owned #review_create input[type="checkbox"]:checked { box-shadow: none; background: var(--pb-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.4 2.4 4.6-5' fill='none' stroke='%2314161d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
 html.pb-app #pb-sec-owned #review_create .review_control_didyouenjoy { margin: 0; color: var(--aura-text, #f2f5fa); font-size: 13px; font-weight: 600; }
 html.pb-app #pb-sec-owned #review_create #VoteUpDownBtnCtn { display: flex !important; gap: 8px; }
 html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) {
@@ -1771,8 +1782,7 @@ html.pb-app #pb-sec-owned #review_create #VoteDownBtn:is(.btn_active, .active) {
 html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) span { display: inline-flex; align-items: center; gap: 8px; padding: 0 !important; line-height: 1 !important; background: none !important; }
 html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) .ico18 {
   width: 18px; height: 18px; filter: none !important; background: #4cc552 !important;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 10h4v11H2zM8 10l4-8c1.6 0 2.7 1.3 2.4 2.8L13.6 9H20c1.3 0 2.1 1.1 1.9 2.3l-1.4 7.6c-.2 1.1-1 1.8-2.1 1.8H8z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 10h4v11H2zM8 10l4-8c1.6 0 2.7 1.3 2.4 2.8L13.6 9H20c1.3 0 2.1 1.1 1.9 2.3l-1.4 7.6c-.2 1.1-1 1.8-2.1 1.8H8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: var(--pb-thumb) center / contain no-repeat; mask: var(--pb-thumb) center / contain no-repeat;
 }
 html.pb-app #pb-sec-owned #review_create #VoteDownBtn .ico18 { background: #f0494f !important; transform: rotate(180deg) scaleX(-1); }
 html.pb-app #pb-sec-owned #review_create #recommendation_submit {
@@ -1782,6 +1792,22 @@ html.pb-app #pb-sec-owned #review_create #recommendation_submit {
 }
 html.pb-app #pb-sec-owned #review_create #recommendation_submit:hover { filter: brightness(1.08); }
 html.pb-app #pb-sec-owned #review_create #recommendation_submit span { padding: 0 16px !important; background: none !important; font-size: 13.5px; font-weight: 700; line-height: 38px !important; }
+/* Already reviewed: date, helpful count, then the same box with the vote and the two actions */
+#pb-app #recommendation_success .reviewDate { padding: 0 !important; border: 0 !important; color: #fff !important; font-size: 14px !important; font-weight: 600; line-height: 1.4; }
+#pb-app #recommendation_success .review_box > .header { margin: 2px 0 0 !important; padding: 0 !important; color: var(--pb-muted) !important; font-size: 12.5px !important; line-height: 1.5; }
+#pb-app #recommendation_success .review_posted_ctn {
+  display: flex !important; flex-flow: row wrap; align-items: center; gap: 12px 20px; margin: 14px 0 0 !important; padding: 14px 16px !important;
+  border-radius: var(--pb-r-ui); background: var(--aura-surface, #20242d); box-shadow: inset 0 0 0 1px var(--pb-rim);
+}
+#pb-app #recommendation_success .review_contents { display: flex !important; flex: 1 1 330px; align-items: center; gap: 14px; width: auto !important; min-width: 0; margin: 0 !important; padding: 0 !important; }
+#pb-app #recommendation_success .thumb { position: relative; float: none !important; flex: none; width: 44px !important; height: 44px !important; margin: 0 !important; border-radius: var(--pb-r-ui); --pb-vote: #4cc552; background: color-mix(in srgb, var(--pb-vote) 18%, transparent); }
+#pb-app #recommendation_success .thumb:has(img[src*="thumbsDown"]) { --pb-vote: #f0494f; }
+#pb-app #recommendation_success .thumb img { opacity: 0; }
+#pb-app #recommendation_success .thumb::after { content: ""; position: absolute; inset: 11px; background: var(--pb-vote); -webkit-mask: var(--pb-thumb) center / contain no-repeat; mask: var(--pb-thumb) center / contain no-repeat; }
+#pb-app #recommendation_success .thumb:has(img[src*="thumbsDown"])::after { transform: scaleY(-1); }
+#pb-app #recommendation_success .reviewPostedDescription { flex: 1; min-width: 0; width: auto !important; margin: 0 !important; padding: 0 !important; color: var(--aura-text, #f2f5fa) !important; font-size: 13px !important; line-height: 1.5; }
+#pb-app #recommendation_success .review_controls_right { display: flex !important; flex-wrap: wrap; gap: 8px; width: auto !important; margin: 0 !important; padding: 0 !important; float: none !important; }
+#pb-app #recommendation_success .review_controls_right a { margin: 0 !important; }
 
 /* ---------- Acquista card: flat VR notice (stable [data-featuretarget] hook, zero hashed classes), flat play row & DLC chips ---------- */
 html.pb-app #pb-sec-buy #purchase_note { margin: 0 0 12px !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; }

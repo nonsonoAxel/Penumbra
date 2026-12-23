@@ -256,6 +256,7 @@
   const W = (() => { try { return window.opener?.appStore ? window.opener : window; } catch { return window; } })();
 
   const ICON = {
+    gift: '<svg viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5zM12 7h4.5A2.5 2.5 0 1 0 14 4.5z"/></svg>',
     over: '<svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h12"/></svg>',
     ach: '<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 21h8M10 17h4v4h-4z"/></svg>',
     friends: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -750,6 +751,26 @@
     return null;
   }
 
+  // Gratitude plugin: its badge sits in Steam's stats row, which this page replaces. Mirror it as a pill; clicks go back to the plugin
+  const GIFT_SEL = '#injection-gifted-badge > [aria-label]';
+  let giftNode = null;
+  const giftMo = new MutationObserver(() => schedule(false));
+  function readGift(bar) {
+    const n = bar?.querySelector(GIFT_SEL) || null;
+    if (n !== giftNode) {
+      giftMo.disconnect();
+      giftNode = n;
+      if (n) giftMo.observe(n, { attributes: true, attributeFilter: ['aria-label'] });
+    }
+    if (!n) return null;
+    const label = txt(n.querySelector(SEL.statLabel));
+    const date = txt(n.querySelector(SEL.statValue));
+    if (!/\d/.test(date)) return null;
+    const tip = (n.getAttribute('aria-label') || '').slice(`${label}, ${date}. `.length).trim();
+    // No giver recorded: the tooltip is an instruction, too long for a pill
+    return { text: !tip || /^(click|clicca) /i.test(tip) ? label : tip, title: `${tip || label} · ${date}` };
+  }
+
   function readGameData(page, main, bar) {
     const appid = activeAppId || routeAppId();
     let ov = null;
@@ -808,6 +829,7 @@
       players: /\d/.test(playersRaw) ? playersRaw : '',
       hltb: hltbRaw && !hltbRaw.none ? hltbRaw : null,
       heroImg,
+      gift: readGift(bar),
     };
   }
 
@@ -855,7 +877,7 @@
     if (d.deckLabel) chips.push(`<span class="pb-chip">Steam Deck: ${esc(d.deckLabel)}</span>`);
     for (const x of (f?.feats || []).slice(0, 3)) chips.push(`<span class="pb-chip">${esc(x)}</span>`);
     const capKey = [d.appid, ...d.covers].join('|');
-    const sig = [capKey, d.name, metaLine, d.installed, chips.join('')].join('|');
+    const sig = [capKey, d.name, metaLine, d.installed, d.gift?.title, chips.join('')].join('|');
     if (el.dataset.pbSig === sig) return;
     el.dataset.pbSig = sig;
     // Same cover: keep the node, so late store facts do not load the image again
@@ -863,12 +885,18 @@
     el.dataset.pbCap = capKey;
     el.innerHTML =
       '<div class="pb-lib-id-main">' +
-        `<div class="pb-lib-id-top"><span class="pb-lib-status-pill${d.installed ? ' is-inst' : ''}">${esc(d.installed ? t('installed') : t('inLibrary'))}</span></div>` +
+        `<div class="pb-lib-id-top"><span class="pb-lib-status-pill${d.installed ? ' is-inst' : ''}">${esc(d.installed ? t('installed') : t('inLibrary'))}</span>` +
+        (d.gift ? `<button type="button" class="pb-lib-status-pill pb-gift" title="${esc(d.gift.title)}">${ICON.gift}<span>${esc(d.gift.text)}</span></button>` : '') +
+        '</div>' +
         `<h1 class="pb-lib-title">${esc(d.name || t('gameFallback'))}</h1>` +
         (metaLine ? `<div class="pb-lib-meta">${esc(metaLine)}</div>` : '') +
         (chips.length ? `<div class="pb-chips">${chips.join('')}</div>` : '') +
       '</div>';
     el.prepend(cap);
+    el.querySelector('.pb-gift')?.addEventListener('click', (e) => {
+      const target = e.target.closest('svg') ? giftNode?.firstElementChild : giftNode?.querySelector(SEL.statLabel);
+      target?.click();
+    });
   }
 
   function navStats(d) {
@@ -1931,7 +1959,7 @@
   window.addEventListener('resize', onResize, { passive: true });
 
   const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows, .pb-page-ghost';
-  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}`;
+  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}`;
   const WATCHED_TARGET_SEL = `${SEL.left}, ${SEL.right}, ${SEL.content}, ${SEL.actFeed}, ${SEL.commGrid}, ${SEL.shotsTrack}`;
 
   let watchedHost = null;
@@ -2089,6 +2117,7 @@
 
   window.__PENUMBRA_LIB_CLEANUP__ = () => {
     mo.disconnect();
+    giftMo.disconnect();
     bootMo?.disconnect();
     ro.disconnect();
     roShots.disconnect();
