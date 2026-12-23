@@ -121,6 +121,7 @@ html.pb-lib .aqfOaplliDM- .tBc3IiNaaho- ._1SO3fzpXZMg- > img.oAbYPcN6xMk- {
 }
 
 html.pb-lib .aqfOaplliDM- .tBc3IiNaaho- .C-aKiFBaz1Q-,
+html.pb-lib .aqfOaplliDM- ._6YJu921-BwU-, /* name drawn by Steam when a game has no logo */
 html.pb-lib .aqfOaplliDM- .tBc3IiNaaho- .hltb-info {
   display: none !important;
 }
@@ -224,6 +225,8 @@ html.pb-lib .e7kJUePEtDg- > .HXrEg6CEJKI- {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 14px 28px -14px rgba(0, 0, 0, 0.85);
 }
 .pb-lib-cap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pb-lib-cap.pb-cap-icon { display: grid; place-items: center; }
+.pb-lib-cap.pb-cap-icon img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; }
 
 .pb-lib-id-main { min-width: 0; padding-bottom: 4px; }
 .pb-lib-id-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }

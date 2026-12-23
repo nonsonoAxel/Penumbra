@@ -219,7 +219,9 @@
     const rows = $$('#userReviews .user_reviews_summary_row');
     const allRow = rows.find((r) => r.hasAttribute('itemprop')) || rows[rows.length - 1];
     rows.forEach(reviewRow);
-    const box = $$('#game_area_purchase .game_area_purchase_game').find((b) => !b.closest('.demo_above_purchase'));
+    // Bundles can come first ("complete your collection") and Steam recalculates their price after load: never the game's price
+    const boxes = $$('#game_area_purchase .game_area_purchase_game').filter((b) => !b.closest('.demo_above_purchase'));
+    const box = boxes.find((b) => !b.closest('[data-ds-bundleid]')) || boxes[0];
     const ach = txt($('#achievement_block .block_title')).match(/\d[\d.]*/);
     const headerImg = $('.game_header_image_full')?.src || '';
     return {
@@ -553,7 +555,7 @@
     return wrapEl.childElementCount ? wrapEl : null;
   }
 
-  // First number in the text. Some currencies group thousands with a space ("17 999₸"); Swiss prices write no cents as "--"
+  // First number in the text. Some currencies group thousands with a space ("17 999₸"); round prices can end in "--" (no cents)
   const NUM_RE = /\d(?:[\d.,\s]*\d)?(?:[.,]--)?/;
   const cents = (p) => {
     const m = String(p).match(NUM_RE);

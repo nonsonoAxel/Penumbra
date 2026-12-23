@@ -755,8 +755,10 @@
     let ov = null;
     try { ov = appid ? W.appStore.GetAppOverviewByAppID(appid) : null; } catch {}
     const facts = appid ? storeFacts(appid) : null;
-    let cover = '';
-    try { cover = ov ? safeImgUrl(W.appStore.GetVerticalCapsuleURLForApp(ov) || '') : ''; } catch {}
+    let covers = [];
+    try {
+      if (ov) covers = [...((ov.rt_custom_image_mtime && W.appStore.GetCustomVerticalCapsuleURLs?.(ov)) || []), W.appStore.GetVerticalCapsuleURLForApp(ov)].map(safeImgUrl).filter(Boolean);
+    } catch {}
     let achRaw = '', playersRaw = '';
     if (bar) {
       for (const s of bar.querySelectorAll(SEL.stat)) {
@@ -789,7 +791,7 @@
       appid,
       isRealSteamApp,
       name: ov?.display_name || '',
-      cover,
+      covers,
       minutes: Number(ov?.minutes_playtime_forever || 0),
       lastPlayed: Number(ov?.rt_last_time_played || 0),
       purchased: Number(ov?.rt_purchased_time || 0),
@@ -818,6 +820,32 @@
     return el;
   }
 
+  function appIconUrl(appid) {
+    try {
+      const u = W.appStore.GetIconURLForApp(W.appStore.GetAppOverviewByAppID(appid)) || '';
+      return /^data:image\/[\w.+-]+;base64,/.test(u) ? u : safeImgUrl(u);
+    } catch { return ''; }
+  }
+  // Cover: custom art, then Steam's capsule. When none loads (non-Steam shortcuts, tools) the game icon takes its place
+  function buildCap(d) {
+    const cap = document.createElement('div');
+    cap.className = 'pb-lib-cap';
+    const img = document.createElement('img');
+    img.alt = '';
+    let i = 0;
+    const next = () => {
+      if (i < d.covers.length) { img.src = d.covers[i++]; return; }
+      const icon = cap.classList.contains('pb-cap-icon') ? '' : appIconUrl(d.appid);
+      if (!icon) { img.remove(); return; }
+      cap.classList.add('pb-cap-icon');
+      img.src = icon;
+    };
+    img.addEventListener('error', next);
+    cap.append(img);
+    next();
+    return cap;
+  }
+
   function renderIdentity(page, d) {
     const el = ensureChild(page, 'pb-lib-id-left', 'div', true);
     const f = d.facts;
@@ -826,17 +854,21 @@
     if (d.reviewLabel && d.reviewPct) chips.push(`<span class="pb-chip pb-chip-rev is-${d.reviewTone}"><i></i>${esc(d.reviewLabel)} · ${Number(d.reviewPct)}%</span>`);
     if (d.deckLabel) chips.push(`<span class="pb-chip">Steam Deck: ${esc(d.deckLabel)}</span>`);
     for (const x of (f?.feats || []).slice(0, 3)) chips.push(`<span class="pb-chip">${esc(x)}</span>`);
-    const sig = [d.appid, d.name, d.cover, metaLine, d.installed, chips.join('')].join('|');
+    const capKey = [d.appid, ...d.covers].join('|');
+    const sig = [capKey, d.name, metaLine, d.installed, chips.join('')].join('|');
     if (el.dataset.pbSig === sig) return;
     el.dataset.pbSig = sig;
+    // Same cover: keep the node, so late store facts do not load the image again
+    const cap = (el.dataset.pbCap === capKey && el.querySelector(':scope > .pb-lib-cap')) || buildCap(d);
+    el.dataset.pbCap = capKey;
     el.innerHTML =
-      `<div class="pb-lib-cap">${d.cover ? `<img src="${esc(d.cover)}" alt="">` : ''}</div>` +
       '<div class="pb-lib-id-main">' +
         `<div class="pb-lib-id-top"><span class="pb-lib-status-pill${d.installed ? ' is-inst' : ''}">${esc(d.installed ? t('installed') : t('inLibrary'))}</span></div>` +
         `<h1 class="pb-lib-title">${esc(d.name || t('gameFallback'))}</h1>` +
         (metaLine ? `<div class="pb-lib-meta">${esc(metaLine)}</div>` : '') +
         (chips.length ? `<div class="pb-chips">${chips.join('')}</div>` : '') +
       '</div>';
+    el.prepend(cap);
   }
 
   function navStats(d) {
