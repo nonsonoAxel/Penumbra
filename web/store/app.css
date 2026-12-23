@@ -1701,7 +1701,9 @@ html.pb-app .game_area_dlc_row + .game_area_dlc_row { border-top: 1px solid var(
 html.pb-app #pb-sec-owned :is(hr, .game_area_play_stats > hr) { display: none !important; }
 html.pb-app #pb-sec-owned { position: relative; }
 html.pb-app #pb-sec-owned .game_area_play_stats { position: static !important; border-top: 0 !important; margin-top: 0 !important; }
-html.pb-app #pb-sec-owned .details_block:not(.hours_played) { margin: 0 0 14px !important; }
+@media (max-width: 1120px) {
+  html.pb-app #pb-sec-owned #review_create { margin-top: 14px !important; }
+}
 html.pb-app #pb-sec-owned .details_block a { margin: 0 !important; font-family: var(--aura-font-sans, "Poppins", sans-serif) !important; font-size: 12px !important; }
 @media (min-width: 1121px) {
   html.pb-app #pb-sec-owned .game_area_play_stats > .details_block:not(.hours_played) { position: absolute; top: 13px; right: 18px; margin: 0 !important; }
