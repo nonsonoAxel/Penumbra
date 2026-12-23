@@ -92,8 +92,7 @@ Taken in the Steam client set to Italian. Account details, friends and play time
 
 ## Install
 1. Install [Millennium](https://steambrew.app).
-2. Clone or download this repository into `Steam/millennium/themes/Penumbra`
-   (or `Steam/steamui/skins/Penumbra` on older Millennium builds).
+2. Clone or download this repository into `Steam/millennium/themes/Penumbra`.
 3. Select **Penumbra** in Millennium → Themes and restart Steam.
 
 ## Credits
