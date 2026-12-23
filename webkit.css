@@ -1784,3 +1784,6 @@ html [role="navigation"].Panel form[role="search"] button[type="submit"] {
 html body.v6.search_page .page_content { width: min(1760px, calc(100vw - 96px)) !important; max-width: 100% !important; margin-inline: auto !important; box-sizing: border-box; }
 html body.v6.search_page .page_content .leftcol.large { width: calc(100% - 335px) !important; }
 html body.v6.search_page .page_content .rightcol { width: 320px !important; }
+
+/* Suggestions while typing: a bundle's struck-out base discount pushed the final price out of the row */
+a.QHiQcR8jG10- .lhAo55IfauA- { display: none !important; }

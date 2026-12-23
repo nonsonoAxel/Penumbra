@@ -249,6 +249,10 @@ html.pb-lib .e7kJUePEtDg- > .HXrEg6CEJKI- {
   color: #fff;
 }
 
+/* "VR required" / "Controller required": Steam's own tag ends up under the play card, the pill replaces it */
+html.pb-lib .i9KcRmbfbvg- .DV5pu4qeJ1o- { display: none !important; }
+.pb-lib-status-pill.pb-req { color: #ffd86b; box-shadow: inset 0 0 0 1px rgba(255, 216, 107, 0.45); }
+
 .pb-lib-status-pill.pb-gift { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
 .pb-lib-status-pill.pb-gift:hover { background: rgba(38, 43, 58, 0.92); }
 .pb-lib-status-pill.pb-gift:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }

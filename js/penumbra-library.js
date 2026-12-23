@@ -190,6 +190,8 @@
     // Hero
     heroCap: '.tBc3IiNaaho- .i9KcRmbfbvg-',
     heroImg: '.tBc3IiNaaho- img',
+    // Steam's "VR required" / "Controller required" tag, over the hero image
+    heroReq: '.DV5pu4qeJ1o- .ofxuggQxNBw-',
     // Play bar & sticky header
     bar: '.Aq5NYlWgszU-.xs-pwV5Sklo-',
     barCard: '.gQL2XzFZqMo-',
@@ -829,6 +831,7 @@
       players: /\d/.test(playersRaw) ? playersRaw : '',
       hltb: hltbRaw && !hltbRaw.none ? hltbRaw : null,
       heroImg,
+      req: txt(main?.querySelector(SEL.heroReq)),
       gift: readGift(bar),
     };
   }
@@ -877,7 +880,7 @@
     if (d.deckLabel) chips.push(`<span class="pb-chip">Steam Deck: ${esc(d.deckLabel)}</span>`);
     for (const x of (f?.feats || []).slice(0, 3)) chips.push(`<span class="pb-chip">${esc(x)}</span>`);
     const capKey = [d.appid, ...d.covers].join('|');
-    const sig = [capKey, d.name, metaLine, d.installed, d.gift?.title, chips.join('')].join('|');
+    const sig = [capKey, d.name, metaLine, d.installed, d.req, d.gift?.title, chips.join('')].join('|');
     if (el.dataset.pbSig === sig) return;
     el.dataset.pbSig = sig;
     // Same cover: keep the node, so late store facts do not load the image again
@@ -886,6 +889,7 @@
     el.innerHTML =
       '<div class="pb-lib-id-main">' +
         `<div class="pb-lib-id-top"><span class="pb-lib-status-pill${d.installed ? ' is-inst' : ''}">${esc(d.installed ? t('installed') : t('inLibrary'))}</span>` +
+        (d.req ? `<span class="pb-lib-status-pill pb-req">${esc(d.req)}</span>` : '') +
         (d.gift ? `<button type="button" class="pb-lib-status-pill pb-gift" title="${esc(d.gift.title)}">${ICON.gift}<span>${esc(d.gift.text)}</span></button>` : '') +
         '</div>' +
         `<h1 class="pb-lib-title">${esc(d.name || t('gameFallback'))}</h1>` +
@@ -1959,7 +1963,7 @@
   window.addEventListener('resize', onResize, { passive: true });
 
   const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows, .pb-page-ghost';
-  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}`;
+  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}, ${SEL.heroReq}`;
   const WATCHED_TARGET_SEL = `${SEL.left}, ${SEL.right}, ${SEL.content}, ${SEL.actFeed}, ${SEL.commGrid}, ${SEL.shotsTrack}`;
 
   let watchedHost = null;
