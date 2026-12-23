@@ -860,18 +860,6 @@ html.pb-ready .page_content_ctn > :is(.related_items_ctn, .review_ctn) > .page_c
 
 @media (max-width: 1120px) {
   .pb-nav-stats { display: none !important; }
-  html.pb-app #pb-sec-owned #review_create {
-    grid-template-columns: 72px minmax(0, 1fr) !important;
-  }
-  html.pb-app #pb-sec-owned #review_create .avatar_block .avatar,
-  html.pb-app #pb-sec-owned #review_create .avatar_block .avatar img {
-    width: 72px !important;
-    height: 72px !important;
-  }
-  html.pb-app #pb-sec-owned #review_create .controls {
-    grid-column: 1 / -1 !important;
-    grid-row: 4 !important;
-  }
 }
 
 .pb-slot:empty,
@@ -1709,53 +1697,66 @@ html.pb-app .game_area_dlc_row,
 html.pb-app .game_area_dlc_row.dlc_highlight { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }
 html.pb-app .game_area_dlc_row + .game_area_dlc_row { border-top: 1px solid var(--pb-rim) !important; }
 
-/* ---------- "La tua attivita'" / write-a-review form: one grid, no nested boxes ---------- */
+/* ---------- "La tua attivita'": stats buttons in the card header, then the review composer (avatar + one box: text, options, vote and publish) ---------- */
 html.pb-app #pb-sec-owned :is(hr, .game_area_play_stats > hr) { display: none !important; }
-html.pb-app #pb-sec-owned .game_area_play_stats { border-top: 0 !important; margin-top: 0 !important; }
+html.pb-app #pb-sec-owned { position: relative; }
+html.pb-app #pb-sec-owned .game_area_play_stats { position: static !important; border-top: 0 !important; margin-top: 0 !important; }
+html.pb-app #pb-sec-owned .details_block:not(.hours_played) { margin: 0 0 14px !important; }
+html.pb-app #pb-sec-owned .details_block a { margin: 0 !important; font-family: var(--aura-font-sans, "Poppins", sans-serif) !important; font-size: 12px !important; }
+@media (min-width: 1121px) {
+  html.pb-app #pb-sec-owned .game_area_play_stats > .details_block:not(.hours_played) { position: absolute; top: 13px; right: 18px; margin: 0 !important; }
+}
 html.pb-app #pb-sec-owned #review_create {
   display: grid !important;
-  grid-template-columns: 96px minmax(0, 1fr) 320px;
-  column-gap: 20px;
-  row-gap: 6px;
-  align-items: stretch;
-  padding-top: 0 !important;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  max-width: none !important;
+  padding: 0 !important;
 }
-html.pb-app #pb-sec-owned #review_create > h2 { grid-column: 1 / -1; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 15px !important; font-weight: 700 !important; }
-html.pb-app #pb-sec-owned #review_create > p#review_describe { grid-column: 1 / -1; margin: 0 0 10px !important; color: var(--pb-muted) !important; font-size: 12.5px !important; line-height: 1.5; }
-html.pb-app #pb-sec-owned #review_create > .avatar_block { grid-column: 1; grid-row: 3; height: auto !important; align-self: start; }
-html.pb-app #pb-sec-owned #review_create > .content { display: contents !important; }
-html.pb-app #pb-sec-owned #review_create .avatar_block .avatar { width: 96px; height: 96px; padding: 0 !important; border: 0 !important; background: none !important; border-radius: 9px; overflow: hidden; }
-html.pb-app #pb-sec-owned #review_create .avatar_block .avatar img { width: 96px !important; height: 96px !important; border-radius: 9px; }
+html.pb-app #pb-sec-owned #review_create > h2 { grid-column: 1 / -1; margin: 0 0 2px !important; padding: 0 !important; border: 0 !important; font-size: 14px !important; font-weight: 600 !important; }
+html.pb-app #pb-sec-owned #review_create > p#review_describe { grid-column: 1 / -1; margin: 0 0 14px !important; color: var(--pb-muted) !important; font-size: 12.5px !important; line-height: 1.5; }
+html.pb-app #pb-sec-owned #review_create > .avatar_block { grid-column: 1; height: auto !important; }
+html.pb-app #pb-sec-owned #review_create .avatar_block .avatar { float: none; width: 48px; height: 48px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; border-radius: var(--pb-r-ui); overflow: hidden; }
+html.pb-app #pb-sec-owned #review_create .avatar_block .avatar img { display: block; width: 48px !important; height: 48px !important; padding: 0 !important; border-radius: inherit; }
+html.pb-app #pb-sec-owned #review_create > .content {
+  grid-column: 2; display: block !important;
+  float: none !important; width: auto !important; overflow: visible !important;
+  border-radius: var(--pb-r-ui);
+  background: var(--aura-surface, #20242d);
+  box-shadow: inset 0 0 0 1px var(--pb-rim);
+  transition: box-shadow 0.15s ease;
+}
+html.pb-app #pb-sec-owned #review_create > .content:has(> textarea:focus) { box-shadow: inset 0 0 0 1px var(--pb-accent), 0 0 0 3px color-mix(in srgb, var(--pb-accent) 25%, transparent); }
+html.pb-app #pb-sec-owned #review_create .content > .error_message { margin: 0 !important; padding: 12px 16px 0 !important; color: #ff8a8e !important; font-size: 12.5px; }
 html.pb-app #pb-sec-owned #review_create textarea#game_recommendation {
-  grid-column: 2; grid-row: 3;
-  box-sizing: border-box; width: 100% !important; height: 100% !important; min-height: 220px; margin: 0 !important; padding: 12px 14px !important;
+  display: block; box-sizing: border-box; width: 100% !important; max-width: none !important; height: 140px; min-height: 96px; margin: 0 !important; padding: 14px 16px !important;
   resize: vertical;
-  border: 1px solid var(--pb-rim) !important; border-radius: 9px !important;
-  background: var(--aura-surface, #20242d) !important; color: var(--aura-text, #f2f5fa) !important;
-  font: 400 13.5px/1.55 var(--aura-font-sans, "Poppins", sans-serif) !important; box-shadow: none !important; outline: 0 !important;
+  border: 0 !important; border-radius: var(--pb-r-ui) var(--pb-r-ui) 0 0 !important;
+  background: none !important; color: var(--aura-text, #f2f5fa) !important;
+  font: 400 13.5px/1.6 var(--aura-font-sans, "Poppins", sans-serif) !important; box-shadow: none !important; outline: 0 !important;
 }
-html.pb-app #pb-sec-owned #review_create textarea#game_recommendation:focus {
-  border-color: var(--pb-accent) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pb-accent) 30%, transparent) !important;
-}
-html.pb-app #pb-sec-owned #review_create .controls { grid-column: 3; grid-row: 3; display: flex; flex-direction: column; align-items: flex-start !important; gap: 14px; width: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
-html.pb-app #pb-sec-owned #review_create :is(#writeReviewTable, .review_controls, .review_controls_subctn, .review_controls_row, .review_controls_left, .review_controls_right) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; width: auto !important; float: none !important; }
-html.pb-app #pb-sec-owned #review_create :is(.review_controls, .review_controls_subctn, .review_controls_row, .review_controls_left, .review_controls_right, .review_control_didyouenjoy, .review_control_row) { align-items: flex-start !important; text-align: left !important; justify-content: flex-start !important; }
-html.pb-app #pb-sec-owned #review_create :is(.review_controls_left, .review_controls_right) { width: 100% !important; }
-html.pb-app #pb-sec-owned #review_create :is(.review_controls_left, .review_controls_right) > * { margin-left: 0 !important; margin-right: 0 !important; }
-html.pb-app #pb-sec-owned #review_create :is(.review_controls, .review_controls_subctn) { display: flex; flex-direction: column; gap: 10px; }
-html.pb-app #pb-sec-owned #review_create .review_controls_row { display: flex; flex-direction: column; gap: 12px; }
-html.pb-app #pb-sec-owned #review_create .controlblock { display: flex !important; align-items: center; gap: 10px; margin: 0 !important; color: var(--aura-text, #f2f5fa); font-size: 12.5px; }
-html.pb-app #pb-sec-owned #review_create .controlblock.has_dselect { justify-content: space-between; }
+html.pb-app #pb-sec-owned #review_create .controls { width: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
+html.pb-app #pb-sec-owned #review_create :is(.review_controls, .review_controls_row, .review_controls_left, .review_controls_right) { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; float: none !important; }
+/* Options: one wrapping line under the text */
+html.pb-app #pb-sec-owned #review_create .review_controls { display: flex; flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 10px 22px; padding: 12px 16px !important; border-top: 1px solid var(--pb-rim) !important; }
+html.pb-app #pb-sec-owned #review_create .review_controls_subctn { display: contents !important; }
+html.pb-app #pb-sec-owned #review_create .controlblock { display: flex !important; float: none !important; align-items: center; gap: 8px; margin: 0 !important; padding: 0 !important; color: var(--aura-text, #f2f5fa); font-size: 12.5px; line-height: 1.4; }
+html.pb-app #pb-sec-owned #review_create .controlblock.formattinghelp { margin-left: auto !important; }
 html.pb-app #pb-sec-owned #review_create .controltext { color: var(--pb-muted); }
-html.pb-app #pb-sec-owned #review_create .dselect_container .trigger {
-  height: 32px; min-width: 120px; padding: 0 30px 0 12px !important; border: 0 !important; border-radius: 9px !important;
+/* Vote on the left, publish on the right */
+html.pb-app #pb-sec-owned #review_create .review_controls_row { display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 12px 16px !important; border-top: 1px solid var(--pb-rim) !important; }
+html.pb-app #pb-sec-owned #review_create .review_controls_left { display: flex; flex-flow: row wrap; align-items: center; gap: 10px 14px; }
+html.pb-app #pb-sec-owned #review_create .review_controls_right { display: flex; align-items: center; gap: 8px; margin-left: auto !important; }
+html.pb-app #pb-sec-owned #review_create .dselect_container { margin: 0 !important; background: none !important; }
+html.pb-app #pb-sec-owned #review_create .dselect_container :is(.trigger, .activetrigger) {
+  height: 32px; min-width: 112px; padding: 0 30px 0 12px !important; border: 0 !important; border-radius: 9px !important;
   background: rgba(255, 255, 255, 0.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9ced9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center / 10px 6px no-repeat !important;
   color: #fff !important; font: 600 12px/32px var(--aura-font-sans, "Poppins", sans-serif) !important; text-align: left; box-shadow: none !important; cursor: pointer;
 }
-html.pb-app #pb-sec-owned #review_create .dselect_container .trigger:hover { background-color: rgba(255, 255, 255, 0.14) !important; }
-html.pb-app #pb-sec-owned #review_create input[type="checkbox"] { accent-color: var(--pb-accent); width: 16px; height: 16px; margin: 0 6px 0 0; flex: none; }
-html.pb-app #pb-sec-owned #review_create .review_control_didyouenjoy { margin: 0 0 8px; color: var(--pb-muted); font-size: 12.5px; }
+html.pb-app #pb-sec-owned #review_create .dselect_container :is(.trigger:hover, .activetrigger) { background-color: rgba(255, 255, 255, 0.14) !important; }
+html.pb-app #pb-sec-owned #review_create input[type="checkbox"] { accent-color: var(--pb-accent); width: 16px; height: 16px; margin: 0; flex: none; }
+html.pb-app #pb-sec-owned #review_create .review_control_didyouenjoy { margin: 0; color: var(--aura-text, #f2f5fa); font-size: 13px; font-weight: 600; }
 html.pb-app #pb-sec-owned #review_create #VoteUpDownBtnCtn { display: flex !important; gap: 8px; }
 html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) {
   display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; flex: 1;
@@ -1763,6 +1764,8 @@ html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) {
   background: rgba(255, 255, 255, 0.07) !important; box-shadow: none !important; color: #fff !important; font-size: 13px; font-weight: 600;
 }
 html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn):hover { background: rgba(255, 255, 255, 0.14) !important; }
+html.pb-app #pb-sec-owned #review_create #VoteUpBtn:is(.btn_active, .active) { background: rgba(76, 197, 82, 0.22) !important; box-shadow: inset 0 0 0 1px rgba(76, 197, 82, 0.7) !important; }
+html.pb-app #pb-sec-owned #review_create #VoteDownBtn:is(.btn_active, .active) { background: rgba(240, 73, 79, 0.22) !important; box-shadow: inset 0 0 0 1px rgba(240, 73, 79, 0.7) !important; }
 html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) span { display: inline-flex; align-items: center; gap: 8px; padding: 0 !important; line-height: 1 !important; background: none !important; }
 html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) .ico18 {
   width: 18px; height: 18px; filter: none !important; background: #4cc552 !important;
@@ -1771,9 +1774,11 @@ html.pb-app #pb-sec-owned #review_create :is(#VoteUpBtn, #VoteDownBtn) .ico18 {
 }
 html.pb-app #pb-sec-owned #review_create #VoteDownBtn .ico18 { background: #f0494f !important; transform: rotate(180deg) scaleX(-1); }
 html.pb-app #pb-sec-owned #review_create #recommendation_submit {
-  display: inline-flex !important; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; height: 38px !important;
-  border: 0 !important; border-radius: var(--pb-r-ui) !important; background: var(--pb-accent) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important; color: #fff !important;
+  display: inline-flex !important; align-items: center; justify-content: center; box-sizing: border-box; height: 38px !important; margin: 0 !important;
+  border: 0 !important; border-radius: var(--pb-r-ui) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important; color: var(--aura-play-text, #fff) !important;
+  background: linear-gradient(180deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000)) !important; /* same as the buy button */
 }
+html.pb-app #pb-sec-owned #review_create #recommendation_submit:hover { filter: brightness(1.08); }
 html.pb-app #pb-sec-owned #review_create #recommendation_submit span { padding: 0 16px !important; background: none !important; font-size: 13.5px; font-weight: 700; line-height: 38px !important; }
 
 /* ---------- Acquista card: flat VR notice (stable [data-featuretarget] hook, zero hashed classes), flat play row & DLC chips ---------- */
