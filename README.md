@@ -1,98 +1,63 @@
-<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg" alt="Penumbra banner" width="100%">
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/header.jpg" alt="Penumbra: an eclipse rising behind a Steam game page" width="100%">
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/icon.jpg" alt="Penumbra icon" width="72">
+### Steam, redesigned from the library to the overlay
 
-# Penumbra
-
-A dark, smoked-glass skin for **Steam** running on [Millennium](https://steambrew.app).
-Floating rounded islands on a deep obsidian canvas, a violet signature accent, cinematic store pages
-and a fully redesigned community profile.
+Penumbra gives the library, Store, profiles, friends and Steam's own windows one dark glass style.
 
 ![Millennium Theme](https://img.shields.io/badge/Millennium-theme-7c5cff?style=for-the-badge&labelColor=131620)
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FnonsonoAxel%2FPenumbra%2Fmain%2Fskin.json&query=%24.version&label=version&style=for-the-badge&labelColor=131620&color=a78bfa)](skin.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-98a2ad?style=for-the-badge&labelColor=131620)](LICENSE)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FnonsonoAxel%2FPenumbra%2Fmain%2Fskin.json&query=%24.version&label=version&style=for-the-badge&labelColor=131620&color=a78bfa)](https://github.com/nonsonoAxel/Penumbra/blob/main/skin.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-98a2ad?style=for-the-badge&labelColor=131620)](https://github.com/nonsonoAxel/Penumbra/blob/main/LICENSE)
 
 </div>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/eclipse.webp" alt="The startup eclipse: a cat on the moon, Christmas snow, Halloween bats, then Steam opens" width="100%"><br>
-  <sub><b>Startup eclipse</b></sub>
-</p>
+## Install
+1. Install [Millennium](https://steambrew.app).
+2. Open the [Penumbra page on Steambrew](https://steambrew.app/theme/Yrm0NNz9UKWYgaNoQdAX) and click **Copy Theme ID**.
+3. In Steam, open Millennium's settings, go to **Themes** → **Install a theme** and paste the ID. Then choose **Penumbra** as your theme.
 
-## Screenshots
+Millennium tells you when a new version is out.
 
-Taken in the Steam client set to Italian. Account details, friends and play times are placeholders.
+## Pick up where you left off
+The library opens on the last game you played, with your last two weeks and your recent games right below.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/library-game.jpg" alt="Library — Game Page" width="100%"><br>
-  <sub><b>Library — Game Page</b></sub>
-</p>
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/library.jpg" alt="Library home with the last game played, two-week stats and recent games" width="100%">
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/library-home.jpg" alt="Library — Home" width="100%"><br>
-      <sub><b>Library — Home</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-app.jpg" alt="Store — App Page (/app/)" width="100%"><br>
-      <sub><b>Store — App Page (/app/)</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-home.jpg" alt="Store — Home" width="100%"><br>
-      <sub><b>Store — Home</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/points-shop.jpg" alt="Points Shop" width="100%"><br>
-      <sub><b>Points Shop</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/news.jpg" alt="News Hub" width="100%"><br>
-      <sub><b>News Hub</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/aura-studio.png" alt="Aura Studio — Theme Settings" width="100%"><br>
-      <sub><b>Aura Studio — Theme Settings</b></sub>
-    </td>
-  </tr>
-</table>
+## A real page for every game
+Cover, Play button and stats stay together at the top. Achievements, news, DLC and HowLongToBeat times each get their own card.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/friends.png" alt="Friends List" width="320"><br>
-  <sub><b>Friends List</b></sub>
-</p>
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/game.jpg" alt="Game page with cover, Play button, achievements and an enlarged HowLongToBeat card" width="100%">
 
-## Features
-- **Startup eclipse** (`js/penumbra-intro.js`) – a short eclipse around your avatar opens onto Steam, with a greeting and
-  a light that follow the time of day, holiday skies and a few rare surprises. Click or press a key to skip it, or turn it off in Aura Studio > Appearance.
-- **Floating islands shell** – header, sidebar and main pane float as rounded glass islands; the bottom bar
-  controls (add game, downloads, friends) are lifted into the header as icon pills.
-- **Living Game Aura** (`js/aura-engine.js`) – samples the active game's artwork and tints accents and glow.
-- **Store** – `/app/` pages rebuilt in the profile style (`js/penumbra-app.js`, `web/store/app.css`): trailer hero,
-  buy card with price in the CTA, sticky pill nav with review stats, screenshot/trailer gallery with lightbox,
-  deal card with all-time low (reads the SteamDB extension when installed), one-row editions; restyled Home, Sales, Search, wishlist, Points Shop and News Hub.
-- **Community** – redesigned profile (featured game card, stat blocks, Replay card, screenshot showcase),
-  profile sub-pages, game hubs, workshop, guides, discussions, market and inventory.
-- **Library** – 100% own-code Home dashboard (`js/penumbra-home.js`, `css/penumbra-home.css`: Continue Playing hero,
-  Replay-style Last 2 Weeks card with total library hours, Recently Played strip), floating smoked-glass sidebar,
-  collections and downloads (`css/penumbra-sidebar.css`), and game page (`js/penumbra-library.js`,
-  `css/penumbra-library.css`: identity header, sticky pill nav with stats & Store button, compact achievements).
-  The game list has an optional compact density (`js/penumbra-gamelist.js`, off by default).
-- **Friends & chat** – status rings, rich-presence chips, grouped rounded messages, restyled embeds, game invites and group chat.
-- **Notifications** – desktop and in-game toasts with a countdown bar and per-type accents, restyled notifications menu.
-- **Steam windows** – Settings, game Properties, Recordings & Screenshots, Install and Game Servers dialogs.
-- **Shift+Tab overlay** – side deck (left, right or classic top bar) with session time, total playtime, achievements and network status, plus rounded panels for notes, browser and timer.
-- **Aura Studio & Millennium settings** (`Ctrl+Shift+A` / titlebar button; English UI by default, automatic Italian when Steam is set to Italian) – nine colour presets plus a custom accent, three surfaces (Obsidian, OLED Pure, Twilight), Living Game Aura, header layout, trailer autoplay, hero background blur, community grid and performance options, library options including the compact game list.
+## The price and the deal at a glance
+Store pages open with the trailer. The price is on the Buy button, and one card shows what you save, when the sale ends and the all-time low.
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/store.jpg" alt="Store page with the Buy button and the deal card enlarged" width="100%">
+
+## A profile worth showing
+Your favorite game, Steam Replay, recent activity and badges in one clear layout, over your own profile background.
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/profile.jpg" alt="Community profile with favorite game, Steam Replay, recent activity and badges" width="100%">
+
+## Steam starts with an eclipse
+A short eclipse forms around your avatar and opens onto Steam. It follows the time of day and the holidays, and hides a few rare surprises. Click to skip it, or turn it off in the settings.
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/eclipse.webp" alt="The startup eclipse: a cat on the moon, Christmas snow, Halloween bats, then Steam opens" width="100%">
+
+## See who is playing what
+Friends are grouped by game, with chat one click away. Chats, group chats and notifications share the same look.
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/friends.jpg" alt="Friends list grouped by game" width="100%">
+
+## Make it yours
+Press `Ctrl+Shift+A` to open the theme's settings. Choose one of nine color presets or your own accent, and one of three backgrounds: Obsidian, OLED Pure or Twilight.
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/studio.jpg" alt="Theme settings with the color presets, in three different styles" width="100%">
+
+<sub>The theme is in English, or in Italian when Steam is. In these screenshots names, numbers and friends are placeholders, and some cards are enlarged. HowLongToBeat times, the gift label and the all-time low need the plugins below.</sub>
 
 ## Supported plugins
-Penumbra is developed and tested with these [Millennium plugins](https://steambrew.app/plugins). They work out of the box,
-with nothing to set up in the theme. All of them are optional: without a plugin, only its own information is missing.
+These [Millennium plugins](https://steambrew.app/plugins) work with Penumbra with nothing to set up. They are all optional.
 
 | Plugin | In Penumbra |
 |---|---|
@@ -103,10 +68,51 @@ with nothing to set up in the theme. All of them are optional: without a plugin,
 | [Recent Chats](https://github.com/Alex979/Steam-Recent-Chats-plugin) | A chat button next to the friends search opens your recent conversations, in the style of the theme |
 | [Size on Disk](https://github.com/k0d13/steam-size-on-disk) | A pill on the game page shows the space used; click it for the installed files |
 
-## Install
-1. Install [Millennium](https://steambrew.app).
-2. Clone or download this repository into `Steam/millennium/themes/Penumbra`.
-3. Select **Penumbra** in Millennium → Themes and restart Steam.
+## Everything Penumbra changes
+<details>
+<summary><b>Full list</b></summary>
+
+- **Window** – header, sidebar and pages float as rounded glass panels. Add game, downloads and friends move up into the header.
+- **Library** – home page, game pages, sidebar, collections and downloads. The game list also has a compact mode.
+- **Store** – game pages, home, sales, search, wishlist, Points Shop and news. Game pages have a gallery with trailers and screenshots, and a compact list of editions.
+- **Community** – profiles, game hubs, workshop, guides, discussions, market and inventory.
+- **Friends and chat** – status rings, grouped messages, embeds, game invites and group chats.
+- **Notifications** – desktop and in-game toasts with a countdown bar, and the notifications menu.
+- **Steam windows** – Settings, game Properties, Recordings & Screenshots, Install and Game Servers.
+- **Shift+Tab overlay** – a side deck or the classic top bar, with session time, total playtime, achievements and network status. Notes, browser and timer match.
+- **Color** – accents and glow can follow the artwork of the game you are looking at.
+- **Settings** – header layout, trailer autoplay, background blur, community grid, performance and library options.
+
+</details>
+
+<details>
+<summary><b>More screenshots</b></summary>
+
+**Store home**
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-home.jpg" alt="Store home" width="100%">
+
+**Points Shop**
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/points-shop.jpg" alt="Points Shop" width="100%">
+
+**News**
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/news.jpg" alt="News" width="100%">
+
+**Game page, full window**
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/library-game.jpg" alt="Game page, full window" width="100%">
+
+**Community profile, full window**
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/community-profile.jpg" alt="Community profile, full window" width="100%">
+
+**Store page, full window**
+
+<img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/screenshots/store-app.jpg" alt="Store page, full window" width="100%">
+
+</details>
 
 ## Credits
 Penumbra's UI code is 100% own-code. The only bundled third-party library and font keep their original licenses next to the files.
@@ -121,4 +127,4 @@ Penumbra's UI code is 100% own-code. The only bundled third-party library and fo
 Steam and the Steam logo are trademarks of Valve Corporation. This project is not affiliated with Valve.
 
 ## License
-Penumbra's own code is released under the [MIT License](LICENSE). Bundled third-party code keeps its original license.
+Penumbra's own code is released under the [MIT License](https://github.com/nonsonoAxel/Penumbra/blob/main/LICENSE). Bundled third-party code keeps its original license.
