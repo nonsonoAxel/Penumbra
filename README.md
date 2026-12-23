@@ -14,6 +14,8 @@ Penumbra gives the library, Store, profiles, friends and Steam's own windows one
 
 </div>
 
+<a href="https://www.youtube.com/watch?v=RVhxu6pdy9E"><img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/trailer.jpg" alt="Watch the Penumbra trailer on YouTube (38 seconds)" width="100%"></a>
+
 ## Install
 1. Install [Millennium](https://steambrew.app).
 2. Open the [Penumbra page on Steambrew](https://steambrew.app/theme/Yrm0NNz9UKWYgaNoQdAX) and click **Copy Theme ID**.
