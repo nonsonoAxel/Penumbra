@@ -2,6 +2,20 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.1.4',
+    date: '2026-12-23',
+    title: { en: 'Unwrapped', it: 'Regali scartati' },
+    items: [
+      ['new', { en: 'With the Gratitude plugin, the game page shows who gave you the game. Click it for the details.', it: 'Con il plugin Gratitude, la pagina del gioco mostra chi te l’ha regalato. Un clic apre i dettagli.' }],
+      ['better', { en: 'Writing or editing a review in the Store has a new, tidier box, and so does a game you already reviewed.', it: 'Nel Negozio, scrivere o modificare una recensione ha un riquadro nuovo e più ordinato. Lo stesso vale per i giochi già recensiti.' }],
+      ['better', { en: 'HowLongToBeat times are no longer downloaded again on every visit to a game.', it: 'I tempi di HowLongToBeat non vengono più scaricati di nuovo a ogni visita di un gioco.' }],
+      ['fix', { en: 'The Store header shows the price of the game, not of a bundle that contains it, and reads prices with spaces correctly.', it: 'In alto nel Negozio c’è il prezzo del gioco, non quello di un bundle che lo contiene, e i prezzi con gli spazi sono letti bene.' }],
+      ['fix', { en: 'Search suggestions no longer cut the price of bundles.', it: 'I suggerimenti di ricerca non tagliano più il prezzo dei bundle.' }],
+      ['fix', { en: '“VR required” is no longer hidden behind the Play button.', it: '“VR richiesta” non resta più nascosta dietro il pulsante Gioca.' }],
+      ['fix', { en: 'No more double title or broken cover on games without artwork, and custom covers are used.', it: 'Niente più titolo doppio o copertina rotta sui giochi senza immagini, e le copertine personalizzate vengono usate.' }],
+    ],
+  },
+  {
     version: '1.1.3',
     date: '2026-12-22',
     title: { en: 'Room for buttons', it: 'Spazio ai pulsanti' },
