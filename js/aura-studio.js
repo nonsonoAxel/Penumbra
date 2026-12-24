@@ -43,7 +43,7 @@
       error: 'Error',
       customizeBtn: 'Customize Penumbra',
       openStudioBtn: 'Open Aura Studio',
-      sidebarHint: 'Live palette, surface, card radius and Library layout. Options below control Store and Community.',
+      sidebarHint: 'Live palette, surface, header and Library layout. Options below control Store and Community.',
     }),
     it: Object.freeze({
       custom: 'Personalizzato',
@@ -54,7 +54,7 @@
       error: 'Errore',
       customizeBtn: 'Personalizza Penumbra',
       openStudioBtn: 'Apri Aura Studio',
-      sidebarHint: 'Palette live, superficie, raggio card e layout Libreria. Le opzioni qui sotto controllano Store e Community.',
+      sidebarHint: 'Palette live, superficie, header e layout Libreria. Le opzioni qui sotto controllano Store e Community.',
     }),
   });
   const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
@@ -80,8 +80,6 @@
       onContainer: '#f3e8ff',
       play: '#9333ea',
       playText: '#ffffff',
-      secondary: '#f0abfc',
-      onSecondary: '#3b0a45',
     },
     arctic: {
       name: 'Arctic Blue',
@@ -92,8 +90,6 @@
       onContainer: '#dbeafe',
       play: '#2563eb',
       playText: '#ffffff',
-      secondary: '#93c5fd',
-      onSecondary: '#091f4a',
     },
     cyan: {
       name: 'Electric Cyan',
@@ -104,8 +100,6 @@
       onContainer: '#e0f2fe',
       play: '#0ea5e9',
       playText: '#06263d',
-      secondary: '#67e8f9',
-      onSecondary: '#062c38',
     },
     emerald: {
       name: 'Emerald Pulse',
@@ -116,8 +110,6 @@
       onContainer: '#d1fae5',
       play: '#10b981',
       playText: '#032016',
-      secondary: '#6ee7b7',
-      onSecondary: '#042a1e',
     },
     rose: {
       name: 'Rose Neon',
@@ -128,8 +120,6 @@
       onContainer: '#ffe4e6',
       play: '#e11d48',
       playText: '#ffffff',
-      secondary: '#fda4af',
-      onSecondary: '#3f0a17',
     },
     amber: {
       name: 'Amber Gold',
@@ -140,8 +130,6 @@
       onContainer: '#fef3c7',
       play: '#f59e0b',
       playText: '#1c0f02',
-      secondary: '#fcd34d',
-      onSecondary: '#331d03',
     },
     titanium: {
       name: 'Titanium Mono',
@@ -152,8 +140,6 @@
       onContainer: '#f1f5f9',
       play: '#c3ccdb',
       playText: '#131823',
-      secondary: '#a9b6ca',
-      onSecondary: '#141a26',
     },
     lime: {
       name: 'Acid Lime',
@@ -164,8 +150,6 @@
       onContainer: '#f0fccf',
       play: '#a3e635',
       playText: '#17240a',
-      secondary: '#d9f99d',
-      onSecondary: '#1f2e06',
     },
     ember: {
       name: 'Copper Ember',
@@ -176,8 +160,6 @@
       onContainer: '#ffe6d5',
       play: '#f2600c',
       playText: '#1d0800',
-      secondary: '#ffb585',
-      onSecondary: '#3a1604',
     },
   };
 
@@ -295,8 +277,7 @@
     const [play, playText] = ensureContrast(h, Math.max(54, s), Math.max(46, Math.min(64, l - 10)), hslToHex(h, Math.min(72, s), 11), 4.6, 5.7);
     const container = hslToHex(h, Math.min(62, Math.max(36, s * 0.72)), 23);
     const onContainer = hslToHex(h, Math.min(90, Math.max(50, s)), 93);
-    const [secondary, onSecondary] = ensureContrast((h + 26) % 360, Math.max(52, s), Math.min(84, Math.max(68, l + 5)), hslToHex((h + 26) % 360, Math.min(72, s), 13));
-    return { name: t('custom'), accent, onAccent, container, onContainer, play, playText, secondary, onSecondary };
+    return { name: t('custom'), accent, onAccent, container, onContainer, play, playText };
   }
 
   function sanitize(raw) {
@@ -399,8 +380,6 @@
         `--aura-on-accent-container:${pal.onContainer};` +
         `--aura-play-bg:${pal.play};` +
         `--aura-play-text:${pal.playText};` +
-        `--aura-secondary:${pal.secondary};` +
-        `--aura-on-secondary:${pal.onSecondary};` +
         `--aura-play-glow:rgba(${pr},${pg},${pb},0.42);` +
         `--aura-dynamic-glow:rgba(${ar},${ag},${ab},0.28);` +
         `}`;
@@ -483,14 +462,14 @@
   // Per theme folder: Millennium stores RootColors per theme, so one shared marker would skip the sync after a theme switch
   const ROOT_SYNC_KEY = `aura-rootcolors-synced-v3:${THEME_FOLDER}`;
   const ROOT_BASE_KEY = 'aura-rootcolors-obsidian-v2';
-  const SURFACE_VARS = ['--aura-canvas', '--aura-surface', '--aura-surface-low', '--aura-surface-card', '--aura-surface-high', '--aura-surface-highest', '--aura-outline', '--aura-text-muted'];
+  const SURFACE_VARS = ['--aura-canvas', '--aura-surface', '--aura-surface-low', '--aura-surface-card', '--aura-surface-high', '--aura-surface-highest', '--aura-text-muted'];
   // Mirrors css/aura-prefs.css; missing keys fall back to the Obsidian baseline
   const SURFACE_ROOT = {
-    oled: { '--aura-canvas': '#000000', '--aura-surface': '#000000', '--aura-surface-low': '#000000', '--aura-surface-card': '#060606', '--aura-surface-high': '#101010', '--aura-surface-highest': '#1a1a1a', '--aura-outline': '#262626' },
-    twilight: { '--aura-canvas': '#0b0d26', '--aura-surface': '#0e1131', '--aura-surface-low': '#151946', '--aura-surface-card': '#1b2054', '--aura-surface-high': '#242a66', '--aura-surface-highest': '#2e357a', '--aura-outline': '#323b7a', '--aura-text-muted': '#8b94a6' },
+    oled: { '--aura-canvas': '#000000', '--aura-surface': '#000000', '--aura-surface-low': '#000000', '--aura-surface-card': '#060606', '--aura-surface-high': '#101010', '--aura-surface-highest': '#1a1a1a' },
+    twilight: { '--aura-canvas': '#0b0d26', '--aura-surface': '#0e1131', '--aura-surface-low': '#151946', '--aura-surface-card': '#1b2054', '--aura-surface-high': '#242a66', '--aura-surface-highest': '#2e357a', '--aura-text-muted': '#a3abc6' },
   };
   // css/root-colors.css defaults
-  const OBSIDIAN_DEFAULTS = { '--aura-canvas': '#20242d', '--aura-surface': '#20242d', '--aura-surface-low': '#262b36', '--aura-surface-card': '#2d3340', '--aura-surface-high': '#363e4d', '--aura-surface-highest': '#434c5e', '--aura-outline': '#4b566b', '--aura-text-muted': '#adb6c8' };
+  const OBSIDIAN_DEFAULTS = { '--aura-canvas': '#20242d', '--aura-surface': '#20242d', '--aura-surface-low': '#262b36', '--aura-surface-card': '#2d3340', '--aura-surface-high': '#363e4d', '--aura-surface-highest': '#434c5e', '--aura-text-muted': '#adb6c8' };
   // Obsidian = whatever Millennium RootColors held before Aura Studio first wrote surfaces (user may have tuned them)
   function obsidianBaseline() {
     try { const b = JSON.parse(localStorage.getItem(ROOT_BASE_KEY) || 'null'); if (b && typeof b === 'object') return b; } catch {}
@@ -513,7 +492,6 @@
     ['--aura-accent', 'accent'], ['--aura-on-accent', 'onAccent'],
     ['--aura-accent-container', 'container'], ['--aura-on-accent-container', 'onContainer'],
     ['--aura-play-bg', 'play'], ['--aura-play-text', 'playText'],
-    ['--aura-secondary', 'secondary'], ['--aura-on-secondary', 'onSecondary'],
   ];
   let rootSyncTimer = 0;
   let rootSyncBusy = false;
@@ -688,6 +666,21 @@
     }
   }
 
+  // Store & Community options live in Millennium, not in this localStorage. STORE_COND is left out: scheduleStoreSync() derives it from the header settings.
+  // Resolves to { ok, changed, reason }: changed = something was written, so Steam must restart.
+  async function resetWebConditions() {
+    const st = await readWebState();
+    if (!st.available || !st.isAuraActive) return { ok: true, changed: false };
+    let changed = false;
+    for (const [condition, value] of Object.entries(WEB_DEFAULTS)) {
+      if (condition === STORE_COND || st.values[condition] === value) continue;
+      const res = await setWebCondition(condition, value);
+      if (!res.ok) return { ok: false, changed, reason: res.reason };
+      changed = true;
+    }
+    return { ok: true, changed };
+  }
+
   window.__AURA_STUDIO__ = {
     LANG,
     PRESETS,
@@ -702,7 +695,7 @@
     get: () => ({ ...current }),
     set: (key, val) => save({ ...current, [key]: val }),
     patch: (partial) => save({ ...current, ...partial }),
-    reset: () => save({ ...DEFAULTS }),
+    reset: () => { save({ ...DEFAULTS }); return resetWebConditions(); },
     subscribe: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     open: openStudio,
   };

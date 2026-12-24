@@ -262,7 +262,7 @@ html:not(#aura) .games_list_tab_icon img {
 
 html:not(#aura) .games_list_tab_number {
   color: inherit !important;
-  opacity: 0.72 !important;
+  opacity: 0.86 !important;
   font-size: 11.5px !important;
   font-variant-numeric: tabular-nums !important;
 }
@@ -398,7 +398,81 @@ html:not(#aura) .item_count {
   padding: 1px 6px !important;
 }
 
-/* ---------- Right Item Inspector Pane (preserves 238px top padding & crossfade positioning) ---------- */
+/* ---------- Item detail panel, current React version: driven by Steam's own variables, no hashes ---------- */
+/* Name and border keep the rarity colour when Steam writes one inline */
+html:not(#aura) #iteminfo0,
+html:not(#aura) #iteminfo1 {
+  --font-family: var(--aura-font-sans, "Poppins", sans-serif);
+  --color-text-body-body: var(--aura-text, #f0f3f9);
+  --color-text-body-description: var(--aura-text-muted, #8b94a6);
+  --color-text-body-note: var(--aura-text-muted, #8b94a6);
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) > div > div[style*="--border"] {
+  background: radial-gradient(300px at 50% 116px, var(--auc-hover), transparent), color-mix(in srgb, var(--aura-surface-low, #262b36) 76%, transparent) !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec) !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) > div > div[style*="#3A3A3A" i] {
+  border: 1px solid var(--auc-rim) !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) > div > div[style*="--border"] > div {
+  padding: 16px 18px 18px !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) > div > div > div > div:has(> img:only-child) {
+  justify-content: center !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) [role="separator"] {
+  background: var(--auc-rim-strong) !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) h1 {
+  font-weight: 700 !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) h1 > span[style*="body-note"] {
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) [data-accent-color] {
+  min-height: 32px !important;
+  height: auto !important;
+  padding: 5px 14px !important;
+  border-radius: var(--auc-pill) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) [data-accent-color="dull"] {
+  --background: var(--auc-soft) !important;
+  --hover-background: var(--auc-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) a:is([data-accent-color="green"], [data-accent-color="blue"]),
+html:not(#aura) :is(#iteminfo0, #iteminfo1) button:is([data-accent-color="green"], [data-accent-color="blue"]) {
+  --background: var(--aura-play-bg, #a855f7) !important;
+  --hover-background: var(--auc-cta-hover) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+/* Gems and market blocks inside the panel (Steam: navy and near-black) */
+html:not(#aura) :is(#iteminfo0, #iteminfo1) [style*="--color-sky-3"] {
+  --background: color-mix(in srgb, var(--aura-accent, #c084fc) 10%, transparent) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+
+html:not(#aura) :is(#iteminfo0, #iteminfo1) [style*="--background: var(--color-greyneutral"] {
+  --background: var(--auc-field) !important;
+}
+
+/* ---------- Right Item Inspector Pane, older markup (trade popups; preserves 238px top padding & crossfade positioning) ---------- */
 html:not(#aura) .inventory_iteminfo .item_desc_content {
   background: color-mix(in srgb, var(--aura-surface-low, #262b36) 76%, transparent) !important;
   background-image: none !important;

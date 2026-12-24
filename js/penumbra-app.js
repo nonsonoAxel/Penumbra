@@ -18,6 +18,7 @@
     en: Object.freeze({
       inLibrary: 'In your library',
       notAvailable: 'Not yet available',
+      notForSale: 'Not available for purchase',
       play: 'Play',
       playFree: 'Play free',
       buy: 'Buy',
@@ -41,6 +42,7 @@
       youSave: 'You save',
       onSale: 'On sale',
       ends: 'Ends',
+      endsIn: (v) => `in ${v}`,
       historicalLow: 'Historical low',
       lowestEver: 'Lowest price ever',
       seenOn: (at, d, n) => `${at ? 'already seen' : 'seen'} on ${d}${n > 1 ? ` · ${n} times` : ''}`,
@@ -57,6 +59,7 @@
     it: Object.freeze({
       inLibrary: 'Nella tua libreria',
       notAvailable: 'Non ancora disponibile',
+      notForSale: 'Non acquistabile',
       play: 'Gioca',
       playFree: 'Gioca gratis',
       buy: 'Acquista',
@@ -80,6 +83,7 @@
       youSave: 'Risparmi',
       onSale: 'In offerta',
       ends: 'Scadenza',
+      endsIn: (v) => `tra ${v}`,
       historicalLow: 'Minimo storico',
       lowestEver: 'Prezzo più basso di sempre',
       seenOn: (at, d, n) => `${at ? 'già visto' : 'visto'} il ${d}${n > 1 ? ` · ${n} volte` : ''}`,
@@ -203,8 +207,9 @@
     if (!row) return null;
     const sum = $('.game_review_summary', row);
     const tip = row.getAttribute('data-tooltip-html') || sum?.getAttribute('data-tooltip-html') || '';
-    const pct = (tip.match(/(\d{1,3})\s?%/) || [])[1];
-    const cnt = (txt($('.responsive_hidden', row)) || tip).match(/\d[\d.,]*/);
+    // Turkish writes "%95"; French and Finnish group thousands with a space ("8 974")
+    const pct = tip.match(/\d{1,3}(?=\s?%)|(?<=%\s?)\d{1,3}/)?.[0];
+    const cnt = (txt($('.responsive_hidden', row)) || tip).match(/\d(?:[\d.,\s]*\d)?/);
     const tone = (sum?.className.match(/positive|mixed|negative/) || [pct ? (pct >= 70 ? 'positive' : pct >= 40 ? 'mixed' : 'negative') : 'none'])[0];
     row.dataset.pbTone = tone;
     return {
@@ -224,8 +229,13 @@
     const box = boxes.find((b) => !b.closest('[data-ds-bundleid]')) || boxes[0];
     const ach = txt($('#achievement_block .block_title')).match(/\d[\d.]*/);
     const headerImg = $('.game_header_image_full')?.src || '';
+    const final = box ? txt($('.discount_final_price', box)) || txt($('.game_purchase_price', box)) : '';
+    const priced = box?.querySelector('[data-price-final]');
+    const until = box ? $('.game_purchase_discount_countdown', box) : null;
+    const hours = txt($('.hours_played'));
+    const soon = Boolean($('#game_area_purchase .game_area_comingsoon'));
     return {
-      name: txt($('#appHubAppName')) || document.title.replace(/ su Steam$| on Steam$/, ''),
+      name: txt($(APP_SEL.appTitle)) || document.title.replace(/ su Steam$| on Steam$/, ''),
       devs: $$('#developers_list a').map(txt).filter(Boolean),
       date: txt($('.release_date .date')),
       tags: $$('.glance_tags a.app_tag').map(txt).filter(Boolean).slice(0, 3),
@@ -234,11 +244,19 @@
       meta: txt($('#game_area_metascore .score')),
       ach: ach ? ach[0] : '',
       owned: Boolean($('.game_area_already_owned')),
-      hours: (txt($('.hours_played')).match(/\d[\d.,]*/g) || []),
-      final: box ? txt($('.discount_final_price', box)) || txt($('.game_purchase_price', box)) : '',
+      // Hours have a decimal: skips the "2" of "last 2 weeks", which some languages write before them
+      hours: hours.match(/\d[\d.,]*[.,]\d+/g) || hours.match(/\d[\d.,]*/g) || [],
+      final,
+      // Steam's own free-game block, or a price of 0; the words are only a fallback
+      free: Boolean(box?.querySelector('#freeGameBtn, [id^="game_area_purchase_section_free_"]')) || (priced ? Number(priced.dataset.priceFinal) === 0 : /grat|free/i.test(final)),
+      soon,
+      // Nothing to buy and no release ahead: withdrawn, or not sold in this country (Steam's notice says which)
+      gone: !boxes.length && !soon,
       orig: box ? txt($('.discount_original_price', box)) : '',
       pct: box ? txt($('.discount_pct', box)) : '',
-      until: box ? txt($('.game_purchase_discount_countdown', box)) : '',
+      until: txt(until),
+      // In the last two days Steam counts down in this span; its script fills it later than this read
+      clock: until?.querySelector('[id*="_countdown_"]') || null,
       buyBtn: box ? $('.btn_addtocart a, a.btn_green_steamui', box) : null,
       headerImg,
       base: headerImg ? headerImg.split('?')[0].replace(/[^/]*$/, '') : '',
@@ -277,7 +295,7 @@
     if (d.owned) price.innerHTML = `<span class="pb-k">${esc(t('inLibrary'))}</span>`;
     else if (d.final) {
       if (d.pct) price.innerHTML = `<span class="pb-badge">${esc(d.pct)}</span>` + (d.orig ? `<s>${esc(d.orig)}</s>` : '');
-    } else price.innerHTML = `<span class="pb-k">${esc(t('notAvailable'))}</span>`;
+    } else if (d.soon || d.gone) price.innerHTML = `<span class="pb-k">${esc(t(d.soon ? 'notAvailable' : 'notForSale'))}</span>`;
     if (price.innerHTML) buy.append(price);
 
     const row = h('div', 'pb-cta-row');
@@ -286,7 +304,7 @@
       cta.href = `steam://run/${appid}`;
       cta.innerHTML = `${ICON.play}<span>${esc(t('play'))}</span>`;
     } else if (d.final) {
-      const free = /grat|free/i.test(d.final);
+      const { free } = d;
       cta.href = '#pb-sec-buy';
       cta.innerHTML = `${ICON.cart}<span>${esc(free ? t('playFree') : t('buy'))}</span>` + (free ? '' : `<b class="pb-cta-price">${esc(d.final)}</b>`);
       cta.addEventListener('click', (e) => {
@@ -302,8 +320,9 @@
         $('#add_to_wishlist_area a')?.click();
       });
     }
-    row.append(cta);
     const wishSrc = $('#add_to_wishlist_area a');
+    // Without a price the button is only a shortcut to Steam's wishlist link: a withdrawn game may not have one
+    if (d.owned || !d.gone || wishSrc) row.append(cta);
     if (wishSrc && !d.owned) {
       const heart = h('button', 'pb-sq', ICON.heart);
       heart.type = 'button';
@@ -324,7 +343,7 @@
       sync();
       row.append(heart);
     }
-    buy.append(row);
+    if (row.childElementCount) buy.append(row);
     const queue = $('#queueActionsCtn');
     if (queue) buy.append(wrap('pb-queue', queue));
 
@@ -472,6 +491,12 @@
   function lightbox(list, start) {
     let i = start;
     const box = h('div', 'pb-lb');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', t('media'));
+    // Keyboard focus stays in the viewer: the page behind is inert until it closes
+    const opener = document.activeElement;
+    const behind = [...document.body.children].filter((e) => e.inert === false);
     box.innerHTML = `<div class="pb-lb-stage"></div><div class="pb-lb-bar"><span class="pb-lb-n"></span><span class="pb-lb-t"></span></div>`;
     const stage = box.firstChild;
     const btn = (cls, icon, title, fn) => {
@@ -480,6 +505,7 @@
       b.title = title;
       b.addEventListener('click', (e) => (e.stopPropagation(), fn()));
       box.append(b);
+      return b;
     };
     let seq = 0;
     const show = async () => {
@@ -504,7 +530,10 @@
       seq++;
       stage.querySelector('video')?._pbHls?.destroy();
       box.remove();
+      behind.forEach((e) => (e.inert = false));
+      opener?.focus?.({ preventScroll: true });
       removeEventListener('keydown', key, true);
+      watcher?.destroy();
       heroCtl.resume();
     };
     const key = (e) => {
@@ -515,15 +544,20 @@
       e.preventDefault();
       e.stopPropagation();
     };
-    btn('is-close', ICON.close, t('close'), close);
+    const closeBtn = btn('is-close', ICON.close, t('close'), close);
     if (list.length > 1) {
       btn('is-prev', ICON.left, t('prev'), () => go(-1));
       btn('is-next', ICON.right, t('next'), () => go(1));
     }
     box.addEventListener('click', (e) => e.target === box && close());
     addEventListener('keydown', key, true);
+    // The video's own controls keep their key presses: there Esc only reaches the browser's close request
+    const watcher = window.CloseWatcher ? new CloseWatcher() : null;
+    if (watcher) watcher.onclose = close;
     heroCtl.pause();
+    behind.forEach((e) => (e.inert = true));
     document.body.append(box);
+    closeBtn.focus();
     show();
   }
 
@@ -544,6 +578,7 @@
             (more ? `<b class="pb-gal-more">+${Number(more)}</b>` : '')
         );
         a.type = 'button';
+        a.setAttribute('aria-label', it.name || `${title} ${n + 1} / ${list.length}`);
         a.addEventListener('click', () => lightbox(list, n));
         grid.append(a);
       });
@@ -588,13 +623,25 @@
     if (!d.pct || d.owned) return null;
     const card = h('section', 'pb-card pb-deal');
     const save = d.orig && d.final ? cents(d.orig) - cents(d.final) : NaN;
-    const until = d.until.replace(/^[^!]*!\s*/, '').replace(/\.$/, '');
+    const until = d.clock ? '' : d.until.replace(/^[^!！]*[!！]\s*/, '').replace(/[.。]$/, '');
     card.innerHTML =
       `<div class="pb-deal-top"><span class="pb-deal-k">${esc(save > 0 ? t('youSave') : t('onSale'))}</span><b class="pb-deal-save">${esc(save > 0 ? money(save, d.orig) : d.final)}</b><span class="pb-deal-pct">${esc(d.pct)}</span></div>` +
       '<dl class="pb-deal-rows">' +
       (until ? `<div><dt>${esc(t('ends'))}</dt><dd>${esc(until.replace(/^.*?(?:termina|ends)\s+(il giorno |in data |il |on )?/i, ''))}</dd></div>` : '') +
+      (d.clock ? `<div class="pb-deal-clock" hidden><dt>${esc(t('ends'))}</dt><dd></dd></div>` : '') +
       `<div class="pb-deal-low" hidden><dt>${esc(t('historicalLow'))}</dt><dd></dd></div>` +
       '</dl>';
+    if (d.clock) {
+      // Steam's timer writes the time left (server clock) every second: copy it on each change, no timer of ours
+      const row = $('.pb-deal-clock', card);
+      const tick = () => {
+        const left = txt(d.clock);
+        row.hidden = !left;
+        $('dd', row).textContent = left && t('endsIn')(left);
+      };
+      new MutationObserver(tick).observe(d.clock, { childList: true, characterData: true, subtree: true });
+      tick();
+    }
     card._update = () => {
       const low = readLow();
       const row = $('.pb-deal-low', card);

@@ -47,6 +47,8 @@
       inLibrary: 'In Library',
       play: 'Play',
       stop: 'Stop',
+      stopSure: 'Confirm?',
+      stopWarn: 'Unsaved progress will be lost',
       install: 'Install',
       gamePage: 'Game Page',
       lastTwoWeeks: 'Last 2 Weeks',
@@ -74,6 +76,8 @@
       inLibrary: 'In libreria',
       play: 'Gioca',
       stop: 'Ferma',
+      stopSure: 'Confermi?',
+      stopWarn: 'I progressi non salvati andranno persi',
       install: 'Installa',
       gamePage: 'Pagina gioco',
       lastTwoWeeks: 'Ultime 2 settimane',
@@ -130,7 +134,9 @@
     const ts = Number(rt) || 0;
     if (ts <= 0) return '';
     const now = Date.now();
-    const diffDays = Math.floor((now - ts * 1000) / 86400000);
+    // Calendar days, not 24-hour blocks: last night is "yesterday" even if it was 8 hours ago
+    const midnight = (ms) => new Date(ms).setHours(0, 0, 0, 0);
+    const diffDays = Math.round((midnight(now) - midnight(ts * 1000)) / 86400000);
     if (diffDays <= 0) return t('today');
     if (diffDays === 1) return t('yesterday');
     if (diffDays < 14) return t('daysAgo')(diffDays);
@@ -147,6 +153,15 @@
     try {
       const urlApi = getShell().SteamClient?.['URL'] || window.SteamClient?.['URL'];
       if (urlApi && typeof urlApi.ExecuteSteamURL === 'function') urlApi.ExecuteSteamURL(steamUrl);
+    } catch {}
+  }
+
+  function stopApp(appid) {
+    const id = validId(appid);
+    if (!id) return;
+    try {
+      const gameId = getW().appStore?.GetAppOverviewByAppID?.(Number(id))?.GetGameID?.() || id;
+      getShell().SteamClient?.Apps?.TerminateApp?.(String(gameId), false);
     } catch {}
   }
 
@@ -420,8 +435,10 @@
 
     const { hero, running, heroInstalled, totalForeverMin, twoWeekMin, twoWeekGames, top2wGame, installedCount, totalCount, recent } = data;
     const heroId = validId(hero.appid);
+    const lastRel = fmtRelativeDate(hero.rt_last_time_played);
     const sig = [
       LANG,
+      lastRel,
       heroId,
       running ? 1 : 0,
       heroInstalled ? 1 : 0,
@@ -447,7 +464,6 @@
           ? t('continuePlaying')
           : (heroInstalled ? t('installed') : t('inLibrary')));
 
-    const lastRel = fmtRelativeDate(hero.rt_last_time_played);
     const totalMin = Number(hero.minutes_playtime_forever) || 0;
     const metaParts = [];
     if (lastRel) metaParts.push(lastRel);
@@ -456,16 +472,16 @@
     let primaryLabel = t('play');
     let primaryIcon = ICON.play;
     let primaryClass = '';
-    let primaryUrl = `steam://rungameid/${heroId}`;
+    let primaryAct = `data-steam-url="steam://rungameid/${heroId}"`;
     if (running) {
       primaryLabel = t('stop');
       primaryIcon = ICON.stop;
       primaryClass = ' is-stop';
-      primaryUrl = `steam://nav/games/details/${heroId}`;
+      primaryAct = `data-stop-app="${heroId}"`;
     } else if (!heroInstalled) {
       primaryLabel = t('install');
       primaryIcon = ICON.install;
-      primaryUrl = `steam://install/${heroId}`;
+      primaryAct = `data-steam-url="steam://install/${heroId}"`;
     }
 
     const isMinsOnly = twoWeekMin > 0 && twoWeekMin < 60;
@@ -518,7 +534,7 @@
             <h2 class="pb-home-hero-title">${esc(hero.display_name || `App ${heroId}`)}</h2>
             <div class="pb-home-hero-meta">${esc(metaParts.join(' · '))}</div>
             <div class="pb-home-actions">
-              <button type="button" class="pb-home-btn pb-home-btn-play${primaryClass}" data-steam-url="${esc(primaryUrl)}">${primaryIcon}<span>${esc(primaryLabel)}</span></button>
+              <button type="button" class="pb-home-btn pb-home-btn-play${primaryClass}" ${primaryAct}>${primaryIcon}<span>${esc(primaryLabel)}</span></button>
               <button type="button" class="pb-home-btn pb-home-btn-ghost" data-open-app="${esc(heroId)}">${ICON.page}<span>${esc(t('gamePage'))}</span></button>
             </div>
           </div>
@@ -561,6 +577,29 @@
         const u = btn.getAttribute('data-steam-url');
         if (u && u.startsWith('steam://')) execSteamUrl(u);
       });
+    });
+
+    let armedAt = 0;
+    // Stopping a game can lose progress, so it takes a second click (Steam asks too)
+    el.querySelector('[data-stop-app]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      const label = btn.querySelector('span');
+      if (btn.classList.contains('is-confirm')) {
+        // The second half of a double click is not an answer
+        if (Date.now() - armedAt > 500) stopApp(btn.getAttribute('data-stop-app'));
+        return;
+      }
+      armedAt = Date.now();
+      btn.classList.add('is-confirm');
+      btn.title = t('stopWarn');
+      label.textContent = t('stopSure');
+      setTimeout(() => {
+        btn.classList.remove('is-confirm');
+        btn.removeAttribute('title');
+        label.textContent = t('stop');
+      }, 4000);
     });
 
     // Wire hero artwork fallback chain
@@ -675,6 +714,10 @@
 
   const onPopState = () => onRoute();
   window.addEventListener('popstate', onPopState, { passive: true });
+  // Sent by penumbra-library.js when a game starts, stops or finishes installing. renderHome redraws only if something changed.
+  const onAppsChanged = () => { if (!disposed && isHomeRoute()) renderHome(false); };
+  window.addEventListener('pb-apps-changed', onAppsChanged);
+  window.addEventListener('focus', onAppsChanged);
 
   window.__PENUMBRA_HOME_SELFCHECK__ = () => {
     const onHome = isHomeRoute();
@@ -710,6 +753,8 @@
     try { unlisten?.(); } catch {}
     unlisten = null;
     window.removeEventListener('popstate', onPopState);
+    window.removeEventListener('pb-apps-changed', onAppsChanged);
+    window.removeEventListener('focus', onAppsChanged);
     removeHome();
     delete window.__PENUMBRA_HOME_SEL__;
     delete window.__PENUMBRA_HOME_SELFCHECK__;

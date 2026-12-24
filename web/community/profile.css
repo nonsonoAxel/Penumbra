@@ -1054,7 +1054,7 @@ html:not(#aura) .profile_customization[data-aura-portrait="1"] > .profile_custom
   background: color-mix(in srgb, var(--aura-accent, #c084fc) 30%, #171327) !important;
   box-shadow: none !important;
   color: #ffffff !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
   letter-spacing: 0.06em !important;
@@ -1083,7 +1083,7 @@ html:not(#aura) .profile_customization[data-aura-portrait="1"] .aura-fav-counts 
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
   color: var(--aura-text-muted, #adb6c7) !important;
   white-space: nowrap !important;
@@ -1793,7 +1793,7 @@ html:not(#aura) .aura-card-recent .aura-recent-footer-links a {
   background: rgba(255, 255, 255, 0.055) !important;
   border: 1px solid var(--auc-rim) !important;
   color: var(--aura-text-muted, #adb6c7) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
   text-decoration: none !important;
   white-space: nowrap !important;
@@ -2232,4 +2232,14 @@ html:not(.aura-profile-v2):not(#aura) .profile_item_links .profile_count_link > 
   html:not(#aura) .profile_customization[data-aura-portrait="1"] .favoritegame_showcase .showcase_stats_row {
     flex-wrap: wrap !important;
   }
+}
+
+/* Steam names Motiva on many elements of the profile themselves */
+html:not(#aura) .profile_page * {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+/* Dark blue sprite on a dark round button */
+html:not(#aura) .profile_page .published_file_icon {
+  filter: grayscale(1) brightness(2.4);
 }

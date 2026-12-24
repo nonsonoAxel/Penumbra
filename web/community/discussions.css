@@ -460,7 +460,7 @@ html:not(#aura) .forum_topic .sticky_label {
   background: rgba(251, 191, 36, 0.14);
   border: 1px solid rgba(251, 191, 36, 0.32);
   color: #fbbf24 !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -797,4 +797,21 @@ html:not(#aura) .forum_topic_reply_count img {
   opacity: 0.7 !important;
   margin-right: 6px !important;
   vertical-align: middle !important;
+}
+
+/* "..." between the page numbers and the note under "Subscribe" kept Steam's dark grey */
+html:not(#aura) .forum_paging_controls .commentthread_pagelinks,
+html:not(#aura) .rightcol .rightcol_minor_text,
+html:not(#aura) .rightcol .rightbox_list_header > * {
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+/* Narrow window: the summary was cut to one letter beside the page numbers, so it goes above them */
+html:not(#aura) .forum_paging {
+  flex-wrap: wrap !important;
+  row-gap: 6px !important;
+}
+
+html:not(#aura) .forum_paging > .forum_paging_summary {
+  flex: 1 0 auto !important;
 }

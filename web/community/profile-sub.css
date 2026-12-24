@@ -961,3 +961,841 @@ html:not(#aura) .badge_progress_bar_ctn,
 html:not(#aura) .profile_xp_block_remaining {
   border-radius: var(--auc-pill) !important;
 }
+
+/* ==========================================================================
+   Shared pieces of the pages below: cards, quiet pills, tabs, current item, focus
+   ========================================================================== */
+html:not(#aura) :where(.friends_header_bg):is(*, #BG_top_sharedfiles),
+html:not(#aura) #BG_top_sharedfiles,
+html:not(#aura) #CommunityTemplate > div > div > div > div > div:has(+ .Panel > #tabs_baseline) > div {
+  box-sizing: border-box !important;
+  height: auto !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-card-solid) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+html:not(#aura) :where(.friends_nav):is(*, #ScreenshotManagementControlsTop),
+html:not(#aura) :where(.manage_friends_panel):is(*, #ScreenshotManagementControlsTop),
+html:not(#aura) :where(.invite_section_ctn):is(*, #ScreenshotManagementControlsTop),
+html:not(#aura) :where(.noCoplayHistory):is(*, #ScreenshotManagementControlsTop),
+html:not(#aura) :where(.search_results_none):is(*, #ScreenshotManagementControlsTop),
+html:not(#aura) :where(.profile_xp_block):is(*, #ScreenshotManagementControlsTop),
+html:not(#aura) #ScreenshotManagementControlsTop,
+html:not(#aura) #ScreenshotManagementControls {
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) :where(.manage_friends_panel .manage_action):is(*, #ScreenshotManagementToggle),
+html:not(#aura) #ScreenshotManagementToggle,
+html:not(#aura) :where(a.ScreenshotManagementButton):is(*, #ScreenshotManagementToggle),
+html:not(#aura) #tabs_baseline ~ .Panel > div > .Panel button,
+html:not(#aura) #profile_edit_leftcol button.DialogButton,
+html:not(#aura) #profile_edit_leftcol a[href*="store.steampowered.com/points"] {
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  background-color: var(--auc-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-strong) !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+/* not the screenshots toggle: its arrow is a background image */
+html:not(#aura) :where(.manage_friends_panel .manage_action):is(*, #profile_edit_leftcol button.DialogButton),
+html:not(#aura) :where(a.ScreenshotManagementButton):is(*, #profile_edit_leftcol button.DialogButton),
+html:not(#aura) #profile_edit_leftcol button.DialogButton,
+html:not(#aura) #profile_edit_leftcol a[href*="store.steampowered.com/points"] {
+  background-image: none !important;
+}
+
+html:not(#aura) :where(.manage_friends_panel .manage_action):is(*, #ScreenshotManagementToggle):hover,
+html:not(#aura) #ScreenshotManagementToggle:hover,
+html:not(#aura) :where(a.ScreenshotManagementButton):is(*, #ScreenshotManagementToggle):hover,
+html:not(#aura) #tabs_baseline ~ .Panel > div > .Panel button:hover,
+html:not(#aura) #profile_edit_leftcol button.DialogButton:enabled:hover,
+html:not(#aura) #profile_edit_leftcol :where(a[href*="store.steampowered.com/points"]):is(*, button.DialogButton:enabled):hover {
+  background-color: var(--auc-tab-on) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+/* Tabs: screenshots & co. (same rail as the Workshop) and the React "games" tabs */
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab,
+html:not(#aura) a.Focusable[href*="/games/?tab="],
+html:not(#aura) a.Focusable[href*="/games/?tab="] ~ a.Focusable {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 15px !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab > span {
+  color: inherit !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab:hover,
+html:not(#aura) a.Focusable[href*="/games/?tab="]:hover,
+html:not(#aura) a.Focusable[href*="/games/?tab="] ~ a.Focusable:hover,
+html:not(#aura) :where(.friends_nav a.icon_item):is(*, #profile_edit_leftcol a[href*="/edit/"]):hover,
+html:not(#aura) :where(.badge_sort_option):is(*, #profile_edit_leftcol a[href*="/edit/"]):hover,
+html:not(#aura) #profile_edit_leftcol a[href*="/edit/"]:hover,
+html:not(#aura) #profile_edit_leftcol button.DialogDropDown:hover {
+  background: var(--auc-hover) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTab.active {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+/* Steam marks the current games tab only with a hashed class */
+html:not(#aura) a.xm0ps8RlGjM-.Focusable[href*="/games/?tab="] {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+html:not(#aura) :is(.friends_nav a.icon_item, .badge_sort_option, #profile_edit_leftcol a[href*="/edit/"]).active {
+  background: var(--auc-tab-on) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
+  color: #ffffff !important;
+}
+
+/* Steam sets "outline: none" on these */
+html:not(#aura) #tabs_baseline ~ .Panel a:focus-visible,
+html:not(#aura) #tabs_baseline ~ .Panel button:focus-visible,
+html:not(#aura) #tabs_baseline ~ .Panel input:focus-visible,
+html:not(#aura) a.Focusable[href*="/games/?tab="]:focus-visible,
+html:not(#aura) #profile_edit_leftcol :where(a):is(*, .DialogCheckbox):focus-visible,
+html:not(#aura) #profile_edit_leftcol :where(input):is(*, .DialogCheckbox):focus-visible,
+html:not(#aura) #profile_edit_leftcol :where(textarea):is(*, .DialogCheckbox):focus-visible,
+html:not(#aura) #profile_edit_leftcol :where(button):is(*, .DialogCheckbox):focus-visible,
+html:not(#aura) #profile_edit_leftcol .DialogCheckbox:focus-visible,
+html:not(#aura) #profile_edit_leftcol .DialogCheckbox_Container:focus-visible,
+html:not(#aura) .pagecontent.friends input:focus-visible {
+  outline: 2px solid var(--aura-accent, #c084fc) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   Friends, Groups, Following (.pagecontent.friends)
+   ========================================================================== */
+html:not(#aura) .pagecontent.friends {
+  width: var(--auc-read) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+
+html:not(#aura) .friends_header_bg {
+  margin: 18px 0 16px !important;
+  padding: 12px 20px !important;
+}
+
+html:not(#aura) .friends_header_ctn {
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .friends_header_avatar img {
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+
+html:not(#aura) .friends_header_name {
+  padding: 0 !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .friends_container {
+  gap: 20px;
+  margin: 0 !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 400 !important;
+}
+
+/* Steam names Motiva again on the leaves of these pages */
+html:not(#aura) .friends_container :where(.title):is(*, .friend_block_content span),
+html:not(#aura) .friends_container :where(.count):is(*, .friend_block_content span),
+html:not(#aura) .friends_container :where(.em_count):is(*, .friend_block_content span),
+html:not(#aura) .friends_container :where(.state_block):is(*, .friend_block_content span),
+html:not(#aura) .friends_container :where(input):is(*, .friend_block_content span),
+html:not(#aura) .friends_container :where(.friend_block_content):is(*, .friend_block_content span),
+html:not(#aura) .friends_container .friend_block_content span,
+html:not(#aura) .friends_container :where(.groupTitle):is(*, .friend_block_content span),
+html:not(#aura) .friends_container .groupTitle a,
+html:not(#aura) .friends_container :where(.memberRow):is(*, .friend_block_content span),
+html:not(#aura) .friends_container .memberRow span,
+html:not(#aura) .friends_container .actions span,
+html:not(#aura) .friends_container :where(.search_results_none):is(*, .friend_block_content span),
+html:not(#aura) .friends_container :where(.manage_friends_panel *):is(*, .friend_block_content span),
+html:not(#aura) .badge_title,
+html:not(#aura) .badge_view_details,
+html:not(#aura) .profile_badges_header_title {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura) .friends_content {
+  min-width: 0 !important;
+  margin-top: 0 !important;
+}
+
+html:not(#aura) .friends_content > .pagecontent {
+  max-width: none !important;
+}
+
+/* Section menu */
+html:not(#aura) .friends_nav {
+  align-self: flex-start !important;
+  margin: 0 !important;
+  padding: 10px !important;
+}
+
+html:not(#aura) .friends_nav h4 {
+  padding: 10px 10px 6px !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .friends_nav a.icon_item {
+  border-radius: var(--pb-r-ui, 12px) !important;
+  color: var(--aura-text, #f0f3f9);
+  text-decoration: none !important;
+}
+
+/* The icon is a sprite on the text itself: on two lines the next icon showed under it, so draw it once */
+html:not(#aura) .friends_nav a.icon_item .title {
+  position: relative !important;
+  background-size: 0 0 !important;
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+
+html:not(#aura) .friends_nav a.icon_item .title::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 1px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  background-size: 16px 192px !important;
+}
+
+html:not(#aura) .friends_nav .count,
+html:not(#aura) .friends_nav .em_count {
+  padding: 0 7px !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-soft) !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+}
+
+html:not(#aura) .friends_nav .active > .count {
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) .friends_nav .em_count {
+  background: var(--aura-play-bg, #9333ea) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+html:not(#aura) .friends_nav .hr {
+  margin: 10px !important;
+  border-color: var(--auc-rim) !important;
+}
+
+/* Below 911px Steam folds this menu, so rows change display only above it */
+@media (min-width: 911px) {
+  html:not(#aura) .friends_nav a.icon_item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 9px 10px !important;
+  }
+
+  html:not(#aura) .friends_nav a.icon_item .title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  html:not(#aura) .friends_nav .down_arrow_context_menu {
+    display: none !important;
+  }
+}
+
+/* Title bar, buttons and search */
+html:not(#aura) :is(.profile_friends, .profile_groups).title_bar {
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html:not(#aura) .profile_friends.title,
+html:not(#aura) .profile_groups.title,
+html:not(#aura) :where(.profile_badges_header_title):is(*, .profile_friends.title) {
+  min-width: 0 !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+html:not(#aura) .profile_friends.title .friends_limit {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 13px !important;
+}
+
+html:not(#aura) .profile_friends.manage_link {
+  margin-inline-end: 0 !important;
+}
+
+html:not(#aura) #add_friends_button {
+  margin-inline: 0 !important;
+}
+
+html:not(#aura) .pagecontent.friends .friends_search_text_box,
+html:not(#aura) .pagecontent.friends .groups_search_text_box,
+html:not(#aura) #tabs_baseline + .Panel input {
+  box-sizing: border-box !important;
+  height: 38px !important;
+  margin: 0 !important;
+  border: 1px solid var(--auc-rim) !important;
+  border-radius: var(--auc-pill) !important;
+  background-color: var(--auc-field) !important;
+  box-shadow: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 13px !important;
+}
+
+html:not(#aura) .pagecontent.friends .friends_search_text_box,
+html:not(#aura) .pagecontent.friends .groups_search_text_box {
+  padding-inline: 38px 14px !important;
+  background-position: 12px center !important;
+}
+
+html:not(#aura) .pagecontent.friends .groups_search_text_box {
+  flex: 1 1 320px !important;
+}
+
+html:not(#aura) .pagecontent.friends .friends_search_text_box:dir(rtl),
+html:not(#aura) .pagecontent.friends .groups_search_text_box:dir(rtl) {
+  background-position: right 12px center !important;
+}
+
+html:not(#aura) :is(.pagecontent.friends, #tabs_baseline + .Panel, #profile_edit_leftcol) input::placeholder,
+html:not(#aura) :is(.pagecontent.friends, #tabs_baseline + .Panel, #profile_edit_leftcol) textarea::placeholder {
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura) .manage_friends_panel {
+  margin-top: 10px !important;
+  padding-bottom: 14px !important;
+}
+
+html:not(#aura) .manage_friends_panel .row,
+html:not(#aura) .manage_friends_panel .dimmed {
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura) .manage_friends_panel .selection_type a {
+  color: var(--auc-accent-text) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) .manage_friends_panel .manage_action > span {
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: 600 !important;
+}
+
+/* Friend and player cards: a full grid instead of fixed 290px blocks */
+html:not(#aura) .profile_friends.search_results {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)) !important;
+  gap: 10px !important;
+}
+
+html:not(#aura) .profile_friends.search_results > :not(.friend_block_v2) {
+  grid-column: 1 / -1;
+}
+
+html:not(#aura) .profile_friends .state_block {
+  padding: 16px 0 2px !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+}
+
+html:not(#aura) .pagecontent.friends .friend_block_v2 {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: 56px !important;
+  padding: 0 8px !important;
+  border-radius: var(--auc-r-md) !important;
+}
+
+html:not(#aura) .friend_block_v2 .player_avatar {
+  --auc-state: var(--auc-rim-strong);
+  float: none !important;
+  flex: 0 0 38px !important;
+  height: 38px !important;
+  margin: 0 12px 0 1px !important;
+  border: 0 !important;
+  border-radius: var(--aura-r-xs, 10px) !important;
+  box-shadow: 0 0 0 2px var(--auc-state) !important;
+}
+
+html:not(#aura) .friend_block_v2 .player_avatar.online { --auc-state: var(--auc-online); }
+html:not(#aura) .friend_block_v2 .player_avatar.in-game { --auc-state: var(--auc-ingame); }
+
+html:not(#aura) .friend_block_v2 .player_avatar img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: inherit !important;
+}
+
+html:not(#aura) .friend_block_v2 .friend_block_content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+}
+
+html:not(#aura) .friend_block_v2 .friend_small_text,
+html:not(#aura) .friend_block_v2 .friend_last_online_text,
+html:not(#aura) .friend_block_v2 .friend_game_link {
+  color: var(--auc-ingame) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+}
+
+html:not(#aura) .friend_block_v2 .friend_last_online_text,
+html:not(#aura) .friend_block_v2 .player_nickname_hint {
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+/* Selection while managing the list: filled tick column plus a ring */
+html:not(#aura) .friend_block_v2.selectable.manage .friend_block_content {
+  padding-inline-end: 26px !important;
+}
+
+html:not(#aura) .friend_block_v2 .indicator {
+  line-height: 56px !important;
+  background: var(--auc-soft) !important;
+}
+
+html:not(#aura) .friend_block_v2.selectable.manage.selected {
+  box-shadow: inset 0 0 0 2px var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .friend_block_v2.selectable.selected .indicator {
+  background: var(--aura-play-bg, #9333ea) !important;
+}
+
+html:not(#aura) .group_block .groupTitle {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) .group_block .memberRow {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 12px !important;
+}
+
+/* ==========================================================================
+   Badges: level panel, sorting and faint labels
+   ========================================================================== */
+html:not(#aura) .profile_xp_block_level,
+html:not(#aura) .profile_xp_block_xp {
+  color: inherit !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) .profile_xp_block_remaining_bar {
+  overflow: hidden !important;
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-field) !important;
+}
+
+html:not(#aura) .profile_xp_block_remaining_bar_progress {
+  border-radius: inherit !important;
+  background: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) .badge_sort_option {
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: var(--auc-pill) !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html:not(#aura) .badge_title {
+  font-size: 17px !important;
+}
+
+html:not(#aura) .badge_view_details {
+  color: var(--auc-accent-text) !important;
+}
+
+html:not(#aura) .badge_title_rule {
+  border: 0 !important;
+  background: var(--auc-rim) !important;
+}
+
+html:not(#aura) .badge_title_stats,
+html:not(#aura) .badge_empty_name,
+html:not(#aura) .profile_xp_block_right {
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura) :is(.badge_title_stats, .badge_progress_info) .progress_info_bold,
+html:not(#aura) .gamecard_badge_progress_label.bold,
+html:not(#aura) :where(.badge_progress_right_collected):is(*, .gamecard_badge_progress_label.bold) {
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) :where(.badge_empty):is(*, .gamecard_details .badge_info),
+html:not(#aura) :where(.badge_empty_craftable):is(*, .gamecard_details .badge_info),
+html:not(#aura) .gamecard_details .badge_info,
+html:not(#aura) .badge_progress_card.unowned {
+  border-color: var(--auc-rim-strong) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+
+html:not(#aura) .badge_empty {
+  margin-inline-end: 10px !important;
+}
+
+html:not(#aura) .badge_empty_circle {
+  border-color: var(--auc-rim-strong) !important;
+}
+
+html:not(#aura) .badge_progress_card.unowned {
+  background: var(--auc-field) !important;
+}
+
+/* ==========================================================================
+   Screenshots, artwork, videos: header, tabs and toolbar
+   ========================================================================== */
+html:not(#aura) .sharedfiles_header_ctn {
+  max-width: 958px !important;
+}
+
+html:not(#aura) #BG_top_sharedfiles {
+  align-items: center !important;
+  gap: 16px !important;
+  margin-top: 18px !important;
+  padding: 14px 20px !important;
+}
+
+html:not(#aura) #HeaderUserAvatar {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) #HeaderUserInfo {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+html:not(#aura) #HeaderUserBreadcrumbs {
+  padding: 0 0 4px !important;
+  border: 0 !important;
+}
+
+html:not(#aura) #HeaderUserInfoName a {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .HeaderUserInfoSection a {
+  color: var(--aura-accent, #c084fc) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) #FilterContainer {
+  padding: 0 !important;
+}
+
+html:not(#aura) .sharedfiles_usercontrols_label,
+html:not(#aura) .favoritesRadioText {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 13px !important;
+}
+
+html:not(#aura) .favoritesRadio {
+  accent-color: var(--aura-accent, #c084fc);
+}
+
+html:not(#aura) .sharedfiles_tabs_ctn .sectionTabs {
+  flex-wrap: wrap !important;
+  width: fit-content !important;
+  gap: 4px !important;
+  margin: 14px 0 !important;
+  padding: 5px !important;
+  border-radius: var(--auc-r-xl) !important;
+  background: var(--auc-rail) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+@media (max-width: 910px) {
+  html.responsive:not(#aura) .sharedfiles_tabs_ctn .sectionTabs.responsive_hidden {
+    display: none !important;
+  }
+}
+
+html:not(#aura) #ScreenshotManagementControlsTop {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+  padding: 6px 8px 6px 14px !important;
+}
+
+html:not(#aura) .AdditionalSharedFilesControls {
+  flex: 1 0 auto !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+html:not(#aura) .ScreenshotManagementLabel {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+}
+
+html:not(#aura) #ScreenshotManagementToggle,
+html:not(#aura) #ScreenshotUploadLink,
+html:not(#aura) #VideoUploadLink {
+  box-sizing: border-box !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 32px !important;
+}
+
+html:not(#aura) #ScreenshotManagementToggle {
+  padding-inline-end: 30px !important;
+  background-position: right 8px center !important;
+}
+
+html:not(#aura) #ScreenshotManagementToggle:dir(rtl) {
+  background-position: left 8px center !important;
+}
+
+html:not(#aura) #ScreenshotUploadLink,
+html:not(#aura) #VideoUploadLink {
+  border-radius: var(--auc-pill) !important;
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+/* Batch panel under "Manage": light grey slab with black text */
+html:not(#aura) #ScreenshotManagementControls {
+  margin-bottom: 10px !important;
+  padding: 14px 16px !important;
+}
+
+html:not(#aura) #ScreenshotManagementInstructions,
+html:not(#aura) #ScreenshotDeleteLabel {
+  color: inherit !important;
+}
+
+html:not(#aura) a.ScreenshotManagementButtonInactive {
+  box-shadow: none !important;
+  color: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura) #image_wall .imgWallItem {
+  border-color: transparent !important;
+}
+
+html:not(#aura) .imgWallHoverDescription {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   All games (/games/): new React page. #tabs_baseline is its only stable id, so
+   everything hangs from it; Steam's own colour variables do most of the work.
+   ========================================================================== */
+html:not(#aura) #tabs_baseline ~ .Panel {
+  --color-highlight: var(--auc-accent-text);
+  --color-info: var(--aura-accent, #c084fc);
+  --color-blue-8: var(--aura-accent, #c084fc);
+  --color-greyneutral-11: var(--aura-text-muted, #adb6c8);
+  --popover-background: var(--aura-glass-pane, #282e3a);
+  --popover-shadow: var(--auc-shadow);
+}
+
+html:not(#aura) #tabs_baseline {
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+/* Page header: same card as the other profile pages */
+html:not(#aura) #CommunityTemplate > div > div > div > div > div:has(+ .Panel > #tabs_baseline) {
+  box-sizing: border-box !important;
+  width: var(--auc-read) !important;
+  max-width: none !important;
+  margin: 18px auto 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura) #CommunityTemplate > div > div > div > div > div:has(+ .Panel > #tabs_baseline) > div {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 12px 20px !important;
+}
+
+/* Search and sorting */
+html:not(#aura) #tabs_baseline + .Panel {
+  align-items: center !important;
+  padding-block: 4px 14px !important;
+}
+
+html:not(#aura) #tabs_baseline + .Panel ul button {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+/* One game per row: 140px absolute slots, so the height stays Steam's own */
+html:not(#aura) #tabs_baseline ~ .Panel > div > .Panel {
+  column-gap: 16px !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) #tabs_baseline ~ .Panel > div > .Panel picture > img {
+  border-radius: var(--auc-r-tile) !important;
+}
+
+/* Label and "1149/1342" sat with no space between them */
+html:not(#aura) #tabs_baseline ~ .Panel > div > .Panel a[href*="/achievements/"] + span {
+  min-width: max-content !important;
+  padding-inline-start: 4px !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   Edit profile (/edit/): every control stays, only its skin changes
+   ========================================================================== */
+html:not(#aura) #profile_edit_leftcol a[href*="/edit/"] {
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: transparent;
+  color: var(--aura-text-muted, #adb6c8);
+  font-weight: 500 !important;
+}
+
+html:not(#aura) #profile_edit_leftcol :where(.DialogBodyText):is(*, .DialogBodyText > div),
+html:not(#aura) #profile_edit_leftcol .DialogBodyText > div,
+html:not(#aura) #profile_edit_leftcol :where(.DialogLabelExplainer):is(*, .DialogBodyText > div) {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  line-height: 1.6 !important;
+}
+
+html:not(#aura) #profile_edit_leftcol .DialogBodyText > div {
+  font-size: 14px !important;
+}
+
+html:not(#aura) #profile_edit_leftcol .DialogBodyText a {
+  color: var(--aura-accent, #c084fc) !important;
+}
+
+html:not(#aura) #profile_edit_leftcol :where(.DialogLabel):is(*, .DialogToggle_Label span),
+html:not(#aura) #profile_edit_leftcol .DialogToggle_Label span {
+  color: var(--aura-text, #f0f3f9) !important;
+  font-weight: 500 !important;
+}
+
+html:not(#aura) #profile_edit_leftcol input.DialogInput,
+html:not(#aura) #profile_edit_leftcol :where(textarea):is(*, input.DialogInput),
+html:not(#aura) #profile_edit_leftcol button.DialogDropDown {
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: var(--auc-field) !important;
+  box-shadow: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) #profile_edit_leftcol button.DialogDropDown {
+  background: var(--auc-soft) !important;
+}
+
+html:not(#aura) #profile_edit_leftcol .DialogDropDown_Arrow svg {
+  fill: var(--aura-text-muted, #adb6c8) !important;
+}
+
+html:not(#aura) #profile_edit_leftcol .DialogCheckbox {
+  border: 1px solid var(--auc-rim-strong) !important;
+  border-radius: 6px !important;
+  background: var(--auc-field) !important;
+}
+
+html:not(#aura) #profile_edit_leftcol .DialogCheckbox.Active {
+  border-color: transparent !important;
+  background: var(--aura-play-bg, #9333ea) !important;
+}
+
+html:not(#aura) #profile_edit_leftcol .DialogCheckbox.Active svg path {
+  stroke: var(--aura-play-text, #ffffff) !important;
+}
+
+html:not(#aura) #profile_edit_leftcol button.DialogButton.Primary:enabled {
+  background: var(--auc-cta) !important;
+  box-shadow: none !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+/* All games: drop-down menus of a row (solid, rows alike: Steam mixes links and buttons) */
+html:not(#aura) .h2hJmhz41JY- {
+  padding: 5px !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  background: var(--aura-surface-high, #363e4d) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-strong), 0 14px 34px rgba(0, 0, 0, 0.45) !important;
+}
+
+html:not(#aura) #tabs_baseline ~ .Panel .h2hJmhz41JY- a:not(#pb),
+html:not(#aura) #tabs_baseline ~ .Panel .h2hJmhz41JY- button:not(#pb) {
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--aura-text, #f2f5fa) !important;
+}
+
+html:not(#aura) #tabs_baseline ~ .Panel .h2hJmhz41JY- a:not(#pb):is(:hover, :focus-visible),
+html:not(#aura) #tabs_baseline ~ .Panel .h2hJmhz41JY- button:not(#pb):is(:hover, :focus-visible) {
+  background: var(--auc-tab-on) !important;
+}

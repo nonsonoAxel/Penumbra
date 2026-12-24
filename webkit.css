@@ -48,6 +48,7 @@ h4,
 .store_header_out,
 [data-featuretarget="store-menu-v7"],
 [data-featuretarget="store-menu-v7"] *,
+._9ATfP764qCw- *,
 .popup_menu,
 .popup_menu *,
 .popup_body,
@@ -213,6 +214,33 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] {
   opacity: 1 !important;
 }
 
+/* Store footer: five max-content columns need ~1100px, so narrow windows cut it on both sides and scrolled sideways */
+footer#footer {
+  --font-family: var(--aura-font-sans);
+  grid-template-columns: fit-content(400px) repeat(4, minmax(0, auto)) !important;
+}
+
+footer#footer a {
+  white-space: normal !important;
+}
+
+@media (max-width: 1320px) {
+  footer#footer {
+    grid-template-columns: minmax(min-content, 272px) repeat(4, minmax(0, auto)) !important;
+    column-gap: 32px !important;
+    padding-inline: 28px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  footer#footer {
+    grid-template-areas: "main main main main" "steam valve legal more" !important;
+    grid-template-columns: repeat(4, minmax(0, auto)) !important;
+    justify-content: space-between !important;
+    row-gap: 32px !important;
+  }
+}
+
 /* Mask Steam's 1-frame pre-ResizeObserver 7-item render ("Sezioni s…") with a crisp post-measure fade-in */
 @keyframes aura-storemenu-in {
   from { opacity: 0; }
@@ -222,18 +250,38 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > * {
   animation: aura-storemenu-in 160ms cubic-bezier(0.2, 0, 0, 1) 120ms backwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > * {
+    animation: none;
+  }
+}
+
 [data-featuretarget="store-menu-v7"] [role="navigation"] a,
-[data-featuretarget="store-menu-v7"] [role="navigation"] button {
+._9ATfP764qCw- [role="navigation"] a,
+[data-featuretarget="store-menu-v7"] [role="navigation"] button,
+._9ATfP764qCw- [role="navigation"] button {
   border-radius: var(--aura-r-pill) !important;
 }
 
 [data-featuretarget="store-menu-v7"] [role="navigation"] button:focus,
-[data-featuretarget="store-menu-v7"] [role="navigation"] a:focus {
+._9ATfP764qCw- [role="navigation"] button:focus,
+[data-featuretarget="store-menu-v7"] [role="navigation"] a:focus,
+._9ATfP764qCw- [role="navigation"] a:focus {
   outline: none !important;
   box-shadow: none !important;
 }
 
-[data-featuretarget="store-menu-v7"] form[role="search"] input {
+/* Keyboard focus only; drawn inside because the row clips its overflow */
+[data-featuretarget="store-menu-v7"] [role="navigation"] button:focus-visible,
+._9ATfP764qCw- [role="navigation"] button:focus-visible,
+[data-featuretarget="store-menu-v7"] [role="navigation"] a:focus-visible,
+._9ATfP764qCw- [role="navigation"] a:focus-visible {
+  outline: 2px solid var(--aura-accent) !important;
+  outline-offset: -2px !important;
+}
+
+[data-featuretarget="store-menu-v7"] form[role="search"] input,
+._9ATfP764qCw- form[role="search"] input {
   border-radius: var(--aura-r-pill) !important;
 }
 
@@ -260,7 +308,9 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > * {
 
 /* Style the Store v7 search box & kill the bright light-blue square search icon */
 [data-featuretarget="store-menu-v7"] form,
-[data-featuretarget="store-menu-v7"] input {
+._9ATfP764qCw- form,
+[data-featuretarget="store-menu-v7"] input,
+._9ATfP764qCw- input {
   background: var(--aura-surface-card) !important;
   color: var(--aura-text) !important;
   border-radius: var(--aura-r-pill) !important;
@@ -269,7 +319,9 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] > * {
 }
 
 [data-featuretarget="store-menu-v7"] button[type="submit"],
-[data-featuretarget="store-menu-v7"] form button {
+._9ATfP764qCw- button[type="submit"],
+[data-featuretarget="store-menu-v7"] form button,
+._9ATfP764qCw- form button {
   background: var(--aura-surface-high) !important;
   color: var(--aura-accent) !important;
   border-radius: var(--aura-r-pill) !important;
@@ -699,7 +751,7 @@ html:not(.pb-app) .game_area_already_owned .ds_flag {
   color: var(--aura-play-text) !important;
   border-radius: var(--aura-r-pill) !important;
   box-shadow: none !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 800 !important;
 }
 
@@ -1243,27 +1295,34 @@ html:not(.pb-app) .page_content_ctn > .queue_and_playtime > .game_area_already_o
 }
 
 /* Store v7 Mega-Menus (Sfoglia / Consigli / Categorie / Hardware / Modi di giocare / Altro) */
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"],
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] span,
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] svg {
+html body[class] [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"],
+html body[class] ._9ATfP764qCw- [role="navigation"] button[aria-expanded="true"],
+html body[class] [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] span,
+html body[class] ._9ATfP764qCw- [role="navigation"] button[aria-expanded="true"] span,
+html body[class] [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] svg,
+html body[class] ._9ATfP764qCw- [role="navigation"] button[aria-expanded="true"] svg {
   color: var(--aura-accent) !important;
   fill: currentColor !important;
 }
 
 /* Open menu: the arrow points up (Steam only nudges it down 2px) */
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] > svg {
+html body[class] [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] > svg,
+html body[class] ._9ATfP764qCw- [role="navigation"] button[aria-expanded="true"] > svg {
   transform: rotate(180deg) !important;
 }
 
 /* This row clips its overflow and the first button hangs 14px out on the left: its pill was cut there.
    Same position and content width, only the clip edge moves. */
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] .G-MCErbqVAM- {
+html body[class] [data-featuretarget="store-menu-v7"] [role="navigation"] .G-MCErbqVAM-,
+html body[class] ._9ATfP764qCw- [role="navigation"] .G-MCErbqVAM- {
   margin-inline-start: -14px !important;
   padding-inline-start: 14px !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] button .y9M1Pq24Trk- .vph-SVDaiKo-,
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button .vph-SVDaiKo- {
+html body[class] [data-featuretarget="store-menu-v7"] button .y9M1Pq24Trk- .vph-SVDaiKo-,
+html body[class] ._9ATfP764qCw- button .y9M1Pq24Trk- .vph-SVDaiKo-,
+html body[class] [data-featuretarget="store-menu-v7"] [role="navigation"] button .vph-SVDaiKo-,
+html body[class] ._9ATfP764qCw- [role="navigation"] button .vph-SVDaiKo- {
   background: var(--aura-accent) !important;
   border-radius: 9999px !important;
 }
@@ -1274,85 +1333,116 @@ html body.v6 .uKlZfaGB3Rs- .hjG2apu1gQc-.xf0Bphr6uMo- {
   background: none !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-,
-html body.v6 [data-featuretarget="store-menu-v7"] ._7Mrf8hy7NkM- {
-  background: color-mix(in srgb, var(--aura-surface-low) 95%, transparent) !important; /* text sits on it: nearly opaque */
-  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
-  backdrop-filter: blur(18px) saturate(1.25) !important;
+html body[class] [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-,
+html body[class] ._9ATfP764qCw- .WHV9yn7TELM-,
+html body[class] [data-featuretarget="store-menu-v7"] ._7Mrf8hy7NkM-,
+html body[class] ._9ATfP764qCw- ._7Mrf8hy7NkM- {
+  background: var(--aura-surface-low) !important; /* text sits on it: solid, so no blur to pay for */
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   border-bottom: 1px solid var(--aura-glass-rim-strong) !important;
   border-radius: 0 0 20px 20px !important;
   box-shadow: var(--aura-glass-pop-shadow) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU-,
-html body.v6 [data-featuretarget="store-menu-v7"] .LJ-XME3yAB0-,
-html body.v6 [data-featuretarget="store-menu-v7"] .nke7JHPU65k- {
+html body[class] [data-featuretarget="store-menu-v7"] .RZQWX-64UNU-,
+html body[class] ._9ATfP764qCw- .RZQWX-64UNU-,
+html body[class] [data-featuretarget="store-menu-v7"] .LJ-XME3yAB0-,
+html body[class] ._9ATfP764qCw- .LJ-XME3yAB0-,
+html body[class] [data-featuretarget="store-menu-v7"] .nke7JHPU65k-,
+html body[class] ._9ATfP764qCw- .eyl2vUlQWEs- {
   background: transparent !important;
   box-shadow: none !important;
 }
 
 /* Panel as tall as its content (Steam: fixed 250px, half empty) with the same room above and below, and as wide as the bar */
-html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- {
+html body[class] [data-featuretarget="store-menu-v7"] .RZQWX-64UNU-,
+html body[class] ._9ATfP764qCw- .LJ-XME3yAB0- {
   height: auto !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- .zYCq2k90p58- {
+html body[class] [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- .zYCq2k90p58-,
+html body[class] ._9ATfP764qCw- .LJ-XME3yAB0- .yrsXR1aHEY0- {
   margin-top: 0 !important;
   padding: 16px 0 !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .nke7JHPU65k- {
+html body[class] [data-featuretarget="store-menu-v7"] .nke7JHPU65k-,
+html body[class] ._9ATfP764qCw- .eyl2vUlQWEs- {
   min-height: 0 !important;
 }
 
 @media (min-width: 1200px) {
-  html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- {
+  html body[class] [data-featuretarget="store-menu-v7"] .RZQWX-64UNU-,
+  html body[class] ._9ATfP764qCw- .LJ-XME3yAB0- {
     padding-inline: 0 !important;
   }
 
-  html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- .zYCq2k90p58- {
+  html body[class] [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- .zYCq2k90p58-,
+  html body[class] ._9ATfP764qCw- .LJ-XME3yAB0- .yrsXR1aHEY0- {
     width: min(1760px, calc(100vw - 96px)) !important;
     max-width: 100% !important;
   }
 
   /* Sfoglia promo art: Steam sizes it for a 370px card */
-  html body.v6 [data-featuretarget="store-menu-v7"] .a-U-GT11cxQ- > .bJZ-HBwLX78- {
+  html body[class] [data-featuretarget="store-menu-v7"] .a-U-GT11cxQ- > .bJZ-HBwLX78-,
+  html body[class] ._9ATfP764qCw- .Iu8tq8U-V3s- > .QtOF4NTnTmU- {
     left: 50% !important;
     translate: -50% 0;
     scale: 1.5;
   }
 }
 
+/* Narrow window: the one-line descriptions left 60px to the promo pictures and cut their labels */
+@media (max-width: 1199px) {
+  html body[class] [data-featuretarget="store-menu-v7"] .dUvJZktS6bk-,
+  html body[class] ._9ATfP764qCw- .uQeikjci8I0- {
+    grid-template-columns: minmax(0, 1fr) minmax(178px, 0.8fr) !important;
+  }
+
+  html body[class] [data-featuretarget="store-menu-v7"] .dHREWQDYPkI-,
+  html body[class] ._9ATfP764qCw- .J2HcX9GsO0E- {
+    white-space: normal !important;
+  }
+}
+
 /* Categorie covers: fill the row instead of 190px pictures with gaps */
-html body.v6 [data-featuretarget="store-menu-v7"] a.KavVa0CZLis- {
+html body[class] [data-featuretarget="store-menu-v7"] a.KavVa0CZLis-,
+html body[class] ._9ATfP764qCw- a._2CkNRBK5B5k- {
   max-width: none !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] a.KavVa0CZLis- > img {
+html body[class] [data-featuretarget="store-menu-v7"] a.KavVa0CZLis- > img,
+html body[class] ._9ATfP764qCw- a._2CkNRBK5B5k- > img {
   width: 100% !important;
 }
 
 /* Keep Steam's natural row alignment (never align-items:stretch on Consigli's 3-game column),
    but stretch Sfoglia's two right link cards so they align flush with the left featured card */
-html body.v6 [data-featuretarget="store-menu-v7"] .MXphJgcboPs- {
+html body[class] [data-featuretarget="store-menu-v7"] .MXphJgcboPs-,
+html body[class] ._9ATfP764qCw- ._58JDtRqWywI- {
   gap: 14px !important;
   align-items: flex-start !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .MXphJgcboPs-:has(.dUvJZktS6bk-) {
+html body[class] [data-featuretarget="store-menu-v7"] .MXphJgcboPs-:has(.dUvJZktS6bk-),
+html body[class] ._9ATfP764qCw- ._58JDtRqWywI-:has(.uQeikjci8I0-) {
   align-items: stretch !important;
 }
 
 /* Consigli left 3-game column: compact uniform gap instead of Steam's wide space-between */
-html body.v6 [data-featuretarget="store-menu-v7"] .l8Ot6WpreQ8-,
-html body.v6 [data-featuretarget="store-menu-v7"] .qLQjwozYKNA- {
+html body[class] [data-featuretarget="store-menu-v7"] .l8Ot6WpreQ8-,
+html body[class] ._9ATfP764qCw- .l8Ot6WpreQ8-,
+html body[class] [data-featuretarget="store-menu-v7"] .qLQjwozYKNA-,
+html body[class] ._9ATfP764qCw- .qLQjwozYKNA- {
   justify-content: flex-start !important;
   gap: 8px !important;
 }
 
 /* Link column cards (Sfoglia / Consigli / Hardware / Modi / Altro AND 7-column Categorie grid).
    Compact vertical padding + min-width:0 so nothing clips inside Altro and Categorie's 7 columns never overlap. */
-html body.v6 [data-featuretarget="store-menu-v7"] .rFhmVK3-faw- {
+html body[class] [data-featuretarget="store-menu-v7"] .rFhmVK3-faw-,
+html body[class] ._9ATfP764qCw- .wcV7eyn83wM- {
   align-self: stretch !important;
   margin: 0 !important;
   box-sizing: border-box !important;
@@ -1367,41 +1457,43 @@ html body.v6 [data-featuretarget="store-menu-v7"] .rFhmVK3-faw- {
   transition: box-shadow 0.14s var(--aura-ease-emphasized) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .rFhmVK3-faw-:hover {
+html body[class] [data-featuretarget="store-menu-v7"] .rFhmVK3-faw-:hover,
+html body[class] ._9ATfP764qCw- .wcV7eyn83wM-:hover {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 34%, transparent) !important;
 }
 
 /* Compact padding in Categorie's 7-column "Tutti i generi e temi" grid */
-html body.v6 [data-featuretarget="store-menu-v7"] .nke7JHPU65k- > .ih-BHkg3XrQ- .rFhmVK3-faw- {
+html body[class] [data-featuretarget="store-menu-v7"] .nke7JHPU65k- > .ih-BHkg3XrQ- .rFhmVK3-faw-,
+html body[class] ._9ATfP764qCw- .eyl2vUlQWEs- > .AN73Kps5E7k- .wcV7eyn83wM- {
   padding: 8px 8px !important;
   border-radius: 12px !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .MX-rRQsC3sw- {
+html body[class] [data-featuretarget="store-menu-v7"] .MX-rRQsC3sw-,
+html body[class] ._9ATfP764qCw- ._7mI7iawr61I- {
   color: var(--aura-text-muted) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   line-height: 1.25 !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .rFhmVK3-faw- .MX-rRQsC3sw- {
+html body[class] [data-featuretarget="store-menu-v7"] .rFhmVK3-faw- .MX-rRQsC3sw-,
+html body[class] ._9ATfP764qCw- .wcV7eyn83wM- ._7mI7iawr61I- {
   margin: 0 0 4px 4px !important;
   padding: 0 !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] hr.dt7BOP7ytNI- {
+html body[class] [data-featuretarget="store-menu-v7"] hr.dt7BOP7ytNI-,
+html body[class] ._9ATfP764qCw- hr.dt7BOP7ytNI- {
   border: none !important;
   height: 1px !important;
   margin: 4px 4px !important;
   background: var(--aura-glass-rim) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .msDiiFvZmOWUVrazuOR7y {
-  border-bottom-color: var(--aura-glass-rim) !important;
-}
-
-html body.v6 [data-featuretarget="store-menu-v7"] .U67bdWLTNEo- {
+html body[class] [data-featuretarget="store-menu-v7"] .U67bdWLTNEo-,
+html body[class] ._9ATfP764qCw- ._3-4UV59DMEc- {
   --hi-1: var(--aura-glass-menu-hover);
   --hi-2: var(--aura-glass-soft);
   --hi-3: transparent;
@@ -1411,14 +1503,17 @@ html body.v6 [data-featuretarget="store-menu-v7"] .U67bdWLTNEo- {
   color: var(--aura-text) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .dHREWQDYPkI- {
+html body[class] [data-featuretarget="store-menu-v7"] .dHREWQDYPkI-,
+html body[class] ._9ATfP764qCw- .J2HcX9GsO0E- {
   color: var(--aura-text-muted) !important;
   font-size: 11.5px !important;
   line-height: 1.25 !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] a.PcE8-n5Eb6Y-,
-html body.v6 [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo- {
+html body[class] [data-featuretarget="store-menu-v7"] a.PcE8-n5Eb6Y-,
+html body[class] ._9ATfP764qCw- a.PcE8-n5Eb6Y-,
+html body[class] [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo-,
+html body[class] ._9ATfP764qCw- a.hwk3XNCq9Fo- {
   display: flex !important;
   align-items: center !important;
   box-sizing: border-box !important;
@@ -1433,15 +1528,19 @@ html body.v6 [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo- {
               background 0.14s var(--aura-ease-emphasized) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] a.PcE8-n5Eb6Y-:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo-:hover {
+html body[class] [data-featuretarget="store-menu-v7"] a.PcE8-n5Eb6Y-:hover,
+html body[class] ._9ATfP764qCw- a.PcE8-n5Eb6Y-:hover,
+html body[class] [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo-:hover,
+html body[class] ._9ATfP764qCw- a.hwk3XNCq9Fo-:hover {
   background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }
 
 /* Consigli game rows */
-html body.v6 [data-featuretarget="store-menu-v7"] a.QHiQcR8jG10-,
-html body.v6 [data-featuretarget="store-menu-v7"] a.cO0trRuLfzA- {
+html body[class] [data-featuretarget="store-menu-v7"] a.QHiQcR8jG10-,
+html body[class] ._9ATfP764qCw- a.QHiQcR8jG10-,
+html body[class] [data-featuretarget="store-menu-v7"] a.cO0trRuLfzA-,
+html body[class] ._9ATfP764qCw- a.cO0trRuLfzA- {
   overflow: hidden !important;
   border-radius: var(--pb-r-ui, 12px) !important;
   background: var(--aura-glass-soft) !important;
@@ -1449,24 +1548,31 @@ html body.v6 [data-featuretarget="store-menu-v7"] a.cO0trRuLfzA- {
   box-shadow: inset 0 0 0 1px var(--aura-glass-rim) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] a.QHiQcR8jG10-:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] a.cO0trRuLfzA-:hover {
+html body[class] [data-featuretarget="store-menu-v7"] a.QHiQcR8jG10-:hover,
+html body[class] ._9ATfP764qCw- a.QHiQcR8jG10-:hover,
+html body[class] [data-featuretarget="store-menu-v7"] a.cO0trRuLfzA-:hover,
+html body[class] ._9ATfP764qCw- a.cO0trRuLfzA-:hover {
   background: var(--aura-glass-menu-hover) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 40%, transparent) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .Jhq3hD97Ms8- {
+html body[class] [data-featuretarget="store-menu-v7"] .Jhq3hD97Ms8-,
+html body[class] ._9ATfP764qCw- .JImNxATJ1xc- {
   background: transparent !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds- .a-U-GT11cxQ-,
-html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds-.JWPtoi9esADBpUUkODq1z .a-U-GT11cxQ-:nth-child(n),
-html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds-._2SVHFh60yRjQbYRg6t2mcK .a-U-GT11cxQ-,
-html body.v6 [data-featuretarget="store-menu-v7"] a.fHaybiqsJ6M-,
-html body.v6 [data-featuretarget="store-menu-v7"] a.XR-wlKdotHE-,
-html body.v6 [data-featuretarget="store-menu-v7"] .dUvJZktS6bk-,
-html body.v6 [data-featuretarget="store-menu-v7"] .Yb-8AFgzlLQ-,
-html body.v6 [data-featuretarget="store-menu-v7"] .YDu9omcur7Q- {
+html body[class] [data-featuretarget="store-menu-v7"] .V4SIMq1vkds- .a-U-GT11cxQ-,
+html body[class] ._9ATfP764qCw- .aTVR03O9jUI- .Iu8tq8U-V3s-,
+html body[class] [data-featuretarget="store-menu-v7"] a.fHaybiqsJ6M-,
+html body[class] ._9ATfP764qCw- a.fHaybiqsJ6M-,
+html body[class] [data-featuretarget="store-menu-v7"] a.XR-wlKdotHE-,
+html body[class] ._9ATfP764qCw- a.XR-wlKdotHE-,
+html body[class] [data-featuretarget="store-menu-v7"] .dUvJZktS6bk-,
+html body[class] ._9ATfP764qCw- .uQeikjci8I0-,
+html body[class] [data-featuretarget="store-menu-v7"] .Yb-8AFgzlLQ-,
+html body[class] ._9ATfP764qCw- .Yb-8AFgzlLQ-,
+html body[class] [data-featuretarget="store-menu-v7"] .YDu9omcur7Q-,
+html body[class] ._9ATfP764qCw- .YDu9omcur7Q- {
   overflow: hidden !important;
   border-radius: 16px !important;
   background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 16%, transparent), var(--aura-glass-card)) !important;
@@ -1476,17 +1582,19 @@ html body.v6 [data-featuretarget="store-menu-v7"] .YDu9omcur7Q- {
               box-shadow 0.14s var(--aura-ease-emphasized) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds- .a-U-GT11cxQ-:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds-.JWPtoi9esADBpUUkODq1z .a-U-GT11cxQ-:nth-child(n):hover,
-html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds-._2SVHFh60yRjQbYRg6t2mcK .a-U-GT11cxQ-:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] a.fHaybiqsJ6M-:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] a.XR-wlKdotHE-:hover {
+html body[class] [data-featuretarget="store-menu-v7"] .V4SIMq1vkds- .a-U-GT11cxQ-:hover,
+html body[class] ._9ATfP764qCw- .aTVR03O9jUI- .Iu8tq8U-V3s-:hover,
+html body[class] [data-featuretarget="store-menu-v7"] a.fHaybiqsJ6M-:hover,
+html body[class] ._9ATfP764qCw- a.fHaybiqsJ6M-:hover,
+html body[class] [data-featuretarget="store-menu-v7"] a.XR-wlKdotHE-:hover,
+html body[class] ._9ATfP764qCw- a.XR-wlKdotHE-:hover {
   background: linear-gradient(135deg, color-mix(in srgb, var(--aura-accent) 28%, transparent), var(--aura-glass-card)) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 52%, transparent) !important;
 }
 
 /* Sfoglia promo pills ("I PIÙ VENDUTI" / "SCONTI ED EVENTI") — single crisp line */
-html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds- .a-U-GT11cxQ- .Eo26qLDIMO0- {
+html body[class] [data-featuretarget="store-menu-v7"] .V4SIMq1vkds- .a-U-GT11cxQ- .Eo26qLDIMO0-,
+html body[class] ._9ATfP764qCw- .aTVR03O9jUI- .Iu8tq8U-V3s- ._08QPZ50-kEY- {
   border-radius: 9999px !important;
   padding: 6px 18px !important;
   font-size: 12.5px !important;
@@ -1498,8 +1606,10 @@ html body.v6 [data-featuretarget="store-menu-v7"] .V4SIMq1vkds- .a-U-GT11cxQ- .E
 }
 
 /* Consigli "Esplora il mio calendario →" CTA + "NOVITÀ" badge (single unified pill, no cyan outer box) */
-html body.v6 [data-featuretarget="store-menu-v7"] ._7LZ74DkC-IQ-,
-html body.v6 [data-featuretarget="store-menu-v7"] .d30iSoA-0mw- {
+html body[class] [data-featuretarget="store-menu-v7"] ._7LZ74DkC-IQ-,
+html body[class] ._9ATfP764qCw- ._7LZ74DkC-IQ-,
+html body[class] [data-featuretarget="store-menu-v7"] .d30iSoA-0mw-,
+html body[class] ._9ATfP764qCw- .d30iSoA-0mw- {
   border-radius: 9999px !important;
   background: var(--aura-play-bg) !important;
   background-image: none !important;
@@ -1508,33 +1618,45 @@ html body.v6 [data-featuretarget="store-menu-v7"] .d30iSoA-0mw- {
   box-shadow: 0 4px 16px var(--aura-play-glow) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] ._7LZ74DkC-IQ- > :is(span, svg),
-html body.v6 [data-featuretarget="store-menu-v7"] .d30iSoA-0mw- > :is(span, svg),
-html body.v6 [data-featuretarget="store-menu-v7"] .m07F-6-CvWk- {
+html body[class] [data-featuretarget="store-menu-v7"] ._7LZ74DkC-IQ- > span,
+html body[class] [data-featuretarget="store-menu-v7"] ._7LZ74DkC-IQ- > svg,
+html body[class] ._9ATfP764qCw- ._7LZ74DkC-IQ- > span,
+html body[class] ._9ATfP764qCw- ._7LZ74DkC-IQ- > svg,
+html body[class] [data-featuretarget="store-menu-v7"] .d30iSoA-0mw- > span,
+html body[class] [data-featuretarget="store-menu-v7"] .d30iSoA-0mw- > svg,
+html body[class] ._9ATfP764qCw- .d30iSoA-0mw- > span,
+html body[class] ._9ATfP764qCw- .d30iSoA-0mw- > svg,
+html body[class] [data-featuretarget="store-menu-v7"] .m07F-6-CvWk-,
+html body[class] ._9ATfP764qCw- .m07F-6-CvWk- {
   background: transparent !important;
   box-shadow: none !important;
   color: var(--aura-play-text) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .D99kHv4fRj8-,
-html body.v6 [data-featuretarget="store-menu-v7"] .GKTMS0L6Uik- {
+html body[class] [data-featuretarget="store-menu-v7"] .D99kHv4fRj8-,
+html body[class] ._9ATfP764qCw- .D99kHv4fRj8-,
+html body[class] [data-featuretarget="store-menu-v7"] .GKTMS0L6Uik-,
+html body[class] ._9ATfP764qCw- .GKTMS0L6Uik- {
   border-radius: 9999px !important;
   background: color-mix(in srgb, var(--aura-accent) 24%, var(--aura-glass-pane)) !important;
-  color: var(--aura-accent) !important;
+  color: color-mix(in srgb, var(--aura-accent) 60%, #fff) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 45%, transparent) !important;
   font-weight: 700 !important;
 }
 
 /* Categorie top cover cards & labels (replaces Steam's harsh white rectangular plate with smoked glass pill) */
-html body.v6 [data-featuretarget="store-menu-v7"] ._36Qgx6aYS9HfYORRauakKF,
-html body.v6 [data-featuretarget="store-menu-v7"] a.KavVa0CZLis-,
-html body.v6 [data-featuretarget="store-menu-v7"] a._2CkNRBK5B5k-,
-html body.v6 [data-featuretarget="store-menu-v7"] a.nOTTwV-OfXM- {
+html body[class] [data-featuretarget="store-menu-v7"] a.KavVa0CZLis-,
+html body[class] ._9ATfP764qCw- a.KavVa0CZLis-,
+html body[class] [data-featuretarget="store-menu-v7"] a._2CkNRBK5B5k-,
+html body[class] ._9ATfP764qCw- a._2CkNRBK5B5k-,
+html body[class] [data-featuretarget="store-menu-v7"] a.nOTTwV-OfXM-,
+html body[class] ._9ATfP764qCw- a.aIWefynuRs8- {
   overflow: hidden !important;
   border-radius: var(--pb-r-ui, 12px) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] :is(a.KavVa0CZLis-, a._2CkNRBK5B5k-) > div:last-child > div:only-child {
+html body[class] [data-featuretarget="store-menu-v7"] :is(a.KavVa0CZLis-, a._2CkNRBK5B5k-) > div:last-child > div:only-child,
+html body[class] ._9ATfP764qCw- :is(a.KavVa0CZLis-, a._2CkNRBK5B5k-) > div:last-child > div:only-child {
   background: var(--aura-web-glass) !important;
   color: #fff !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
@@ -1544,19 +1666,11 @@ html body.v6 [data-featuretarget="store-menu-v7"] :is(a.KavVa0CZLis-, a._2CkNRBK
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] ._3HqvlP8tdG4sTsVC0ANwfg,
-html body.v6 [data-featuretarget="store-menu-v7"] .pL9V4hzvI0RysTdCufdAS .NOctYARrXun3C2m8ZOA3u,
-html body.v6 [data-featuretarget="store-menu-v7"] .pL9V4hzvI0RysTdCufdAS .NOctYARrXun3C2m8ZOA3u > div {
-  background: transparent !important;
-  color: #fff !important;
-  font-weight: 600 !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
-}
-
 /* Categorie tag chips ("Co-op", "Competitivi", ...) & accent links ("Visualizza tutte le etichette", "Espandi") */
-html body.v6 [data-featuretarget="store-menu-v7"] a._2oz62CVNbwTn7KrUUwRdRw,
-html body.v6 [data-featuretarget="store-menu-v7"] a.G2kxyJoDZqw-,
-html body.v6 [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo- {
+html body[class] [data-featuretarget="store-menu-v7"] a.G2kxyJoDZqw-,
+html body[class] ._9ATfP764qCw- a.G2kxyJoDZqw-,
+html body[class] [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo-,
+html body[class] ._9ATfP764qCw- a.HIS-lBmeobo- {
   border-radius: 9999px !important;
   background: var(--aura-glass-soft) !important;
   color: var(--aura-text-muted) !important;
@@ -1565,23 +1679,31 @@ html body.v6 [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo- {
               color 0.14s var(--aura-ease-emphasized) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] a._2oz62CVNbwTn7KrUUwRdRw:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] a.G2kxyJoDZqw-:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo-:hover {
+html body[class] [data-featuretarget="store-menu-v7"] a.G2kxyJoDZqw-:hover,
+html body[class] ._9ATfP764qCw- a.G2kxyJoDZqw-:hover,
+html body[class] [data-featuretarget="store-menu-v7"] a.HIS-lBmeobo-:hover,
+html body[class] ._9ATfP764qCw- a.HIS-lBmeobo-:hover {
   background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent) 44%, transparent) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .Un3zTmTFcr4-,
-html body.v6 [data-featuretarget="store-menu-v7"] .b0nTNEz4-gE- {
+html body[class] [data-featuretarget="store-menu-v7"] .Un3zTmTFcr4-,
+html body[class] ._9ATfP764qCw- .Un3zTmTFcr4-,
+html body[class] [data-featuretarget="store-menu-v7"] .b0nTNEz4-gE-,
+html body[class] ._9ATfP764qCw- .b0nTNEz4-gE- {
   color: var(--aura-accent) !important;
 }
 
 /* Altro left sidebar active item (replaces Steam's blue gradient with Aura accent pill) */
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- button.eRszG1u51Rs-._49ENuOhw3UU-,
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- button[aria-selected="true"],
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- [role="tab"][aria-selected="true"] {
+html body[class] [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- button.eRszG1u51Rs-._49ENuOhw3UU-,
+html body[class] ._9ATfP764qCw- .WHV9yn7TELM- button.eRszG1u51Rs-._49ENuOhw3UU-,
+html body[class] [data-featuretarget="store-menu-v7"] ._7Mrf8hy7NkM- button._8gSfHm4xLbA-.Ef3OZ3DXNNg-,
+html body[class] ._9ATfP764qCw- ._7Mrf8hy7NkM- button._8gSfHm4xLbA-.Ef3OZ3DXNNg-,
+html body[class] [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- button[aria-selected="true"],
+html body[class] ._9ATfP764qCw- .WHV9yn7TELM- button[aria-selected="true"],
+html body[class] [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- [role="tab"][aria-selected="true"],
+html body[class] ._9ATfP764qCw- .WHV9yn7TELM- [role="tab"][aria-selected="true"] {
   background: var(--aura-glass-menu-hover) !important;
   background-image: none !important;
   border-radius: var(--pb-r-ui, 12px) !important;
@@ -1589,18 +1711,21 @@ html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- [role="tab"][ari
 }
 
 /* Store v7 Search Suggestions Dropdown */
-html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div {
+html body[class] [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div,
+html body[class] ._9ATfP764qCw- form[role="search"] + div > div > div {
   border-radius: 16px !important;
-  background: color-mix(in srgb, var(--aura-surface-low) 95%, transparent) !important;
-  -webkit-backdrop-filter: var(--aura-glass-blur) !important;
-  backdrop-filter: var(--aura-glass-blur) !important;
+  background: var(--aura-surface-low) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   border: 1px solid var(--aura-glass-rim-strong) !important;
   box-shadow: var(--aura-glass-pop-shadow) !important;
   color: var(--aura-text-muted) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > a,
-html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > div > div > a {
+html body[class] [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > a,
+html body[class] ._9ATfP764qCw- form[role="search"] + div > div > div > a,
+html body[class] [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > div > div > a,
+html body[class] ._9ATfP764qCw- form[role="search"] + div > div > div > div > div > a {
   overflow: hidden !important;
   border-radius: 12px !important;
   background: var(--aura-glass-soft) !important;
@@ -1608,8 +1733,10 @@ html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > di
   transition: background 0.14s var(--aura-ease-emphasized) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > a:hover,
-html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > div > div > a:hover {
+html body[class] [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > a:hover,
+html body[class] ._9ATfP764qCw- form[role="search"] + div > div > div > a:hover,
+html body[class] [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div > div > div > a:hover,
+html body[class] ._9ATfP764qCw- form[role="search"] + div > div > div > div > div > a:hover {
   background: var(--aura-glass-menu-hover) !important;
   color: #fff !important;
 }
@@ -1833,3 +1960,55 @@ html body.v6.search_page .page_content .rightcol { width: 320px !important; }
 
 /* Suggestions while typing: a bundle's struck-out base discount pushed the final price out of the row */
 a.QHiQcR8jG10- .lhAo55IfauA- { display: none !important; }
+
+
+/* Search dropdown: Steam names Motiva on these elements themselves */
+[data-featuretarget="store-menu-v7"] form[role="search"] + div *,
+._9ATfP764qCw- form[role="search"] + div * {
+  font-family: var(--aura-font-sans) !important;
+}
+
+/* ---------- Support site: Steam's navy bars in our neutral surfaces (colours and corners only) ---------- */
+.help_wizard_button {
+  background-color: var(--aura-surface-card) !important;
+  border-color: var(--aura-border-subtle) !important;
+  border-radius: var(--aura-r-md) !important;
+}
+
+.help_wizard_button:hover {
+  background-color: var(--aura-surface-high) !important;
+}
+
+.help_intro_text,
+.help_section_text {
+  color: color-mix(in srgb, var(--aura-accent) 60%, #fff) !important;
+}
+
+#help_search_support_input {
+  background-color: var(--aura-surface-low) !important;
+  border-color: var(--aura-border-strong) !important;
+  border-radius: var(--aura-r-md) !important;
+  box-shadow: none !important;
+}
+
+#help_search_support_input::placeholder {
+  color: var(--aura-text-muted) !important;
+}
+
+.help_header {
+  font-family: var(--aura-font-sans) !important;
+}
+
+.help_divider {
+  background: var(--aura-border-subtle) !important;
+}
+
+.help_site_button {
+  background-color: var(--aura-surface-high) !important;
+  border-radius: var(--aura-r-md) !important;
+  color: var(--aura-text) !important;
+}
+
+.error_bg {
+  border-radius: var(--aura-r-md) !important;
+}

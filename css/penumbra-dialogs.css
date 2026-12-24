@@ -451,3 +451,21 @@ body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .DialogCheckbox_Container .DialogToggle_L
 body:not(._68Ebf3RFJvI-) .UWswVkYOJ1w- .DialogBody .DialogDropDown {
   border-radius: var(--pb-r-ui, 12px) !important;
 }
+
+/* Settings leftovers: family members, recording modes, storage menu buttons */
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- :is(.gUUK6DGjHx8-, .lTCTwzSuWec-) {
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  box-shadow: none !important;
+}
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .lTCTwzSuWec- + .lTCTwzSuWec- { margin-top: 6px !important; }
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- :is(.gUUK6DGjHx8-, .lTCTwzSuWec-):hover { background: var(--aura-glass-hover) !important; }
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .lTCTwzSuWec-.wUV6ipJKOzY- {
+  background: color-mix(in srgb, var(--aura-accent) 14%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aura-accent) 42%, transparent) !important;
+}
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .lTCTwzSuWec- .EuXRWFfTTiU- { color: var(--aura-text) !important; }
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .TTZ9NSR4SCU- { border-radius: 8px !important; background: var(--aura-glass-hover) !important; }
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .TTZ9NSR4SCU-:is(:hover, :focus) { background: color-mix(in srgb, var(--aura-accent) 30%, transparent) !important; }
+body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- ._0SOMaIEiKzM- { align-items: center !important; }

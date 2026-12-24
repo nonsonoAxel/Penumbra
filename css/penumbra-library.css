@@ -180,10 +180,12 @@ html.pb-lib .e7kJUePEtDg- > span {
   align-self: start !important;
 }
 
-html.pb-lib .e7kJUePEtDg- > ._4kRDxEI2EMY- {
-  grid-column: 1 / -1 !important;
-  grid-row: 2 !important;
-}
+/* Steam's own info panel repeats our cover and "Overview" card, and its toggle is not on this page. Steam opens it by
+   itself on non-Steam games and then leaves it open on the next ones. */
+html.pb-lib .e7kJUePEtDg- > ._4kRDxEI2EMY- { display: none !important; }
+
+/* Steam sets Motiva Sans on its own rows and on every <b>: the page font is ours */
+html.pb-lib .e7kJUePEtDg- :is(div, span, b, p, h4) { font-family: inherit; }
 
 html.pb-lib .e7kJUePEtDg- > .pb-lib-nav {
   grid-column: 1 / -1;
@@ -202,6 +204,7 @@ html.pb-lib .e7kJUePEtDg- > .pb-lib-nav {
   overflow-x: auto;
   scrollbar-width: none;
   transition: top 0.16s ease;
+  container: pb-nav / inline-size;
 }
 html.pb-lib .e7kJUePEtDg- > .pb-lib-nav::-webkit-scrollbar { display: none; }
 html.pb-lib .e7kJUePEtDg- > .pb-lib-nav > :not(.pb-nav-tabs) { flex: none; }
@@ -264,15 +267,16 @@ html.pb-lib .i9KcRmbfbvg- .DV5pu4qeJ1o- { display: none !important; }
   font: 700 clamp(32px, 2.35vw, 50px)/1.06 var(--aura-font-sans, "Poppins", sans-serif) !important;
   letter-spacing: -0.025em !important;
   color: #ffffff !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65), 0 0 34px rgba(8, 10, 16, 0.7);
   overflow-wrap: anywhere;
 }
 
 .pb-lib-meta {
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.86);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  color: rgba(255, 255, 255, 0.94);
+  /* Tight dark edge plus a wide halo: readable on white key art too, invisible on dark art */
+  text-shadow: 0 0 2px rgba(8, 10, 16, 0.95), 0 0 5px rgba(8, 10, 16, 0.85), 0 1px 14px rgba(8, 10, 16, 0.9), 0 0 30px rgba(8, 10, 16, 0.8);
 }
 
 .pb-lib-id-main .pb-chips {
@@ -401,10 +405,10 @@ html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .gQL2XzFZqMo- > .pb-copy-orig {
   font-weight: 600;
   color: rgba(255, 255, 255, 0.88);
 }
-.pb-copy-k { flex: none; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pb-muted); }
+.pb-copy-k { flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pb-muted); }
 .pb-copyline img { flex: none; width: 18px; height: 18px; border-radius: 50%; }
 .pb-copy-n { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.pb-copy-a { flex: none; margin-left: auto; border: 0; padding: 0; background: none; font: 600 12px/1 inherit; color: color-mix(in srgb, var(--pb-accent) 80%, #fff); cursor: pointer; }
+.pb-copy-a { flex: none; margin-left: auto; border: 0; padding: 0; background: none; font: 600 12px/1 var(--aura-font-sans); color: color-mix(in srgb, var(--pb-accent) 80%, #fff); cursor: pointer; }
 .pb-copy-a:hover { color: #fff; }
 
 /* Play + launch options = one split button */
@@ -531,8 +535,12 @@ html.pb-lib .Aq5NYlWgszU-._6Skb7ujdQCY- .-hiWGIFEsJs- > .HAmKIz4fv-I- { height: 
 .Aq5NYlWgszU-._6Skb7ujdQCY- .NSmu54j2n44-._9qK8flCJvd4-,
 .Aq5NYlWgszU-._6Skb7ujdQCY- .pb-copyline { display: none !important; }
 .Aq5NYlWgszU- .WIWglS74Z0M- { border-radius: 999px !important; background: rgba(255, 255, 255, 0.1) !important; overflow: hidden !important; }
-.Aq5NYlWgszU- .kEXFYX9Rzf8- { border-radius: 999px !important; background: linear-gradient(90deg, color-mix(in srgb, var(--pb-accent) 70%, #4c1d95), var(--pb-accent)) !important; }
+.Aq5NYlWgszU- .kEXFYX9Rzf8- { border-radius: 999px !important; background: linear-gradient(90deg, color-mix(in srgb, var(--pb-accent) 66%, #000), var(--pb-accent)) !important; }
 .Aq5NYlWgszU- .WIWglS74Z0M- .dZ3o-Np9w-Q- { border-radius: 999px !important; background: var(--pb-accent) !important; box-shadow: 0 0 10px color-mix(in srgb, var(--pb-accent) 70%, transparent) !important; }
+
+/* Keyboard focus: same ring on everything of ours that can be pressed */
+:is(.pb-lib-nav .pb-nav-a, .pb-act-row, .pb-lib-emphasis, .pb-lib-card button, .pb-news-arrows button, .pb-copy-a):focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }
+:is(.pb-lib-nav .pb-nav-a, .pb-act-row):focus-visible { outline-offset: -2px; }
 
 /* ---------- Pill nav tabs & stats ---------- */
 .pb-nav-tabs {
@@ -590,6 +598,23 @@ html.pb-lib .Aq5NYlWgszU-._6Skb7ujdQCY- .-hiWGIFEsJs- > .HAmKIz4fv-I- { height: 
 .pb-lib-nav .pb-nav-a.is-on em {
   background: color-mix(in srgb, var(--pb-accent) 28%, rgba(255, 255, 255, 0.1));
   color: #fff;
+}
+
+/* Little room: first the figures on the right go, then the counters, then only the current tab keeps its name
+   (the others show it as a tooltip) */
+@container pb-nav (max-width: 1540px) {
+  .pb-nav-stats .pb-num:not(.is-accent) { display: none; }
+}
+@container pb-nav (max-width: 1240px) {
+  .pb-nav-stats { display: none; }
+}
+@container pb-nav (max-width: 1080px) {
+  .pb-lib-nav .pb-nav-tabs .pb-nav-a { padding: 0 10px; gap: 6px; font-size: 12px; }
+  .pb-lib-nav .pb-nav-tabs em { display: none; }
+}
+@container pb-nav (max-width: 880px) {
+  .pb-lib-nav .pb-nav-tabs .pb-nav-a:not(.is-on) > span { display: none; }
+  .pb-lib-nav .pb-nav-tabs .pb-nav-a { padding: 0 12px; }
 }
 
 .pb-nav-sep {
@@ -772,7 +797,7 @@ html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(.ri
   padding: 10px 12px !important;
 }
 .aqfOaplliDM- .HXrEg6CEJKI- .xHIANR30EtQ- { border-radius: var(--pb-r-ui) !important; background: rgba(255, 255, 255, 0.04) !important; }
-.aqfOaplliDM- .HXrEg6CEJKI- ._3HgSSqEdwS4-.tfw018uk03s- { background: linear-gradient(90deg, color-mix(in srgb, var(--pb-accent) 70%, #4c1d95), var(--pb-accent)) !important; }
+.aqfOaplliDM- .HXrEg6CEJKI- ._3HgSSqEdwS4-.tfw018uk03s- { background: linear-gradient(90deg, color-mix(in srgb, var(--pb-accent) 66%, #000), var(--pb-accent)) !important; }
 .aqfOaplliDM- .HXrEg6CEJKI- ._53OO-O0YPtI-,
 .aqfOaplliDM- .HXrEg6CEJKI- ._53OO-O0YPtI- ._3HgSSqEdwS4- { border-radius: 999px !important; overflow: hidden; }
 .aqfOaplliDM- .HXrEg6CEJKI- .dc7pWlMQLmU-,
@@ -787,6 +812,19 @@ html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(.ri
 }
 .aqfOaplliDM- .HXrEg6CEJKI- .DialogButton.Secondary:hover {
   background: color-mix(in srgb, var(--pb-accent) 26%, rgba(255, 255, 255, 0.06)) !important;
+}
+
+/* Mods and non-Steam games: Steam's "some details are not available" note, a dashed box with no padding */
+html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-.Mt-q5bmB8q4- {
+  box-sizing: border-box;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-radius: var(--pb-r) !important;
+  background: var(--pb-card) !important;
+  box-shadow: var(--pb-shadow) !important;
+  color: var(--pb-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
 }
 
 /* ---------- Emphasis Card (.pb-lib-emphasis — HowLongToBeat / Activity) ---------- */
@@ -835,9 +873,9 @@ html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(.ri
 
 /* ---------- Shared Penumbra card head ---------- */
 .pb-lib-card .pb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.pb-lib-card .pb-card-link { border: 0; padding: 0; background: none; font: 600 12px/1 inherit; color: color-mix(in srgb, var(--pb-accent) 80%, #fff); cursor: pointer; }
+.pb-lib-card .pb-card-link { border: 0; padding: 0; background: none; font: 600 12px/1 var(--aura-font-sans); color: color-mix(in srgb, var(--pb-accent) 80%, #fff); cursor: pointer; }
 .pb-lib-card .pb-card-link:hover { color: #fff; }
-.pb-lib-card .pb-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--pb-accent) 75%, #fff); }
+.pb-lib-card .pb-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--pb-accent) 75%, #fff); }
 .pb-news-arrows svg,
 .pb-lib-card svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -893,8 +931,8 @@ html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(.ri
   color: var(--pb-t);
 }
 .pb-ach-tier-ico svg { width: 15px; height: 15px; }
-.pb-ach-tier-ico i { position: absolute; right: 3px; bottom: 1px; font: 800 9px/1 inherit; font-style: normal; }
-.pb-ach-tier em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--pb-t); }
+.pb-ach-tier-ico i { position: absolute; right: 3px; bottom: 1px; font: 800 9px/1 var(--aura-font-sans); font-style: normal; }
+.pb-ach-tier em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--pb-t); }
 .pb-ach-recent-k { display: block; margin: 12px 0 8px; }
 .pb-ach-recent { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pb-ach-rec {
@@ -928,7 +966,7 @@ html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(.ri
 .pb-ach-ico:not(.is-got) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
 .pb-ach-ico.is-got.t-L { box-shadow: inset 0 0 0 1.5px var(--pb-t), 0 0 12px -2px color-mix(in srgb, var(--pb-t) 70%, transparent); }
 .pb-ach-ico > b { font-size: 18px; color: var(--pb-muted); }
-.pb-ach-ico > i { position: absolute; right: 2px; bottom: 1px; font: 800 9px/1 inherit; font-style: normal; color: var(--pb-t); text-shadow: 0 1px 2px #000; }
+.pb-ach-ico > i { position: absolute; right: 2px; bottom: 1px; font: 800 9px/1 var(--aura-font-sans); font-style: normal; color: var(--pb-t); text-shadow: 0 1px 2px #000; }
 .pb-ach-ico:not(.is-got) > i { opacity: 0.6; }
 .pb-ach-more {
   display: flex;
@@ -942,7 +980,7 @@ html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(.ri
   border-radius: var(--pb-r-btn, 9px);
   background: rgba(255, 255, 255, 0.05);
   color: var(--pb-muted);
-  font: 600 12px/1 inherit;
+  font: 600 12px/1 var(--aura-font-sans);
   cursor: pointer;
 }
 .pb-ach-more:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
@@ -1006,15 +1044,15 @@ html.pb-lib .HXrEg6CEJKI- .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(.ri
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(10, 10, 16, 0.72);
-  font: 700 9.5px/1.2 inherit;
+  font: 700 11px/1.2 var(--aura-font-sans);
   font-style: normal;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--pb-accent) 75%, #fff);
 }
 .pb-news-kind {
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1223,7 +1261,6 @@ html.pb-lib [data-pb-sec="notice"] > .RNzzk5kTqKg- > button:last-child svg { mar
 }
 
 @media (max-width: 1500px) {
-  .pb-nav-stats { display: none !important; }
   .pb-news-track { grid-auto-columns: calc((100% - 24px) / 3); }
   .pb-ach-recent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pb-ach-recent .pb-ach-rec:nth-child(3) { display: none; }
@@ -1249,17 +1286,27 @@ html.pb-lib [data-pb-sec="notice"] > .RNzzk5kTqKg- > button:last-child svg { mar
   html.pb-lib .aqfOaplliDM- .e7kJUePEtDg- { grid-template-columns: minmax(0, 1fr) !important; row-gap: 0 !important; }
   html.pb-lib .e7kJUePEtDg- > .pb-lib-id-left { grid-template-columns: 124px minmax(0, 1fr); gap: 16px; }
   html.pb-lib .e7kJUePEtDg- > .Aq5NYlWgszU-.xs-pwV5Sklo- { grid-column: 1 !important; grid-row: 2 !important; justify-self: stretch !important; margin-top: 16px !important; }
-  html.pb-lib .e7kJUePEtDg- > ._4kRDxEI2EMY- { grid-row: 3 !important; }
   html.pb-lib .e7kJUePEtDg- > span { grid-row: 4 !important; }
   html.pb-lib .e7kJUePEtDg- > .pb-lib-nav { grid-row: 4; margin: 14px 0 14px; gap: 6px; padding: 5px; overflow: hidden; }
   html.pb-lib .pb-lib-nav .pb-nav-a { height: 34px; padding: 0 10px; gap: 6px; font-size: 12px; }
-  html.pb-lib .pb-lib-nav .pb-nav-a em { padding: 2px 6px; font-size: 10.5px; }
   html.pb-lib .e7kJUePEtDg- > .HXrEg6CEJKI- { grid-row: 6 !important; }
   html.pb-lib .aqfOaplliDM- .HXrEg6CEJKI- { grid-template-columns: minmax(0, 1fr) !important; }
   html.pb-lib .HXrEg6CEJKI- [data-pb-col] { grid-column: 1 !important; }
-  html.pb-lib .pb-lib-id-main .pb-lib-title { font-size: clamp(24px, 4.6vw, 34px); line-height: 1.1; }
   .pb-ach-sum { flex-wrap: wrap; }
 }
+
+/* "Back to top" tab at the bottom edge */
+html .e8-rf3Iuvpw-.e8-rf3Iuvpw- { height: 34px; padding-top: 4px; color: #fff; filter: none; }
+html .e8-rf3Iuvpw-.e8-rf3Iuvpw- div {
+  padding: 7px 18px;
+  border-radius: 12px 12px 0 0;
+  background: var(--aura-glass-pane);
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong), 0 -6px 20px -8px rgba(0, 0, 0, 0.8);
+  font: 600 12px/1.4 var(--aura-font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html .e8-rf3Iuvpw-.e8-rf3Iuvpw- div:hover { background: color-mix(in srgb, var(--aura-accent) 26%, var(--aura-glass-pane)); }
 
 /* ---------- Review prompt card ("Hai giocato per N ore") ---------- */
 html.pb-lib [data-pb-sec="review"] { box-sizing: border-box; background: var(--pb-card) !important; border-radius: var(--pb-r) !important; box-shadow: var(--pb-shadow) !important; padding: 14px 16px !important; overflow: hidden; contain: layout paint style; }

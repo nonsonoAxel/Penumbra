@@ -831,20 +831,52 @@ html:not(#aura):not(.pb-app) [class*="salepage_Tab"][class*="Active"] {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-store-accent) 44%, transparent) !important;
 }
 
+/* Category hubs: Valve paints title, tab strip, sections and queue banner with its own navy gradients.
+   The seasonal artwork behind them stays, and so do the backgrounds publishers pick on their /sale/ pages. */
+html:not(#aura):not(.pb-app) .ContentHubSalePage .ContentHubTitleCtn {
+  background: var(--pb-store-card-solid) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+}
+
+html:not(#aura):not(.pb-app) .ContentHubSalePage .ContentHubTitleCtn * {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .ContentHubSalePage .SaleSectionForCustomCSS > div[style*="linear-gradient"] {
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .ContentHubSalePage .SaleSectionTabListContainer > div {
+  --SaleTabActiveColor: color-mix(in srgb, var(--pb-store-accent) 60%, #fff) !important;
+  background: var(--pb-store-card-solid) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html:not(#aura):not(.pb-app) .ContentHubSalePage .SaleSectionTabContainer [id^="Tab_"] {
+  font-family: var(--aura-font-sans) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura):not(.pb-app) .DiscoveryQueueCSS .Focusable .WidgetHeaderCtn {
+  background: linear-gradient(90deg, var(--pb-store-card-solid) 0%, var(--pb-store-card-solid) 45%, transparent 100%) !important;
+}
+
 /* ---------- 9. Hover Previews (.home_hover, #global_hover) ---------- */
 html:not(#aura):not(.pb-app) #global_hover,
 html:not(#aura):not(.pb-app) #global_hover .hover_box,
 html:not(#aura):not(.pb-app) .home_hover,
 html:not(#aura):not(.pb-app) .hover_box {
-  background: color-mix(in srgb, var(--aura-surface-low, #0f121c) 96%, transparent) !important;
+  background: var(--aura-surface-low, #0f121c) !important;
   background-image: none !important;
   border: 1px solid var(--pb-store-rim-strong) !important;
   border-radius: 14px !important;
   box-shadow: var(--pb-store-spec), 0 22px 48px -16px rgba(0, 0, 0, 0.88) !important;
   color: var(--aura-text, #f2f5fa) !important;
   font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
-  backdrop-filter: blur(14px) saturate(1.2) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html:not(#aura):not(.pb-app) #global_hover .hover_arrow,
@@ -920,4 +952,82 @@ html:not(#aura):not(.pb-app) .home_page_content .home_ctn {
   html:not(#aura):not(.pb-app) .carousel_container .arrow.right {
     right: 8px !important;
   }
+}
+
+/* ---------- 11. Poppins on elements that name Motiva themselves (Steam's newer blocks read --font-family) ---------- */
+html:not(#aura):not(.pb-app) body {
+  --font-family: var(--aura-font-sans, "Poppins", sans-serif);
+}
+
+html:not(#aura):not(.pb-app) :where(.hero_name):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) :where(.hero_tag):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) :where(.hero_stat):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) .hero_stat > span,
+html:not(#aura):not(.pb-app) :where(.home_section_title):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) .home_section_title > span,
+html:not(#aura):not(.pb-app) .home_section_title strong,
+html:not(#aura):not(.pb-app) :where(.broadcast_live_stream_icon):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) :where(.discount_original_price):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) :where(.discount_final_price):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) :where(.bundle_base_discount):is(*, .hero_stat > span),
+html:not(#aura):not(.pb-app) .T7waTVmQ-5w-,
+html:not(#aura):not(.pb-app) .CapsuleBottomBar,
+html:not(#aura):not(.pb-app) .home_seasonal_banner_eyebrow,
+html:not(#aura):not(.pb-app) .home_seasonal_banner_title,
+html:not(#aura):not(.pb-app) .home_seasonal_banner_button {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+/* Steam's newer template (specials, charts, stats): navy strip behind the store menu */
+html:not(#aura):not(.pb-app) .WCG-2-OYepA- {
+  background: var(--pb-store-low) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 -1px 0 var(--pb-store-rim) !important;
+}
+
+/* Bundle discounts came out in Steam green next to our violet badges */
+html:not(#aura):not(.pb-app) .StoreSalePriceWidgetContainer > span {
+  background: var(--pb-store-badge-bg) !important;
+  border-radius: var(--aura-r-xs) !important;
+  color: var(--pb-store-badge-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .StoreSalePriceWidgetContainer > span > span {
+  color: var(--pb-store-badge-text) !important;
+}
+
+/* Filled buttons: one shape on every Store page, same as the game page */
+html:not(#aura):not(.pb-app) .btn_green_steamui,
+html:not(#aura):not(.pb-app) .btn_green_steamui > span {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+/* Owned / wishlist ribbon on capsules: Steam sets 10px */
+html:not(#aura):not(.pb-app) .ds_flag {
+  font-size: 11px !important;
+}
+
+/* No lift on hover for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html:not(#aura):not(.pb-app) .home_area_spotlight:hover,
+  html:not(#aura):not(.pb-app) .dailydeal_ctn:hover,
+  html:not(#aura):not(.pb-app) .store_capsule:hover,
+  html:not(#aura):not(.pb-app) .home_marketing_message:hover,
+  html:not(#aura):not(.pb-app) .sale_capsule:hover,
+  html:not(#aura):not(.pb-app) .content_hub_capsule_ctn:hover,
+  html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_StoreSaleWidgetContainer"]:hover,
+  html:not(#aura):not(.pb-app) [class*="salepreviewwidgets_SaleItemBrowserRow"]:hover {
+    transform: none !important;
+  }
+
+  html:not(#aura):not(.pb-app) .carousel_container .arrow:hover {
+    transform: translateY(-50%) !important;
+  }
+}
+
+/* Tags and notes on sale cards: Steam goes down to 10px */
+html:not(#aura):not(.pb-app) :where(.WidgetTag):is(*, .CapsuleDecorators > span),
+html:not(#aura):not(.pb-app) .CapsuleDecorators > span {
+  font-size: 11px !important;
 }

@@ -244,32 +244,32 @@ html.responsive.DesktopUI:not(#aura) #CommunityTemplate {
   --radius-lg: 20px !important;
   --control-radius: 9999px !important;
 
-  /* True Aura Obsidian neutral scale (matches root-colors.css #20242d ramp) */
-  --color-greyneutral-1: #1a1e26 !important;
-  --color-greyneutral-2: #20242d !important;
-  --color-greyneutral-3: #262b36 !important;
-  --color-greyneutral-4: #2d3340 !important;
-  --color-greyneutral-5: #323947 !important;
-  --color-greyneutral-6: #363e4d !important;
-  --color-greyneutral-7: #3f4859 !important;
-  --color-greyneutral-8: #475164 !important;
-  --color-greyneutral-9: #546076 !important;
-  --color-greyneutral-10: #727d93 !important;
-  --color-greyneutral-11: #adb6c8 !important;
-  --color-greyneutral-12: #f2f5fa !important;
+  /* Neutral scale from the palette (base.css) */
+  --color-greyneutral-1: var(--auc-n1) !important;
+  --color-greyneutral-2: var(--auc-n2) !important;
+  --color-greyneutral-3: var(--auc-n3) !important;
+  --color-greyneutral-4: var(--auc-n4) !important;
+  --color-greyneutral-5: var(--auc-n5) !important;
+  --color-greyneutral-6: var(--auc-n6) !important;
+  --color-greyneutral-7: var(--auc-n7) !important;
+  --color-greyneutral-8: var(--auc-n8) !important;
+  --color-greyneutral-9: var(--auc-n9) !important;
+  --color-greyneutral-10: var(--auc-n10) !important;
+  --color-greyneutral-11: var(--auc-n11) !important;
+  --color-greyneutral-12: var(--auc-n12) !important;
 
-  --color-dull-1: #1a1e26 !important;
-  --color-dull-2: #20242d !important;
-  --color-dull-3: #262b36 !important;
-  --color-dull-4: #2d3340 !important;
-  --color-dull-5: #323947 !important;
-  --color-dull-6: #363e4d !important;
-  --color-dull-7: #3f4859 !important;
-  --color-dull-8: #475164 !important;
-  --color-dull-9: #546076 !important;
-  --color-dull-10: #727d93 !important;
-  --color-dull-11: #adb6c8 !important;
-  --color-dull-12: #f2f5fa !important;
+  --color-dull-1: var(--auc-n1) !important;
+  --color-dull-2: var(--auc-n2) !important;
+  --color-dull-3: var(--auc-n3) !important;
+  --color-dull-4: var(--auc-n4) !important;
+  --color-dull-5: var(--auc-n5) !important;
+  --color-dull-6: var(--auc-n6) !important;
+  --color-dull-7: var(--auc-n7) !important;
+  --color-dull-8: var(--auc-n8) !important;
+  --color-dull-9: var(--auc-n9) !important;
+  --color-dull-10: var(--auc-n10) !important;
+  --color-dull-11: var(--auc-n11) !important;
+  --color-dull-12: var(--auc-n12) !important;
 
   /* Map Valve Market green CTAs ("Vendi un oggetto") + accent highlights to Aura Hyper Violet */
   --color-green-3: color-mix(in srgb, var(--aura-play-bg, #9333ea) 22%, var(--aura-surface-card, #2d3340)) !important;
@@ -583,6 +583,77 @@ html.responsive.DesktopUI:not(#aura) a[href*="/market/listings/"]:hover {
   background: rgba(255, 255, 255, 0.04) !important;
 }
 
+/* Grey-blue blocks: Steam names their surface inline (--background: var(--color-dull-N)), so no hash is needed.
+   Surfaces only: prices, fees and quantities keep their own rules */
+html:not(#aura) #CommunityTemplate [style="--background: var(--color-dull-6);"],
+html:not(#aura) #CommunityTemplate [style="--background: var(--color-dull-5);"],
+html:not(#aura) #CommunityTemplate [style="--background: var(--color-dull-3);"],
+html:not(#aura) #CommunityTemplate [style^="--home-page-padding-x"] {
+  background: transparent !important; /* full-width bands */
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura) #CommunityTemplate [style*="--flex-grow: 1; --background: var(--color-dull-6)"],
+html:not(#aura) #CommunityTemplate [style*="--background: var(--color-dull-5); --overflow"],
+html:not(#aura) #CommunityTemplate div:has(> .recharts-wrapper) {
+  background: var(--auc-card-flat) !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) #CommunityTemplate [style*="--cursor: pointer"][style*="--background: var(--color-dull-6)"] {
+  background: var(--auc-card-flat) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) #CommunityTemplate [style*="--cursor: pointer"] > [style*="--item-color"] {
+  border-radius: inherit !important; /* rarity frame */
+}
+
+html:not(#aura) #CommunityTemplate [style*="--background: var(--color-dull-6); --direction: column; --gap"] {
+  background: var(--auc-soft) !important;
+  border-radius: var(--auc-r-md) !important;
+}
+
+html:not(#aura) #CommunityTemplate [style*="--background: var(--color-dull-8); --justify: center"] {
+  border-radius: var(--auc-pill) !important; /* "From <price>" */
+}
+
+html:not(#aura) #CommunityTemplate ._2kqXkcIx-zE- {
+  background-color: var(--auc-card-flat) !important;
+}
+
+/* Filled "Sell" button: Steam writes white, unreadable on a light accent */
+html:not(#aura) #CommunityTemplate .B2hj-u2WH-0-[data-accent-color="blue"] {
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+/* Price history: period switch and axis values */
+html:not(#aura) #CommunityTemplate [data-selected] {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura) #CommunityTemplate [data-selected="true"] {
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+html:not(#aura) #CommunityTemplate .EVNlC9c2y-U- {
+  border-radius: var(--auc-pill) !important;
+  background: var(--aura-play-bg, #a855f7) !important;
+}
+
+html:not(#aura) #CommunityTemplate .recharts-cartesian-axis-tick-value {
+  fill: var(--aura-text-muted, #8b94a6) !important;
+}
+
+html:not(#aura) #CommunityTemplate .recharts-label {
+  fill: var(--auc-accent-text) !important;
+}
+
 /* SSR Footer on Market */
 html.responsive.DesktopUI:not(#aura) footer,
 html.responsive.DesktopUI:not(#aura) #footer {
@@ -615,4 +686,13 @@ html.responsive.DesktopUI:not(#aura) ._4BshMU0n9Pg- {
 html.responsive.DesktopUI:not(#aura) .D8IENuW8Q7w-[data-accent-color="dull"]:hover,
 html.responsive.DesktopUI:not(#aura) a[href*="/market/listings/"] button:hover {
   border-color: var(--auc-rim-hot) !important;
+}
+
+/* Watch list title: wrapped to three words a line although the row is empty */
+html:not(#aura) svg:first-child + .E-F5JVsCXEo-:last-child {
+  white-space: nowrap !important;
+}
+
+html:not(#aura) svg:first-child:has(+ .E-F5JVsCXEo-:last-child) {
+  flex: 0 0 40px !important;
 }

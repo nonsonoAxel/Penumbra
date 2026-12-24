@@ -230,14 +230,17 @@
   function readPersona() {
     const out = { offline: false, presence: '' };
     try {
-      const self = W.friendStore && W.friendStore.self;
-      const p = self && self.persona;
-      if (!p) {
-        out.offline = typeof navigator.onLine === 'boolean' ? !navigator.onLine : false;
-        return out;
-      }
-      if (typeof p.BIsOfflineMode === 'function' && p.BIsOfflineMode()) out.offline = true;
-      out.presence = String(p.rich_presence_string || p.m_strGameExtraInfo || '').trim();
+      const app = W.App;
+      out.offline = !!(app && typeof app.BIsOfflineMode === 'function' && app.BIsOfflineMode()) || navigator.onLine === false;
+    } catch (e) {
+      /* ignore */
+    }
+    try {
+      /* .self is on the friends UI store; window.friendStore only finds players by id */
+      const ui = W.g_FriendsUIApp && W.g_FriendsUIApp.FriendStore;
+      const store = W.friendStore;
+      const me = (ui && ui.self) || (store && store.currentUserSteamID && store.GetFriendState(store.currentUserSteamID));
+      out.presence = String((me && me.current_game_rich_presence) || '').trim();
     } catch (e) {
       /* ignore */
     }

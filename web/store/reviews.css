@@ -31,6 +31,7 @@ html.pb-app #app_reviews_hash {
   --pb-rv-text: var(--aura-text, #f2f5fa);
   --pb-rv-muted: var(--aura-text-muted, #adb6c8);
   --pb-rv-accent: var(--aura-accent, #c084fc);
+  --pb-rv-accent-text: color-mix(in srgb, var(--pb-rv-accent) 60%, #fff); /* for text on an accent tint: 4.5:1 */
   --pb-rv-hover: rgba(255, 255, 255, 0.08);
   font-family: var(--aura-font-sans, "Poppins", system-ui, sans-serif);
   color: var(--pb-rv-text);
@@ -147,7 +148,7 @@ html.pb-app #app_reviews_hash :is(.SnXunF8fARU-, .XInq2YYReWw-) {
 html.pb-app #app_reviews_hash :is(.SnXunF8fARU-, .XInq2YYReWw-):hover { background: rgba(255, 255, 255, 0.14); }
 html.pb-app #app_reviews_hash button[aria-expanded="true"] {
   background: color-mix(in srgb, var(--pb-rv-accent) 22%, transparent);
-  color: var(--pb-rv-accent);
+  color: var(--pb-rv-accent-text);
 }
 html.pb-app #app_reviews_hash .hYGYOUjTOx4- {
   padding: 6px;
@@ -168,7 +169,7 @@ html.pb-app #app_reviews_hash .M9Y-qF7xyD0- {
   cursor: pointer;
 }
 html.pb-app #app_reviews_hash .M9Y-qF7xyD0-:hover { background: var(--pb-rv-hover); }
-html.pb-app #app_reviews_hash .M9Y-qF7xyD0-:has(> input:checked) { color: var(--pb-rv-accent); }
+html.pb-app #app_reviews_hash .M9Y-qF7xyD0-:has(> input:checked) { color: var(--pb-rv-accent-text); }
 html.pb-app #app_reviews_hash .hZCJuNpl1KM- { padding: 6px 10px; color: var(--pb-rv-muted); font-size: 12px; }
 html.pb-app #app_reviews_hash .-bZGagXXE64- { color: var(--pb-rv-muted); font-size: 12px; }
 html.pb-app #app_reviews_hash .rmyhMJV7U78- {
@@ -178,7 +179,7 @@ html.pb-app #app_reviews_hash .rmyhMJV7U78- {
   border-radius: 999px;
   background: color-mix(in srgb, var(--pb-rv-accent) 18%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-rv-accent) 40%, transparent);
-  color: var(--pb-rv-accent);
+  color: var(--pb-rv-accent-text);
   font-size: 12px;
   font-weight: 600;
 }

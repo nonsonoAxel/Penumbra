@@ -35,6 +35,21 @@ html:not(#aura) {
   --auc-cta-hover: linear-gradient(135deg, var(--aura-play-bg, #9333ea), var(--aura-play-bg, #9333ea));
   --auc-cta-glow: 0 10px 26px -8px var(--aura-play-glow, rgba(168, 85, 247, 0.48));
   --auc-tab-on: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, transparent);
+  --auc-accent-text: color-mix(in srgb, var(--aura-accent, #c084fc) 55%, #ffffff); /* accent text on an accent tint: 4.5:1 */
+
+  /* Neutral scale for Steam's React pages (greyneutral / dull 1-12), built on the palette */
+  --auc-n1: color-mix(in srgb, var(--aura-canvas, #20242d) 82%, #000000);
+  --auc-n2: var(--aura-canvas, #20242d);
+  --auc-n3: var(--aura-surface-low, #262b36);
+  --auc-n4: var(--aura-surface-card, #2d3340);
+  --auc-n5: color-mix(in srgb, var(--aura-surface-card, #2d3340) 50%, var(--aura-surface-high, #363e4d));
+  --auc-n6: var(--aura-surface-high, #363e4d);
+  --auc-n7: var(--aura-surface-highest, #434c5e);
+  --auc-n8: color-mix(in srgb, var(--aura-surface-highest, #434c5e) 96%, #ffffff);
+  --auc-n9: color-mix(in srgb, var(--aura-surface-highest, #434c5e) 90%, #ffffff);
+  --auc-n10: color-mix(in srgb, var(--aura-text-muted, #adb6c8) 60%, var(--aura-canvas, #20242d));
+  --auc-n11: var(--aura-text-muted, #adb6c8);
+  --auc-n12: var(--aura-text, #f2f5fa);
 
   --auc-ingame: #2ef296;
   --auc-online: #5cc2ff;
@@ -42,6 +57,19 @@ html:not(#aura) {
 
   --auc-wide: min(calc(100vw - 56px), 1480px);
   --auc-read: var(--auc-wide);
+
+  /* Text of the same React pages: Steam's own notes are 3:1 on our cards */
+  --color-text-light-title: var(--aura-text, #f2f5fa) !important;
+  --color-text-light-subtitle: var(--aura-text, #f2f5fa) !important;
+  --color-text-light-body: var(--aura-text-muted, #adb6c8) !important;
+  --color-text-light-description: var(--aura-text-muted, #adb6c8) !important;
+  --color-text-light-note: var(--aura-text-muted, #adb6c8) !important;
+}
+
+/* Steam's #555 placeholder disappears on our dark fields */
+html:not(#aura) #responsive_page_template_content input::placeholder,
+html:not(#aura) #responsive_page_template_content textarea::placeholder {
+  color: var(--aura-text-muted, #8b94a6);
 }
 
 @keyframes auc-fade-up {
@@ -67,8 +95,10 @@ html:not(#aura) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(#aura) * {
+  /* two ids, so it also beats the "transition: ... !important" of the page sheets */
+  html:not(#aura):not(#pb) * {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -213,6 +243,11 @@ html:not(#aura) [class*="btn_green_white_innerfade"].btn_disabled > span {
   color: var(--aura-text, #f0f3f9) !important;
 }
 
+/* Steam sets its own font on the inner span of every btn_* size */
+html:not(#aura) :is(.btn_small, .btn_small_thin, .btn_medium, .btn_medium_thin, .btn_medium_tall, .btn_large) > span {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
 /* ---------- Secondary / Tonal Pill Buttons ---------- */
 html:not(#aura) .btn_grey_black,
 html:not(#aura) .btn_grey_white_innerfade,
@@ -237,7 +272,7 @@ html:not(#aura) .item_market_action_button:not(.item_market_action_button_green)
 html:not(#aura) .btn_darkblue_white_innerfade {
   background: var(--auc-tab-on) !important;
   background-image: none !important;
-  color: var(--aura-accent, #c084fc) !important;
+  color: var(--auc-accent-text) !important;
   border: 0 !important;
   border-radius: var(--auc-pill) !important;
   box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-hot) !important;
@@ -282,7 +317,7 @@ html:not(#aura) .item_market_action_button:not(.item_market_action_button_green)
 html:not(#aura) .general_btn.toggled,
 html:not(#aura) .general_btn.btn_active {
   background: var(--auc-tab-on) !important;
-  color: var(--aura-accent, #c084fc) !important;
+  color: var(--auc-accent-text) !important;
   box-shadow: inset 0 0 0 1px var(--auc-rim-hot) !important;
 }
 
@@ -355,10 +390,34 @@ html:not(#aura) .sharedfiles_filterselect_options > div {
 }
 
 html:not(#aura) .dselect_container .dropcontainer li a:hover,
-html:not(#aura) .sharedfiles_filterselect_options > div:hover,
-html:not(#aura) .sharedfiles_filterselect_activeoption {
+html:not(#aura) .sharedfiles_filterselect_options > div:hover {
   background: var(--auc-tab-on) !important;
   color: #ffffff !important;
+}
+
+/* Closed face of the same menu: one pill, with a caret (Steam's arrow is a dark sprite) */
+html:not(#aura) .sharedfiles_filterselect .sharedfiles_filterselect_activeoption {
+  position: relative;
+  padding-inline: 11px 22px !important;
+  border-radius: inherit !important;
+  background: transparent !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  line-height: 26px !important;
+}
+
+html:not(#aura) .sharedfiles_filterselect .sharedfiles_filterselect_activeoption::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 9px;
+  top: 50%;
+  margin-top: -2px;
+  border: 4px solid transparent;
+  border-top-color: var(--aura-text-muted, #adb6c8);
+  border-bottom: 0;
+}
+
+html:not(#aura) .sharedfiles_filterselect:hover {
+  border-color: var(--auc-rim-hot) !important;
 }
 
 /* ---------- Unified Aura Pill Tab Rail ---------- */
@@ -398,8 +457,10 @@ html:not(#aura) .group_tab {
   background: transparent !important;
   background-image: none !important;
   color: var(--aura-text-muted, #8b94a6) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
+  opacity: 1 !important;
   text-decoration: none !important;
   transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease !important;
 }
@@ -418,6 +479,7 @@ html:not(#aura) .group_tab > span {
   padding: 0 !important;
   margin: 0 !important;
   color: inherit !important;
+  font-family: inherit !important;
   line-height: 1 !important;
 }
 
@@ -557,6 +619,11 @@ html:not(#aura) .profile_small_header_location a {
   font-weight: 600 !important;
 }
 
+html:not(#aura) .profile_small_header_arrow,
+html:not(#aura) .separatorArrows {
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
 /* ---------- Shared Comments Thread ---------- */
 html:not(#aura) .commentthread_area {
   color: var(--aura-text, #f0f3f9);
@@ -673,7 +740,7 @@ html:not(#aura) .commentthread_pagelink.active,
 html:not(#aura) .forum_paging_pagelink.active,
 html:not(#aura) .market_paging_pagelink.active {
   background: var(--auc-tab-on);
-  color: var(--aura-accent, #c084fc) !important;
+  color: var(--auc-accent-text) !important;
 }
 
 /* Replace Steam's ancient 9-slice shadow popups & tooltips */
@@ -738,6 +805,37 @@ html:not(#aura) .review_award {
   border-radius: var(--auc-pill) !important;
   background: var(--auc-soft) !important;
   border: 1px solid var(--auc-rim) !important;
+}
+
+/* ---------- Steam error page ("Sorry! ..."): native blue panel ---------- */
+html:not(#aura) .error_ctn {
+  background: var(--auc-card-solid) !important;
+  border-radius: var(--auc-r) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+html:not(#aura) .error_ctn #message h1,
+html:not(#aura) .error_ctn #message h3,
+html:not(#aura) .error_ctn #message p,
+html:not(#aura) .error_ctn #message a {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura) .error_ctn #message h1 {
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+html:not(#aura) .error_ctn #message p {
+  color: var(--aura-text-muted, #adb6c8) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+
+html:not(#aura) .error_ctn #message h3 {
+  color: var(--auc-accent-text) !important;
+  font-weight: 600 !important;
 }
 
 /* ---------- Clean Centered Footer (fixes jammed sticky #footer.compact on Community & Broadcasts) ---------- */

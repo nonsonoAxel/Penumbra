@@ -2,6 +2,21 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.4.0',
+    date: '2026-12-25',
+    title: { en: 'Every corner', it: 'In ogni angolo' },
+    items: [
+      ['new', { en: 'More Store pages now match Penumbra: curators, bundles, DLC, tags, charts and stats. The Store menus also look the same on your wishlist and on sale pages.', it: 'Altre pagine del Negozio ora sono in stile Penumbra: curatori, bundle, DLC, etichette, classifiche e statistiche. I menu del Negozio sono uguali anche nella lista dei desideri e nelle pagine delle offerte.' }],
+      ['new', { en: 'More Community pages too: all games, edit profile, badges, friends and groups, inventory, Workshop, Market and discussions.', it: 'Anche altre pagine della Comunità: tutti i giochi, modifica profilo, medaglie, amici e gruppi, inventario, Workshop, Mercato e discussioni.' }],
+      ['better', { en: 'Text is easier to read: no more tiny labels, clearer secondary text, and the cart button is readable with light colors.', it: 'I testi si leggono meglio: niente più scritte minuscole, testi secondari più chiari e pulsante del carrello leggibile con i colori chiari.' }],
+      ['better', { en: 'Aura Studio and the Store image viewer work with the keyboard.', it: 'Aura Studio e il visualizzatore di immagini del Negozio si usano anche da tastiera.' }],
+      ['better', { en: 'In the Library home, Stop closes the game after a second click to confirm. Home and game pages update when a game starts, stops or is installed.', it: 'Nella home della Libreria, Ferma chiude il gioco dopo un secondo clic di conferma. Home e pagine dei giochi si aggiornano quando un gioco parte, si chiude o viene installato.' }],
+      ['fix', { en: 'Game pages show play time correctly, without empty sections in the menu or an empty copy line.', it: 'Le pagine dei giochi mostrano bene il tempo di gioco, senza sezioni vuote nel menu né una riga Copia vuota.' }],
+      ['fix', { en: 'On Store game pages, free games are recognized in every language, the sale countdown keeps running and games no longer sold say so.', it: 'Nelle pagine dei giochi del Negozio, i giochi gratis sono riconosciuti in ogni lingua, il conto alla rovescia delle offerte non si ferma più e i giochi non più in vendita lo dicono.' }],
+      ['fix', { en: 'Reset in Aura Studio also restores the Store and Community options.', it: 'Il ripristino di Aura Studio riporta ai valori iniziali anche le opzioni di Negozio e Comunità.' }],
+    ],
+  },
+  {
     version: '1.3.1',
     date: '2026-12-24',
     title: { en: 'Room to play', it: 'Spazio a Gioca' },

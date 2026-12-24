@@ -1,0 +1,765 @@
+/* ==========================================================================
+   Penumbra — Store pages that share one template family (web/store/pages.css)
+   Curators, DLC / franchise / developer / publisher lists, bundles, charts & stats,
+   Explore and tag browse. Always loads after home.css and reuses its --pb-store-* tokens.
+   ========================================================================== */
+
+:root {
+  --pb-page-tint: color-mix(in srgb, var(--pb-store-accent) 22%, transparent);
+  --pb-page-tint-text: color-mix(in srgb, var(--pb-store-accent) 60%, #fff); /* accent text on that tint: 4.5:1 */
+}
+
+/* ---------- 1. Shared: page headers, buttons ---------- */
+html:not(#aura):not(.pb-app) .page_header_ctn {
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .page_header_ctn h2.pageheader,
+html:not(#aura):not(.pb-app) :where(.curator_details h4):is(*, .page_header_ctn h2.pageheader),
+html:not(#aura):not(.pb-app) .curator_details h2.pageheader {
+  font-family: var(--aura-font-sans) !important;
+  text-shadow: none !important;
+}
+
+html:not(#aura):not(.pb-app) .page_header_ctn h2.pageheader {
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .page_header_ctn .page_desc {
+  font-family: var(--aura-font-sans) !important;
+  color: var(--pb-store-muted) !important;
+}
+
+/* ---------- 2. Curators ---------- */
+html:not(#aura):not(.pb-app) .curator_buttons_ctn {
+  margin: 14px 0 32px !important;
+  padding-top: 0 !important;
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page_button {
+  overflow: hidden !important;
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page_button:hover {
+  background: var(--pb-store-card-high) !important;
+  border-color: var(--pb-store-rim-hot) !important;
+}
+
+/* Steam stacks the two buttons here and drops the gap */
+@media (max-width: 980px) {
+  html:not(#aura):not(.pb-app) .curator_page_button:nth-of-type(1) {
+    margin-bottom: 10px !important;
+  }
+}
+
+html:not(#aura):not(.pb-app) .curator_page_button_text {
+  color: var(--aura-text) !important;
+  font: 600 18px/22px var(--aura-font-sans) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page_button .curator_tile_row {
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page_button .curator_overlay {
+  background: linear-gradient(to right, transparent, var(--aura-surface-card) 95%) !important;
+}
+
+html:not(#aura):not(.pb-app) #steam_curators_home_suggested_curators {
+  margin-bottom: 10px !important;
+  font: 700 18px/26px var(--aura-font-sans) !important;
+  letter-spacing: 0 !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_spotlight .curator_page {
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  box-shadow: none !important;
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_spotlight .curator_page .profile,
+html:not(#aura):not(.pb-app) .curator_page .actions {
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page .profile .avatar {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page .actions {
+  gap: 10px;
+  padding: 0 !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page .review_direction.color_recommended {
+  color: var(--pb-page-tint-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_page .curations .text {
+  color: var(--pb-store-muted) !important;
+}
+
+/* ---------- 3. DLC, franchise, developer and publisher lists ---------- */
+html:not(#aura):not(.pb-app) .background_header_ctn .background_gradient_ctn {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pb-store-canvas) 62%, transparent), var(--pb-store-canvas) 92%) !important;
+}
+
+html:not(#aura):not(.pb-app) .light_container.bezel {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Steam's 98% rule makes these wider than their parent on narrow windows: the right edge and the text were cut */
+html:not(#aura):not(.pb-app) .light_container :is(.content_highlights, .tabbed_ctn) > .page_content,
+html:not(#aura):not(.pb-app) .light_container .browse_tabs {
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_header_area_ctn .curator_avatar {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) :is(.curator_details, .curator_page) .follow_controls {
+  background: var(--pb-store-low) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .curator_details .num_followers_text,
+html:not(#aura):not(.pb-app) .curator_review_date {
+  color: var(--pb-store-muted) !important;
+  font-size: 11px !important;
+}
+
+html:not(#aura):not(.pb-app) .light_container .navigation_bar {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--pb-store-rim) !important;
+}
+
+html:not(#aura):not(.pb-app) .light_container .navigation_bar > a {
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  color: var(--pb-store-muted) !important;
+  font: 600 13px/36px var(--aura-font-sans) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .light_container .navigation_bar > a:hover,
+html:not(#aura):not(.pb-app) .browse_reviews .browse_tabs > a:hover {
+  background: var(--aura-glass-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .light_container .navigation_bar > a.selected,
+html:not(#aura):not(.pb-app) .browse_reviews .browse_tabs > a.selected {
+  background: var(--pb-page-tint) !important;
+  color: var(--pb-page-tint-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .light_container .navigation_bar > .nav_right_side {
+  flex: 1;
+}
+
+html:not(#aura):not(.pb-app) .content_highlights .curator_featured > div {
+  background: var(--pb-store-card) !important;
+  border-radius: var(--pb-store-r) !important;
+}
+
+html:not(#aura):not(.pb-app) .content_highlights .curator_featured .contents {
+  overflow: hidden;
+  background: none !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .content_highlights .curator_featured .capimg {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .page_content.browse_reviews {
+  overflow: hidden;
+  padding-top: 0 !important;
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_reviews .browse_tabs {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 14px 16px !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_reviews .browse_tabs > a {
+  flex: none;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  height: 34px !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  color: var(--pb-store-muted) !important;
+  font: 600 13px/34px var(--aura-font-sans) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_reviews .browse_ctn_background {
+  background: none !important;
+  border-top: 1px solid var(--pb-store-rim);
+}
+
+html:not(#aura):not(.pb-app) .browse_filters h4 {
+  color: var(--pb-store-muted) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_filters a {
+  border-radius: var(--aura-r-xs) !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_filters a.selected {
+  background: var(--pb-page-tint) !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_reviews .browse_content {
+  flex: 1;
+  width: auto !important;
+  min-width: 0;
+}
+
+html:not(#aura):not(.pb-app) .browse_reviews .recommendation {
+  border-bottom-color: var(--pb-store-rim) !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_reviews .recommendation_link {
+  min-width: 0;
+}
+
+html:not(#aura):not(.pb-app) .mature_content_filtered {
+  background: var(--aura-row-fill) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .mature_content_filtered a {
+  color: var(--pb-page-tint-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_reviews .browse_container {
+  box-sizing: border-box !important;
+  padding-inline: 14px !important;
+}
+
+/* The price hangs outside the capsule, beside the text: home.css clips capsules */
+html:not(#aura):not(.pb-app) #RecommendationsRows .store_capsule {
+  overflow: visible !important;
+  background: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura):not(.pb-app) #RecommendationsRows .store_capsule img {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+/* ---------- 4. Bundles and packages ---------- */
+html:not(#aura):not(.pb-app) .game_page_background_ctn.bundle {
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .game_page_background_ctn .gameColor,
+html:not(#aura):not(.pb-app) .game_page_background_ctn .gameTexture {
+  opacity: 0.12 !important;
+}
+
+/* The price and cart pill hung half outside its card: same row as the title, wrapping when narrow */
+html:not(#aura):not(.pb-app) .game_description_column .game_area_purchase .game_area_purchase_game {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px 16px !important;
+  margin: 0 0 18px !important;
+  padding: 14px 16px !important;
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_description_column .game_area_purchase .game_area_purchase_game > h1 {
+  flex: 1 1 260px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(#aura):not(.pb-app) .game_description_column .game_area_purchase .game_purchase_action {
+  position: static !important;
+  flex: none;
+  width: auto !important;
+  margin: 0 0 0 auto !important;
+}
+
+html:not(#aura):not(.pb-app) .game_description_column .game_area_purchase .game_purchase_action_bg {
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .bundle_label {
+  color: var(--pb-page-tint-text) !important;
+  font-size: 13px !important;
+}
+
+html:not(#aura):not(.pb-app) .bundle_label .bundle_label_tooltip {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .tab_item.ds_flagged.ds_owned .tab_item_name,
+html:not(#aura):not(.pb-app) .tab_item.ds_flagged.ds_owned .tab_item_details {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .block_header h4,
+html:not(#aura):not(.pb-app) .game_meta_data :where(.details_block):is(*, .block_header h4),
+html:not(#aura):not(.pb-app) .game_meta_data .details_block > p,
+html:not(#aura):not(.pb-app) .game_meta_data .details_block b,
+html:not(#aura):not(.pb-app) .game_meta_data .details_block a {
+  color: var(--pb-store-muted) !important;
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .details_block a {
+  color: var(--pb-page-tint-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data a.game_area_details_specs_ctn {
+  align-items: center;
+  overflow: hidden;
+  background: var(--aura-row-fill) !important;
+  border-radius: var(--aura-r-xs) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data a.game_area_details_specs_ctn .label {
+  background: none !important;
+  color: var(--aura-text) !important;
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data a.game_area_details_specs_ctn:hover {
+  background: var(--aura-glass-hover) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .action_btn {
+  background: var(--aura-glass-soft) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .action_btn span {
+  color: var(--aura-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .package_totals_area {
+  background: var(--aura-row-fill) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .package_totals_area .package_totals_row,
+html:not(#aura):not(.pb-app) .package_totals_area .price,
+html:not(#aura):not(.pb-app) .package_totals_area .message,
+html:not(#aura):not(.pb-app) .package_totals_area .savings {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .package_totals_area .package_totals_row {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .package_totals_area .package_totals_row.highlight,
+html:not(#aura):not(.pb-app) .package_totals_area .package_totals_row.highlight .price {
+  color: var(--aura-text) !important;
+}
+
+html:not(#aura):not(.pb-app) #package_savings_bar {
+  background: var(--aura-glass-soft) !important;
+  border-radius: var(--aura-r-xs) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .details_block i {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .game_rating_area {
+  background: var(--aura-row-fill) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .DRM_notice {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .related_items_ctn {
+  --color-accent-8: var(--aura-play-bg);
+  --color-accent-10: color-mix(in srgb, var(--aura-play-bg) 88%, #fff);
+  --color-accent-contrast: var(--aura-play-text);
+  --control-radius: var(--pb-store-r-ui);
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .related_items_ctn [data-featuretarget] > div > .Panel {
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+  box-shadow: none !important;
+}
+
+html:not(#aura):not(.pb-app) .game_description_column :where(.bundle_label):is(*, .btn_green_steamui > span),
+html:not(#aura):not(.pb-app) .game_description_column :where(.bundle_label_tooltip):is(*, .btn_green_steamui > span),
+html:not(#aura):not(.pb-app) .game_description_column .btn_green_steamui > span,
+html:not(#aura):not(.pb-app) .game_description_column :where(.tab_item_details):is(*, .btn_green_steamui > span),
+html:not(#aura):not(.pb-app) .game_description_column .game_area_purchase_game p {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .page_title_area .breadcrumbs,
+html:not(#aura):not(.pb-app) .page_title_area .breadcrumbs a {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .game_meta_data .game_rating_area p {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .related_items_ctn .ZNuS9-eoo7g- {
+  color: var(--aura-text) !important;
+  font: 700 16px/22px var(--aura-font-sans) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- 5. Charts & stats (SteamChartsShell is stable, the side menu only has hashed classes) ---------- */
+html:not(#aura):not(.pb-app) .SteamChartsShell {
+  --color-dull-8: var(--aura-surface-high);
+  --color-dull-9: var(--aura-surface-highest);
+  --control-radius: var(--pb-store-r-ui);
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell h1,
+html:not(#aura):not(.pb-app) .SteamChartsShell div,
+html:not(#aura):not(.pb-app) .SteamChartsShell span,
+html:not(#aura):not(.pb-app) .SteamChartsShell a,
+html:not(#aura):not(.pb-app) .SteamChartsShell td,
+html:not(#aura):not(.pb-app) .SteamChartsShell th {
+  font-family: var(--aura-font-sans) !important;
+}
+
+/* Below 1200px Steam centres the title but not the line under it */
+html:not(#aura):not(.pb-app) .SteamChartsShell .HlR2pryjZOg- {
+  align-items: flex-start !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell h1 {
+  letter-spacing: 0 !important;
+  text-align: start !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell .BRQQe76HnTs- {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: flex-start !important;
+  text-align: start !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell tbody > tr {
+  background: var(--pb-store-card) !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell tbody > tr:hover {
+  background: var(--pb-store-card-high) !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell tbody > tr > td:first-child {
+  border-radius: var(--pb-store-r-ui) 0 0 var(--pb-store-r-ui);
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell tbody > tr > td:last-child {
+  border-radius: 0 var(--pb-store-r-ui) var(--pb-store-r-ui) 0;
+}
+
+html:not(#aura):not(.pb-app) .HPdhJYIogn4- {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .-IN79XL9SlI- {
+  font-family: var(--aura-font-sans) !important;
+}
+
+@media (min-width: 1201px) {
+  html:not(#aura):not(.pb-app) .-IN79XL9SlI- {
+    background: var(--pb-store-low) !important;
+    border-radius: 0 0 var(--pb-store-r) 0 !important;
+  }
+}
+
+html:not(#aura):not(.pb-app) .Tn4B4CyfYls- a {
+  border-radius: var(--pb-store-r-ui) !important;
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .Tn4B4CyfYls- a:hover {
+  background: var(--aura-glass-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .Tn4B4CyfYls- a.yY5kIMMmcbU- {
+  background: var(--pb-page-tint) !important;
+  color: var(--pb-page-tint-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .Tn4B4CyfYls- a.yY5kIMMmcbU-::after {
+  content: none !important;
+}
+
+html:not(#aura):not(.pb-app) .VGRHH1W2CEA- {
+  border-top-color: var(--pb-store-rim) !important;
+  color: var(--pb-store-muted) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+@media (min-width: 1201px) {
+  html:not(#aura):not(.pb-app) .Tn4B4CyfYls- a {
+    margin-inline: 8px !important;
+    padding-block: 9px !important;
+    padding-inline-start: 12px !important;
+  }
+}
+
+/* Overview cards and their "see all" links */
+html:not(#aura):not(.pb-app) .SteamChartsShell .GpbRWedhZd4- {
+  color: var(--aura-text) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell .NBN-f1mBrso- {
+  overflow: hidden;
+  background: var(--pb-store-card) !important;
+  border-radius: var(--pb-store-r) !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell .eyc4VnVmsCc- {
+  background: var(--pb-store-card) !important;
+  border-radius: var(--pb-store-r) !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell a._4IVE0bUT9m8- {
+  background: var(--aura-glass-soft) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  color: var(--aura-text) !important;
+  font-size: 14px !important;
+  text-transform: none !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell a._4IVE0bUT9m8-:hover {
+  background: var(--aura-glass-hover) !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell .Hm1VV1Ltxnc- > a {
+  box-sizing: border-box !important;
+  background: var(--pb-store-card) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell .r39MVTqKimI- > span {
+  font-size: 11px !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell .hv-Pl2EA7-c- {
+  font-size: 11px !important;
+}
+
+html:not(#aura):not(.pb-app) .SteamChartsShell .kY5DWfq2Oe0- {
+  font-size: 11px !important;
+}
+
+/* The same menu as a row of pills below 1200px */
+@media (max-width: 1200px) {
+  html:not(#aura):not(.pb-app) .WmPj-p5wegE- {
+    background: var(--pb-store-low) !important;
+  }
+}
+
+/* ---------- 6. Explore (discovery queue) ---------- */
+html:not(#aura):not(.pb-app) .discovery_queue_ctn,
+html:not(#aura):not(.pb-app) .discovery_queue_content_ctn {
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .queue_page_desc {
+  color: var(--pb-store-muted) !important;
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .discovery_queue .dq_item_cap {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .discovery_queue .dq_item_overlay {
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+/* Steam's gold arrow picture becomes a normal filled button */
+html:not(#aura):not(.pb-app) .discovery_queue_overlay .discovery_queue_overlay_bg {
+  width: fit-content !important;
+  height: auto !important;
+  background: var(--aura-play-bg) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .discovery_queue_overlay .discovery_queue_overlay_bg::before {
+  content: none !important;
+}
+
+html:not(#aura):not(.pb-app) .discovery_queue_overlay .discovery_queue_overlay_message {
+  padding: 12px 22px !important;
+  color: var(--aura-play-text) !important;
+  font: 700 16px/24px var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .discovery_queue_customize_ctn,
+html:not(#aura):not(.pb-app) .explore_rightcol_box {
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .explore_rightcol_box .explore_rightcol_header,
+html:not(#aura):not(.pb-app) .explore_rightcol_box .explore_rightcol_text,
+html:not(#aura):not(.pb-app) .explore_rightcol_box .explore_rightcol_explain {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .faq_question,
+html:not(#aura):not(.pb-app) .faq_answer,
+html:not(#aura):not(.pb-app) .explore_rightcol_count {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) .faq_question {
+  color: var(--pb-page-tint-text) !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- 7. Tag browse ---------- */
+html:not(#aura):not(.pb-app) :where(.tag_browse_header_desc):is(*, .browse_tag_games h3 a),
+html:not(#aura):not(.pb-app) :where(.tag_browse_description):is(*, .browse_tag_games h3 a),
+html:not(#aura):not(.pb-app) :where(.tag_browse_tags):is(*, .browse_tag_games h3 a),
+html:not(#aura):not(.pb-app) :where(.tab_browse_option_label):is(*, .browse_tag_games h3 a),
+html:not(#aura):not(.pb-app) :where(.browse_tag_game):is(*, .browse_tag_games h3 a),
+html:not(#aura):not(.pb-app) :where(.browse_tag_game_price):is(*, .browse_tag_games h3 a),
+html:not(#aura):not(.pb-app) .browse_tag_games h3 a {
+  font-family: var(--aura-font-sans) !important;
+}
+
+html:not(#aura):not(.pb-app) :where(.tag_browse_header_desc):is(*, .tag_browse_description > div),
+html:not(#aura):not(.pb-app) .tag_browse_description > div {
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_header_desc a {
+  color: var(--pb-page-tint-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border: 0 !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_options .tab {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_options .tab .tab_browse_option_label {
+  padding: 0 14px !important;
+  background: var(--aura-glass-soft) !important;
+  border-radius: var(--pb-store-r-ui) !important;
+  box-shadow: none !important;
+  color: var(--pb-store-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 34px !important;
+  text-shadow: none !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_options .tab:hover .tab_browse_option_label {
+  background: var(--aura-glass-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_options .tab.active .tab_browse_option_label {
+  background: var(--pb-page-tint) !important;
+  color: var(--pb-page-tint-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_tags .tag_browse_tag {
+  padding: 0 12px !important;
+  background: none !important;
+  border-radius: var(--aura-r-xs) !important;
+  color: var(--pb-store-muted) !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_tags .tag_browse_tag:hover {
+  background: var(--aura-glass-hover) !important;
+  color: var(--aura-text) !important;
+}
+
+html:not(#aura):not(.pb-app) .tag_browse_tags .tag_browse_tag.active {
+  background: var(--pb-page-tint) !important;
+  color: var(--pb-page-tint-text) !important;
+  font-weight: 600;
+}
+
+html:not(#aura):not(.pb-app) .browse_tag_games {
+  background: var(--pb-store-card) !important;
+  border: 1px solid var(--pb-store-rim) !important;
+  border-radius: var(--pb-store-r) !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_tag_game .browse_tag_game_cap {
+  overflow: hidden;
+  border-radius: var(--pb-store-r-ui) !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_tag_game .browse_tag_game_name {
+  color: var(--aura-text) !important;
+  font-weight: 600 !important;
+}
+
+html:not(#aura):not(.pb-app) .browse_tag_game .browse_tag_game_price {
+  color: var(--pb-store-muted) !important;
+  font-size: 12px !important;
+}

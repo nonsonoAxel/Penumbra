@@ -601,3 +601,16 @@ html:not(#aura) .Announcement_Card .apphub_CardTextContent :is(.bb_h1, .bb_h2, .
 html:not(#aura) .Announcement_Card .apphub_CardPinnedIcon {
   filter: hue-rotate(60deg) saturate(1.2);
 }
+
+/* "Remind me" button in Steam blue: same filled pill as the other actions */
+html:not(#aura) .RemindMeWidget {
+  background: var(--aura-play-bg, #9333ea) !important;
+  border-radius: 9999px !important;
+}
+
+html:not(#aura) .RemindMeWidget > div {
+  border-color: color-mix(in srgb, var(--aura-play-text, #ffffff) 24%, transparent) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+  font-weight: 600 !important;
+}

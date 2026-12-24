@@ -76,6 +76,10 @@
         const accentHex = hslToHex(h, Math.min(88, Math.max(58, s)), 76);
         root.style.setProperty("--aura-dynamic-accent", accentHex);
         root.style.setProperty("--aura-dynamic-glow", `hsla(${Math.round(h)}, 85%, 65%, 0.26)`);
+      } else {
+        // Grey cover: back to the user's accent, not the previous game's colour
+        root.style.removeProperty("--aura-dynamic-accent");
+        root.style.removeProperty("--aura-dynamic-glow");
       }
     } catch {
       // CDN hero images without crossOrigin taint the canvas — retry once with anonymous CORS

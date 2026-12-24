@@ -632,3 +632,29 @@ html:not(#aura) body.search_page #search_results_loading {
     min-width: 108px !important;
   }
 }
+
+/* Steam names Motiva on these elements themselves */
+html:not(#aura) body.search_page :where(.search_released):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.tab_filter_control_label):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.tab_filter_control_count):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.block_header):is(*, .block_header > div),
+html:not(#aura) body.search_page .block_header > div,
+html:not(#aura) body.search_page :where(.discount_original_price):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.discount_final_price):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.bundle_base_discount):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.range_display):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.ds_flag):is(*, .block_header > div),
+html:not(#aura) body.search_page :where(.vr_required):is(*, .block_header > div) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura) body.search_page footer#footer {
+  background: color-mix(in srgb, var(--aura-surface-low) 90%, transparent) !important;
+  border-top: 1px solid var(--aura-border-subtle) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(#aura) body.search_page #search_resultsRows a.search_result_row:hover {
+    transform: none !important;
+  }
+}

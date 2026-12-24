@@ -84,7 +84,7 @@
   background: color-mix(in srgb, var(--aura-accent, #c084fc) 22%, rgba(10, 11, 16, 0.82));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 44%, transparent);
   color: #ffffff;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -178,6 +178,12 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
+/* Second click asked: amber, so it does not look like the same button */
+.pb-home-btn-play.is-stop.is-confirm {
+  background: var(--aura-warning, #ffc82c);
+  color: #1a1405;
+}
+.pb-home-btn:focus-visible { outline: 2px solid var(--aura-accent, #c084fc); outline-offset: 2px; }
 .pb-home-btn-ghost {
   background: rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.92);
@@ -235,7 +241,7 @@
 }
 
 .pb-home-replay-badge {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
@@ -323,9 +329,9 @@
 }
 
 .pb-home-metric small {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   overflow: hidden;
@@ -443,7 +449,7 @@
 }
 
 .pb-home-cap-overlay span {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   color: rgba(240, 243, 249, 0.72);
   overflow: hidden;

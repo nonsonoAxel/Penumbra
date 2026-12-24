@@ -1157,28 +1157,6 @@ body.DesktopUI,
   color: var(--pb-ink) !important;
 }
 
-/* ---------- Slim Custom Scrollbars ---------- */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border: 3px solid transparent;
-  background-clip: content-box;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
-  background-clip: content-box;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
 /* Long names end with an ellipsis instead of being cut at the panel edge */
 .lg6-cwV02aQ- .ReactVirtualized__Grid__innerScrollContainer > * { max-width: 100%; }
 .-RwMs73Mz64- .UKRxXJKPRQ4- > span {
@@ -1190,3 +1168,6 @@ body.DesktopUI,
 /* "Ready to play" icon next to the library shelf names: native bright blue */
 .MhmN-N-2kUI- .SVGIcon_ReadyToPlay circle { stroke: var(--pb-accent) !important; }
 .MhmN-N-2kUI- .SVGIcon_ReadyToPlay path { fill: var(--pb-accent) !important; }
+
+/* Collections pages: Steam paints its own blue ground over ours */
+.v-FPNUwrkrc- { background: none !important; }

@@ -9,7 +9,6 @@
 
   --aura-text: #f2f5fa;
   --aura-text-muted: #adb6c8;
-  --aura-outline: #4b566b;
 
   --aura-accent: #c084fc;
   --aura-on-accent: #2a0a4f;
@@ -18,7 +17,5 @@
 
   --aura-play-bg: #9333ea;
   --aura-play-text: #ffffff;
-  --aura-secondary: #f0abfc;
-  --aura-on-secondary: #3b0a45;
   --aura-danger: #ff7b8a;
 }

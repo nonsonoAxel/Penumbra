@@ -16,7 +16,6 @@ html:root[data-aura-surface="oled"] {
   --aura-surface-card: #060606;
   --aura-surface-high: #101010;
   --aura-surface-highest: #1a1a1a;
-  --aura-outline: #262626;
   --aura-glass-bg: rgba(0, 0, 0, 0.88);
   --aura-glass-pane: #000000;
   --aura-glass-glass: rgba(0, 0, 0, 0.84);
@@ -85,8 +84,7 @@ html:root[data-aura-surface="twilight"] {
   --aura-surface-card: #1b2054;
   --aura-surface-high: #242a66;
   --aura-surface-highest: #2e357a;
-  --aura-text-muted: #8b94a6;
-  --aura-outline: #323b7a;
+  --aura-text-muted: #a3abc6;
   --aura-row-fill: rgba(255, 255, 255, 0.028);
   --aura-row-rim: rgba(255, 255, 255, 0.075);
   --aura-well: rgba(0, 0, 0, 0.34);

@@ -517,11 +517,11 @@ body.DesktopUI > div[style*="visibility: hidden"] button.DialogButton {
   color: var(--aura-text) !important;
 }
 
-/* Active toggled state: Penumbra violet tonal fill (replaces Steam #1a9fff / #0bf) */
+/* Active toggled state: Penumbra violet tonal fill (replaces Steam #1a9fff / #0bf); accent on its own tint was down to 2.2:1 over a bright game */
 .l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8-.KbOXXb3oaVo-,
 .l0j46SFqDDI- .ObVX0lPurkw- .-FZZ36f15k8-.KbOXXb3oaVo-:hover {
   background: color-mix(in srgb, var(--aura-ov-accent) 24%, transparent) !important;
-  color: var(--aura-ov-accent) !important;
+  color: var(--aura-text) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aura-ov-accent) 42%, transparent) !important;
 }
 
@@ -744,7 +744,7 @@ html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-stat {
 }
 
 html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .pb-ov-k {
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
   letter-spacing: 0 !important;
@@ -936,7 +936,7 @@ html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- 
 
 html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- ._02s34cKbqgg- {
   font-size: 11px !important;
-  color: color-mix(in srgb, var(--aura-play-text, #ffffff) 72%, transparent) !important;
+  color: var(--aura-play-text, #ffffff) !important;
 }
 
 html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .ukusNg84-5c- .Fll5d6VIcjQ- {

@@ -91,7 +91,7 @@
       library: 'Library',
       ready: 'Ready',
       installedOnPc: 'Installed on this PC',
-      notInstalled: 'Not installed yet',
+      notInstalled: 'Not installed',
       inLibrarySince: 'In library since',
       details: 'Details',
       developer: 'Developer',
@@ -163,7 +163,7 @@
       library: 'Libreria',
       ready: 'Pronto',
       installedOnPc: 'Installato su questo PC',
-      notInstalled: 'Non ancora installato',
+      notInstalled: 'Non installato',
       inLibrarySince: 'In libreria dal',
       details: 'Dettagli',
       developer: 'Sviluppatore',
@@ -383,7 +383,10 @@
         }
         if (persist && v != null) writeSS(k, v);
       },
-      delete(k) { map.delete(k); },
+      delete(k, stored = false) {
+        map.delete(k);
+        if (stored && ssPrefix) try { sessionStorage.removeItem(`${ssPrefix}${k}`); } catch {}
+      },
       loadSS(k) {
         if (!ssPrefix) return null;
         try { return JSON.parse(sessionStorage.getItem(`${ssPrefix}${k}`) || 'null'); } catch { return null; }
@@ -506,6 +509,20 @@
     }
   }
 
+  // Each entry can carry a "good until" time. A failed or old one is asked again the next time its page opens,
+  // and what was on screen stays there (under -appid) until the new answer arrives.
+  const goodUntil = new Map();
+  const keepFor = (kind, appid, minutes) => goodUntil.set(kind + appid, Date.now() + minutes * 60000);
+  function dropIfOld(cache, kind, appid) {
+    const until = goodUntil.get(kind + appid);
+    if (!until || until > Date.now()) return;
+    goodUntil.delete(kind + appid);
+    const old = cache.get(appid);
+    if (old && !old.none) cache.set(-appid, old);
+    cache.delete(appid, true);
+  }
+  const okJson = (r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+
   // Store page facts, LRU + sessionStorage
   const storeCache = makeLRU(CACHE_CAP, 'pb-store-');
   const storeInflight = new Map();
@@ -524,9 +541,10 @@
     storeCache.set(appid, null);
     pendingForRoute++;
     const p = fetch(`https://store.steampowered.com/api/appdetails?appids=${sid}&l=${API_LANG}${IS_IT ? '&cc=it' : ''}`, { credentials: 'omit' })
-      .then((r) => r.json())
+      .then(okJson)
       .then((j) => {
-        const d = j?.[sid]?.data;
+        if (!j) throw new Error('empty');
+        const d = j[sid]?.data;
         const facts = d ? {
           desc: plainText(d.short_description),
           devs: Array.isArray(d.developers) ? d.developers : [],
@@ -537,7 +555,7 @@
         } : { none: true };
         storeCache.set(appid, facts, true);
       })
-      .catch(() => storeCache.set(appid, { none: true }))
+      .catch(() => { storeCache.set(appid, { none: true }); keepFor('store', appid, 1); })
       .finally(() => { storeInflight.delete(appid); notifyDataArrived(appid); });
     storeInflight.set(appid, p);
     return null;
@@ -571,9 +589,10 @@
           }) : [];
         const gid = validId(x?.game_id);
         const val = items.length ? { items, id: gid ? Number(gid) : 0 } : { none: true };
-        hltbCache.set(appid, val, true);
+        hltbCache.set(appid, val, !val.none);
+        if (val.none) keepFor('hltb', appid, 30);
       })
-      .catch(() => hltbCache.set(appid, { none: true }))
+      .catch(() => { hltbCache.set(appid, { none: true }); keepFor('hltb', appid, 1); })
       .finally(() => { hltbInflight.delete(appid); notifyDataArrived(appid); });
     hltbInflight.set(appid, p);
     return null;
@@ -596,6 +615,7 @@
         const j = typeof r === 'string' ? JSON.parse(r) : r;
         const list = j?.data?.rgAchievements || [];
         achCache.set(appid, list.length ? list : { none: true });
+        keepFor('ach', appid, 1);
         if (list.length && !achRetried.has(appid) && list.every((a) => !a.flAchieved)) {
           achRetried.add(appid);
           const tid = setTimeout(() => {
@@ -607,10 +627,10 @@
           achRetryTimers.add(tid);
         }
       })
-      .catch(() => achCache.set(appid, { none: true }))
+      .catch(() => { achCache.set(appid, achCache.get(-appid) || { none: true }); keepFor('ach', appid, 1); })
       .finally(() => { achInflight.delete(appid); notifyDataArrived(appid); });
     achInflight.set(appid, p);
-    return null;
+    return achCache.get(appid);
   }
 
   // Partner news events: credentials:'omit', validated clan/file/gid, LRU + sessionStorage
@@ -622,12 +642,12 @@
     if (isShortcutId(sid)) return [];
     if (newsCache.has(appid)) return newsCache.get(appid);
     const v = newsCache.loadSS(appid);
-    if (v) { newsCache.set(appid, v); return v; }
+    if (v) { newsCache.set(appid, v); keepFor('news', appid, 30); return v; }
     if (newsInflight.has(appid)) return null;
-    newsCache.set(appid, null);
+    newsCache.set(appid, newsCache.get(-appid) || null);
     pendingForRoute++;
     const p = fetch(`https://store.steampowered.com/events/ajaxgetadjacentpartnerevents/?appid=${sid}&count_before=0&count_after=12&l=${API_LANG}`, { credentials: 'omit' })
-      .then((r) => r.json())
+      .then(okJson)
       .then((j) => {
         const items = (j?.events || []).filter((e) => !e.hidden).map((e) => {
           let jd = {};
@@ -645,11 +665,12 @@
           };
         }).filter((x) => x.title).sort((a, b) => b.time - a.time);
         newsCache.set(appid, items, true);
+        keepFor('news', appid, 30);
       })
-      .catch(() => newsCache.set(appid, []))
+      .catch(() => { newsCache.set(appid, newsCache.get(-appid) || []); keepFor('news', appid, 1); })
       .finally(() => { newsInflight.delete(appid); notifyDataArrived(appid); });
     newsInflight.set(appid, p);
-    return null;
+    return newsCache.get(appid);
   }
 
   // Kick off all fetches in parallel immediately on route change, before DOM is ready
@@ -666,6 +687,10 @@
     }
     const cachedHero = heroUrlCache.get(appid);
     if (cachedHero) preloadImg(cachedHero);
+    dropIfOld(storeCache, 'store', appid);
+    dropIfOld(achCache, 'ach', appid);
+    dropIfOld(newsCache, 'news', appid);
+    dropIfOld(hltbCache, 'hltb', appid);
     storeFacts(appid);
     achData(appid);
     newsData(appid);
@@ -938,11 +963,14 @@
 
   function sectionCount(key, sec, d) {
     if (key === 'ach' && d.ach) return `${Number(d.ach.got)}/${Number(d.ach.total)}`;
-    if (key === 'friends') { const m = txt(sec).match(/(\d+)\s+(?:amic|friend)/i); return m ? m[1] : ''; }
+    if (key === 'friends') { const m = txt(sec).match(/(\d+)\s+(?:amic|friend)/i) || txt(sec).match(/^\D{0,80}?(\d{1,3})\s+\p{L}/u); return m ? m[1] : ''; }
     if (key === 'news') return String(foundNewsCount(sec) || '');
     if (key === 'dlc') { const m = txt(sec).match(/(\d+)\s*DLC/i); return m ? m[1] : String(sec.querySelectorAll('img').length || ''); }
     return '';
   }
+
+  // Steam mounts every section, then leaves the ones with nothing to say empty (tools have no achievements or DLC)
+  const isEmptySec = (sec) => !/\S/.test(sec.textContent) && !sec.querySelector('img, video, canvas');
 
   const secOf = (page, id) => page.querySelector(id === 'ach' ? '[data-pb-sec="ach"], [data-pb-sec="achsteam"]:not(.pb-replaced)' : `[data-pb-sec="${id}"]`);
   let navLock = 0;
@@ -961,7 +989,7 @@
     const items = [{ id: 'top', label: t('overview'), icon: ICON.over, col: 0, order: -1 }];
     for (const [k, label, icon, defCol, defOrd] of NAV) {
       const sec = found[k];
-      if (!sec || sec.hidden) continue;
+      if (!sec || sec.hidden || isEmptySec(sec)) continue;
       const col = Number(sec.dataset.pbCol) || defCol;
       const order = Number(sec.dataset.pbOrder) || defOrd;
       items.push({ id: k, label, icon, count: sectionCount(k, sec, d), col, order });
@@ -976,7 +1004,7 @@
     nav.dataset.pbSig = sig;
     const on = nav.querySelector('.pb-nav-a[data-pb-nav].is-on')?.dataset.pbNav || 'top';
     nav.innerHTML = `<div class="pb-nav-tabs">${items.map((it) =>
-      `<button type="button" class="pb-nav-a${it.id === on ? ' is-on' : ''}" data-pb-nav="${esc(it.id)}">${it.icon}<span>${esc(it.label)}</span>${it.count ? `<em>${esc(it.count)}</em>` : ''}</button>`).join('')}</div>${storeBtn}${stats}`;
+      `<button type="button" class="pb-nav-a${it.id === on ? ' is-on' : ''}" data-pb-nav="${esc(it.id)}" title="${esc(it.label)}" aria-label="${esc(it.label)}">${it.icon}<span>${esc(it.label)}</span>${it.count ? `<em>${esc(it.count)}</em>` : ''}</button>`).join('')}</div>${storeBtn}${stats}`;
     return true;
   }
 
@@ -1272,7 +1300,7 @@
     if (!card) return;
     const cp = card.querySelector(SEL.copyRow);
     let line = card.querySelector(':scope > .pb-copyline');
-    if (!cp) { line?.remove(); return; }
+    if (!cp || !/\S/.test(cp.textContent)) { line?.remove(); return; }
     const cpWrap = cp.parentElement;
     if (cpWrap && cpWrap.parentElement === card && !cpWrap.classList.contains('pb-copy-orig')) cpWrap.classList.add('pb-copy-orig');
     const link = cp.querySelector(SEL.copyLink) || cp.querySelector('a');
@@ -1292,7 +1320,8 @@
     if (line.dataset.pbSig === sig) return;
     line.dataset.pbSig = sig;
     line.title = full;
-    line.innerHTML = `<span class="pb-copy-k">${esc(t('copyLabel'))}</span>` + (img ? `<img src="${esc(img)}" alt="">` : '') + (name ? `<span class="pb-copy-n">${esc(name)}</span>` : '') + (link ? `<button type="button" class="pb-copy-a">${esc(t('switchLabel'))}</button>` : '');
+    // No owner found (Steam sometimes says only "from your family library"): show Steam's own sentence, never a bare label
+    line.innerHTML = (name || img ? `<span class="pb-copy-k">${esc(t('copyLabel'))}</span>` : `<span class="pb-copy-n">${esc(full)}</span>`) + (img ? `<img src="${esc(img)}" alt="">` : '') + (name ? `<span class="pb-copy-n">${esc(name)}</span>` : '') + (link ? `<button type="button" class="pb-copy-a">${esc(t('switchLabel'))}</button>` : '');
   }
 
   // Attivita': text-only rows, paged (4 rows per page), cols from window.innerWidth (zero getComputedStyle)
@@ -1409,6 +1438,7 @@
       box.className = 'pb-act';
       box.innerHTML = '<div class="pb-act-grid"></div>';
       box.addEventListener('click', onActClick);
+      box.addEventListener('keydown', clickOnKey);
       panel.append(box);
     }
     if (actNewlyReady && readyAppId === activeAppId) triggerFade(box);
@@ -1449,6 +1479,12 @@
       const full = [it.actor, it.text, it.extra].filter(Boolean).join(' ');
       return `<div class="pb-act-row" role="button" tabindex="0" data-pb-i="${start + i}" title="${esc(full)}"><span class="pb-act-ico${it.badge ? ' has-badge' : ''}">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="pb-act-txt">${it.actor ? `<b>${esc(it.actor)}</b> ` : ''}<span>${esc([it.text, it.extra].filter(Boolean).join(' \u00b7 '))}</span></span><time>${esc(it.date)}</time></div>`;
     }).join('');
+  }
+  // Rows and cards that act as buttons answer Enter and Space too
+  function clickOnKey(e) {
+    if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches?.('[role="button"]')) return;
+    e.preventDefault();
+    e.target.click();
   }
   function onActClick(e) {
     const sec = e.currentTarget.closest('[data-pb-sec]');
@@ -1561,7 +1597,7 @@
       eyebrow = 'HowLongToBeat';
       const first = d.hltb.items[0];
       if (d.minutes > 0 && first.num > 0) {
-        big = `${fmtHours(d.minutes)}h`;
+        big = d.minutes < 60 ? fmtHours(d.minutes) : `${fmtHours(d.minutes)}h`;
         unit = `/ ${first.time}`;
         const pct = Math.min(100, Math.round((100 * d.minutes) / 60 / first.num));
         prog = { pct, label: `${first.labelIt} (${pct}%)` };
@@ -1575,14 +1611,16 @@
       if (d.lastPlayed) rows.push(`<span class="pb-emph-pill">${esc(t('lastPlayed'))}: <b>${esc(fmtDate(d.lastPlayed))}</b></span>`);
     } else {
       eyebrow = t('library');
-      big = d.installed ? t('ready') : t('library');
-      unit = d.installed ? t('installedOnPc') : t('notInstalled');
+      big = d.installed ? t('ready') : t('notInstalled');
+      unit = d.installed ? t('installedOnPc') : '';
     }
     if (d.purchased && !d.hltb) rows.push(`<span class="pb-emph-pill">${esc(t('inLibrarySince'))} <b>${esc(fmtDate(d.purchased))}</b></span>`);
     const sig = [d.appid, eyebrow, big, unit, rows.join(''), prog?.pct, clickable].join('|');
     if (card.dataset.pbSig !== sig) {
       card.dataset.pbSig = sig;
       card.classList.toggle('is-clickable', clickable);
+      if (clickable) { card.setAttribute('role', 'button'); card.tabIndex = 0; card.onkeydown = clickOnKey; }
+      else { card.removeAttribute('role'); card.removeAttribute('tabindex'); card.onkeydown = null; }
       card.innerHTML =
         `<div class="pb-emph-head"><span class="pb-deal-k">${esc(eyebrow)}</span>${clickable ? `<span class="pb-emph-more">${esc(t('details'))}</span>` : ''}</div>` +
         `<div class="pb-emph-main"><b class="pb-deal-pct">${esc(big)}</b>${unit ? `<span class="pb-emph-unit">${esc(unit)}</span>` : ''}</div>` +
@@ -1629,6 +1667,7 @@
     const spanWrites = [];
     const achReads = [];
     let spanChanged = false;
+    let navStale = false;
     for (let i = 0; i < entries.length; i++) {
       const { target, borderBoxSize, contentRect } = entries[i];
       if (!target.isConnected) continue;
@@ -1654,7 +1693,10 @@
         }
       }
       const v = h > 0 ? String(Math.ceil(h) + 20) : '1';
-      if (lastSpan.get(target) !== v) {
+      const was = lastSpan.get(target);
+      // A Steam section got its content late, or lost it: the nav has to list it again
+      if (was && was !== v && (was === '1' || v === '1') && target.dataset.pbSec) navStale = true;
+      if (was !== v) {
         spanWrites.push([target, v]);
         spanChanged = true;
       }
@@ -1673,6 +1715,7 @@
     if (spanChanged) {
       for (const s of activeSpies) s.dirty = true;
     }
+    if (navStale) schedule(false);
   });
   function observeSpan(el) {
     if (!el || observed.has(el)) return;
@@ -2059,6 +2102,40 @@
     return false;
   }
 
+  // A game that starts, stops or finishes installing changes hours, achievements and buttons while the page stays open.
+  // Steam's hours arrive a few seconds after the game closes, hence the second look.
+  let lifeReg = null;
+  let dlReg = null;
+  let dlDone = null;
+  const appTimers = new Set();
+  function appsChanged(appid, delays) {
+    for (const ms of delays) {
+      const tid = setTimeout(() => {
+        appTimers.delete(tid);
+        if (appid && appid === activeAppId) {
+          goodUntil.set(`ach${appid}`, 1);
+          dropIfOld(achCache, 'ach', appid);
+        }
+        if (activeAppId) schedule(false);
+        window.dispatchEvent(new Event('pb-apps-changed'));
+      }, ms);
+      appTimers.add(tid);
+    }
+  }
+  const onAppLifetime = (e) => { if (Number(e?.unAppID)) appsChanged(Number(e.unAppID), e.bRunning ? [800] : [1500, 12000]); };
+  const onDownloadItems = (_, groups) => {
+    try {
+      const done = [...groups].flatMap((g) => g.item_data || []).filter((i) => i.completed).map((i) => i.appid).join();
+      const changed = dlDone !== null && done !== dlDone;
+      dlDone = done;
+      if (changed) appsChanged(0, [800]);
+    } catch {}
+  };
+  function watchApps() {
+    try { lifeReg = W.SteamClient?.GameSessions?.RegisterForAppLifetimeNotifications?.(onAppLifetime) || null; } catch {}
+    try { dlReg = W.SteamClient?.Downloads?.RegisterForDownloadItems?.(onDownloadItems) || null; } catch {}
+  }
+
   let unlisten = null;
   let boot = 0;
   function onRoute() {
@@ -2126,6 +2203,7 @@
 
   function start() {
     ensureHostObserver();
+    watchApps();
     let tries = 0;
     boot = setInterval(() => {
       const h = historyObj();
@@ -2161,6 +2239,10 @@
     delete window.__PENUMBRA_LIB_SELFCHECK__;
     for (const tid of achRetryTimers) clearTimeout(tid);
     achRetryTimers.clear();
+    for (const tid of appTimers) clearTimeout(tid);
+    appTimers.clear();
+    try { lifeReg?.unregister?.(); } catch {}
+    try { dlReg?.unregister?.(); } catch {}
     try { unlisten?.(); } catch {}
     for (const s of activeSpies) s.off?.();
     activeSpies.clear();

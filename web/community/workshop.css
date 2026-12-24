@@ -317,7 +317,7 @@ html:not(#aura) .workshopAppsSortTitle {
   display: inline-flex !important;
   align-items: center !important;
   gap: 7px !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
@@ -607,7 +607,7 @@ html:not(#aura) #workshop_appsRows .app .appNew::before {
 
 html:not(#aura) #workshop_appsRows .app .appNew::after {
   content: "NEW";
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #ffffff;
@@ -1302,31 +1302,31 @@ html.responsive.DesktopUI:not(#aura):has(> body.Mp6FkxWGdWs-) {
   --radius-lg: 20px !important;
   --control-radius: 9999px !important;
 
-  --color-greyneutral-1: #1a1e26 !important;
-  --color-greyneutral-2: #20242d !important;
-  --color-greyneutral-3: #262b36 !important;
-  --color-greyneutral-4: #2d3340 !important;
-  --color-greyneutral-5: #323947 !important;
-  --color-greyneutral-6: #363e4d !important;
-  --color-greyneutral-7: #3f4859 !important;
-  --color-greyneutral-8: #475164 !important;
-  --color-greyneutral-9: #546076 !important;
-  --color-greyneutral-10: #727d93 !important;
-  --color-greyneutral-11: #adb6c8 !important;
-  --color-greyneutral-12: #f2f5fa !important;
+  --color-greyneutral-1: var(--auc-n1) !important;
+  --color-greyneutral-2: var(--auc-n2) !important;
+  --color-greyneutral-3: var(--auc-n3) !important;
+  --color-greyneutral-4: var(--auc-n4) !important;
+  --color-greyneutral-5: var(--auc-n5) !important;
+  --color-greyneutral-6: var(--auc-n6) !important;
+  --color-greyneutral-7: var(--auc-n7) !important;
+  --color-greyneutral-8: var(--auc-n8) !important;
+  --color-greyneutral-9: var(--auc-n9) !important;
+  --color-greyneutral-10: var(--auc-n10) !important;
+  --color-greyneutral-11: var(--auc-n11) !important;
+  --color-greyneutral-12: var(--auc-n12) !important;
 
-  --color-dull-1: #1a1e26 !important;
-  --color-dull-2: #20242d !important;
-  --color-dull-3: #262b36 !important;
-  --color-dull-4: #2d3340 !important;
-  --color-dull-5: #323947 !important;
-  --color-dull-6: #363e4d !important;
-  --color-dull-7: #3f4859 !important;
-  --color-dull-8: #475164 !important;
-  --color-dull-9: #546076 !important;
-  --color-dull-10: #727d93 !important;
-  --color-dull-11: #adb6c8 !important;
-  --color-dull-12: #f2f5fa !important;
+  --color-dull-1: var(--auc-n1) !important;
+  --color-dull-2: var(--auc-n2) !important;
+  --color-dull-3: var(--auc-n3) !important;
+  --color-dull-4: var(--auc-n4) !important;
+  --color-dull-5: var(--auc-n5) !important;
+  --color-dull-6: var(--auc-n6) !important;
+  --color-dull-7: var(--auc-n7) !important;
+  --color-dull-8: var(--auc-n8) !important;
+  --color-dull-9: var(--auc-n9) !important;
+  --color-dull-10: var(--auc-n10) !important;
+  --color-dull-11: var(--auc-n11) !important;
+  --color-dull-12: var(--auc-n12) !important;
 
   --color-accent-7: color-mix(in srgb, var(--aura-play-bg, #a855f7) 82%, #000000) !important;
   --color-accent-8: var(--aura-play-bg, #a855f7) !important;
@@ -1386,11 +1386,7 @@ html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- button.D8IENuW8Q7w-.a-Dt3
   color: #ffffff !important;
 }
 
-/* SSR Top Hub tab underline & Workshop sub-nav bar */
-html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .UzmBdjUEGaQ-.Ldik1p0iuKE- {
-  border-bottom-color: var(--aura-accent, #c084fc) !important;
-}
-
+/* SSR Workshop sub-nav bar */
 html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .bt37JYoalu8- {
   background: var(--auc-rail) !important;
   border-radius: var(--auc-r-md) !important;
@@ -1497,6 +1493,171 @@ html.responsive.DesktopUI:not(#aura) body.Mp6FkxWGdWs- .wADIJe9yvFU- input.TIKXN
   background: transparent !important;
   border: 0 !important;
   font-style: normal !important;
+}
+
+/* ---------- React Workshop: header tabs, filters, section tabs and list cards (one hash per rule) ---------- */
+/* Steam names its own font on these */
+html:not(#aura) #CommunityTemplate :where(._0ohcyeFEL5c-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(.gqW03KPQ2d8-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(.xGjiYBznm-U-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(.UNowfeldbNg-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(.tYCWuqm2E-A-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(.hIuyWTKvAow-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(._4ExMYuP4ajQ-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(.mIWpsxgbfgU-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate :where(.HF3ZnZa08aQ-):is(*, .hS0Yo0YFq9g- a),
+html:not(#aura) #CommunityTemplate .hS0Yo0YFq9g- a,
+html:not(#aura) #CommunityTemplate :where(.WXrKel0QHX8-):is(*, .hS0Yo0YFq9g- a) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+/* Hub tabs: same pill rail as the other hub pages */
+html:not(#aura) #CommunityTemplate .mMgapAIqxds- {
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  margin: 14px 0 12px !important;
+  padding: 5px !important;
+  border-radius: 22px !important;
+  background: var(--auc-rail) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) #CommunityTemplate .UzmBdjUEGaQ- {
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+html:not(#aura) #CommunityTemplate .UzmBdjUEGaQ- a,
+html:not(#aura) #CommunityTemplate .XjBGa3VUFr8- .xGjiYBznm-U- {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: var(--auc-pill) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+
+html:not(#aura) #CommunityTemplate .UzmBdjUEGaQ- a:hover,
+html:not(#aura) #CommunityTemplate .XjBGa3VUFr8- .xGjiYBznm-U-:hover {
+  background: var(--auc-hover) !important;
+  color: #ffffff !important;
+}
+
+html:not(#aura) #CommunityTemplate .UzmBdjUEGaQ-.Ldik1p0iuKE- a,
+html:not(#aura) #CommunityTemplate .XjBGa3VUFr8- .xGjiYBznm-U-.GL-WxjUbwGc- {
+  background: var(--auc-cta) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+/* "Most popular / Most subscribed…" */
+html:not(#aura) #CommunityTemplate .XjBGa3VUFr8- {
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  width: fit-content !important;
+  margin-bottom: 8px !important;
+  padding: 5px !important;
+  border-radius: 22px !important;
+  background: var(--auc-rail) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) #CommunityTemplate ._0rX4KuKZ9dM- {
+  border-radius: var(--auc-r) !important;
+}
+
+/* Black frame around the first carousel, which is a card already */
+html:not(#aura) #CommunityTemplate .OCw7CSOMK40- {
+  padding: 0 !important;
+  background: none !important;
+}
+
+/* Steam gives it width:100%: padding must stay inside or the page scrolls sideways */
+html:not(#aura) #CommunityTemplate .wHzCuUaejBg- {
+  box-sizing: border-box !important;
+}
+
+/* Side filters */
+html:not(#aura) #CommunityTemplate .Bo5an3G1SQw- {
+  gap: 18px !important;
+  min-height: 0 !important;
+  padding: 16px !important;
+  border-radius: var(--auc-r) !important;
+  background: var(--auc-card-flat) !important;
+  box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim), var(--auc-shadow-sm) !important;
+}
+
+html:not(#aura) #CommunityTemplate .gqW03KPQ2d8- {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+}
+
+html:not(#aura) #CommunityTemplate .-fYtHkv7sHU-,
+html:not(#aura) #CommunityTemplate .RJoBm8LbbWQ- {
+  margin-inline: -8px !important;
+  padding: 3px 8px !important;
+  border-radius: 8px !important;
+}
+
+html:not(#aura) #CommunityTemplate .-fYtHkv7sHU-:hover,
+html:not(#aura) #CommunityTemplate .RJoBm8LbbWQ-:hover {
+  background: var(--auc-hover) !important;
+}
+
+html:not(#aura) #CommunityTemplate :is(.-fYtHkv7sHU-, .RJoBm8LbbWQ-) > span {
+  font-size: 13px !important;
+}
+
+html:not(#aura) #CommunityTemplate :is(.-fYtHkv7sHU-, .RJoBm8LbbWQ-) > .iFWIfJJbWBg- {
+  color: var(--aura-text, #f0f3f9) !important;
+}
+
+html:not(#aura) #CommunityTemplate .zsG6BJvEtlU- {
+  border-radius: var(--auc-r-tile) !important;
+  background: var(--auc-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim) !important;
+}
+
+html:not(#aura) #CommunityTemplate .zsG6BJvEtlU-:hover {
+  background: var(--auc-hover) !important;
+}
+
+/* List cards: same surface as the carousel cards */
+html:not(#aura) #CommunityTemplate .tYCWuqm2E-A-,
+html:not(#aura) #CommunityTemplate .hIuyWTKvAow-,
+html:not(#aura) #CommunityTemplate ._4ExMYuP4ajQ- {
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden !important;
+}
+
+html:not(#aura) #CommunityTemplate .tYCWuqm2E-A-:hover,
+html:not(#aura) #CommunityTemplate .hIuyWTKvAow-:hover,
+html:not(#aura) #CommunityTemplate ._4ExMYuP4ajQ-:hover {
+  transform: translateY(-2px) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0 0 1px var(--auc-rim-hot), var(--auc-shadow-sm) !important;
+}
+
+/* Tag chips on them */
+html:not(#aura) #CommunityTemplate .HP0gIdHVPOI- button {
+  background: var(--auc-soft) !important;
+  color: var(--aura-text-muted, #8b94a6) !important;
+  opacity: 1 !important;
+}
+
+/* Quick subscribe */
+html:not(#aura) #CommunityTemplate .UEWCsjQUwf4- .-YJTG5mf4Mw- button {
+  background: var(--aura-play-bg, #a855f7) !important;
+  color: var(--aura-play-text, #ffffff) !important;
 }
 
 /* ---------- Item detail pages (guides restyle the same header in guides.css, scoped to .guideTop) ---------- */

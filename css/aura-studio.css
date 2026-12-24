@@ -476,6 +476,7 @@ html.aura-studio-popup .aura-studio-head {
   flex-direction: column;
   gap: 7px;
   cursor: pointer;
+  border-radius: var(--aura-r-sm, 12px);
 }
 
 .aura-mini-screen {
@@ -1183,3 +1184,12 @@ html.aura-studio-popup .aura-studio-head {
 .aura-news-kind.is-new { color: var(--aura-accent); }
 .aura-news-kind.is-better { color: #6ee7b7; }
 .aura-news-kind.is-fix { color: #fcd34d; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-studio-backdrop,
+  .aura-studio-shell,
+  .aura-studio-shell *,
+  .aura-switch::after {
+    transition: none !important;
+  }
+}

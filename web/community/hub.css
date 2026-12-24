@@ -238,9 +238,9 @@ html:not(#aura) .community_home_search_title {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.12em !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   color: var(--aura-text-muted, #8b94a6) !important;
   margin: 0 0 5px 4px !important;
@@ -331,7 +331,7 @@ html:not(#aura) .community_home_app_shortcuts_list_header {
   align-items: center !important;
   grid-column: 1 / -1 !important;
   gap: 8px !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
@@ -395,6 +395,13 @@ html:not(#aura) .appHubShortcutText {
   min-width: 0 !important;
   color: var(--aura-text-muted, #8b94a6) !important;
   font-size: 11px !important;
+}
+
+html:not(#aura) .appHubShortcutText,
+html:not(#aura) .appHubShortcutText .appHubShortcut_Title,
+html:not(#aura) .appHubShortcutText .new_items_num,
+html:not(#aura) .appHubShortcutText .new_items_text {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
 }
 
 html:not(#aura) a.appHubShortcut_Title {
@@ -482,7 +489,7 @@ html:not(#aura) .apphub_HomeHeader {
   border-radius: 22px !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   background:
-    linear-gradient(180deg, rgba(16, 19, 29, 0.72) 0%, rgba(12, 14, 22, 0.94) 52%, rgba(11, 13, 20, 0.97) 100%) !important;
+    linear-gradient(180deg, color-mix(in srgb, var(--aura-surface-low, #1a1e26) 72%, transparent) 0%, color-mix(in srgb, var(--aura-surface-low, #1a1e26) 94%, transparent) 52%, color-mix(in srgb, var(--aura-surface-low, #1a1e26) 97%, transparent) 100%) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 22px 48px -22px rgba(0, 0, 0, 0.85) !important;
 }
 
@@ -640,13 +647,12 @@ html:not(#aura) .apphub_HomeHeader .apphub_sectionTab {
   height: 32px !important;
   padding: 0 14px !important;
   font-size: 12.5px !important;
-  color: rgba(214, 221, 234, 0.8) !important;
 }
 
 html:not(#aura) .apphub_HomeHeader .apphub_sectionTab.active {
   height: 32px !important;
   padding: 0 15px !important;
-  color: #ffffff !important;
+  color: var(--aura-play-text, #ffffff) !important;
 }
 
 /* ---------- HeaderBottom: Unified Friends + Live Players + Actions Strip ---------- */
@@ -727,7 +733,7 @@ html:not(#aura) .apphub_NumInApp {
   text-decoration: none !important;
   box-sizing: border-box !important;
   border-radius: var(--auc-pill) !important;
-  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 14%, rgba(10, 22, 18, 0.72)) !important;
+  background: color-mix(in srgb, var(--auc-ingame, #2ef296) 14%, color-mix(in srgb, var(--aura-surface-low, #1a1e26) 72%, transparent)) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--auc-ingame, #2ef296) 36%, transparent) !important;
   color: var(--auc-ingame, #2ef296) !important;
   font-size: 12px !important;
@@ -882,7 +888,7 @@ html:not(#aura) .apphub_HomeHeader #statsselect_options {
 }
 
 html:not(#aura) .apphub_HomeHeader div.statsselect_options {
-  background: rgba(18, 21, 31, 0.96) !important;
+  background: var(--auc-card-solid) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 12px !important;
@@ -929,6 +935,7 @@ html:not(#aura) .apphub_recentFriendsArea .playerAvatar img {
   object-fit: cover !important;
 }
 
+html:not(#aura) .apphub_friend_block_row a.apphub_more_friends_who_play,
 html:not(#aura) .apphub_recentFriendsArea .apphub_friend_block_more,
 html:not(#aura) .apphub_recentFriendsArea .apphub_more_friends {
   display: inline-flex !important;
@@ -1018,7 +1025,7 @@ html:not(#aura) .apphub_HomeHeader .apphub_StorePrice {
   padding: 0 !important;
   border-radius: var(--pb-r-ui, 12px) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  background: rgba(11, 13, 20, 0.82) !important;
+  background: color-mix(in srgb, var(--aura-surface-low, #1a1e26) 82%, transparent) !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
 }
@@ -1287,7 +1294,7 @@ html:not(#aura) #AppHubCards .apphub_CardContentType {
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: var(--auc-pill) !important;
   padding: 3px 10px !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -1295,6 +1302,73 @@ html:not(#aura) #AppHubCards .apphub_CardContentType {
   height: auto !important;
   width: fit-content !important;
   line-height: 1.3 !important;
+}
+
+/* Card text: one font, and secondary lines that stay readable (Steam's own greys are made for its old light cards) */
+html:not(#aura) #AppHubCards .apphub_Card :where([class*="apphub_Card"]):is(*, .reviewInfo > div),
+html:not(#aura) #AppHubCards .apphub_Card .reviewInfo > div,
+html:not(#aura) #AppHubCards .apphub_Card :where(.found_helpful):is(*, .reviewInfo > div),
+html:not(#aura) #AppHubCards .apphub_Card :where(.date_posted):is(*, .reviewInfo > div),
+html:not(#aura) #AppHubCards .apphub_Card :where(.bb_paragraph):is(*, .reviewInfo > div),
+html:not(#aura) #AppHubCards .apphub_Card :where(a):is(*, .reviewInfo > div) {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentAppName,
+html:not(#aura) #AppHubCards .apphub_CardContentAuthorName,
+html:not(#aura) #AppHubCards .apphub_CardContentMoreLink,
+html:not(#aura) #AppHubCards .apphub_CardContentDiscussionDate,
+html:not(#aura) #AppHubCards .apphub_CardContentDiscussionType,
+html:not(#aura) #AppHubCards .apphub_CardContentGuideDesc,
+html:not(#aura) #AppHubCards .starRating,
+html:not(#aura) #AppHubCards :is(.apphub_CardContentAppName, .apphub_CardContentMoreLink) a {
+  color: var(--aura-text-muted, #8b94a6) !important;
+}
+
+html:not(#aura) #AppHubCards :is(.apphub_CardContentAppName, .apphub_CardContentMoreLink) a:hover {
+  color: #ffffff !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentAppName a,
+html:not(#aura) #AppHubCards :where(.apphub_CardContentDiscussionDate):is(*, .apphub_CardContentAppName a),
+html:not(#aura) #AppHubCards :where(.apphub_CardContentDiscussionType):is(*, .apphub_CardContentAppName a),
+html:not(#aura) #AppHubCards :where(.starRating):is(*, .apphub_CardContentAppName a) {
+  font-size: 12px !important;
+}
+
+/* Fixed line heights: two lines must fit Steam's 32px author slot, whatever glyphs a name uses */
+html:not(#aura) #AppHubCards .apphub_CardContentAuthorBlock.tall .apphub_CardContentAuthorName:not(.newsIcon),
+html:not(#aura) #AppHubCards .apphub_CardContentAuthorBlock.tall :where(.apphub_CardContentAuthorName a):is(*, .apphub_CardContentAuthorName:not(.newsIcon)) {
+  line-height: 17px !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentMoreLink {
+  font-size: 11px !important;
+  line-height: 14px !important;
+}
+
+html:not(#aura) #AppHubCards .apphub_CardContentGuideTitle {
+  background: var(--auc-soft) !important;
+  border-radius: var(--auc-r-tile) !important;
+}
+
+/* Rating row is absolute: keep it clear of a long guide description */
+html.aura-masonry:not(#aura) #AppHubCards .apphub_CardContentGuideDesc {
+  margin-bottom: 34px !important;
+}
+
+/* News: picture on its own line, text at full card width under it */
+html:not(#aura) #AppHubCards .apphub_CardContentNewsDesc img:not(.emoticon) {
+  display: block !important;
+  float: none !important;
+  max-width: 100% !important;
+  max-height: 190px !important;
+  margin: 4px 0 10px !important;
+  border-radius: var(--auc-r-tile) !important;
+}
+
+html.aura-masonry:not(#aura) #AppHubCards .Announcement_Card .apphub_CardTextContent {
+  max-height: 340px !important;
 }
 
 html:not(#aura) #AppHubCards .apphub_CardContentTitle,
@@ -1335,6 +1409,15 @@ html:not(#aura) .apphub_UserReviewCardContent .hours,
 html:not(#aura) .apphub_UserReviewCardContent .found_helpful {
   color: var(--aura-text-muted, #8b94a6) !important;
   font-size: 11.5px !important;
+}
+
+html:not(#aura) #AppHubCards .early_access_review {
+  background: var(--auc-tab-on) !important;
+  border-color: var(--auc-rim-hot) !important;
+  border-radius: var(--auc-pill) !important;
+  padding: 1px 8px !important;
+  color: var(--auc-accent-text) !important;
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
 }
 
 /* Author Footer & Crisp SVG-Mask Counters (fits inside Steam's 47px footer slot without overlapping title/rating) */
@@ -1417,4 +1500,12 @@ html:not(#aura) .apphub_BackToTopButton {
   box-shadow: var(--auc-spec), inset 0 0 0 1px var(--auc-rim-strong), var(--auc-shadow-sm) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   backdrop-filter: blur(12px) !important;
+}
+
+/* Steam names Motiva on these elements themselves */
+html:not(#aura) .community_home_header,
+html:not(#aura) .community_home_header *,
+html:not(#aura) .community_home_app_shortcuts_list_header,
+html:not(#aura) .apphub_AppName {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
 }

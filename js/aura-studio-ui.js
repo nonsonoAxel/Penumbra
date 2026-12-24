@@ -97,7 +97,7 @@
       webMasonryGrid: 'Grid',
       webMasonryKw: 'masonry community hub grid bento',
       webPerfTitle: 'Community Chip Performance',
-      webPerfDesc: 'Ultra Fast mode: removes blur on repeated Hub and Workshop chips while scrolling.',
+      webPerfDesc: 'Ultra Fast removes the last blurs on Hub and Workshop pages (header and back-to-top button) for lighter scrolling.',
       webPerfBal: 'Balanced',
       webPerfFast: 'Ultra Fast',
       webPerfKw: 'performance blur chip ultra fast workshop hub',
@@ -113,7 +113,7 @@
       kind_new: 'New',
       kind_better: 'Improved',
       kind_fix: 'Fixed',
-      brandSub: 'Version 1.3.1 · Studio',
+      brandSub: 'Version 1.4.0 · Studio',
       searchPlaceholder: 'Search settings…',
       resetAll: 'Reset all',
       report: 'Report a bug',
@@ -249,7 +249,7 @@
       webMasonryGrid: 'Griglia',
       webMasonryKw: 'masonry community hub griglia bento',
       webPerfTitle: 'Performance chip Community',
-      webPerfDesc: 'Modalità Ultra Fast: rimuove il blur sui chip ripetuti di Hub e Workshop durante lo scroll.',
+      webPerfDesc: 'Ultra Fast toglie le ultime sfocature nelle pagine Hub e Workshop (intestazione e pulsante per tornare su), per uno scroll più leggero.',
       webPerfBal: 'Bilanciato',
       webPerfFast: 'Ultra Fast',
       webPerfKw: 'performance blur chip ultra fast workshop hub',
@@ -265,7 +265,7 @@
       kind_new: 'Nuovo',
       kind_better: 'Migliorato',
       kind_fix: 'Corretto',
-      brandSub: 'Versione 1.3.1 · Studio',
+      brandSub: 'Versione 1.4.0 · Studio',
       searchPlaceholder: 'Cerca impostazioni…',
       resetAll: 'Ripristina tutto',
       report: 'Segnala un bug',
@@ -450,6 +450,7 @@
       keywords: t('introKw'),
       render: (doc, cfg) => {
         const box = el(doc, 'div', 'aura-control-group');
+        box.setAttribute('role', 'group');
         if (window.__PB_INTRO__) {
           const btn = el(doc, 'button', 'aura-action-btn', t('introPlay'));
           btn.type = 'button';
@@ -555,6 +556,14 @@
     left.append(tile, info);
     row.append(left, control);
     return row;
+  }
+
+  // Names the group for screen readers and gives each button a key that stays the same when the page is rebuilt
+  function identify(control, id, title) {
+    if (control.getAttribute('role') === 'group') control.setAttribute('aria-label', title);
+    const buttons = control.matches('button') ? [control] : control.querySelectorAll('button');
+    buttons.forEach((btn, i) => { btn.dataset.key = `${id}:${i}`; });
+    return control;
   }
 
   function makeSegmented(doc, options, currentVal, onChange) {
@@ -690,6 +699,7 @@
     const btn = el(doc, 'button', 'aura-mini-card');
     btn.type = 'button';
     btn.dataset.presetKey = key;
+    btn.dataset.key = `palette:${key}`;
     btn.setAttribute('aria-pressed', String(active));
     btn.style.setProperty('--sw-accent', pal.accent);
     btn.style.setProperty('--sw-play', pal.play);
@@ -834,10 +844,31 @@
       resetArmed = false;
       resetBtn.classList.remove('is-armed');
       resetBtn.textContent = t('resetAll');
-      API.reset();
+      resetWeb();
     });
     foot.appendChild(resetBtn);
     rail.appendChild(foot);
+
+    // Everything back to the defaults, Store & Community options (stored by Millennium) included
+    async function resetWeb() {
+      const conditions = WEB_ITEMS.map((item) => item.condition);
+      for (const condition of conditions) webSaving.add(condition);
+      let res = null;
+      try {
+        res = await API.reset();
+        const st = await API.readWebState();
+        if (!mounted) return;
+        webState = { loaded: true, ...st };
+        if (res.changed) {
+          webNeedsRestart = true;
+          webStatusText = t('savedRestart');
+        }
+        if (!res.ok) webStatusText = res.reason || t('saveError');
+      } finally {
+        for (const condition of conditions) webSaving.delete(condition);
+      }
+      if (tabId === 'web' || query) renderBody();
+    }
 
     // Right Main
     const main = el(doc, 'section', 'aura-studio-main');
@@ -879,6 +910,8 @@
         const row = el(doc, 'div', 'aura-mood-row');
         row.appendChild(el(doc, 'div', 'aura-mood-name', mood.label));
         const grid = el(doc, 'div', 'aura-mini-grid');
+        grid.setAttribute('role', 'group');
+        grid.setAttribute('aria-label', `${t('colorsPalette')}: ${mood.label}`);
         for (const pKey of mood.presets) {
           const pal = API.PRESETS[pKey];
           if (pal) grid.appendChild(makeMiniatureCard(doc, pKey, pal, cfg.palette === pKey));
@@ -888,6 +921,7 @@
           const customTile = el(doc, 'button', 'aura-mini-card');
           customTile.type = 'button';
           customTile.dataset.presetKey = 'custom';
+          customTile.dataset.key = 'palette:custom';
           customTile.setAttribute('aria-pressed', String(cfg.palette === 'custom'));
           customTile.style.setProperty('--sw-accent', cfg.customHex);
           const scr = el(doc, 'div', 'aura-mini-screen is-custom');
@@ -922,6 +956,7 @@
       const hexPill = el(doc, 'span', 'aura-color-hex', value);
       const swatch = el(doc, 'button', 'aura-color-swatch');
       swatch.type = 'button';
+      swatch.dataset.key = 'swatch';
       swatch.title = t('customColorTip');
       swatch.setAttribute('aria-label', t('customColorTip'));
       swatch.setAttribute('aria-expanded', String(pickerOpen));
@@ -1074,7 +1109,7 @@
       sec.appendChild(sh);
       const card = el(doc, 'div', 'aura-studio-card');
       for (const item of specs) {
-        const control = item.render(doc, cfg);
+        const control = identify(item.render(doc, cfg), item.id, item.title);
         const side = cfg.bar === 'left';
         const off = side && item.topOnly;
         if (off) for (const btn of control.querySelectorAll('button')) btn.disabled = true;
@@ -1121,7 +1156,7 @@
         seg.style.opacity = busy ? '0.68' : '0.5';
         seg.style.pointerEvents = 'none';
       }
-      return seg;
+      return identify(seg, item.condition, item.title);
     }
 
     function renderWebSection() {
@@ -1155,6 +1190,7 @@
       }
       const jumpBtn = el(doc, 'button', 'aura-action-btn', t('openMillennium'));
       jumpBtn.type = 'button';
+      jumpBtn.dataset.key = 'millennium';
       jumpBtn.addEventListener('click', () => {
         openMillenniumSettings();
         if (mode === 'overlay') onClose();
@@ -1185,6 +1221,7 @@
 
       const btnMill = el(doc, 'button', 'aura-action-btn', t('open'));
       btnMill.type = 'button';
+      btnMill.dataset.key = 'millennium';
       btnMill.addEventListener('click', () => {
         openMillenniumSettings();
         if (mode === 'overlay') onClose();
@@ -1193,6 +1230,7 @@
 
       const btnSteam = el(doc, 'button', 'aura-action-btn', t('open'));
       btnSteam.type = 'button';
+      btnSteam.dataset.key = 'steam';
       btnSteam.addEventListener('click', openSteamSettings);
       card1.appendChild(makeRow(doc, ICONS.layers, t('steamSettingsTitle'), t('steamSettingsDesc'), btnSteam));
       sec1.appendChild(card1);
@@ -1239,7 +1277,14 @@
       });
     }
 
+    // Every change rebuilds the controls: hand the keyboard focus to the new copy of the one in use
     function renderBody() {
+      const key = body.contains(doc.activeElement) ? doc.activeElement.dataset.key : '';
+      paintBody();
+      if (key && !body.contains(doc.activeElement)) body.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+    }
+
+    function paintBody() {
       const cfg = API.get();
       // A colour from the picker: refresh around it, never rebuild the controls in use
       if (picking && body.querySelector('.aura-color-panel')) {

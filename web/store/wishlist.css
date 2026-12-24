@@ -6,23 +6,25 @@
 /* Unified Obsidian + Hyper Violet Atmospheric Canvas */
 html:not(#aura) body.r0DFA3TwTH8-,
 html.responsive:not(#aura) body.r0DFA3TwTH8- {
-  --color-greyneutral-1: #1a1e26 !important;
-  --color-greyneutral-2: #20242d !important;
-  --color-greyneutral-3: #262b36 !important;
-  --color-greyneutral-4: #2d3340 !important;
-  --color-greyneutral-5: #323947 !important;
-  --color-greyneutral-6: #363e4d !important;
-  --color-greyneutral-7: #3f4859 !important;
-  --color-greyneutral-8: #475164 !important;
-  --color-greyneutral-9: #546076 !important;
-  --color-greyneutral-11: #adb6c8 !important;
-  --color-greyneutral-12: #f2f5fa !important;
+  --font-family: var(--aura-font-sans, "Poppins", sans-serif);
+  --color-greyneutral-1: color-mix(in srgb, var(--aura-canvas) 84%, #000) !important;
+  --color-greyneutral-2: var(--aura-canvas) !important;
+  --color-greyneutral-3: var(--aura-surface-low) !important;
+  --color-greyneutral-4: var(--aura-surface-card) !important;
+  --color-greyneutral-5: color-mix(in srgb, var(--aura-surface-card) 50%, var(--aura-surface-high)) !important;
+  --color-greyneutral-6: var(--aura-surface-high) !important;
+  --color-greyneutral-7: color-mix(in srgb, var(--aura-surface-high) 40%, var(--aura-surface-highest)) !important;
+  --color-greyneutral-8: var(--aura-surface-highest) !important;
+  --color-greyneutral-9: color-mix(in srgb, var(--aura-surface-highest) 90%, #fff) !important;
+  --color-greyneutral-11: var(--aura-text-muted) !important;
+  --color-greyneutral-12: var(--aura-text) !important;
 
-  --color-dull-4: #2d3340 !important;
-  --color-dull-6: #363e4d !important;
-  --color-dull-7: #3f4859 !important;
-  --color-dull-8: #475164 !important;
-  --color-dull-9: #546076 !important;
+  --color-dull-4: var(--aura-surface-card) !important;
+  --color-dull-6: var(--aura-surface-high) !important;
+  --color-dull-7: color-mix(in srgb, var(--aura-surface-high) 40%, var(--aura-surface-highest)) !important;
+  --color-dull-8: var(--aura-surface-highest) !important;
+  --color-dull-9: color-mix(in srgb, var(--aura-surface-highest) 90%, #fff) !important;
+  --footer-bg-color: color-mix(in srgb, var(--aura-surface-low) 90%, transparent);
   --color-accent-8: var(--aura-accent, #c084fc) !important;
 
   background-color: var(--aura-canvas, #20242d) !important;
@@ -217,7 +219,7 @@ html:not(#aura) .U3ndjc3qoW8- {
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 9999px !important;
   padding: 3px 10px !important;
-  color: #b4bece !important;
+  color: var(--aura-text-muted) !important;
   font-weight: 500 !important;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
 }
@@ -230,7 +232,7 @@ html:not(#aura) .U3ndjc3qoW8-:hover {
 
 html:not(#aura) .u-paMv-Fe0U- .kkZ9PsIE60o- {
   background: color-mix(in srgb, var(--aura-play-bg, #a855f7) 20%, transparent) !important;
-  color: var(--aura-accent, #c084fc) !important;
+  color: color-mix(in srgb, var(--aura-accent, #c084fc) 60%, #fff) !important;
   border: 1px solid color-mix(in srgb, var(--aura-play-bg, #a855f7) 42%, transparent) !important;
   border-radius: 9999px !important;
   padding: 2px 9px !important;
@@ -239,7 +241,7 @@ html:not(#aura) .u-paMv-Fe0U- .kkZ9PsIE60o- {
 
 html:not(#aura) .u-paMv-Fe0U- .O7UR3Sc3EmM- {
   background: color-mix(in srgb, var(--aura-accent, #c084fc) 20%, transparent) !important;
-  color: var(--aura-accent, #c084fc) !important;
+  color: color-mix(in srgb, var(--aura-accent, #c084fc) 60%, #fff) !important;
   border: 1px solid color-mix(in srgb, var(--aura-accent, #c084fc) 42%, transparent) !important;
   border-radius: 9999px !important;
   padding: 2px 9px !important;
@@ -265,7 +267,7 @@ html:not(#aura) ._7RIfZsoAbnY- button.p0Gsr94HawQ-:hover {
 /* Purchase / Price Pill & Hyper Violet "Aggiungi al carrello" CTA */
 html:not(#aura) ._6QzykeEsckc- {
   background: color-mix(in srgb, var(--aura-canvas, #20242d) 78%, #000000) !important;
-  border-radius: 9999px !important;
+  border-radius: calc(var(--aura-r-md) + 4px) !important; /* 4px of padding around the 12px button */
   padding: 4px 4px 4px 12px !important;
   align-items: center !important;
   gap: 8px !important;
@@ -287,7 +289,7 @@ html:not(#aura) ._6QzykeEsckc- [class*="btn_green"] {
   background-image: linear-gradient(135deg, var(--aura-play-bg, #9333ea), color-mix(in srgb, var(--aura-play-bg, #9333ea) 90%, #000000)) !important;
   color: var(--aura-play-text, #ffffff) !important;
   border: 0 !important;
-  border-radius: 9999px !important;
+  border-radius: var(--aura-r-md) !important;
   font-weight: 700 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px -6px var(--aura-play-glow, rgba(168, 85, 247, 0.55)) !important;
   transition: transform 0.16s var(--aura-ease-spring, ease), filter 0.14s ease !important;
@@ -332,7 +334,7 @@ html:not(#aura) ._6QzykeEsckc- .hPiY1A-1izA-,
 html:not(#aura) ._6QzykeEsckc- .ALhnUBj871c-,
 html:not(#aura) ._6QzykeEsckc- [class*="DiscountPct"],
 html:not(#aura) ._6QzykeEsckc- [class*="discount_pct"] {
-  border-radius: 9999px !important;
+  border-radius: var(--aura-r-xs) !important;
   background: var(--aura-play-bg, #a855f7) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
   color: var(--aura-play-text, #ffffff) !important;
@@ -385,4 +387,47 @@ html:not(#aura) .IShbIXSFzbI- h3 {
   -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
   backdrop-filter: blur(14px) saturate(1.2) !important;
   box-shadow: inset 0 -1px 0 var(--aura-glass-rim) !important;
+}
+
+/* Category "+" button and chips next to it (Steam navy) */
+html:not(#aura) .EEBSJHM2XHw- {
+  background: var(--aura-glass-soft) !important;
+  border-color: var(--aura-glass-rim) !important;
+  border-radius: var(--aura-r-xs) !important;
+  color: var(--aura-text) !important;
+}
+
+html:not(#aura) .EEBSJHM2XHw-:hover {
+  background: var(--aura-glass-hover) !important;
+}
+
+/* Narrow windows: the price pill covered the date and reviews line. That line takes the full width
+   and the short "my categories" line moves next to the pill; Steam has its own layout below 911px. */
+@media (min-width: 911px) and (max-width: 1260px) {
+  html:not(#aura) .PE-3oq-yIvg- {
+    grid-template: "dragger capsule title remove" 30px "dragger capsule lower lower" 52px "dragger capsule mid purchase" / fit-content(0px) 288px 1fr auto !important;
+  }
+
+  html:not(#aura) .PE-3oq-yIvg- .JY4lwsRhvTg- {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+
+/* Struck-out list price was 4:1 */
+html:not(#aura) ._6QzykeEsckc- ._9Rf9BwU0xAQ- {
+  color: var(--aura-text-muted) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(#aura) .PE-3oq-yIvg-:hover,
+  html:not(#aura) ._6QzykeEsckc- *:hover {
+    transform: none !important;
+  }
+}
+
+/* Tags that do not fit go out of sight whole, instead of being cut mid-word */
+html:not(#aura) ._9JnnSUDfcOw- {
+  flex-wrap: wrap !important;
+  max-height: 26px !important;
 }

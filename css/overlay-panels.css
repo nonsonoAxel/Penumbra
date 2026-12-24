@@ -250,7 +250,7 @@ body._68Ebf3RFJvI- :is(.gGxAFAL943k-, .GameOverview) .MrpOfa-VFBI- {
   border: 1.5px solid var(--aura-ov-accent) !important;
   border-radius: var(--aura-r-pill, 9999px) !important;
   color: var(--aura-ov-accent) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
   width: fit-content !important;
 }
@@ -555,7 +555,7 @@ body._68Ebf3RFJvI- .-XvFTdkdiiE- button.DialogButton.uovoG-49-aA-:hover {
 body._68Ebf3RFJvI- .-XvFTdkdiiE- button.DialogButton.uovoG-49-aA-.LayGdJxtj74- {
   background: color-mix(in srgb, var(--aura-ov-accent) 22%, transparent) !important;
   border-color: color-mix(in srgb, var(--aura-ov-accent) 42%, transparent) !important;
-  color: var(--aura-ov-accent) !important;
+  color: var(--aura-text) !important;
   outline: none !important;
 }
 
