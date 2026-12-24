@@ -64,6 +64,12 @@ body {
   overflow-x: hidden !important;
 }
 
+/* Steam locks the page scroll while the search panel is open: keep the bar's 6px reserved, so nothing shifts.
+   html.responsive = full Store/Community pages, not the small embedded widgets. */
+html.responsive {
+  scrollbar-gutter: stable;
+}
+
 /* Light-blue full-width bar under .glance_ctn = horizontal scrollbar of the /app/ stage chain:
    the 100vw media column (#game_highlights > .leftcol) overflows the page by the vertical
    scrollbar width, and `::-webkit-scrollbar` set no height, so a default-height thumb painted
@@ -165,8 +171,7 @@ html:not(.rn_mobile_app) body.v6 .StoreMenuLoadingPlaceholder {
 html:not(.rn_mobile_app) body.v6 .StoreMenuLoadingPlaceholder > .PlaceholderInner {
   height: 46px !important;
   width: 100% !important;
-  background: var(--aura-glass-glass) !important;
-  background-color: var(--aura-glass-glass) !important;
+  background: color-mix(in srgb, var(--aura-surface-low) 82%, transparent) !important; /* same as the bar below */
   background-image: none !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
   backdrop-filter: blur(14px) saturate(1.2) !important;
@@ -182,8 +187,7 @@ html body.v6 [data-featuretarget="store-menu-v7"]:has([role="navigation"]) > .Pl
 html body.v6 [data-featuretarget="store-menu-v7"] > div > div > div > div.Panel {
   width: 100% !important;
   max-width: none !important;
-  background: var(--aura-glass-glass) !important;
-  background-color: var(--aura-glass-glass) !important;
+  background: color-mix(in srgb, var(--aura-surface-low) 82%, transparent) !important; /* readable over bright sale art */
   background-image: none !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
   backdrop-filter: blur(14px) saturate(1.2) !important;
@@ -1246,23 +1250,33 @@ html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[ari
   fill: currentColor !important;
 }
 
+/* Open menu: the arrow points up (Steam only nudges it down 2px) */
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] > svg {
+  transform: rotate(180deg) !important;
+}
+
+/* This row clips its overflow and the first button hangs 14px out on the left: its pill was cut there.
+   Same position and content width, only the clip edge moves. */
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] .G-MCErbqVAM- {
+  margin-inline-start: -14px !important;
+  padding-inline-start: 14px !important;
+}
+
 html body.v6 [data-featuretarget="store-menu-v7"] button .y9M1Pq24Trk- .vph-SVDaiKo-,
 html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button .vph-SVDaiKo- {
   background: var(--aura-accent) !important;
   border-radius: 9999px !important;
 }
 
+/* Steam's dim layer behind an open menu or search: our fixed 58px bar height leaves it a 12px strip, so none at all */
 html body.v6 .uKlZfaGB3Rs- .hjG2apu1gQc-,
 html body.v6 .uKlZfaGB3Rs- .hjG2apu1gQc-.xf0Bphr6uMo- {
-  background: rgba(6, 8, 14, 0.58) !important;
+  background: none !important;
 }
 
-/* Keep Steam's own container height & positioning intact (Altro's right pane is position:absolute,
-   so forcing height:auto collapses the panel behind Altro and adds dead space on shorter menus).
-   Instead, keep inner typography/padding compact so every tab fits Steam's panel with zero scroll/clipping. */
 html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-,
 html body.v6 [data-featuretarget="store-menu-v7"] ._7Mrf8hy7NkM- {
-  background: var(--aura-glass-glass-strong) !important;
+  background: color-mix(in srgb, var(--aura-surface-low) 95%, transparent) !important; /* text sits on it: nearly opaque */
   -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
   backdrop-filter: blur(18px) saturate(1.25) !important;
   border-bottom: 1px solid var(--aura-glass-rim-strong) !important;
@@ -1277,17 +1291,45 @@ html body.v6 [data-featuretarget="store-menu-v7"] .nke7JHPU65k- {
   box-shadow: none !important;
 }
 
-/* Remove excess bottom dead space on single-pane in-flow tabs (Sfoglia / Consigli / Hardware / Modi di giocare)
-   while leaving Altro (two-pane with position:absolute right panel) at Steam's native height */
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-:not(:has(button)):has(> .RZQWX-64UNU- > .nke7JHPU65k-:only-child),
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-:not(:has(button)):has(> .RZQWX-64UNU- > .nke7JHPU65k-:only-child) > .RZQWX-64UNU-,
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-:not(:has(button)):has(> .RZQWX-64UNU- > .nke7JHPU65k-:only-child) > .RZQWX-64UNU- > .nke7JHPU65k- {
+/* Panel as tall as its content (Steam: fixed 250px, half empty) with the same room above and below, and as wide as the bar */
+html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- {
   height: auto !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- .zYCq2k90p58- {
+  margin-top: 0 !important;
+  padding: 16px 0 !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] .nke7JHPU65k- {
   min-height: 0 !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM-:not(:has(button)):has(> .RZQWX-64UNU- > .nke7JHPU65k-:only-child) > .RZQWX-64UNU- {
-  padding-bottom: 18px !important;
+@media (min-width: 1200px) {
+  html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- {
+    padding-inline: 0 !important;
+  }
+
+  html body.v6 [data-featuretarget="store-menu-v7"] .RZQWX-64UNU- .zYCq2k90p58- {
+    width: min(1760px, calc(100vw - 96px)) !important;
+    max-width: 100% !important;
+  }
+
+  /* Sfoglia promo art: Steam sizes it for a 370px card */
+  html body.v6 [data-featuretarget="store-menu-v7"] .a-U-GT11cxQ- > .bJZ-HBwLX78- {
+    left: 50% !important;
+    translate: -50% 0;
+    scale: 1.5;
+  }
+}
+
+/* Categorie covers: fill the row instead of 190px pictures with gaps */
+html body.v6 [data-featuretarget="store-menu-v7"] a.KavVa0CZLis- {
+  max-width: none !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] a.KavVa0CZLis- > img {
+  width: 100% !important;
 }
 
 /* Keep Steam's natural row alignment (never align-items:stretch on Consigli's 3-game column),
@@ -1311,6 +1353,8 @@ html body.v6 [data-featuretarget="store-menu-v7"] .qLQjwozYKNA- {
 /* Link column cards (Sfoglia / Consigli / Hardware / Modi / Altro AND 7-column Categorie grid).
    Compact vertical padding + min-width:0 so nothing clips inside Altro and Categorie's 7 columns never overlap. */
 html body.v6 [data-featuretarget="store-menu-v7"] .rFhmVK3-faw- {
+  align-self: stretch !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
   min-width: 0 !important;
   padding: 8px 12px !important;
@@ -1381,8 +1425,8 @@ html body.v6 [data-featuretarget="store-menu-v7"] a.hwk3XNCq9Fo- {
   padding: 2px 8px !important;
   margin: 0 -4px !important;
   border-radius: var(--pb-r-ui, 12px) !important;
-  color: var(--aura-text-muted) !important;
-  font-size: 12px !important;
+  color: color-mix(in srgb, var(--aura-text) 84%, transparent) !important;
+  font-size: 12.5px !important;
   line-height: 1.3 !important;
   text-decoration: none !important;
   transition: color 0.14s var(--aura-ease-emphasized),
@@ -1484,7 +1528,8 @@ html body.v6 [data-featuretarget="store-menu-v7"] .GKTMS0L6Uik- {
 /* Categorie top cover cards & labels (replaces Steam's harsh white rectangular plate with smoked glass pill) */
 html body.v6 [data-featuretarget="store-menu-v7"] ._36Qgx6aYS9HfYORRauakKF,
 html body.v6 [data-featuretarget="store-menu-v7"] a.KavVa0CZLis-,
-html body.v6 [data-featuretarget="store-menu-v7"] a._2CkNRBK5B5k- {
+html body.v6 [data-featuretarget="store-menu-v7"] a._2CkNRBK5B5k-,
+html body.v6 [data-featuretarget="store-menu-v7"] a.nOTTwV-OfXM- {
   overflow: hidden !important;
   border-radius: var(--pb-r-ui, 12px) !important;
 }
@@ -1534,6 +1579,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] .b0nTNEz4-gE- {
 }
 
 /* Altro left sidebar active item (replaces Steam's blue gradient with Aura accent pill) */
+html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- button.eRszG1u51Rs-._49ENuOhw3UU-,
 html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- button[aria-selected="true"],
 html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- [role="tab"][aria-selected="true"] {
   background: var(--aura-glass-menu-hover) !important;
@@ -1545,7 +1591,7 @@ html body.v6 [data-featuretarget="store-menu-v7"] .WHV9yn7TELM- [role="tab"][ari
 /* Store v7 Search Suggestions Dropdown */
 html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] + div > div > div {
   border-radius: 16px !important;
-  background: var(--aura-glass-glass-strong) !important;
+  background: color-mix(in srgb, var(--aura-surface-low) 95%, transparent) !important;
   -webkit-backdrop-filter: var(--aura-glass-blur) !important;
   backdrop-filter: var(--aura-glass-blur) !important;
   border: 1px solid var(--aura-glass-rim-strong) !important;
@@ -1718,7 +1764,7 @@ html [role="navigation"].Panel > div:last-child > a {
   border-radius: 12px !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: rgba(255, 255, 255, 0.78) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
   font: 600 13px/1 var(--aura-font-sans, "Poppins", sans-serif) !important;
   text-decoration: none !important;
   transition: background 0.15s ease, color 0.15s ease;

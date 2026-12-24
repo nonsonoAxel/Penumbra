@@ -93,11 +93,12 @@
     return link;
   }
 
-  // 1. Floating status pill (● Online / ● In gioco / ● Offline) on bottom-right of hero avatar
+  // 1. Status pill (● Online / ● In gioco / ● Offline) next to the name: on the avatar it covered Steam's frames
   function mountAvatarStatus() {
     const avatar = document.querySelector('.profile_header [class~="playerAvatar"].profile_header_size');
     const statusBox = document.querySelector(".profile_rightcol .profile_in_game");
-    if (!avatar || !statusBox || avatar.querySelector(".aura-avatar-status")) return;
+    const nameRow = document.querySelector(".profile_header_centered_persona .persona_name");
+    if (!avatar || !statusBox || !nameRow || nameRow.querySelector(".aura-avatar-status")) return;
 
     const headerText = cleanText(statusBox.querySelector(".profile_in_game_header"));
     if (!headerText) return;
@@ -120,7 +121,9 @@
     label.textContent = headerText;
 
     badge.append(dot, label);
-    avatar.appendChild(badge);
+    const history = nameRow.querySelector(":scope > .namehistory_link");
+    if (history) history.insertAdjacentElement("afterend", badge);
+    else nameRow.appendChild(badge);
   }
 
   // 2. Horizontal frosted pill nav bar: 7 core items + clean "···" overflow dropdown (zero clipping!)

@@ -367,6 +367,11 @@ html.aura-studio-popup .aura-studio-head {
   gap: 20px;
 }
 
+/* Cards clip their overflow, so the column would squash them (the custom color card was 2px tall) */
+.aura-studio-body > * {
+  flex: none;
+}
+
 .aura-studio-section-head {
   display: flex;
   align-items: center;
@@ -848,18 +853,124 @@ html.aura-studio-popup .aura-studio-head {
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-.aura-color-input {
-  width: 34px;
-  height: 34px;
-  padding: 2px;
+.aura-color-swatch {
+  all: unset;
+  width: 30px;
+  height: 30px;
   border-radius: 9999px;
   border: 2px solid rgba(255, 255, 255, 0.2);
-  background: transparent;
   cursor: pointer;
 }
 
-.aura-color-input::-webkit-color-swatch-wrapper { padding: 0; }
-.aura-color-input::-webkit-color-swatch { border: 0; border-radius: 9999px; }
+.aura-color-swatch[aria-expanded="true"] {
+  border-color: #ffffff;
+}
+
+.aura-color-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 2px 16px 16px;
+}
+
+.aura-color-area {
+  position: relative;
+  flex: 1 1 260px;
+  height: 172px;
+  border-radius: var(--aura-r-sm, 12px);
+  background:
+    linear-gradient(to top, #000000, transparent),
+    linear-gradient(to right, #ffffff, transparent),
+    hsl(var(--pick-hue) 100% 50%);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.aura-color-area i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.aura-color-fields {
+  flex: 1 1 240px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: space-between;
+  gap: 12px 10px;
+}
+
+.aura-color-hue {
+  appearance: none;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 14px;
+  margin: 2px 0;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+  cursor: pointer;
+}
+
+.aura-color-hue::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: hsl(var(--pick-hue) 100% 50%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.aura-color-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--aura-text-muted, #8b94a6);
+}
+
+.aura-color-hue + .aura-color-field {
+  grid-column: 1 / -1;
+}
+
+.aura-color-field input {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--pb-r-btn, 9px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(0, 0, 0, 0.34);
+  color: var(--aura-text, #f0f3f9);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.aura-color-field input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.aura-color-field input:focus {
+  border-color: var(--aura-accent, #c084fc);
+}
+
+.aura-color-field input[aria-invalid="true"] {
+  border-color: rgba(244, 63, 94, 0.75);
+}
+
+.aura-color-fields .aura-action-btn {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
 
 /* Action Buttons & Badges */
 .aura-action-btn {
@@ -953,7 +1064,7 @@ html.aura-studio-popup .aura-studio-head {
 
 
 /* Keyboard focus rings for all all:unset interactive controls */
-.aura-studio-shell :is(.aura-studio-tab, .aura-studio-reset, .aura-studio-close, .aura-mini-card, .aura-seg > button, .aura-switch, .aura-action-btn):focus-visible {
+.aura-studio-shell :is(.aura-studio-tab, .aura-studio-reset, .aura-studio-close, .aura-mini-card, .aura-seg > button, .aura-switch, .aura-action-btn, .aura-color-swatch, .aura-color-area, .aura-color-hue):focus-visible {
   outline: 2px solid var(--aura-accent, #c084fc);
   outline-offset: 2px;
 }

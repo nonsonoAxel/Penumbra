@@ -2,6 +2,22 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.2.2',
+    date: '2026-12-24',
+    title: { en: 'Straight lines', it: 'Tutto in riga' },
+    items: [
+      ['better', { en: 'Store menus fit their content and use the full width of the bar, with no empty space at the bottom. The bar, menus and search are easier to read over bright pages.', it: 'I menu del Negozio seguono il loro contenuto e usano tutta la larghezza della barra, senza spazio vuoto in fondo. Barra, menu e ricerca si leggono meglio sopra le pagine chiare.' }],
+      ['better', { en: 'Group chats have a cleaner window: one row at the top, aligned channels and members, round avatars.', it: 'Le chat di gruppo hanno una finestra più pulita: una sola riga in alto, canali e membri allineati, avatar tondi.' }],
+      ['better', { en: 'On profiles, the online status sits next to the name and no longer covers the avatar frame.', it: 'Nei profili lo stato online è accanto al nome e non copre più la cornice dell’avatar.' }],
+      ['fix', { en: 'The custom color picker stays open while you choose.', it: 'Il selettore del colore personalizzato resta aperto mentre scegli.' }],
+      ['fix', { en: 'Notifications and menus follow your color right away, without a restart.', it: 'Notifiche e menu seguono subito il tuo colore, senza riavviare.' }],
+      ['fix', { en: 'The Store no longer shifts or shows a dark strip when you open the search.', it: 'Il Negozio non si sposta più e non mostra più una striscia scura quando apri la ricerca.' }],
+      ['fix', { en: 'In the Store bar, the first button is no longer cut and the arrow of an open menu points up.', it: 'Nella barra del Negozio il primo pulsante non è più tagliato e la freccia di un menu aperto punta in su.' }],
+      ['fix', { en: 'Game pages stay aligned with long names and many tags.', it: 'Le pagine dei giochi restano allineate con nomi lunghi e molte etichette.' }],
+      ['fix', { en: 'The friends list no longer overlaps when it is narrow or you are in a call, and favorite groups are centered.', it: 'La lista amici non si sovrappone più quando è stretta o sei in chiamata, e i gruppi preferiti sono centrati.' }],
+    ],
+  },
+  {
     version: '1.2.1',
     date: '2026-12-23',
     title: { en: 'In every language', it: 'In ogni lingua' },

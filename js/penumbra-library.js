@@ -896,6 +896,7 @@
     if (d.reviewLabel && d.reviewPct) chips.push(`<span class="pb-chip pb-chip-rev is-${d.reviewTone}"><i></i>${esc(d.reviewLabel)} · ${Number(d.reviewPct)}%</span>`);
     if (d.deckLabel) chips.push(`<span class="pb-chip">Steam Deck: ${esc(d.deckLabel)}</span>`);
     for (const x of (f?.feats || []).slice(0, 3)) chips.push(`<span class="pb-chip">${esc(x)}</span>`);
+    const chipTip = [d.reviewLabel, d.deckLabel && `Steam Deck: ${d.deckLabel}`, ...(f?.feats || []).slice(0, 3)].filter(Boolean).join(' · ');
     const capKey = [d.appid, ...d.covers].join('|');
     const sig = [capKey, d.name, metaLine, d.installed, d.req, d.size?.title, d.gift?.title, chips.join('')].join('|');
     if (el.dataset.pbSig === sig) return;
@@ -910,9 +911,9 @@
         (d.req ? `<span class="pb-lib-status-pill pb-req">${esc(d.req)}</span>` : '') +
         (d.gift ? `<button type="button" class="pb-lib-status-pill pb-plug pb-gift" title="${esc(d.gift.title)}">${ICON.gift}<span>${esc(d.gift.text)}</span></button>` : '') +
         '</div>' +
-        `<h1 class="pb-lib-title">${esc(d.name || t('gameFallback'))}</h1>` +
+        `<h1 class="pb-lib-title${(d.name || '').length > 26 ? ' is-long' : ''}" title="${esc(d.name || '')}">${esc(d.name || t('gameFallback'))}</h1>` +
         (metaLine ? `<div class="pb-lib-meta">${esc(metaLine)}</div>` : '') +
-        (chips.length ? `<div class="pb-chips">${chips.join('')}</div>` : '') +
+        (chips.length ? `<div class="pb-chips" title="${esc(chipTip)}">${chips.join('')}</div>` : '') +
       '</div>';
     el.prepend(cap);
     el.querySelector('.pb-size')?.addEventListener('click', () => sizeNode?.click());

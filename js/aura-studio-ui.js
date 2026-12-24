@@ -113,7 +113,7 @@
       kind_new: 'New',
       kind_better: 'Improved',
       kind_fix: 'Fixed',
-      brandSub: 'Version 1.2.1 · Studio',
+      brandSub: 'Version 1.2.2 · Studio',
       searchPlaceholder: 'Search settings…',
       resetAll: 'Reset all',
       confirmReset: 'Confirm reset',
@@ -124,6 +124,12 @@
       customColorTip: 'Choose a custom color',
       customColorTitle: 'Custom color',
       customColorDesc: 'Automatically derives CTA, containers, glow and readable contrast.',
+      pickArea: 'Saturation and brightness',
+      pickHue: 'Hue',
+      pickHex: 'Hex code',
+      pickRed: 'Red',
+      pickGreen: 'Green',
+      pickBlue: 'Blue',
       saving: 'Saving…',
       savedRestart: 'Saved · Restart Steam to apply Web changes',
       saveError: 'Save error',
@@ -257,7 +263,7 @@
       kind_new: 'Nuovo',
       kind_better: 'Migliorato',
       kind_fix: 'Corretto',
-      brandSub: 'Versione 1.2.1 · Studio',
+      brandSub: 'Versione 1.2.2 · Studio',
       searchPlaceholder: 'Cerca impostazioni…',
       resetAll: 'Ripristina tutto',
       confirmReset: 'Conferma ripristino',
@@ -268,6 +274,12 @@
       customColorTip: 'Scegli un colore personalizzato',
       customColorTitle: 'Colore personalizzato',
       customColorDesc: 'Deriva automaticamente CTA, contenitori, glow e contrasto leggibile.',
+      pickArea: 'Saturazione e luminosità',
+      pickHue: 'Tonalità',
+      pickHex: 'Codice esadecimale',
+      pickRed: 'Rosso',
+      pickGreen: 'Verde',
+      pickBlue: 'Blu',
       saving: 'Salvataggio…',
       savedRestart: 'Salvato · Riavvia Steam per applicare le modifiche Web',
       saveError: 'Errore salvataggio',
@@ -576,6 +588,27 @@
     return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
+  // Greys have no hue and black has no saturation: keep the previous ones so the handles do not jump
+  function hexToHsv(hex, prev) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const max = Math.max(r, g, b);
+    const d = max - Math.min(r, g, b);
+    const h = !d ? prev.h : 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+    return { h, s: max ? d / max : prev.s, v: max / 255, hex };
+  }
+
+  function rgbToHex(rgb) {
+    return `#${rgb.map((x) => x.toString(16).padStart(2, '0')).join('')}`;
+  }
+
+  function hsvToHex(h, s, v) {
+    return rgbToHex([5, 3, 1].map((n) => {
+      const k = (n + h / 60) % 6;
+      return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))));
+    }));
+  }
+
   function makeSwitch(doc, checked, onChange, label) {
     const btn = el(doc, 'button', 'aura-switch');
     btn.type = 'button';
@@ -685,6 +718,12 @@
     let webNeedsRestart = false;
     const webSaving = new Set();
     let mounted = true;
+    const win = doc.defaultView || window;
+    let pickerOpen = false;
+    let pick = { h: 0, s: 0, v: 0, hex: '' };
+    let pickNext = ''; // colour still to be saved
+    let pickRaf = 0;
+    let picking = false; // the change being notified comes from the picker itself
 
     API.readWebState?.().then((st) => {
       if (!mounted) return;
@@ -829,9 +868,10 @@
           lbl.append(el(doc, 'span', '', t('custom')), el(doc, 'span', 'aura-mini-dot'));
           customTile.append(scr, lbl);
           customTile.addEventListener('click', () => {
+            pickerOpen = true;
             API.patch({ palette: 'custom', customHex: cfg.customHex });
-            const picker = body.querySelector('.aura-color-input');
-            picker?.click();
+            body.querySelector('.aura-color-area')?.focus({ preventScroll: true });
+            body.querySelector('.aura-color-panel')?.scrollIntoView({ block: 'nearest' });
           });
           grid.appendChild(customTile);
         }
@@ -850,17 +890,16 @@
         d.style.background = col;
         dots.appendChild(d);
       }
-      const hexPill = el(doc, 'span', 'aura-color-hex', cfg.palette === 'custom' ? cfg.customHex : activePal.accent);
-      const input = doc.createElement('input');
-      input.type = 'color';
-      input.className = 'aura-color-input';
-      input.value = cfg.palette === 'custom' ? cfg.customHex : activePal.accent;
-      input.title = t('customColorTip');
-      input.addEventListener('input', () => {
-        hexPill.textContent = input.value;
-        API.patch({ palette: 'custom', customHex: input.value });
-      });
-      ctrl.append(dots, hexPill, input);
+      const value = cfg.palette === 'custom' ? cfg.customHex : activePal.accent;
+      const hexPill = el(doc, 'span', 'aura-color-hex', value);
+      const swatch = el(doc, 'button', 'aura-color-swatch');
+      swatch.type = 'button';
+      swatch.title = t('customColorTip');
+      swatch.setAttribute('aria-label', t('customColorTip'));
+      swatch.setAttribute('aria-expanded', String(pickerOpen));
+      swatch.style.background = value;
+      swatch.addEventListener('click', () => togglePicker(!pickerOpen));
+      ctrl.append(dots, hexPill, swatch);
       cCard.appendChild(
         makeRow(
           doc,
@@ -870,7 +909,133 @@
           ctrl
         )
       );
+      if (pickerOpen) cCard.appendChild(makeColorPanel(value));
       body.appendChild(cCard);
+    }
+
+    function togglePicker(open) {
+      savePick();
+      pickerOpen = open;
+      renderBody();
+      body.querySelector('.aura-color-swatch')?.focus({ preventScroll: true });
+      if (open) body.querySelector('.aura-color-panel').scrollIntoView({ block: 'nearest' });
+    }
+
+    function savePick() {
+      if (!pickNext) return;
+      const customHex = pickNext;
+      pickNext = '';
+      picking = true;
+      API.patch({ palette: 'custom', customHex });
+      picking = false;
+    }
+
+    // In-page picker: the native colour popup closes on its own (page scroll, relayout, re-render)
+    function makeColorPanel(value) {
+      if (value !== pick.hex) pick = hexToHsv(value, pick);
+      const panel = el(doc, 'div', 'aura-color-panel');
+      panel.setAttribute('role', 'group');
+      panel.setAttribute('aria-label', t('customColorTitle'));
+
+      const area = el(doc, 'div', 'aura-color-area');
+      area.tabIndex = 0;
+      area.setAttribute('role', 'slider');
+      area.setAttribute('aria-label', t('pickArea'));
+      const dot = el(doc, 'i');
+      area.appendChild(dot);
+
+      const input = (type, label) => {
+        const node = doc.createElement('input');
+        node.type = type;
+        node.setAttribute('aria-label', label);
+        return node;
+      };
+      const hue = input('range', t('pickHue'));
+      hue.className = 'aura-color-hue';
+      hue.max = '359';
+      const hex = input('text', t('pickHex'));
+      hex.spellcheck = false;
+      const rgb = [t('pickRed'), t('pickGreen'), t('pickBlue')].map((label) => {
+        const node = input('number', label);
+        node.min = '0';
+        node.max = '255';
+        return node;
+      });
+
+      // from: the field being typed in, left as the user wrote it
+      const sync = (from) => {
+        panel.style.setProperty('--pick-hue', pick.h);
+        dot.style.left = `${pick.s * 100}%`;
+        dot.style.top = `${100 - pick.v * 100}%`;
+        dot.style.background = pick.hex;
+        area.setAttribute('aria-valuenow', String(Math.round(pick.s * 100)));
+        area.setAttribute('aria-valuetext', `${Math.round(pick.s * 100)}%, ${Math.round(pick.v * 100)}%`);
+        if (from !== hue) hue.value = String(Math.round(pick.h));
+        if (from !== hex) hex.value = pick.hex;
+        if (!rgb.includes(from)) rgb.forEach((node, i) => { node.value = String(parseInt(pick.hex.slice(1 + i * 2, 3 + i * 2), 16)); });
+        for (const node of [hex, ...rgb]) node.removeAttribute('aria-invalid');
+      };
+      // One save per frame: each one restyles every Steam window
+      const put = (next, from) => {
+        pick = next;
+        sync(from);
+        pickNext = pick.hex;
+        pickRaf ||= win.requestAnimationFrame(() => { pickRaf = 0; savePick(); });
+      };
+      const putHsv = (h, s, v, from) => put({ h, s, v, hex: hsvToHex(h, s, v) }, from);
+      const unit = (x) => Math.max(0, Math.min(1, x));
+
+      const track = (e) => {
+        const r = area.getBoundingClientRect();
+        putHsv(pick.h, unit((e.clientX - r.left) / r.width), unit(1 - (e.clientY - r.top) / r.height));
+      };
+      area.addEventListener('pointerdown', (e) => {
+        if (e.button) return;
+        area.setPointerCapture(e.pointerId);
+        track(e);
+      });
+      area.addEventListener('pointermove', (e) => { if (area.hasPointerCapture(e.pointerId)) track(e); });
+      area.addEventListener('lostpointercapture', savePick);
+      area.addEventListener('keydown', (e) => {
+        const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, -1], ArrowUp: [0, 1] }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        const step = e.shiftKey ? 0.1 : 0.01;
+        putHsv(pick.h, unit(pick.s + dir[0] * step), unit(pick.v + dir[1] * step));
+      });
+      hue.addEventListener('input', () => putHsv(Number(hue.value), pick.s, pick.v, hue));
+      hue.addEventListener('change', savePick);
+
+      const typed = (node, read) => {
+        node.addEventListener('input', () => {
+          const next = read();
+          if (next) put(hexToHsv(next, pick), node);
+          else node.setAttribute('aria-invalid', 'true');
+        });
+        // Enter or leaving the field: save, and put the last valid colour back
+        node.addEventListener('change', () => { savePick(); sync(); });
+      };
+      typed(hex, () => {
+        const m = /^#?([0-9a-f]{6})$/i.exec(hex.value.trim());
+        return m && `#${m[1].toLowerCase()}`;
+      });
+      for (const node of rgb) {
+        typed(node, () => rgb.every((n) => /^\d{1,3}$/.test(n.value) && Number(n.value) < 256) && rgbToHex(rgb.map((n) => Number(n.value))));
+      }
+
+      const field = (name, node) => {
+        const box = el(doc, 'label', 'aura-color-field');
+        box.append(el(doc, 'span', '', name), node);
+        return box;
+      };
+      const done = el(doc, 'button', 'aura-action-btn', t('close'));
+      done.type = 'button';
+      done.addEventListener('click', () => togglePicker(false));
+      const fields = el(doc, 'div', 'aura-color-fields');
+      fields.append(hue, field('HEX', hex), ...rgb.map((node, i) => field('RGB'[i], node)), done);
+      panel.append(area, fields);
+      sync();
+      return panel;
     }
 
     function renderSpecList(title, specs, cfg) {
@@ -1048,14 +1213,17 @@
 
     function renderBody() {
       const cfg = API.get();
-      if (doc.activeElement?.classList?.contains('aura-color-input') && body.querySelector('.aura-mood-box')) {
+      // A colour from the picker: refresh around it, never rebuild the controls in use
+      if (picking && body.querySelector('.aura-color-panel')) {
+        const pal = API.derivePalette(cfg.customHex);
         body.querySelectorAll('.aura-mini-card').forEach((card) => {
           card.setAttribute('aria-pressed', String(cfg.palette === card.dataset.presetKey));
         });
-        const pill = body.querySelector('.aura-color-hex');
-        if (pill) pill.textContent = cfg.palette === 'custom' ? cfg.customHex : (API.PRESETS[cfg.palette]?.accent || '#c084fc');
-        const activeLabel = body.querySelector('.aura-studio-active-pill');
-        if (activeLabel) activeLabel.textContent = cfg.palette === 'custom' ? t('custom') : (API.PRESETS[cfg.palette]?.name || '');
+        body.querySelector('.aura-mini-card[data-preset-key="custom"]').style.setProperty('--sw-accent', cfg.customHex);
+        body.querySelector('.aura-studio-active-pill').textContent = pal.name;
+        body.querySelector('.aura-color-hex').textContent = cfg.customHex;
+        body.querySelector('.aura-color-swatch').style.background = cfg.customHex;
+        body.querySelectorAll('.aura-color-dots i').forEach((d, i) => { d.style.background = [pal.container, pal.play, pal.accent][i]; });
         return;
       }
 
@@ -1124,6 +1292,10 @@
           render();
           return;
         }
+        if (body.querySelector('.aura-color-panel')) {
+          togglePicker(false);
+          return;
+        }
         onClose();
       }
     };
@@ -1131,6 +1303,7 @@
 
     const unsub = API.subscribe((cfg) => {
       if (doc !== document) API.applyToDocument(doc, cfg);
+      if (!picking) pickNext = '';
       render();
     });
     render();
@@ -1139,6 +1312,7 @@
       mounted = false;
       if (resetTimer) clearTimeout(resetTimer);
       unsub();
+      savePick();
       doc.removeEventListener('keydown', onKey, true);
       dialog.remove();
     };

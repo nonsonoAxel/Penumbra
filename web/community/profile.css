@@ -160,7 +160,7 @@ html:not(#aura) div.profile_page.has_profile_background .profile_header_summary 
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 1px 3px rgba(0, 0, 0, 0.70);
 }
 
-/* Avatar (164px) & Floating Status Pill */
+/* Avatar (164px) & Status Pill (in the name row, clear of the avatar frames) */
 html:not(#aura) .profile_header .playerAvatar.profile_header_size {
   background: transparent !important;
   background-image: none !important;
@@ -187,11 +187,30 @@ html:not(#aura) .profile_header .playerAvatar.profile_header_size:has(.profile_a
   box-shadow: none !important;
 }
 
+html:not(#aura) .profile_header_centered_persona .persona_name:has(> .aura-avatar-status) {
+  display: flex !important;
+  align-items: center !important;
+}
+
+html:not(#aura) .profile_header_centered_persona .persona_name > .actual_persona_name {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html:not(#aura) .profile_header_centered_persona .persona_name > .namehistory_link {
+  display: flex !important;
+  align-items: center !important;
+  flex: none !important;
+  margin: 0 0 0 6px !important;
+}
+
 html:not(#aura) .aura-avatar-status {
-  position: absolute !important;
-  right: -6px !important;
-  bottom: -6px !important;
-  z-index: 8 !important;
+  flex: none !important;
+  margin: 0 0 0 10px !important;
+  text-shadow: none !important;
+  letter-spacing: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
@@ -206,6 +225,12 @@ html:not(#aura) .aura-avatar-status {
   color: var(--aura-text-muted, #adb6c7) !important;
   white-space: nowrap !important;
   pointer-events: none !important;
+}
+
+/* Motiva draws 1px above the middle of its line */
+html:not(#aura) .aura-avatar-status-text {
+  position: relative !important;
+  top: 1px !important;
 }
 
 html:not(#aura) .aura-avatar-status-dot {

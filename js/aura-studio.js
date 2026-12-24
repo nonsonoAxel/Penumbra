@@ -419,11 +419,31 @@
   let current = readSettings();
   applyToDocument(document, current);
 
-  // In transient context-menu/toast popups, only apply the current palette/surface and exit with zero observers/timers
+  // Context menus and toasts: apply the palette/surface and follow later changes, nothing else. Steam creates the menu
+  // windows (notifications panel included) once at startup and only hides them, so they kept the startup colours.
   if (!isMainWindow && isTransientPopup) {
     if (!document.body) {
       document.addEventListener('DOMContentLoaded', () => applyToDocument(document, readSettings()), { once: true });
     }
+    let timer = 0;
+    const flush = () => {
+      if (!timer) return;
+      clearTimeout(timer);
+      timer = 0;
+      applyToDocument(document, readSettings());
+    };
+    const onChange = (e) => {
+      if (e.key !== STORAGE_KEY && e.key !== null) return;
+      clearTimeout(timer); // one restyle per window after a colour drag, not one per step
+      timer = setTimeout(flush, 150);
+    };
+    window.addEventListener('storage', onChange);
+    document.addEventListener('visibilitychange', flush); // hidden windows run timers up to 1 s late
+    window.__AURA_STUDIO_CLEANUP__ = () => {
+      clearTimeout(timer);
+      window.removeEventListener('storage', onChange);
+      document.removeEventListener('visibilitychange', flush);
+    };
     return;
   }
 

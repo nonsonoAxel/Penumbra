@@ -217,6 +217,7 @@ html.pb-lib .e7kJUePEtDg- > .HXrEg6CEJKI- {
 
 /* ---------- Identity header ---------- */
 .pb-lib-cap {
+  align-self: start; /* text taller than the cover: tops line up; shorter: the text still sits at the bottom */
   width: 100%;
   aspect-ratio: 2 / 3;
   border-radius: var(--pb-r);
@@ -1209,15 +1210,25 @@ html.pb-lib [data-pb-sec="notice"] > .RNzzk5kTqKg- > button:last-child svg { mar
   .pb-ach-recent .pb-ach-rec:nth-child(3) { display: none; }
   .pb-act-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html.pb-lib [data-pb-sec="community"] .rY0fjC1fzYs- { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  /* One row of tags (all of them in the tooltip) and a smaller long name: the text stays as tall as the cover */
+  .pb-lib-id-main .pb-chips { height: 28px; overflow: hidden; }
+  .pb-lib-id-main .pb-lib-title.is-long {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: clamp(26px, 2.1vw, 32px) !important;
+    line-height: 1.12 !important;
+  }
 }
 
-@media (max-width: 1300px) {
-  html.pb-lib .e7kJUePEtDg- > .pb-lib-id-left { grid-template-columns: 132px minmax(0, 1fr); gap: 18px; }
+@media (max-width: 1400px) {
+  html.pb-lib .e7kJUePEtDg- > .pb-lib-id-left { grid-template-columns: 148px minmax(0, 1fr); gap: 18px; }
 }
 
 @media (max-width: 1220px) {
   html.pb-lib .aqfOaplliDM- .e7kJUePEtDg- { grid-template-columns: minmax(0, 1fr) !important; row-gap: 0 !important; }
-  html.pb-lib .e7kJUePEtDg- > .pb-lib-id-left { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  html.pb-lib .e7kJUePEtDg- > .pb-lib-id-left { grid-template-columns: 124px minmax(0, 1fr); gap: 16px; }
   html.pb-lib .e7kJUePEtDg- > .Aq5NYlWgszU-.xs-pwV5Sklo- { grid-column: 1 !important; grid-row: 2 !important; justify-self: stretch !important; margin-top: 16px !important; }
   html.pb-lib .e7kJUePEtDg- > ._4kRDxEI2EMY- { grid-row: 3 !important; }
   html.pb-lib .e7kJUePEtDg- > span { grid-row: 4 !important; }
