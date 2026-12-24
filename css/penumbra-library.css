@@ -335,7 +335,7 @@ html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .gQL2XzFZqMo- > .NSmu54j2n44-:not(._9qK8f
   padding: 0 !important;
 }
 
-html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- ._1U-YrJoaZK4- { flex: 1 1 auto !important; min-width: 0 !important; margin-inline-end: 0 !important; }
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- ._1U-YrJoaZK4- { flex: 1 1 auto !important; min-width: 0 !important; height: auto !important; margin-inline-end: 0 !important; }
 html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- ._1U-YrJoaZK4- > * { width: 100% !important; }
 html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .r-2mVh4ikSM- { flex: 0 1 auto !important; min-width: 0 !important; }
 /* Move Steam's download/update status block (.BkCP3Dor30Q-) onto a full-width row below the button row */
@@ -411,6 +411,7 @@ html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .gQL2XzFZqMo- > .pb-copy-orig {
 html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .-hiWGIFEsJs- {
   display: flex !important;
   width: 100% !important;
+  min-width: 0 !important; /* Steam asks 218px when the game is on more than one device: it ran under the square buttons */
   height: 44px !important;
   gap: 2px !important;
 }
@@ -491,6 +492,24 @@ html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .adOMewsWMfo- { margin-left: auto !import
   transition: background 0.15s ease !important;
 }
 .Aq5NYlWgszU- .adOMewsWMfo- ._9bDYflwE-1c-:hover { background: rgba(255, 255, 255, 0.14) !important; }
+
+/* Narrow card, more so with the controller button: the word on Play comes first */
+@media (max-width: 1700px) {
+  html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .gQL2XzFZqMo- > .NSmu54j2n44-:not(._9qK8flCJvd4-) { column-gap: 6px !important; }
+  html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .gEMzlQsynR0- { gap: 6px !important; }
+  html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .KdVXoRuMVqo- { padding: 0 10px !important; gap: 8px !important; }
+  html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .KdVXoRuMVqo- > svg { margin-right: 0 !important; }
+  html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .KdVXoRuMVqo- .YlC8r-Sh-6g- { font-size: 14px !important; }
+}
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .YlC8r-Sh-6g- { min-width: 0; max-width: calc(100% - 23px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* "Played today" goes to a second line, out of sight, when it does not fit */
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .KdVXoRuMVqo-[data-pb-played] { flex-wrap: wrap; align-content: flex-start; overflow: hidden; }
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .KdVXoRuMVqo-[data-pb-played]::after { height: 44px; line-height: 44px; white-space: nowrap; }
+html.pb-lib .Aq5NYlWgszU-.xs-pwV5Sklo- .KdVXoRuMVqo-[data-pb-played] > :is(.YlC8r-Sh-6g-, .uDTwGHZ27dA-) { margin-block: 6px !important; }
+/* Another device selected: "INSTALLA" and "su NOME-PC" below it, smaller */
+html.pb-lib .Aq5NYlWgszU- .uDTwGHZ27dA- { min-width: 0; max-width: calc(100% - 23px); }
+html.pb-lib .Aq5NYlWgszU- .uDTwGHZ27dA- .YlC8r-Sh-6g- { max-width: none !important; line-height: 18px !important; }
+html.pb-lib .Aq5NYlWgszU- .uDTwGHZ27dA- .YlC8r-Sh-6g-.lLQSn7BkKug- { font-size: 11px !important; line-height: 13px !important; }
 
 /* ---------- Steam's compact sticky play bar ---------- */
 html.pb-lib .Aq5NYlWgszU-._6Skb7ujdQCY-.Jxod30MWUFY- > .nXL8r1X8zLo- {

@@ -2,6 +2,15 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.3.1',
+    date: '2026-12-24',
+    title: { en: 'Room to play', it: 'Spazio a Gioca' },
+    items: [
+      ['fix', { en: 'On game pages in a small window, the Play button no longer runs under the buttons next to it.', it: 'Nelle pagine dei giochi, con la finestra piccola, il pulsante Gioca non finisce più sotto quelli accanto.' }],
+      ['fix', { en: 'Play lines up with the other buttons at every window size, and the name of another device fits inside it.', it: 'Gioca è allineato agli altri pulsanti con ogni dimensione della finestra, e il nome di un altro dispositivo ci sta dentro.' }],
+    ],
+  },
+  {
     version: '1.3.0',
     date: '2026-12-24',
     title: { en: 'Next in line', it: 'Avanti il prossimo' },
