@@ -118,6 +118,9 @@ These [Millennium plugins](https://steambrew.app/plugins) work with Penumbra wit
 
 </details>
 
+## Found a bug?
+Open the Penumbra settings and press **Report a bug** at the bottom left, or [open an issue](https://github.com/nonsonoAxel/Penumbra/issues/new/choose). English and Italian are both fine.
+
 ## Credits
 Penumbra's UI code is 100% own-code. The only bundled third-party library and font keep their original licenses next to the files.
 

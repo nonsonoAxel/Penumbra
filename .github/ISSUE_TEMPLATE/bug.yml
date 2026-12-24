@@ -1,0 +1,32 @@
+name: Bug · Segnala un bug
+description: Something looks wrong or does not work · Qualcosa si vede male o non funziona
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? · Cosa succede?
+      description: Where in Steam, and what you did just before. · In che punto di Steam, e cosa hai fatto subito prima.
+    validations:
+      required: true
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshot
+      description: Drag it here. Cover names and avatars you do not want to make public. · Trascinalo qui. Copri nomi e avatar che non vuoi rendere pubblici.
+  - type: input
+    id: version
+    attributes:
+      label: Penumbra version · Versione di Penumbra
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Setup · Configurazione
+      description: Filled in by Penumbra Studio. · Lo compila Penumbra Studio.
+  - type: input
+    id: plugins
+    attributes:
+      label: Millennium plugins · Plugin di Millennium
+      placeholder: Extendium, …

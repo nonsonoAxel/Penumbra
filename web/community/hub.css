@@ -10,6 +10,11 @@
      with exact 1px-border/5px-margin native Steam Level-A fallback when JS is absent
    ========================================================================== */
 
+/* Keeps the hero's top margin inside: without a header above it (Extendium adds one) the whole page moved down 20px */
+html:not(#aura) .responsive_page_template_content {
+  display: flow-root !important;
+}
+
 /* ---------- Wide Fluid Alignment (all sections share --auc-wide above 910px) ---------- */
 @media (min-width: 911px) {
   html:not(#aura) .community_home_header,

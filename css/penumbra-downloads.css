@@ -1,0 +1,558 @@
+/* ==========================================================================
+   Penumbra — Downloads page
+   Pure CSS on Steam's own elements: progress, drag to reorder and buttons stay Steam's.
+   DownloadsPage kBw3oxuz7a0-, top area -XITyBpX2sc-, scroll area PROq4LY5wsU-, section qydqUDB15Ng- (active siWAbdBaY88-,
+   nothing active elEQn8TwE2Q-, empty queue x4fLVSmhbYQ-), section list PIL45o0G4NE-, row bUnE1y97uIw- > JrWOCrOivs0-,
+   art DDHgFeLf04o-, graph Qz0frAUxmsA-, live panel _2XEJZMSccE8-, status x5WmLt5lMmo-, dragging Ino1qLGiKRo-,
+   drop target bOxxUptzSrE- (hovered MnuiyCnSeUc-).
+   ========================================================================== */
+.kBw3oxuz7a0- {
+  --dl-side: max(24px, calc((100% - 1200px) / 2)); /* one centred column, also on very wide windows */
+  --dl-second: color-mix(in srgb, var(--pb-accent) 38%, #ffffff); /* disk: same family as the accent, lighter */
+}
+
+.kBw3oxuz7a0-,
+.kBw3oxuz7a0-.Panel,
+.kBw3oxuz7a0- .-XITyBpX2sc-,
+.kBw3oxuz7a0- .NO8c6DUrNZo-,
+.kBw3oxuz7a0- .NO8c6DUrNZo- > div,
+.kBw3oxuz7a0- .bUnE1y97uIw-.Panel,
+.kBw3oxuz7a0- .qydqUDB15Ng-.siWAbdBaY88-.elEQn8TwE2Q- {
+  background: transparent !important;
+}
+
+.kBw3oxuz7a0- * {
+  font-family: var(--aura-font-sans, "Poppins", sans-serif) !important;
+}
+
+/* The page has no sidebar: same inset on both sides */
+.OnJ8dHEJeWk- > ._5vCM-W9orgY-:has(.kBw3oxuz7a0-) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  margin-inline: 14px !important;
+  width: calc(100% - 28px) !important;
+}
+
+/* ---------- 1. Active download ---------- */
+.kBw3oxuz7a0- .-XITyBpX2sc- {
+  box-sizing: border-box !important;
+  height: 268px !important;
+  padding: 24px var(--dl-side) 0 !important;
+}
+
+.kBw3oxuz7a0- .-XITyBpX2sc- .PIL45o0G4NE- {
+  border-radius: 22px !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-.siWAbdBaY88- {
+  overflow: hidden !important;
+  border: 1px solid var(--pb-rim) !important;
+  border-radius: 22px !important;
+  background: var(--pb-card) !important;
+  box-shadow: 0 22px 48px -28px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* The art fills the card and fades under the live panel */
+.kBw3oxuz7a0- .yxoJju6lIIQ- > ._8Mix-87r23s- {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- .DDHgFeLf04o- {
+  width: 68% !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- .nUoIZrDM8PQ- {
+  width: 100% !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 88%) !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- .nUoIZrDM8PQ- .Keux-biiPfg- {
+  height: 100% !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- .nUoIZrDM8PQ- .Keux-biiPfg- img {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 50% 28% !important;
+}
+
+/* Steam's blue tint: a shade for the logo and the graph instead */
+.kBw3oxuz7a0- .yxoJju6lIIQ- .nUoIZrDM8PQ- .KhQlqRhygx0- {
+  width: 100% !important;
+  mix-blend-mode: normal !important;
+  background: linear-gradient(0deg, rgba(8, 10, 16, 0.72), rgba(8, 10, 16, 0.12) 72%) !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- :is(.BFKhNsAGYuA-, .SXMWF2dyTqg-) {
+  left: 30px !important;
+  width: 34% !important;
+  max-width: 300px !important;
+  height: 58% !important;
+  top: 34px !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- .ye1hjTyArPs- {
+  bottom: 84px !important;
+  left: 30px !important;
+}
+
+/* What is being downloaded (game, workshop, shaders) */
+.kBw3oxuz7a0- .yxoJju6lIIQ- ._8Mix-87r23s- > ._8CLLToMmnTM- {
+  inset: auto auto 18px 30px !important;
+  flex-flow: row wrap !important;
+  gap: 4px 14px !important;
+  max-width: 44% !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- .yM4aVpfp-Ig-:not(.Rg7-lh3TkXc-) {
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+
+/* ---------- 2. Graph ---------- */
+.kBw3oxuz7a0- .Qz0frAUxmsA- {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+}
+
+.kBw3oxuz7a0- .a6xH5atXYKg- {
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 26%, rgba(0, 0, 0, 0.28) 62%) !important;
+}
+
+.kBw3oxuz7a0- .a6xH5atXYKg- ._4Z4W0MDE81Q- {
+  height: 52% !important;
+}
+
+.kBw3oxuz7a0- .a6xH5atXYKg- :is(.tOS8YI1bGYA-, .avwU12wu5Gk-, ._8-sc1yW-TII-) {
+  color: color-mix(in srgb, var(--pb-accent) 62%, transparent) !important;
+}
+
+.kBw3oxuz7a0- .a6xH5atXYKg- .Vs6wldVWkJg- {
+  stroke: var(--dl-second) !important;
+}
+
+/* ---------- 3. Live panel ---------- */
+.kBw3oxuz7a0- .yxoJju6lIIQ- > ._2XEJZMSccE8- {
+  flex: 0 0 clamp(400px, 44%, 520px) !important;
+  gap: 14px !important;
+  margin-inline-start: auto !important;
+  padding: 22px 24px 18px !important;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pb-card) 82%, transparent) 12%, color-mix(in srgb, var(--pb-card) 92%, transparent) 60%) !important;
+}
+
+.kBw3oxuz7a0- .tfvhH771oDE- {
+  display: flex !important;
+  gap: 24px !important;
+  padding-inline-end: 44px !important; /* the settings button */
+}
+
+.kBw3oxuz7a0- .YjeKz7damPQ- {
+  flex: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+.kBw3oxuz7a0- .ujl-GeqOF6k- {
+  height: 18px !important;
+  margin: 0 !important;
+}
+
+.kBw3oxuz7a0- .ujl-GeqOF6k- .SXPLqPX1bMI- {
+  overflow: visible !important;
+  color: var(--pb-ink-faint) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 18px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+}
+
+.kBw3oxuz7a0- .ujl-GeqOF6k- .tkIUEN-5A1w- svg {
+  color: var(--pb-accent) !important;
+}
+
+.kBw3oxuz7a0- .ujl-GeqOF6k- .-qVaIxCW35k- {
+  border-radius: 2px !important;
+  background: var(--dl-second) !important;
+}
+
+.kBw3oxuz7a0- .IS6M5Apxdn4- {
+  width: auto !important;
+  padding: 0 !important;
+}
+
+.kBw3oxuz7a0- .IS6M5Apxdn4- ._9VZ4D8zFSsU- {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--pb-ink) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 22px !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-.siWAbdBaY88- .x5WmLt5lMmo- {
+  gap: 12px !important;
+  min-height: 0 !important;
+}
+
+.kBw3oxuz7a0- .juxB4srzLyM- .dhEJWg-bQCA-,
+.kBw3oxuz7a0- .juxB4srzLyM- ._45tzHfnTw-k- > :last-child {
+  color: var(--pb-ink) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.kBw3oxuz7a0- .x5WmLt5lMmo- .eHzSVcXty6w- {
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.kBw3oxuz7a0- .x5WmLt5lMmo- .eHzSVcXty6w- div {
+  border-radius: 999px !important;
+  background: var(--pb-accent) !important;
+}
+
+.kBw3oxuz7a0- .x5WmLt5lMmo- .eHzSVcXty6w-.K8XL3JA59MU- div {
+  background: var(--dl-second) !important;
+}
+
+.kBw3oxuz7a0- .x5WmLt5lMmo- .eHzSVcXty6w-.dAhWmdMN1RU- div {
+  background: color-mix(in srgb, var(--pb-accent) 46%, #8b94a6) !important; /* paused or waiting */
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- ._4Chf5ZRJxlM- {
+  min-height: 40px !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- ._4Chf5ZRJxlM- .bmkm2Xv-M7s- {
+  color: var(--pb-ink-faint) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+.kBw3oxuz7a0- .GTPWjQJhCws- {
+  color: var(--pb-ink) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-.siWAbdBaY88- ._7857uPIMnqs-.DialogButton:enabled:not(._3t-FylJkqbw-) {
+  border-color: transparent !important;
+  background: var(--pb-accent-2) !important;
+  color: var(--aura-play-text, #ffffff) !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-.siWAbdBaY88- ._7857uPIMnqs-.DialogButton:enabled:not(._3t-FylJkqbw-):hover {
+  background: color-mix(in srgb, var(--pb-accent-2) 84%, #ffffff) !important;
+}
+
+.kBw3oxuz7a0- .QYmNDIL-cJk- {
+  top: 42px !important;
+  right: calc(var(--dl-side) + 20px) !important;
+}
+
+/* ---------- 4. Nothing active: one slim card with Steam's own words ---------- */
+.kBw3oxuz7a0- .-XITyBpX2sc-:has(> .elEQn8TwE2Q-) {
+  height: 100px !important;
+}
+
+.kBw3oxuz7a0- .qydqUDB15Ng-.siWAbdBaY88-.elEQn8TwE2Q- .HN4VK7-osJs- {
+  box-sizing: border-box !important;
+  align-items: center !important;
+  gap: 24px !important;
+  padding: 0 76px 0 24px !important;
+  border: 1px solid var(--pb-rim) !important;
+  border-radius: 20px !important;
+  background: var(--pb-soft) !important;
+}
+
+.kBw3oxuz7a0- .qydqUDB15Ng-.siWAbdBaY88-.elEQn8TwE2Q- .HbWiruX3Cmw- {
+  display: block !important;
+  flex: 1 1 auto !important;
+  height: auto !important;
+  color: var(--pb-ink) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+.kBw3oxuz7a0- .elEQn8TwE2Q- .HN4VK7-osJs- > ._8Mix-87r23s- {
+  display: none !important;
+}
+
+.kBw3oxuz7a0- .elEQn8TwE2Q- .HN4VK7-osJs- > ._2XEJZMSccE8- {
+  flex: none !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+.kBw3oxuz7a0- .elEQn8TwE2Q- .my6ISISx1Pc- {
+  width: auto !important;
+}
+
+.kBw3oxuz7a0- .elEQn8TwE2Q- .tfvhH771oDE- {
+  padding: 0 !important;
+}
+
+.kBw3oxuz7a0- .-XITyBpX2sc-:has(> .elEQn8TwE2Q-) > .QYmNDIL-cJk- {
+  top: 47px !important;
+}
+
+/* The card already says the queue is empty */
+.kBw3oxuz7a0- .-XITyBpX2sc-:has(> .elEQn8TwE2Q-) ~ .NO8c6DUrNZo- .x4fLVSmhbYQ- .HN4VK7-osJs- {
+  display: none !important;
+}
+
+/* ---------- 5. Sections ---------- */
+.kBw3oxuz7a0- .PROq4LY5wsU- {
+  box-sizing: border-box !important;
+  padding: 8px calc(var(--dl-side) - 6px) 24px var(--dl-side) !important; /* 6px: the scrollbar */
+}
+
+.kBw3oxuz7a0- .PROq4LY5wsU- > .qydqUDB15Ng- {
+  margin-top: 20px !important;
+  padding-bottom: 0 !important;
+}
+
+.kBw3oxuz7a0- .jJwiIDfMuJE- {
+  min-height: 32px !important;
+  margin-bottom: 8px !important;
+  padding: 0 4px !important;
+}
+
+.kBw3oxuz7a0- .jJwiIDfMuJE- .E-VA5n4h1iQ- {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.kBw3oxuz7a0- .jJwiIDfMuJE- ._5WsGYqGq2Qk- {
+  color: var(--pb-ink-faint) !important;
+  font-size: 15px !important;
+  letter-spacing: 0 !important;
+}
+
+.kBw3oxuz7a0- .jJwiIDfMuJE- .pGpKExu33WQ- {
+  visibility: hidden !important; /* keeps the text on the right in place */
+}
+
+.kBw3oxuz7a0- .RDafB04LWTs- {
+  margin: 0 !important;
+  color: var(--pb-ink-faint) !important;
+}
+
+.kBw3oxuz7a0- .RDafB04LWTs-.NhYUOPeCoag-:hover,
+.kBw3oxuz7a0- .RDafB04LWTs-.NhYUOPeCoag-:hover .UaOkYWr6VeY- {
+  color: var(--pb-accent) !important;
+}
+
+.kBw3oxuz7a0- ._3L2aCcDqMvY-._3L2aCcDqMvY-.DialogButton:enabled {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 6px 16px !important;
+  border: 1px solid var(--pb-rim) !important;
+  border-radius: 999px !important;
+  background: var(--pb-soft) !important;
+  color: var(--pb-ink) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+.kBw3oxuz7a0- ._3L2aCcDqMvY-._3L2aCcDqMvY-.DialogButton:enabled:hover {
+  background: var(--pb-hover) !important;
+}
+
+/* ---------- 6. Rows ---------- */
+.kBw3oxuz7a0- .PROq4LY5wsU- .PIL45o0G4NE- {
+  margin: 0 -2px !important; /* its 2px border shows while dragging */
+  padding: 0 !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-:not(.siWAbdBaY88-) {
+  height: 60px !important;
+  margin-bottom: 8px !important;
+  padding: 10px 14px 10px 10px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--pb-rim) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.032) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-:not(.siWAbdBaY88-):hover {
+  border-color: rgba(255, 255, 255, 0.13) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0- ._2uZJoGBh67w- {
+  gap: 18px !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-.siWAbdBaY88- ._2uZJoGBh67w- {
+  gap: 0 !important;
+}
+
+/* As high as the row, whole cover (460 x 215) */
+.kBw3oxuz7a0- ._796lEMgdwyo- {
+  flex: none !important;
+  width: 128px !important;
+  height: 60px !important;
+}
+
+.kBw3oxuz7a0- ._796lEMgdwyo- :is(._8yMpZzQWXLQ-, .pkvzFzigwfA-, img) {
+  border-radius: 9px !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-:not(.siWAbdBaY88-) .uW-1BQoyNPM- {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+.kBw3oxuz7a0- ._1AOe7sZG5s0-,
+.kBw3oxuz7a0- ._1AOe7sZG5s0- ._2sWT7TJmLKQ- {
+  color: var(--pb-ink-faint) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.kBw3oxuz7a0- ._1AOe7sZG5s0- ._2sWT7TJmLKQ-.-biuDFViQqQ- {
+  color: var(--pb-ink) !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-:not(.siWAbdBaY88-) .x5WmLt5lMmo-,
+.kBw3oxuz7a0- .x5WmLt5lMmo- .mf0Opmkrs5Y- {
+  white-space: nowrap !important;
+  color: var(--pb-ink-soft) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.kBw3oxuz7a0- .x5WmLt5lMmo- ._4De39a90xac-.ubBtGo079V4- {
+  color: #ff8a75 !important;
+}
+
+.kBw3oxuz7a0- :is(.ZisHgE4PLYc-, .qbRAfg1J2qI-, .HPEXnZTout8-) {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.kBw3oxuz7a0- .ZisHgE4PLYc- {
+  color: var(--pb-accent) !important;
+}
+
+.kBw3oxuz7a0- .ZisHgE4PLYc-:hover {
+  color: #ffffff !important;
+}
+
+.kBw3oxuz7a0- ._8CLLToMmnTM-,
+.kBw3oxuz7a0- ._8CLLToMmnTM- .yM4aVpfp-Ig- {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Finished: the check in the accent's family, not Steam's green */
+.kBw3oxuz7a0- .yM4aVpfp-Ig- .vVqBNMQeOEM-.G8-79QYPreA- {
+  color: var(--dl-second) !important;
+}
+
+.kBw3oxuz7a0- ._796lEMgdwyo- :is(._8yMpZzQWXLQ-, .pkvzFzigwfA-) {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* The status takes the room its words need (errors are long) */
+.kBw3oxuz7a0- .JrWOCrOivs0-:not(.siWAbdBaY88-) .x5WmLt5lMmo- {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 185px !important;
+  max-width: 42% !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0-:not(.siWAbdBaY88-) .x5WmLt5lMmo- ._4De39a90xac- {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Paused or waiting on the big card: words on the left like the other lines */
+.kBw3oxuz7a0- .JrWOCrOivs0-.siWAbdBaY88- .x5WmLt5lMmo- .mf0Opmkrs5Y- {
+  text-align: start !important;
+  white-space: nowrap !important;
+}
+
+/* Round: Steam's box came out 36 x 38 */
+.kBw3oxuz7a0- .JrWOCrOivs0- ._7857uPIMnqs-.DialogButton:enabled:not(._3t-FylJkqbw-) {
+  box-sizing: border-box !important;
+  align-items: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+}
+
+.kBw3oxuz7a0- .JrWOCrOivs0- ._7857uPIMnqs-.DialogButton:not(._3t-FylJkqbw-) > svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* ---------- 7. Drag to reorder ---------- */
+.kBw3oxuz7a0- .JrWOCrOivs0-.Ino1qLGiKRo- {
+  background: color-mix(in srgb, var(--pb-card) 96%, #000) !important;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
+}
+
+.kBw3oxuz7a0- .PIL45o0G4NE-.bOxxUptzSrE- {
+  border: 2px dashed color-mix(in srgb, var(--pb-accent) 45%, transparent) !important;
+  border-radius: 18px !important;
+}
+
+.kBw3oxuz7a0- .PIL45o0G4NE-.bOxxUptzSrE-.MnuiyCnSeUc- {
+  background: color-mix(in srgb, var(--pb-accent) 14%, transparent) !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- .PU2MXUwY6nY- {
+  border-color: transparent !important; /* the list's own frame is enough */
+}
+
+/* Empty queue while something downloads */
+.kBw3oxuz7a0- .x4fLVSmhbYQ- .HN4VK7-osJs- {
+  padding: 0 !important;
+}
+
+.kBw3oxuz7a0- .x4fLVSmhbYQ- .HN4VK7-osJs- .HbWiruX3Cmw- {
+  height: auto !important;
+  padding: 18px !important;
+  border: 1px dashed var(--pb-line) !important;
+  border-radius: 16px !important;
+  color: var(--pb-ink-faint) !important;
+  font-size: 13px !important;
+}
+
+/* Transfer from another PC on the network */
+.kBw3oxuz7a0- .VFFAqe-FPmU- {
+  background: var(--pb-accent-2) !important;
+}

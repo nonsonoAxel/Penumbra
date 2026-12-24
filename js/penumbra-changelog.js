@@ -2,6 +2,19 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.3.0',
+    date: '2026-12-24',
+    title: { en: 'Next in line', it: 'Avanti il prossimo' },
+    items: [
+      ['new', { en: 'The Downloads page has a new look. The active game gets a large card with its artwork, speed graph and progress in your color, and the queue sits below in clear rows.', it: 'La pagina Download ha un nuovo aspetto. Il gioco in corso ha una scheda grande con la sua immagine, il grafico della velocità e l’avanzamento nel tuo colore, e sotto c’è la coda in righe chiare.' }],
+      ['new', { en: 'Report a bug, at the bottom left of these settings, opens a form on GitHub with your Penumbra and Steam versions already filled in.', it: 'Segnala un bug, in basso a sinistra in queste impostazioni, apre un modulo su GitHub con le versioni di Penumbra e Steam già compilate.' }],
+      ['better', { en: 'In the Library list, game names line up with their icons and there is more room for long names.', it: 'Nella lista della Libreria i nomi dei giochi sono allineati alle icone e c’è più spazio per quelli lunghi.' }],
+      ['fix', { en: 'The names of the header buttons no longer end up hidden behind the Store, Community and profile pages.', it: 'I nomi dei pulsanti dell’header non finiscono più nascosti dietro le pagine di Negozio, Comunità e profilo.' }],
+      ['fix', { en: 'The Steam news page is no longer cut at the top if you do not use the Extendium plugin.', it: 'La pagina delle notizie di Steam non è più tagliata in alto se non usi il plugin Extendium.' }],
+      ['fix', { en: 'In the friends list, the add friend, search and new group chat icons are centered.', it: 'Nella lista amici le icone per aggiungere un amico, cercare e creare una chat di gruppo sono centrate.' }],
+    ],
+  },
+  {
     version: '1.2.2',
     date: '2026-12-24',
     title: { en: 'Straight lines', it: 'Tutto in riga' },

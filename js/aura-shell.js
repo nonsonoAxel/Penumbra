@@ -421,9 +421,31 @@
     (btn.querySelector(SHELL_SEL.navLabel) || btn.firstElementChild)?.click();
   }
 
+  // Store, Community and profile are a native view above anything the header draws: there the tip is the system one
+  const TIP_HOST = `:is(${SHELL_SEL.rightCluster}) > .tool-tip-source, ${SHELL_SEL.add}, ${SHELL_SEL.downloads}, ${SHELL_SEL.friends}`;
+  const TIP_TEXT = "._4XPgNWVf7Kk-, .XdrecRFvT7Y-, .qg0CaUcZgx0-, .kQa4r1iuV-g- > .QrVkgXNtTlA-";
+  let tipObserver = null;
+
+  function onTipOver(event) {
+    const host = event.target instanceof Element ? event.target.closest(TIP_HOST) : null;
+    if (!host || host.contains(event.relatedTarget) || root.classList.contains("pb-rail")) return;
+    tipObserver?.disconnect();
+    if (!document.querySelector(SHELL_SEL.webHost)?.checkVisibility()) { host.removeAttribute("title"); return; }
+    const read = () => {
+      const text = host.querySelector(TIP_TEXT)?.textContent.trim();
+      if (text && host.title !== text) host.title = text;
+      return !!text;
+    };
+    if (read()) return;
+    // Steam adds the text of some tips a moment after the pointer arrives
+    tipObserver = new MutationObserver(() => { if (read()) tipObserver.disconnect(); });
+    tipObserver.observe(host, { childList: true });
+  }
+
   function start() {
     if (disposed || !document.body) return;
     document.addEventListener("click", onNavClick);
+    document.addEventListener("mouseover", onTipOver, { passive: true });
     // Scoped bootstrap: wait for topbar, then observe ONLY the header + lifted bar (never document.body!)
     if (!document.querySelector(SHELL_SEL.topbar)) {
       bootObserver = new MutationObserver(() => {
@@ -506,6 +528,8 @@
     bootObserver?.disconnect();
     document.removeEventListener("DOMContentLoaded", start);
     document.removeEventListener("click", onNavClick);
+    document.removeEventListener("mouseover", onTipOver);
+    tipObserver?.disconnect();
     window.removeEventListener("resize", onResize);
     window.__PB_RAIL__?.unmount();
     window.removeEventListener("load", schedule);

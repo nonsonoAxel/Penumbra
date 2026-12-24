@@ -681,6 +681,33 @@ html[data-aura-surface="twilight"] .uht8-6ZJUF0- .-RwMs73Mz64-.GCqm8FcnQTc- {
   font-weight: 600 !important;
 }
 
+/* Rows start 6px earlier: the first column (friend playing, errors) is as wide as its 16px icons and no more.
+   The names sat 1px above the middle of the game icons. */
+.-RwMs73Mz64- .UKRxXJKPRQ4- {
+  padding-inline-start: 2px !important;
+}
+
+.-RwMs73Mz64- .UKRxXJKPRQ4- ._427CiQ3-YWY- {
+  width: 14px !important;
+  margin-right: 2px !important;
+}
+
+.-RwMs73Mz64- .F0FBzraM4Jw- {
+  inset-inline-start: 4px !important;
+}
+
+.-RwMs73Mz64- .UKRxXJKPRQ4- > :is(span, .YuhmDn-twd4-) {
+  position: relative;
+  top: 1px;
+}
+
+/* Collection names on the same line as the icons below */
+.FaUYZVAae0c- {
+  box-sizing: border-box !important;
+  width: 18px !important;
+  padding-inline-start: 2px !important;
+}
+
 /* Compact game list (Aura Studio > Library). Row heights belong to Steam's virtualiser: js/penumbra-gamelist.js
    lowers them and only then sets .pb-gl-compact, so rows can never shrink without the list knowing.
    The 1ms animations are just its mount/toggle signal (animationstart), no observer needed. */
@@ -703,7 +730,7 @@ html.pb-gl-compact .-RwMs73Mz64- {
 
 html.pb-gl-compact .-RwMs73Mz64- .UKRxXJKPRQ4- {
   height: 20px !important;
-  padding: 1px 4px !important;
+  padding: 1px 4px 1px 2px !important;
 }
 
 html.pb-gl-compact .-RwMs73Mz64- :is(.GGW11AtKLLk-, .uK-YUiFKT3c-),
@@ -1093,64 +1120,6 @@ html.pb-gl-compact .-RwMs73Mz64- > .UKRxXJKPRQ4- > .GGW11AtKLLk- {
   overflow: hidden;
 }
 
-/* ---------- Downloads Page ---------- */
-.kBw3oxuz7a0-,
-.kBw3oxuz7a0-.Panel,
-.kBw3oxuz7a0- .-XITyBpX2sc-,
-.kBw3oxuz7a0- .NO8c6DUrNZo-,
-.kBw3oxuz7a0- .NO8c6DUrNZo- > div,
-.kBw3oxuz7a0- .bUnE1y97uIw-.Panel {
-  background: transparent !important;
-  background-image: none !important;
-}
-
-.kBw3oxuz7a0- .DDHgFeLf04o-.Empty {
-  background-image: none !important;
-  background: var(--pb-soft) !important;
-  border-radius: var(--pb-r-ui, 12px) !important;
-}
-
-.kBw3oxuz7a0- .Section.Active {
-  background: none !important;
-}
-
-/* Downloads hides the sidebar, so center the main pane symmetrically with 14px side insets */
-.OnJ8dHEJeWk- > ._5vCM-W9orgY-:has(.kBw3oxuz7a0-) {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  margin-inline: 14px !important;
-  width: calc(100% - 28px) !important;
-}
-
-.kBw3oxuz7a0- .JrWOCrOivs0- {
-  border-radius: var(--pb-r-ui, 12px) !important;
-  background: rgba(255, 255, 255, 0.032) !important;
-  border: 1px solid rgba(255, 255, 255, 0.06) !important;
-  margin-bottom: 8px !important;
-  transition: background 0.14s ease, border-color 0.14s ease !important;
-}
-
-.kBw3oxuz7a0- .JrWOCrOivs0-:hover {
-  background: rgba(255, 255, 255, 0.055) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-.kBw3oxuz7a0- .JrWOCrOivs0-.Ino1qLGiKRo- {
-  background: color-mix(in srgb, var(--pb-card) 96%, #000) !important;
-  border-radius: var(--pb-r-ui, 12px) !important;
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85) !important;
-}
-
-.kBw3oxuz7a0- .PIL45o0G4NE-.DropOption {
-  border-color: color-mix(in srgb, var(--pb-accent) 45%, transparent) !important;
-  border-radius: var(--pb-r-ui, 12px) !important;
-}
-
-.kBw3oxuz7a0- .PIL45o0G4NE-.DropOption.MnuiyCnSeUc- {
-  background: color-mix(in srgb, var(--pb-accent) 18%, transparent) !important;
-  background-image: none !important;
-}
-
 /* Progress bars across the entire client (Downloads & bottom bar) */
 body.DesktopUI,
 [style*="--percent"] {
@@ -1158,7 +1127,6 @@ body.DesktopUI,
   --color-progress-bar-background: rgba(255, 255, 255, 0.14) !important;
 }
 
-.kBw3oxuz7a0- .eHzSVcXty6w-,
 .BottomBar .eHzSVcXty6w- {
   border-radius: 999px !important;
 }

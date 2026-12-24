@@ -31,19 +31,15 @@ html:not(#aura) .QiZCPwhEAvE- .yDJ1-6CIoOA- {
   background: transparent !important;
 }
 
-/* The hub's script always reserves 103px for the website's store menu. In the client that menu
-   is 0px high, so the space was empty. Real banners (app hub, log-in) are added on top of it by
-   the same script and keep their own room. */
-html.client:not(#aura) .QiZCPwhEAvE- {
-  margin-top: -101px !important;
+/* The hub's script reserves 103px for #global_header when it is visible. The client has no such header, but the
+   Extendium plugin adds an empty one: keep it hidden, so the page starts at the top with and without the plugin. */
+html.client:not(#aura) #global_header {
+  display: none !important;
 }
 
+/* Scrolling down hides the banner: the rail stays */
 html.client:not(#aura) .QiZCPwhEAvE- ._1-sUXu7fTvU- {
   top: 0 !important;
-}
-
-html.client:not(#aura) .QiZCPwhEAvE- ._63S-hd0G758- {
-  top: -102px !important;
 }
 
 html:not(#aura) .QiZCPwhEAvE- *,

@@ -113,9 +113,11 @@
       kind_new: 'New',
       kind_better: 'Improved',
       kind_fix: 'Fixed',
-      brandSub: 'Version 1.2.2 · Studio',
+      brandSub: 'Version 1.3.0 · Studio',
       searchPlaceholder: 'Search settings…',
       resetAll: 'Reset all',
+      report: 'Report a bug',
+      reportTip: 'Opens a form on GitHub, in your browser',
       confirmReset: 'Confirm reset',
       close: 'Close',
       closeTip: 'Close (Esc)',
@@ -263,9 +265,11 @@
       kind_new: 'Nuovo',
       kind_better: 'Migliorato',
       kind_fix: 'Corretto',
-      brandSub: 'Versione 1.2.2 · Studio',
+      brandSub: 'Versione 1.3.0 · Studio',
       searchPlaceholder: 'Cerca impostazioni…',
       resetAll: 'Ripristina tutto',
+      report: 'Segnala un bug',
+      reportTip: 'Apre un modulo su GitHub, nel tuo browser',
       confirmReset: 'Conferma ripristino',
       close: 'Chiudi',
       closeTip: 'Chiudi (Esc)',
@@ -315,6 +319,7 @@
   const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
 
   const ICONS = {
+    bug: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M7 13H3M21 13h-4M7.5 9.5 4.5 7M16.5 9.5l3-2.5M7.6 17l-3.1 2.5M16.4 17l3.1 2.5"/></svg>`,
     palette: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
     library: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/></svg>`,
     globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
@@ -619,6 +624,23 @@
     return btn;
   }
 
+  // Only what helps to find the bug: versions and header layout. The person reads it all in the form before sending.
+  function openBugReport(version) {
+    const root = document.documentElement;
+    let agent = '';
+    try { agent = window.opener?.navigator.userAgent || ''; } catch {} // only the opener's names the Steam build
+    const q = new URLSearchParams({
+      template: 'bug.yml',
+      version: version.replace(/[^\w.]/g, ''),
+      setup: [
+        `Steam ${/Steam Client\/\w+\/(\d+)/.exec(agent)?.[1] || '?'}`,
+        root.classList.contains('pb-rail') ? 'side bar' : 'top bar',
+        `${Math.round(devicePixelRatio * 100)}%`,
+      ].join(' · '),
+    });
+    try { getSteamClient()?.System?.OpenInSystemBrowser?.(`https://github.com/nonsonoAxel/Penumbra/issues/new?${q}`); } catch {}
+  }
+
   function getSteamClient() {
     try { if (window.opener?.SteamClient) return window.opener.SteamClient; } catch {}
     try { if (window.SteamClient) return window.SteamClient; } catch {}
@@ -788,6 +810,12 @@
 
     // Rail Footer
     const foot = el(doc, 'div', 'aura-studio-rail-foot');
+    const reportBtn = el(doc, 'button', 'aura-studio-report');
+    reportBtn.type = 'button';
+    reportBtn.title = t('reportTip');
+    reportBtn.innerHTML = `${ICONS.bug}<span>${t('report')}</span>`;
+    reportBtn.addEventListener('click', () => openBugReport(themeVer || /[\d.]+/.exec(t('brandSub'))[0]));
+    foot.appendChild(reportBtn);
     const resetBtn = el(doc, 'button', 'aura-studio-reset', t('resetAll'));
     resetBtn.type = 'button';
     resetBtn.addEventListener('click', () => {

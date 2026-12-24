@@ -323,6 +323,12 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   opacity: 1 !important;
 }
 
+/* Over a web page the tip is the system one (aura-shell.js): the glass one would be cut by the page */
+.tool-tip-source[title] > ._4XPgNWVf7Kk-,
+._--1xTZwIX4E- [title]:hover :is(.XdrecRFvT7Y-, .qg0CaUcZgx0-, .kQa4r1iuV-g- > .QrVkgXNtTlA-) {
+  visibility: hidden !important;
+}
+
 /* No connection: Steam puts plain words in place of the icon and they ran over the buttons beside it.
    Crossed arrow here, the words are the tooltip above. */
 .sefPSwJDinI- > .kQa4r1iuV-g-:has(> .QrVkgXNtTlA-)::before {

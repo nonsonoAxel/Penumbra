@@ -1,0 +1,10 @@
+name: Idea · Proponi un'idea
+description: Something you would like in Penumbra · Qualcosa che vorresti in Penumbra
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? · Cosa vorresti?
+    validations:
+      required: true

@@ -365,6 +365,20 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._68Ebf3RFJvI-) 
   color: inherit !important;
 }
 
+/* Steam's inner box has its own margins: centre the icon on the round button */
+#aura-friends-header-actions > button > .friendListButton {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+#aura-friends-header-actions .addFriendButton .SVGIcon_AddFriend {
+  translate: -1px 0; /* the plus sign hangs out on the right */
+}
+
 #aura-friends-header-actions .friendRequestButton:not(:has(*)) {
   display: none !important;
 }
@@ -893,6 +907,22 @@ html[data-recent-chats-open] .socialTabContainer > #recent-chats-tab-host { marg
   margin: 0 0 0 auto !important;
   padding: 0 !important;
   cursor: text !important;
+}
+
+.socialTabContainer .searchIconButton svg {
+  margin: 0 !important;
+}
+
+/* New group chat: on the line of its title */
+.chatSectionTitle .createChatRoomButton {
+  align-items: center !important;
+  align-self: center !important;
+  margin: 0 !important;
+}
+
+.chatSectionTitle .createChatRoomButton svg {
+  display: block !important;
+  margin: 0 !important;
 }
 
 .socialTabContainer .searchIconButton svg,
