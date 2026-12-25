@@ -469,3 +469,48 @@ body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .lTCTwzSuWec- .EuXRWFfTTiU- { color: var(
 body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .TTZ9NSR4SCU- { border-radius: 8px !important; background: var(--aura-glass-hover) !important; }
 body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- .TTZ9NSR4SCU-:is(:hover, :focus) { background: color-mix(in srgb, var(--aura-accent) 30%, transparent) !important; }
 body:not(._68Ebf3RFJvI-) .mORFK1ZCuIg- ._0SOMaIEiKzM- { align-items: center !important; }
+
+/* ---------- 7. Game info (friend > view game info, also in the overlay) ---------- */
+/* The window height follows the rows: js/aura-engine.js */
+.iVaOAVx7gaM- .DialogBodyText { margin-bottom: 0 !important; }
+.iVaOAVx7gaM- { margin-top: 10px !important; }
+.iVaOAVx7gaM- ._3n4-JxBCzHw-,
+.iVaOAVx7gaM- .S-wwOGPCVd0- {
+  padding: 5px 12px !important;
+  border-bottom-color: var(--aura-row-rim) !important;
+  font-size: 13px !important;
+}
+.iVaOAVx7gaM- .kwxrGJQL5-4- {
+  margin: 0 0 6px !important;
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+}
+.iVaOAVx7gaM- > .kwxrGJQL5-4- { margin-bottom: 0 !important; }
+.iVaOAVx7gaM- .ls-795tDYbY- { font-size: 14px !important; }
+.iVaOAVx7gaM- .DialogDropDown { border-radius: var(--pb-r-ui, 12px) !important; }
+.iVaOAVx7gaM- .HiHxu8wXts0-,
+.iVaOAVx7gaM- .Iv3r5fFp5-g- {
+  margin: 0 0 6px !important;
+  background: var(--aura-row-fill) !important;
+  border: 1px solid var(--aura-row-rim) !important;
+  border-radius: var(--pb-r-ui, 12px) !important;
+  overflow: hidden;
+}
+/* Three equal columns squeezed "Join game" onto two lines and stretched the other two */
+.iVaOAVx7gaM- ~ .DialogFooter ._DialogColLayout {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.iVaOAVx7gaM- ~ .DialogFooter button.DialogButton {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 36px !important;
+  padding: 0 18px !important;
+  font-size: 13px !important;
+  line-height: 34px !important;
+  white-space: nowrap !important;
+}

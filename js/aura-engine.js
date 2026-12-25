@@ -222,6 +222,62 @@
   }
   document.addEventListener("pointerdown", onPointerDown, { passive: true });
 
+  // "Game info" dialog (friend > view game info): Steam opens it at a fixed 600x700 even for three rows.
+  // Same call Steam makes for its own FitToContent popups; it follows the rows as server data arrives.
+  const GAME_INFO_BODY = ".iVaOAVx7gaM-";
+  const GAME_INFO_MAX = 700;
+  let fitObserver = null;
+  let fitResize = null;
+  let fitGiveUp = null;
+
+  function stopFit() {
+    clearTimeout(fitGiveUp);
+    fitObserver?.disconnect();
+    fitResize?.disconnect();
+    fitObserver = fitResize = null;
+  }
+
+  function fitGameInfo(box) {
+    const width = window.innerWidth;
+    let asked = 0;
+    const fit = () => {
+      const last = box.lastElementChild;
+      if (!last || !box.isConnected) return;
+      const area = box.getBoundingClientRect();
+      const content = last.getBoundingClientRect().bottom - area.top + box.scrollTop + parseFloat(getComputedStyle(last).marginBottom || 0);
+      const scroller = box.parentElement;
+      const hidden = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+      const height = Math.min(GAME_INFO_MAX, Math.ceil(window.innerHeight - area.height + content + hidden));
+      if (Math.abs(height - (asked || window.innerHeight)) < 2) return;
+      asked = height;
+      try { window.SteamClient.Window.ResizeTo(width, height, true); } catch {}
+    };
+    fitResize = new ResizeObserver(fit);
+    const watchRows = () => {
+      fitResize.disconnect();
+      for (const row of box.children) fitResize.observe(row);
+      fit();
+    };
+    fitObserver = new MutationObserver(watchRows);
+    fitObserver.observe(box, { childList: true });
+    watchRows();
+  }
+
+  if (root.classList.contains("ModalDialogPopup") && typeof window.SteamClient?.Window?.ResizeTo === "function") {
+    const find = () => {
+      const box = document.querySelector(GAME_INFO_BODY);
+      if (!box) return false;
+      stopFit();
+      fitGameInfo(box);
+      return true;
+    };
+    if (!find()) {
+      fitObserver = new MutationObserver(find);
+      fitObserver.observe(root, { childList: true, subtree: true });
+      fitGiveUp = setTimeout(stopFit, 10000);
+    }
+  }
+
   window.__AURA_ENGINE__ = {
     setDynamic(on) {
       root.classList.toggle("aura-no-dynamic", !on);
@@ -240,6 +296,7 @@
   window.__AURA_ENGINE_CLEANUP__ = () => {
     disposed = true;
     stopWatch();
+    stopFit();
     document.removeEventListener("DOMContentLoaded", startWatch);
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("pointerdown", onPointerDown);
