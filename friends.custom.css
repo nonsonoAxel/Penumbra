@@ -2840,7 +2840,8 @@ body:not(.ContextMenuPopupBody) .contextMenu .Picker .SectionTitle {
   margin-top: -2px !important;
 }
 
-/* Real name next to a nickname: Steam's #666 is unreadable on the violet tab */
+/* Name in brackets next to a nickname: Steam's #666 is unreadable on our cards and on the violet tab */
+.friendlistListContainer .friend .eOmjO6XkTx4-,
 .CKeTo7GUttw- .eOmjO6XkTx4- {
   color: var(--aura-text-muted) !important;
 }

@@ -2,6 +2,16 @@
    kind: new | better | fix. Every release gets an entry here before its version is bumped. */
 window.__PENUMBRA_CHANGELOG__ = [
   {
+    version: '1.5.0',
+    date: '2026-12-25',
+    title: { en: 'Curtain up', it: 'Su il sipario' },
+    items: [
+      ['new', { en: 'Clean start, in Aura Studio under Appearance: no more flash of the plain Steam window before the eclipse. It is off by default. To use it, turn it on and add -silent to your Steam shortcut.', it: 'Avvio pulito, in Aura Studio alla voce Aspetto: niente più lampo della finestra normale di Steam prima dell’eclissi. È spento di base. Per usarlo, attivalo e aggiungi -silent al collegamento di Steam.' }],
+      ['fix', { en: 'In the game overlay, wide game logos no longer touch the date.', it: 'Nell’overlay in gioco i loghi larghi non toccano più la data.' }],
+      ['fix', { en: 'In the friends list, names in brackets are easier to read.', it: 'Nella lista amici i nomi tra parentesi si leggono meglio.' }],
+    ],
+  },
+  {
     version: '1.4.0',
     date: '2026-12-25',
     title: { en: 'Every corner', it: 'In ogni angolo' },

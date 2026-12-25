@@ -647,7 +647,8 @@ html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .uFoIjcHrZTU- 
 
 html:not([data-aura-ov-dock="top"]) ._8ZdEUsSJfZk- ._5WeQYVbKKuQ- .uFoIjcHrZTU- img {
   max-height: 30px !important;
-  max-width: 150px !important;
+  max-width: min(124px, 100%) !important; /* wide logos must leave room for the date */
+  object-fit: contain !important;
 }
 
 /* Game Recording Timeline needs the full width: float it centered on screen */

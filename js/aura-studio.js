@@ -181,6 +181,7 @@
     whatsnew: 'hide', // 'hide' | 'show'
     ripple: true,
     intro: 'eclipse', // 'eclipse' | 'off' (startup animation, see js/penumbra-intro.js)
+    curtain: false, // Steam started with -silent: show the window once the theme is in (js/penumbra-intro.js)
   });
 
   // Mirrors skin.json Conditions: setWebCondition refuses anything else before touching Core_ChangeCondition or PLUGIN_LIST
@@ -299,6 +300,7 @@
     if (raw.whatsnew === 'hide' || raw.whatsnew === 'show') out.whatsnew = raw.whatsnew;
     if (typeof raw.ripple === 'boolean') out.ripple = raw.ripple;
     out.intro = raw.intro === 'off' ? 'off' : 'eclipse';
+    out.curtain = raw.curtain === true;
     return out;
   }
 

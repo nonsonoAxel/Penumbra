@@ -1,6 +1,7 @@
 /* ==========================================================================
    Penumbra Eclipse (js/penumbra-intro.js + css/penumbra-intro.css), main window only.
-   - Plays once when the window is created; never on a hidden (tray) start or a live theme switch.
+   - Plays once when the window is created; never on a live theme switch, nor on a hidden (tray) start unless "Clean start" is on (settings.curtain):
+     then the window stays hidden until the theme is in, and this file shows it.
    - Opens as soon as the first page is ready (MIN_MS to MAX_MS), and never before the theme's style sheets are in. A click or a key skips it.
    - Aura Studio: on/off (settings.intro) and a preview through window.__PB_INTRO__.play(doc).
    - After an update it opens Aura Studio on "What's new" once.
@@ -435,7 +436,13 @@
     root.setAttribute('data-pb-intro', 'done');
     return;
   }
-  if (document.hidden || settings().intro === 'off') {
+  const curtain = document.hidden && settings().curtain === true;
+  const show = () => {
+    if (!curtain || !document.hidden) return;
+    try { window.SteamClient['Window']['ShowWindow'](); window.SteamClient['Window']['BringToFront'](); } catch {}
+  };
+  const plain = settings().intro === 'off';
+  if ((document.hidden && !curtain) || (plain && !curtain)) {
     root.setAttribute('data-pb-intro', 'done');
     if (!document.hidden) setTimeout(whatsNew, 2500);
     return;
@@ -458,9 +465,15 @@
   // This file can beat its own style sheet: until that one is in, the eclipse would draw unstyled
   const covered = () => getComputedStyle(root).getPropertyValue('--pb-intro-css').trim() === '1';
   (function begin() {
-    if (!covered()) {
-      if (waited()) root.setAttribute('data-pb-intro', 'done');
+    if (plain ? !styled() : !covered()) {
+      if (waited()) { root.setAttribute('data-pb-intro', 'done'); show(); }
       else setTimeout(begin, 30);
+      return;
+    }
+    if (plain) {
+      root.setAttribute('data-pb-intro', 'done');
+      show();
+      setTimeout(whatsNew, 2500);
       return;
     }
     root.setAttribute('data-pb-intro', 'hold');
@@ -473,5 +486,6 @@
     };
     setTimeout(release, 20000);
     try { boot(); } catch { release(); }
+    show();
   })();
 })();
