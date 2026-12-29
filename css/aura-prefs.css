@@ -135,7 +135,34 @@ html.aura-no-ripple .aura-ripple-dot {
   display: none !important;
 }
 
-/* Steam paints its own grey gradient on the Home, game and Collections panes: drop it so OLED and Twilight show through */
-html:is([data-aura-surface="oled"], [data-aura-surface="twilight"]) :is(._4jbG0oe2QO4-, .shMQ9aPAAXY-, .v-FPNUwrkrc-, .rOIqmU9Ripo-, .ZgWB4b-NxaM-) {
+/* Steam paints its own grey gradient on the Home, game and Collections panes: drop it so alternate surface presets show through */
+html:is([data-aura-surface="oled"], [data-aura-surface="twilight"], [data-aura-surface="graphite"]) :is(._4jbG0oe2QO4-, .shMQ9aPAAXY-, .v-FPNUwrkrc-, .rOIqmU9Ripo-, .ZgWB4b-NxaM-) {
   background: transparent !important;
+}
+
+/* Graphite - neutral charcoal, with independent accent and glass material. */
+html:root:is([data-aura-surface="graphite"], [data-aura-ov-surface="graphite"]) {
+  --aura-canvas: #121212;
+  --aura-surface: #121212;
+  --aura-surface-low: #191919;
+  --aura-surface-card: #1e1e1e;
+  --aura-surface-high: #262626;
+  --aura-surface-highest: #2e2e2e;
+  --aura-text-muted: #b9b9b9;
+  --aura-glass-ground: linear-gradient(180deg, #191919, #121212 80%);
+  --aura-set-rail-wash: transparent;
+  --aura-set-main-wash: transparent;
+  --pb-night: #121212;
+}
+html[data-aura-surface="graphite"] body.DesktopUI::before {
+  background: #121212 !important;
+}
+html[data-aura-surface="graphite"] body.DesktopUI::after {
+  background: none !important;
+}
+html[data-aura-surface="graphite"] .d6lC1DgobB8- {
+  background: rgba(18,18,18,0.82) !important;
+}
+html[data-aura-surface="graphite"] .TeJUR2Ktcfk- {
+  background: rgba(25,25,25,0.72) !important;
 }
