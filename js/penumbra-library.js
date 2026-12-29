@@ -43,6 +43,7 @@
       navDlc: 'DLC',
       navStore: 'Store',
       navStoreTitle: 'Open Store page',
+      navMoreLinks: 'More game links',
       tierL: 'Legendary',
       tierE: 'Epic',
       tierR: 'Rare',
@@ -115,6 +116,7 @@
       navDlc: 'DLC',
       navStore: 'Negozio',
       navStoreTitle: 'Apri pagina del Negozio',
+      navMoreLinks: 'Altri collegamenti del gioco',
       tierL: 'Leggendario',
       tierE: 'Epico',
       tierR: 'Raro',
@@ -974,6 +976,103 @@
 
   const secOf = (page, id) => page.querySelector(id === 'ach' ? '[data-pb-sec="ach"], [data-pb-sec="achsteam"]:not(.pb-replaced)' : `[data-pb-sec="${id}"]`);
   let navLock = 0;
+  let gameLinksMenu = null;
+
+  // Steam still renders its own links in SEL.tabs, including the overflowed ones.
+  // Store is always first; keep the existing Store button and delegate the rest to Steam.
+  function nativeGameLinks(tabs) {
+    if (!tabs) return [];
+    return [...tabs.querySelectorAll('[role="link"]')].slice(1)
+      .map((target) => ({ target, label: txt(target) }))
+      .filter(({ label }) => label);
+  }
+
+  function closeGameLinksMenu(restoreFocus = false) {
+    if (!gameLinksMenu) return;
+    const { menu, trigger, events } = gameLinksMenu;
+    gameLinksMenu = null;
+    events.abort();
+    menu.remove();
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && trigger.isConnected) trigger.focus({ preventScroll: true });
+  }
+
+  function openGameLinksMenu(trigger) {
+    if (gameLinksMenu?.trigger === trigger) { closeGameLinksMenu(true); return; }
+    closeGameLinksMenu();
+    const page = trigger.closest(SEL.page);
+    const appid = activeAppId;
+    const links = nativeGameLinks(page?.querySelector(`:scope > ${SEL.tabs}`));
+    if (!links.length || page !== currentPage || readyAppId !== appid) return;
+
+    const menu = document.createElement('div');
+    menu.className = 'pb-game-links-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', t('navMoreLinks'));
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    gameLinksMenu = { menu, trigger, events };
+
+    // A portal avoids the sticky navigation bar's overflow and inline-size container clipping.
+    for (const { label } of links) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.setAttribute('role', 'menuitem');
+      item.tabIndex = -1;
+      item.textContent = label;
+      item.addEventListener('click', () => {
+        // Resolve the current native element again; Steam can replace its links while the menu is open.
+        const target = page === currentPage && appid === activeAppId && appid === routeAppId()
+          ? nativeGameLinks(page.querySelector(`:scope > ${SEL.tabs}`)).find((link) => link.label === label)?.target
+          : null;
+        closeGameLinksMenu(true);
+        target?.click();
+      }, options);
+      menu.append(item);
+    }
+    document.body.append(menu);
+    const rect = trigger.closest('.pb-nav-store-group').getBoundingClientRect();
+    const gap = 6;
+    const edge = 8;
+    const below = window.innerHeight - rect.bottom - gap - edge;
+    const above = rect.top - gap - edge;
+    const openAbove = menu.offsetHeight > below && above > below;
+    menu.style.maxHeight = `${Math.max(0, openAbove ? above : below)}px`;
+    menu.style.left = `${Math.max(edge, Math.min(rect.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - edge))}px`;
+    menu.style.top = `${openAbove ? rect.top - gap - menu.offsetHeight : rect.bottom + gap}px`;
+    trigger.setAttribute('aria-expanded', 'true');
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!menu.contains(e.target) && !trigger.contains(e.target)) closeGameLinksMenu();
+    }, { ...options, capture: true });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'Tab') {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); }
+        closeGameLinksMenu(true);
+        return;
+      }
+      const items = [...menu.children];
+      const index = items.indexOf(document.activeElement);
+      let next;
+      if (e.key === 'ArrowDown') next = (index + 1) % items.length;
+      else if (e.key === 'ArrowUp') next = (index <= 0 ? items.length : index) - 1;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+      items[next].focus();
+    }, { ...options, capture: true });
+    document.addEventListener('scroll', (e) => {
+      if (!menu.contains(e.target)) closeGameLinksMenu();
+    }, { ...options, capture: true, passive: true });
+    window.addEventListener('resize', () => closeGameLinksMenu(), options);
+    window.addEventListener('blur', () => closeGameLinksMenu(), options);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) closeGameLinksMenu();
+    }, options);
+    menu.firstElementChild?.focus({ preventScroll: true });
+  }
 
   function renderNav(page, d, found) {
     const tabs = page.querySelector(`:scope > ${SEL.tabs}`);
@@ -996,11 +1095,14 @@
     }
     items.sort((a, b) => (a.col !== b.col ? a.col - b.col : a.order - b.order));
     const stats = navStats(d);
+    const moreLinks = d.isRealSteamApp ? nativeGameLinks(tabs) : [];
+    const store = `<button type="button" class="pb-nav-a pb-nav-store" data-pb-act="store" data-pb-appid="${esc(String(d.appid))}" title="${esc(t('navStoreTitle'))}">${ICON.store}<span>${esc(t('navStore'))}</span></button>`;
     const storeBtn = d.isRealSteamApp
-      ? `<span class="pb-nav-sep" aria-hidden="true"></span><button type="button" class="pb-nav-a pb-nav-store" data-pb-act="store" data-pb-appid="${esc(String(d.appid))}" title="${esc(t('navStoreTitle'))}">${ICON.store}<span>${esc(t('navStore'))}</span></button>`
+      ? `<span class="pb-nav-sep" aria-hidden="true"></span>${moreLinks.length ? `<div class="pb-nav-store-group">${store}<button type="button" class="pb-nav-a pb-nav-more-links" title="${esc(t('navMoreLinks'))}" aria-label="${esc(t('navMoreLinks'))}" aria-haspopup="menu" aria-expanded="false">${ICON.chev}</button></div>` : store}`
       : '';
-    const sig = `${d.appid}|${d.isRealSteamApp ? 1 : 0}|${items.map((i) => `${i.id}:${i.count || ''}`).join(',')}|${stats}`;
+    const sig = `${d.appid}|${d.isRealSteamApp ? 1 : 0}|${items.map((i) => `${i.id}:${i.count || ''}`).join(',')}|${JSON.stringify(moreLinks.map((link) => link.label))}|${stats}`;
     if (nav.dataset.pbSig === sig) return false;
+    if (gameLinksMenu && nav.contains(gameLinksMenu.trigger)) closeGameLinksMenu();
     nav.dataset.pbSig = sig;
     const on = nav.querySelector('.pb-nav-a[data-pb-nav].is-on')?.dataset.pbNav || 'top';
     nav.innerHTML = `<div class="pb-nav-tabs">${items.map((it) =>
@@ -1559,6 +1661,8 @@
   }
 
   function onNavClick(e) {
+    const moreBtn = e.target.closest('.pb-nav-more-links');
+    if (moreBtn) { openGameLinksMenu(moreBtn); return; }
     const storeBtn = e.target.closest('.pb-nav-store');
     if (storeBtn) {
       const sid = validId(storeBtn.dataset.pbAppid || activeAppId || routeAppId());
@@ -1833,6 +1937,7 @@
   }
 
   function resetPageObservers() {
+    closeGameLinksMenu();
     stopFillAct();
     if (feedT) { clearTimeout(feedT); feedT = 0; }
     if (failSafeT) { clearTimeout(failSafeT); failSafeT = 0; }
@@ -2026,7 +2131,7 @@
   window.addEventListener('resize', onResize, { passive: true });
 
   const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows, .pb-page-ghost';
-  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}, ${SIZE_SEL}, ${SEL.heroReq}, ${SEL.spotReview}, ${SEL.spotSummary}, ${SEL.spotNotice}`;
+  const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.tabs}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}, ${SIZE_SEL}, ${SEL.heroReq}, ${SEL.spotReview}, ${SEL.spotSummary}, ${SEL.spotNotice}`;
   const WATCHED_TARGET_SEL = `${SEL.left}, ${SEL.right}, ${SEL.content}, ${SEL.actFeed}, ${SEL.commGrid}, ${SEL.shotsTrack}`;
 
   let watchedHost = null;
@@ -2058,7 +2163,7 @@
       if (!m.addedNodes.length && !m.removedNodes.length) continue;
       const t = m.target;
       if (t instanceof Element && (t.closest(OWN) || t.closest('[data-pb-fill="loading"]'))) continue;
-      if (t instanceof Element && t.matches(WATCHED_TARGET_SEL)) {
+      if (t instanceof Element && (t.matches(WATCHED_TARGET_SEL) || t.closest(SEL.tabs) || [...m.removedNodes].some((n) => n instanceof Element && n.matches(SEL.tabs)))) {
         schedule(false);
         return;
       }
@@ -2218,6 +2323,7 @@
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start, { once: true });
 
   window.__PENUMBRA_LIB_CLEANUP__ = () => {
+    closeGameLinksMenu();
     mo.disconnect();
     giftMo.disconnect();
     bootMo?.disconnect();
