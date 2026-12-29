@@ -201,24 +201,71 @@
     else document.addEventListener("DOMContentLoaded", startWatch, { once: true });
   }
 
-  // Library home/game page/list belong to Penumbra (penumbra-home.js / penumbra-library.js): ripple only on header tabs + dialog buttons
+  // Library home/game page/list belong to Penumbra (penumbra-home.js / penumbra-library.js): ripple only on header controls + dialog buttons
+  const activeRipples = new Map();
   function onPointerDown(e) {
-    if (isOverlayDoc() || root.classList.contains("aura-no-ripple")) return;
-    const target = e.target?.closest?.(
-      '._9i6wly5eFP8-, button.DialogButton'
+    if (e.button !== 0 || e.isPrimary === false || isOverlayDoc() || root.classList.contains("aura-no-ripple")) return;
+    let target = e.target?.closest?.(
+      '._9i6wly5eFP8-, .ytSNyYnMij4-:first-of-type, #aura-studio-hb, .HlivdmRReCw-, .sefPSwJDinI-, .h6ztqgqtW-M-, .g6Q-3IUe2mE-, ._56LqNWkTRfo-, button.DialogButton'
     );
+    // The rail uses a zero-size Steam menu anchor; put the ripple on its visible face.
+    if (target?.matches('[data-pb-rail="steam"]')) target = target.querySelector('[data-pb-face="steam"]');
+    if (target?.matches('._56LqNWkTRfo-')) target = target.querySelector('.NrXJnE7n0oc-');
     if (!target) return;
+    // One wave per control. Ignore duplicate pointer events and replace, rather
+    // than stack, a previous wave if the user clicks the same control again.
+    const previous = activeRipples.get(target);
+    if (previous && e.timeStamp - previous.time < 40) return;
+    previous?.remove();
     const rect = target.getBoundingClientRect();
-    if (getComputedStyle(target).position === "static") {
-      target.style.position = "relative";
-    }
-    target.style.overflow = "hidden";
+    if (!rect.width || !rect.height) return;
+    const style = getComputedStyle(target);
+    const restores = [];
+    const temporaryStyle = (prop, value) => {
+      const old = target.style.getPropertyValue(prop);
+      const priority = target.style.getPropertyPriority(prop);
+      target.style.setProperty(prop, value);
+      restores.push(() => {
+        if (target.style.getPropertyValue(prop) !== value || target.style.getPropertyPriority(prop)) return;
+        if (old) target.style.setProperty(prop, old, priority);
+        else target.style.removeProperty(prop);
+      });
+    };
+    if (style.position === "static") temporaryStyle("position", "relative");
+    // Header controls have tooltips and external glow: clip only the ripple, not the control.
+    const clipRipple = !target.matches('._9i6wly5eFP8-, button.DialogButton');
+    const clip = clipRipple ? document.createElement("span") : null;
+    if (clip) {
+      clip.className = "aura-ripple-clip";
+      clip.setAttribute("aria-hidden", "true");
+      target.appendChild(clip);
+    } else temporaryStyle("overflow", "hidden");
     const dot = document.createElement("span");
     dot.className = "aura-ripple-dot";
-    dot.style.left = `${e.clientX - rect.left}px`;
-    dot.style.top = `${e.clientY - rect.top}px`;
-    target.appendChild(dot);
-    setTimeout(() => dot.remove(), 560);
+    const x = e.clientX - rect.left - target.clientLeft;
+    const y = e.clientY - rect.top - target.clientTop;
+    dot.style.left = `${x}px`;
+    dot.style.top = `${y}px`;
+    if (clipRipple) {
+      // Size the wave to the small header pill instead of making a 64px dot
+      // expand to 205px. Freeze the color so opening a menu cannot flash it.
+      const diameter = 2 * Math.hypot(Math.max(x, target.clientWidth - x), Math.max(y, target.clientHeight - y));
+      dot.style.width = dot.style.height = `${Math.max(1, diameter / 3.2)}px`;
+      dot.style.backgroundColor = style.color;
+    }
+    (clip || target).appendChild(dot);
+    let timer;
+    const entry = { time: e.timeStamp, remove: () => {
+      clearTimeout(timer);
+      (clip || dot).remove();
+      if (activeRipples.get(target) === entry) {
+        restores.forEach(restore => restore());
+        activeRipples.delete(target);
+      }
+    } };
+    activeRipples.set(target, entry);
+    dot.addEventListener("animationend", entry.remove, { once: true });
+    timer = setTimeout(entry.remove, 560);
   }
   document.addEventListener("pointerdown", onPointerDown, { passive: true });
 
@@ -300,6 +347,7 @@
     document.removeEventListener("DOMContentLoaded", startWatch);
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("pointerdown", onPointerDown);
+    for (const ripple of activeRipples.values()) ripple.remove();
     delete window.__AURA_ENGINE__;
   };
 })();

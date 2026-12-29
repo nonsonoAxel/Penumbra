@@ -158,8 +158,7 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   color: var(--aura-text-muted) !important;
   cursor: pointer !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
-              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
-              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
 ._--1xTZwIX4E- .HlivdmRReCw-,
@@ -246,6 +245,16 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   transform: translate(-50%, -50%) !important;
 }
 
+/* Inherit the pill's theme color, not Steam's hard-coded icon grays. */
+._--1xTZwIX4E- .sefPSwJDinI- :is(.kQa4r1iuV-g-, .KzxmdBLQwa0-),
+._--1xTZwIX4E- :is(.HlivdmRReCw-, .sefPSwJDinI-, .h6ztqgqtW-M-) .zxdpjCqJYFQ-,
+._--1xTZwIX4E- :is(.HlivdmRReCw-, .sefPSwJDinI-, .h6ztqgqtW-M-) .zxdpjCqJYFQ- > svg,
+:is(.g6Q-3IUe2mE-, .NrXJnE7n0oc-) .JWXZwNncFjE- {
+  color: inherit !important;
+  /* Native transitions on nested icon wrappers otherwise animate an already animated color. */
+  transition: none !important;
+}
+
 /* Crisp unified SVG masks for lifted [+], [↓], [👥] icons */
 ._--1xTZwIX4E- .HlivdmRReCw- svg,
 ._--1xTZwIX4E- .sefPSwJDinI- .zxdpjCqJYFQ- > svg,
@@ -254,6 +263,8 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   height: 16px !important;
   flex-shrink: 0 !important;
   margin: 0 !important;
+  color: inherit !important;
+  transition: none !important;
   background-color: currentColor !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
@@ -442,6 +453,7 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   display: flex !important;
   align-items: center !important;
   height: 56px !important;
+  overflow: visible !important; /* Keep the header controls' glow outside Steam's menu wrapper. */
 }
 
 .ytSNyYnMij4-:first-of-type {
@@ -833,8 +845,7 @@ html.aura-dnd .VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnoo
   align-items: center !important;
   justify-content: center !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
-              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
-              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
 .g6Q-3IUe2mE- {
@@ -848,6 +859,17 @@ html.aura-dnd .VqBHOVNze5M-:is(.online, .ingame, .watchingbroadcast, .awayOrSnoo
   background: var(--aura-glass-hover) !important;
   border-color: var(--aura-glass-rim-strong) !important;
   color: var(--aura-text) !important;
+}
+
+/* Immediate hover feedback, with the existing fade retained on mouse leave. */
+._--1xTZwIX4E- :is(.HlivdmRReCw-, .sefPSwJDinI-, .h6ztqgqtW-M-):hover,
+:is(.g6Q-3IUe2mE-, .NrXJnE7n0oc-):hover,
+html.pb-rail.pb-rail body :is([data-pb-face="add"], [data-pb-face="downloads"], [data-pb-face="friends"], [data-pb-face="news"], [data-pb-face="bell"]):hover {
+  transition: none !important;
+}
+
+html.pb-rail.pb-rail body :is([data-pb-face="add"], [data-pb-face="downloads"], [data-pb-face="friends"], [data-pb-face="news"], [data-pb-face="bell"]):not(:hover) {
+  transition: background-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
 }
 
 /* Fix Big Picture & Window Min/Max/Close Icons — Dead-Straight Centerline! */
@@ -1629,3 +1651,30 @@ html.aura-nav-shift:not([data-aura-nav="center"]):not([data-aura-shell-fallback=
 /* Aura Studio "URL nell'header" = Off: hide the URL pill (refresh, globe, address, extensions); the capsule falls back to the centred layout (js/aura-shell.js) */
 html[data-aura-url="off"] ._2qaCGzBcyVI- { display: none !important; }
 /* end titlebar: nav left, url centre */
+
+/* Header controls use the same tonal glow as active SuperNav pages. Steam's
+   root menu supplies its own open class; Aura Studio tracks its mounted session. */
+html:not(.pb-rail) .ytSNyYnMij4-:first-of-type._--XFGHAJq5c-,
+html.aura-studio-open body #aura-studio-hb.aura-header-studio-btn,
+html.aura-header-add-open ._--1xTZwIX4E- .HlivdmRReCw-,
+html.aura-header-downloads-open ._--1xTZwIX4E- .sefPSwJDinI-,
+html.aura-header-friends-open ._--1xTZwIX4E- .h6ztqgqtW-M-,
+html.aura-header-news-open .g6Q-3IUe2mE-,
+html ._56LqNWkTRfo-._--XFGHAJq5c- .NrXJnE7n0oc-,
+html.pb-rail.pb-rail [data-pb-rail="steam"]._--XFGHAJq5c- [data-pb-face="steam"],
+html.pb-rail.pb-rail.aura-studio-open body #aura-studio-hb.aura-header-studio-btn,
+html.pb-rail.pb-rail.aura-header-add-open body [data-pb-face="add"],
+html.pb-rail.pb-rail.aura-header-downloads-open body [data-pb-face="downloads"],
+html.pb-rail.pb-rail.aura-header-friends-open body [data-pb-face="friends"],
+html.pb-rail.pb-rail.aura-header-news-open body [data-pb-face="news"],
+html.pb-rail.pb-rail ._56LqNWkTRfo-._--XFGHAJq5c- [data-pb-face="bell"] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--aura-dynamic-accent) 16%, transparent), color-mix(in srgb, var(--aura-dynamic-accent) 26%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--aura-dynamic-accent) 42%, transparent) !important;
+  box-shadow: 0 4px 16px var(--aura-dynamic-glow) !important;
+  color: var(--aura-text) !important;
+}
+
+html.aura-studio-open #aura-studio-hb.aura-header-studio-btn:focus-visible {
+  outline: 2px solid var(--aura-dynamic-accent) !important;
+  outline-offset: 2px !important;
+}

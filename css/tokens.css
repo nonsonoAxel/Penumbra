@@ -157,3 +157,11 @@
   pointer-events: none;
   animation: aura-ripple 500ms var(--aura-ease-emphasized) forwards;
 }
+
+.aura-ripple-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
