@@ -636,6 +636,72 @@ html.pb-lib .Aq5NYlWgszU-._6Skb7ujdQCY- .-hiWGIFEsJs- > .HAmKIz4fv-I- { height: 
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pb-accent) 48%, transparent);
 }
 
+/* Store split button: the arrow exposes the original Steam game links. */
+.pb-nav-store-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--pb-r-ui);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.pb-lib-nav .pb-nav-store-group .pb-nav-store {
+  border-radius: var(--pb-r-ui) 0 0 var(--pb-r-ui);
+  background: transparent;
+  box-shadow: none;
+}
+html.pb-lib .pb-lib-nav .pb-nav-store-group .pb-nav-more-links {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  border-inline-start: 1px solid var(--aura-glass-rim);
+  border-radius: 0 var(--pb-r-ui) var(--pb-r-ui) 0;
+}
+.pb-lib-nav .pb-nav-store-group .pb-nav-a:hover,
+.pb-lib-nav .pb-nav-more-links[aria-expanded="true"] {
+  color: #fff;
+  background: color-mix(in srgb, var(--pb-accent) 24%, rgba(255, 255, 255, 0.08));
+}
+.pb-lib-nav .pb-nav-more-links[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Body-level portal: not clipped by the nav's overflow or the library scroller. */
+.pb-game-links-menu {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  min-width: 208px;
+  max-width: calc(100vw - 16px);
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid var(--aura-glass-rim-strong);
+  border-radius: var(--aura-r-md);
+  background: var(--aura-glass-glass-strong);
+  -webkit-backdrop-filter: var(--aura-glass-blur);
+  backdrop-filter: var(--aura-glass-blur);
+  box-shadow: var(--aura-glass-pop-shadow);
+  color: var(--aura-text);
+  font-family: var(--aura-font-sans);
+}
+.pb-game-links-menu > button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--aura-r-sm);
+  background: transparent;
+  color: inherit;
+  font: 500 13px/1.4 var(--aura-font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.pb-game-links-menu > button:hover,
+.pb-game-links-menu > button:focus-visible {
+  outline: none;
+  color: #fff;
+  background: var(--aura-glass-menu-hover);
+}
+
 .pb-nav-stats {
   display: flex;
   align-items: center;
