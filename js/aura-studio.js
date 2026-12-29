@@ -167,7 +167,7 @@
     v: 1,
     palette: 'violet',
     customHex: '#c084fc',
-    surface: 'obsidian', // 'obsidian' | 'oled' | 'twilight'
+    surface: 'obsidian', // 'obsidian' | 'oled' | 'twilight' | 'graphite'
     veil: 'balanced', // 'light' | 'balanced' | 'dark' (Shift+Tab overlay canvas opacity)
     ovDock: 'left', // 'left' | 'right' | 'top' (Shift+Tab overlay command deck side)
     header: 'normal', // 'normal' | 'icons'
@@ -286,7 +286,7 @@
     if (!raw || typeof raw !== 'object') return out;
     if (raw.palette === 'custom' || Object.prototype.hasOwnProperty.call(PRESETS, raw.palette)) out.palette = raw.palette;
     if (typeof raw.customHex === 'string' && /^#[0-9a-f]{6}$/i.test(raw.customHex)) out.customHex = raw.customHex.toLowerCase();
-    if (raw.surface === 'obsidian' || raw.surface === 'oled' || raw.surface === 'twilight') out.surface = raw.surface;
+    if (raw.surface === 'obsidian' || raw.surface === 'oled' || raw.surface === 'twilight' || raw.surface === 'graphite') out.surface = raw.surface;
     if (raw.veil === 'light' || raw.veil === 'balanced' || raw.veil === 'dark') out.veil = raw.veil;
     if (raw.ovDock === 'left' || raw.ovDock === 'right' || raw.ovDock === 'top') out.ovDock = raw.ovDock;
     out.header = raw.header === 'icons' ? 'icons' : 'normal';
@@ -467,6 +467,7 @@
   const SURFACE_VARS = ['--aura-canvas', '--aura-surface', '--aura-surface-low', '--aura-surface-card', '--aura-surface-high', '--aura-surface-highest', '--aura-text-muted'];
   // Mirrors css/aura-prefs.css; missing keys fall back to the Obsidian baseline
   const SURFACE_ROOT = {
+    graphite: { '--aura-canvas': '#121212', '--aura-surface': '#121212', '--aura-surface-low': '#191919', '--aura-surface-card': '#1e1e1e', '--aura-surface-high': '#262626', '--aura-surface-highest': '#2e2e2e', '--aura-text-muted': '#b9b9b9' },
     oled: { '--aura-canvas': '#000000', '--aura-surface': '#000000', '--aura-surface-low': '#000000', '--aura-surface-card': '#060606', '--aura-surface-high': '#101010', '--aura-surface-highest': '#1a1a1a' },
     twilight: { '--aura-canvas': '#0b0d26', '--aura-surface': '#0e1131', '--aura-surface-low': '#151946', '--aura-surface-card': '#1b2054', '--aura-surface-high': '#242a66', '--aura-surface-highest': '#2e357a', '--aura-text-muted': '#a3abc6' },
   };
@@ -485,7 +486,7 @@
     }
     // Legacy dark Obsidian ramp (pre lighter-ramp): not a user tuning, use the current defaults
     if (b['--aura-canvas'] === '#0a0b0e' && b['--aura-surface-card'] === '#13161b') return OBSIDIAN_DEFAULTS;
-    // Already holds a synced OLED/Twilight surface (marker lost): don't adopt it as Obsidian
+    // Already holds a synced non-Obsidian surface (marker lost): don't adopt it as Obsidian
     if (Object.values(SURFACE_ROOT).some((sr) => sr['--aura-canvas'] === b['--aura-canvas'] && sr['--aura-surface-card'] === b['--aura-surface-card'])) return OBSIDIAN_DEFAULTS;
     try { localStorage.setItem(ROOT_BASE_KEY, JSON.stringify(b)); } catch {}
     return b;

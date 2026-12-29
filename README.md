@@ -54,7 +54,7 @@ Friends are grouped by game, with chat one click away. Chats, group chats and no
 <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/friends.jpg" alt="Friends list grouped by game" width="100%">
 
 ## Make it yours
-Press `Ctrl+Shift+A` to open the theme's settings. Choose one of nine color presets or your own accent, and one of three backgrounds: Obsidian, OLED Pure or Twilight.
+Press `Ctrl+Shift+A` to open the theme's settings. Choose one of nine color presets or your own accent, and one of four backgrounds: Obsidian, OLED Pure, Twilight or Graphite (neutral charcoal).
 
 <img src="https://raw.githubusercontent.com/nonsonoAxel/Penumbra/main/assets/page/studio.jpg" alt="Theme settings with the color presets, in three different styles" width="100%">
 
