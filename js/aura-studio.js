@@ -179,6 +179,8 @@
     gameList: 'normal', // 'normal' | 'compact' (Library sidebar row height, see js/penumbra-gamelist.js)
     home: 'bento', // 'bento' | 'steam'
     whatsnew: 'hide', // 'hide' | 'show'
+    favoriteSize: 'normal', // 'normal' | 'compact' (Friends & Chat favorites)
+    favoriteGameIcon: 'show', // 'show' | 'hide' (game badge on favorite avatars)
     ripple: true,
     intro: 'eclipse', // 'eclipse' | 'off' (startup animation, see js/penumbra-intro.js)
     curtain: false, // Steam started with -silent: show the window once the theme is in (js/penumbra-intro.js)
@@ -298,6 +300,8 @@
     out.gameList = raw.gameList === 'compact' ? 'compact' : 'normal';
     if (raw.home === 'bento' || raw.home === 'steam') out.home = raw.home;
     if (raw.whatsnew === 'hide' || raw.whatsnew === 'show') out.whatsnew = raw.whatsnew;
+    out.favoriteSize = raw.favoriteSize === 'compact' ? 'compact' : 'normal';
+    out.favoriteGameIcon = raw.favoriteGameIcon === 'hide' ? 'hide' : 'show';
     if (typeof raw.ripple === 'boolean') out.ripple = raw.ripple;
     out.intro = raw.intro === 'off' ? 'off' : 'eclipse';
     out.curtain = raw.curtain === true;
@@ -351,6 +355,8 @@
     setAttr('data-aura-gamelist', s.gameList, 'normal');
     setAttr('data-aura-home', s.home, 'bento');
     setAttr('data-aura-whatsnew', s.whatsnew, 'hide');
+    setAttr('data-aura-favorites', s.favoriteSize, 'normal');
+    setAttr('data-aura-favorite-game-icon', s.favoriteGameIcon, 'show');
     tRoot.classList.toggle('aura-no-ripple', !s.ripple);
 
     if (targetDoc === document) {

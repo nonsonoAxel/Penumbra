@@ -13,9 +13,15 @@
   const I18N = Object.freeze({
     en: Object.freeze({
       tabAppearance: 'Appearance',
-      tabAppearanceSub: 'Color palette, surface depth, header and visual feedback.',
+      tabAppearanceSub: 'Color palette, surfaces, dynamic game accents, animations and startup.',
+      tabNavigation: 'Navigation Bar',
+      tabNavigationSub: 'Main bar position, header labels, URL bar and navigation layout.',
       tabLibrary: 'Library',
       tabLibrarySub: 'Game list position and density, Home Bento dashboard and What’s New shelf.',
+      tabFriends: 'Friends & Chat',
+      tabFriendsSub: 'Customize the favorites grid and game badges.',
+      tabOverlay: 'In-Game Overlay',
+      tabOverlaySub: 'Backdrop opacity and command deck position in the Shift+Tab overlay.',
       tabWeb: 'Store & Community',
       tabWebTitle: 'Store & Community',
       tabWebSub: 'Frame 0 controls handled natively by Millennium with zero page overhead.',
@@ -79,6 +85,13 @@
       newsTitle: '“What’s New” shelf',
       newsDesc: 'Show or hide the updates strip at the top of Library Home.',
       newsKw: 'whats new updates shelf news',
+      favoriteSizeTitle: 'Favorites size',
+      favoriteSizeDesc: 'Use smaller avatars and cards to fit more favorites in the friends list.',
+      favoriteSizeKw: 'friends chat favorites favourite compact avatar size density quick access',
+      favoriteGameIconTitle: 'Favorites game icon',
+      favoriteGameIconDesc: 'Show or hide the game icon on favorite friends’ avatars without hiding their online status.',
+      favoriteGameIconKw: 'friends chat favorites favourite game icon badge avatar status',
+      favoritesControls: 'Favorites',
       hidden: 'Hidden',
       visible: 'Visible',
       webAutoTitle: 'Trailer Autoplay (/app/)',
@@ -163,14 +176,23 @@
       filterFor: (q) => `Active filter for "${q}"`,
       clientSettingsLive: 'Client settings (live)',
       noSettingsFound: 'No settings found.',
-      fineTuning: 'Fine tuning',
+      surfaceAccents: 'Surface & Accents',
+      navigationLayout: 'Header & Navigation',
       layoutDashboard: 'Layout & Dashboard',
+      overlayControls: 'Overlay Controls',
+      startupEffects: 'Visual Feedback & Startup',
     }),
     it: Object.freeze({
       tabAppearance: 'Aspetto',
-      tabAppearanceSub: 'Palette colori, profondità della superficie, header e feedback visivo.',
+      tabAppearanceSub: 'Palette colori, superfici, accenti dinamici dei giochi, animazioni e avvio.',
+      tabNavigation: 'Barra di navigazione',
+      tabNavigationSub: 'Posizione della barra principale, etichette dell’header, barra URL e layout di navigazione.',
       tabLibrary: 'Libreria',
       tabLibrarySub: 'Posizione e densità della lista giochi, dashboard Home Bento e scaffale Novità.',
+      tabFriends: 'Amici e chat',
+      tabFriendsSub: 'Personalizza la griglia dei preferiti e le icone di gioco.',
+      tabOverlay: 'Overlay in gioco',
+      tabOverlaySub: 'Opacità dello sfondo e posizione della plancia nell’overlay Shift+Tab.',
       tabWeb: 'Negozio & Community',
       tabWebTitle: 'Negozio e Community',
       tabWebSub: 'Controlli Frame 0 gestiti nativamente da Millennium senza rallentare le pagine.',
@@ -234,6 +256,13 @@
       newsTitle: 'Scaffale "Novità"',
       newsDesc: 'Mostra o nascondi la fascia degli aggiornamenti in cima alla Home della Libreria.',
       newsKw: 'novita whats new aggiornamenti scaffale',
+      favoriteSizeTitle: 'Dimensione preferiti',
+      favoriteSizeDesc: 'Usa avatar e schede più piccoli per mostrare più preferiti nella lista amici.',
+      favoriteSizeKw: 'amici chat preferiti compatta avatar dimensione densita accesso rapido',
+      favoriteGameIconTitle: 'Icona gioco nei preferiti',
+      favoriteGameIconDesc: 'Mostra o nascondi l’icona del gioco sugli avatar degli amici preferiti senza nascondere il loro stato online.',
+      favoriteGameIconKw: 'amici chat preferiti gioco icona badge avatar stato',
+      favoritesControls: 'Preferiti',
       hidden: 'Nascosto',
       visible: 'Visibile',
       webAutoTitle: 'Trailer autoplay (/app/)',
@@ -318,13 +347,17 @@
       filterFor: (q) => `Filtro attivo per "${q}"`,
       clientSettingsLive: 'Impostazioni Client (live)',
       noSettingsFound: 'Nessuna impostazione trovata.',
-      fineTuning: 'Regolazione fine',
+      surfaceAccents: 'Superficie e accenti',
+      navigationLayout: 'Header e navigazione',
       layoutDashboard: 'Layout e Dashboard',
+      overlayControls: 'Controlli overlay',
+      startupEffects: 'Feedback visivo e avvio',
     }),
   });
   const t = (k) => I18N[LANG][k] ?? I18N.en[k] ?? k;
 
   const ICONS = {
+    friends: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 20v-2a6 6 0 0 0-4-5.7"/></svg>`,
     bug: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M7 13H3M21 13h-4M7.5 9.5 4.5 7M16.5 9.5l3-2.5M7.6 17l-3.1 2.5M16.4 17l3.1 2.5"/></svg>`,
     palette: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
     library: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/></svg>`,
@@ -348,11 +381,14 @@
   };
 
   const TABS = [
-    { id: 'appearance', label: t('tabAppearance'), title: t('tabAppearance'), sub: t('tabAppearanceSub'), icon: ICONS.palette },
-    { id: 'library', label: t('tabLibrary'), title: t('tabLibrary'), sub: t('tabLibrarySub'), icon: ICONS.library },
+    { id: 'appearance', label: t('tabAppearance'), title: t('tabAppearance'), sub: t('tabAppearanceSub'), icon: ICONS.palette, section: t('surfaceAccents') },
+    { id: 'navigation', label: t('tabNavigation'), title: t('tabNavigation'), sub: t('tabNavigationSub'), icon: ICONS.sidebar, section: t('navigationLayout') },
+    { id: 'library', label: t('tabLibrary'), title: t('tabLibrary'), sub: t('tabLibrarySub'), icon: ICONS.library, section: t('layoutDashboard') },
+    { id: 'friends', label: t('tabFriends'), title: t('tabFriends'), sub: t('tabFriendsSub'), icon: ICONS.friends, section: t('favoritesControls') },
+    { id: 'overlay', label: t('tabOverlay'), title: t('tabOverlay'), sub: t('tabOverlaySub'), icon: ICONS.layers, section: t('overlayControls') },
     { id: 'web', label: t('tabWeb'), title: t('tabWebTitle'), sub: t('tabWebSub'), icon: ICONS.globe },
-    { id: 'shortcuts', label: t('tabShortcuts'), title: t('tabShortcutsTitle'), sub: t('tabShortcutsSub'), icon: ICONS.bolt },
-    { id: 'news', label: t('tabNews'), title: t('tabNews'), sub: t('tabNewsSub'), icon: ICONS.spark },
+    { id: 'shortcuts', label: t('tabShortcuts'), title: t('tabShortcutsTitle'), sub: t('tabShortcutsSub'), icon: ICONS.key },
+    { id: 'news', label: t('tabNews'), title: t('tabNews'), sub: t('tabNewsSub'), icon: ICONS.news },
   ];
 
   const MOODS = [
@@ -373,7 +409,7 @@
       render: (doc, cfg) => makeSegmented(doc, [['obsidian', 'Obsidian'], ['oled', 'OLED Pure'], ['twilight', 'Twilight']], cfg.surface, (v) => API.set('surface', v)),
     },
     {
-      tab: 'appearance',
+      tab: 'overlay',
       id: 'veil',
       icon: ICONS.veil,
       title: t('veilTitle'),
@@ -382,7 +418,7 @@
       render: (doc, cfg) => makeSegmented(doc, [['light', t('veilLight')], ['balanced', t('veilBalanced')], ['dark', t('veilDark')]], cfg.veil, (v) => API.set('veil', v)),
     },
     {
-      tab: 'appearance',
+      tab: 'overlay',
       id: 'ovdock',
       icon: ICONS.layers,
       title: t('dockTitle'),
@@ -391,7 +427,7 @@
       render: (doc, cfg) => makeSegmented(doc, [['left', t('left')], ['right', t('right')], ['top', t('dockTop')]], cfg.ovDock || 'left', (v) => API.set('ovDock', v)),
     },
     {
-      tab: 'appearance',
+      tab: 'navigation',
       id: 'bar',
       icon: ICONS.sidebar,
       title: t('barTitle'),
@@ -400,7 +436,7 @@
       render: (doc, cfg) => makeBarPicker(doc, cfg.bar),
     },
     {
-      tab: 'appearance',
+      tab: 'navigation',
       id: 'header',
       topOnly: true,
       icon: ICONS.layers,
@@ -410,7 +446,7 @@
       render: (doc, cfg) => makeSegmented(doc, [['normal', t('headerNormal')], ['icons', t('headerIcons')]], cfg.header, (v) => API.set('header', v)),
     },
     {
-      tab: 'appearance',
+      tab: 'navigation',
       id: 'urlbar',
       icon: ICONS.layers,
       title: t('urlTitle'),
@@ -420,7 +456,7 @@
       render: (doc, cfg) => makeSegmented(doc, [['on', 'On'], ['off', 'Off']], cfg.urlbar, (v) => API.set('urlbar', v)),
     },
     {
-      tab: 'appearance',
+      tab: 'navigation',
       id: 'navpos',
       topOnly: true,
       icon: ICONS.layers,
@@ -440,6 +476,7 @@
     },
     {
       tab: 'appearance',
+      group: 'startup',
       id: 'ripple',
       icon: ICONS.ripple,
       title: t('ripTitle'),
@@ -449,6 +486,7 @@
     },
     {
       tab: 'appearance',
+      group: 'startup',
       id: 'intro',
       icon: ICONS.spark,
       title: t('introTitle'),
@@ -469,6 +507,7 @@
     },
     {
       tab: 'appearance',
+      group: 'startup',
       id: 'curtain',
       icon: ICONS.spark,
       title: t('curtainTitle'),
@@ -511,6 +550,24 @@
       desc: t('newsDesc'),
       keywords: t('newsKw'),
       render: (doc, cfg) => makeSegmented(doc, [['hide', t('hidden')], ['show', t('visible')]], cfg.whatsnew, (v) => API.set('whatsnew', v)),
+    },
+    {
+      tab: 'friends',
+      id: 'favoriteSize',
+      icon: ICONS.grid,
+      title: t('favoriteSizeTitle'),
+      desc: t('favoriteSizeDesc'),
+      keywords: t('favoriteSizeKw'),
+      render: (doc, cfg) => makeSegmented(doc, [['normal', t('densNormal')], ['compact', t('densCompact')]], cfg.favoriteSize, (v) => API.set('favoriteSize', v)),
+    },
+    {
+      tab: 'friends',
+      id: 'favoriteGameIcon',
+      icon: ICONS.friends,
+      title: t('favoriteGameIconTitle'),
+      desc: t('favoriteGameIconDesc'),
+      keywords: t('favoriteGameIconKw'),
+      render: (doc, cfg) => makeSegmented(doc, [['hide', t('hidden')], ['show', t('visible')]], cfg.favoriteGameIcon, (v) => API.set('favoriteGameIcon', v)),
     },
   ];
 
@@ -1349,11 +1406,15 @@
       headTitle.textContent = tab.title;
       headSub.textContent = tab.sub;
 
-      if (tab.id === 'appearance') {
-        renderPaletteSection(cfg);
-        renderSpecList(t('fineTuning'), SETTINGS_SPEC.filter((s) => s.tab === 'appearance'), cfg);
-      } else if (tab.id === 'library') {
-        renderSpecList(t('layoutDashboard'), SETTINGS_SPEC.filter((s) => s.tab === 'library'), cfg);
+      if (tab.section) {
+        const specs = SETTINGS_SPEC.filter((s) => s.tab === tab.id);
+        if (tab.id === 'appearance') {
+          renderPaletteSection(cfg);
+          renderSpecList(tab.section, specs.filter((s) => !s.group), cfg);
+          renderSpecList(t('startupEffects'), specs.filter((s) => s.group === 'startup'), cfg);
+        } else {
+          renderSpecList(tab.section, specs, cfg);
+        }
       } else if (tab.id === 'web') {
         renderWebSection();
       } else if (tab.id === 'news') {
