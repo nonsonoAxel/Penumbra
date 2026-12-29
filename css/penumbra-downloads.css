@@ -57,6 +57,8 @@
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
+  /* Keep the full-width artwork and its clickable graph below the controls. */
+  z-index: 1 !important;
 }
 
 .kBw3oxuz7a0- .yxoJju6lIIQ- .DDHgFeLf04o- {
@@ -141,6 +143,7 @@
 /* ---------- 3. Live panel ---------- */
 .kBw3oxuz7a0- .yxoJju6lIIQ- > ._2XEJZMSccE8- {
   flex: 0 0 clamp(400px, 44%, 520px) !important;
+  z-index: 2 !important;
   gap: 14px !important;
   margin-inline-start: auto !important;
   padding: 22px 24px 18px !important;
