@@ -399,6 +399,128 @@
   let dndKickId = null;
   let dndReg = null;
   let settleTimerId = null;
+  let headerStateTimer = null;
+  const headerManagers = new Map();
+  const headerPopups = new Map();
+  const headerHistories = new Map();
+  const HEADER_ADD_MENU = ".zZutdqif8LQ-";
+  const isFriendsPopup = (name) => /^friendslist(?:$|_)/i.test(name);
+  const isContextMenu = (name) => /^contextmenu_/i.test(name);
+  // Both the desktop megaphone (official Steam announcements) and Store > News
+  // open the Store's news hub in the main SteamBrowser.
+  function isHeaderNewsURL(value) {
+    try {
+      const url = new URL(value);
+      return (url.protocol === "https:" && url.hostname === "store.steampowered.com" &&
+        /^\/news(?:\/|$)/.test(url.pathname)) ||
+        (url.protocol === "steam:" && url.hostname === "url" && /^\/(?:SteamAnnouncements|NewsHomePage)\/?$/i.test(url.pathname));
+    } catch { return false; }
+  }
+
+  function watchHeaderPopup(popup, name = popup.GetName?.() || "") {
+    if (!isFriendsPopup(name) && !isContextMenu(name)) return;
+    const win = popup.window;
+    if (!win || win.closed || headerPopups.has(popup)) return;
+    const doc = win.document;
+    // Context-menu creation can precede the React mount. Observe only the
+    // popup's own root while identifying Add Game, never the main Steam DOM.
+    let observer = null, expiry = null;
+    const stopObserver = () => { observer?.disconnect(); observer = null; clearTimeout(expiry); };
+    const changed = () => {
+      syncHeaderStates();
+      try {
+        if (doc.querySelector(HEADER_ADD_MENU)) clearTimeout(expiry);
+      } catch {}
+    };
+    const cleanup = () => {
+      stopObserver();
+      doc.removeEventListener("visibilitychange", changed);
+      win.removeEventListener("focus", changed);
+      win.removeEventListener("blur", changed);
+      win.removeEventListener("message", onMessage);
+    };
+    const onMessage = (event) => { if (event.data === "popup-created") changed(); };
+    headerPopups.set(popup, cleanup);
+    doc.addEventListener("visibilitychange", changed);
+    win.addEventListener("focus", changed);
+    win.addEventListener("blur", changed);
+    win.addEventListener("message", onMessage);
+    if (isContextMenu(name)) {
+      observer = new MutationObserver(changed);
+      observer.observe(popup.root_element || doc.documentElement, { childList: true, subtree: true });
+      if (!doc.querySelector(HEADER_ADD_MENU)) expiry = setTimeout(stopObserver, 2500);
+    }
+  }
+
+  function watchHeaderManager(manager) {
+    if (!manager || headerManagers.has(manager)) return;
+    const created = manager.AddPopupCreatedCallback?.((popup) => {
+      try { watchHeaderPopup(popup); } catch {}
+      syncHeaderStates();
+    });
+    const destroyed = manager.AddPopupDestroyedCallback?.((popup) => {
+      try { headerPopups.get(popup)?.(); } catch {}
+      headerPopups.delete(popup);
+      // Steam dispatches destruction before deleting the popup from its map.
+      queueMicrotask(syncHeaderStates);
+    });
+    headerManagers.set(manager, () => { created?.Unregister?.(); destroyed?.Unregister?.(); });
+  }
+
+  function syncHeaderStates() {
+    if (disposed) return;
+    let add = false, downloads = false, friends = false, news = false;
+    const seenManagers = new Set();
+    const owners = [window];
+    try { if (window.opener && window.opener !== window) owners.push(window.opener); } catch {}
+    for (const owner of owners) {
+      try {
+        for (const instance of owner.SteamUIStore?.WindowStore?.SteamUIWindows || []) {
+          const win = instance.BrowserWindow;
+          if (win === window) {
+            const history = instance.m_history;
+            const route = history?.location;
+            downloads ||= /^\/library\/downloads(?:\/|$)/.test(route?.pathname || "");
+            if (/^\/browser(?:\/|$)/.test(route?.pathname || "")) {
+              const browser = owner.MainWindowBrowserManager || window.MainWindowBrowserManager;
+              news ||= isHeaderNewsURL(route.state?.strURL || browser?.DisplayURL);
+            }
+            if (history?.listen && !headerHistories.has(history)) {
+              headerHistories.set(history, history.listen(syncHeaderStates));
+            }
+          }
+        }
+      } catch {}
+      try {
+        const manager = owner.g_PopupManager;
+        if (!manager || seenManagers.has(manager)) continue;
+        seenManagers.add(manager);
+        watchHeaderManager(manager);
+        for (const popup of manager?.GetPopups?.() || []) {
+          try {
+            const name = popup.GetName?.() || "";
+            if (!isFriendsPopup(name) && !isContextMenu(name)) continue;
+            watchHeaderPopup(popup, name);
+            if (!popup.BIsVisible?.()) continue;
+            if (isFriendsPopup(name)) friends = true;
+            else add ||= Boolean(popup.window?.document.querySelector(HEADER_ADD_MENU));
+          } catch {}
+        }
+      } catch {}
+    }
+    for (const [key, on] of Object.entries({ add, downloads, friends, news })) {
+      const cls = `aura-header-${key}-open`;
+      if (root.classList.contains(cls) !== on) root.classList.toggle(cls, on);
+    }
+  }
+
+  function onHeaderStateClick(event) {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target?.closest(`${SHELL_SEL.add}, ${SHELL_SEL.downloads}, ${SHELL_SEL.friends}, ${SHELL_SEL.news}`)) return;
+    // React's native click also runs in this event. Recheck after it without
+    // waiting for a timer in the backgrounded Steam main window.
+    queueMicrotask(syncHeaderStates);
+  }
 
   function schedule() {
     if (disposed || rafId !== null) return;
@@ -445,6 +567,7 @@
   function start() {
     if (disposed || !document.body) return;
     document.addEventListener("click", onNavClick);
+    document.addEventListener("click", onHeaderStateClick, { passive: true });
     document.addEventListener("mouseover", onTipOver, { passive: true });
     // Scoped bootstrap: wait for topbar, then observe ONLY the header + lifted bar (never document.body!)
     if (!document.querySelector(SHELL_SEL.topbar)) {
@@ -471,6 +594,11 @@
     schedule();
     settleTimerId = setTimeout(() => { settleTimerId = null; if (!disposed) schedule(); }, 600);
     syncDnd();
+    syncHeaderStates();
+    // Fallback for late-initialized Steam APIs; normal updates are event-driven.
+    headerStateTimer = setInterval(() => { if (!document.hidden) syncHeaderStates(); }, 1000);
+    window.addEventListener("focus", syncHeaderStates);
+    document.addEventListener("visibilitychange", syncHeaderStates);
     try {
       const sc = (() => { try { return window.opener?.SteamClient; } catch { return null; } })() || window.SteamClient;
       dndReg = sc?.FriendSettings?.RegisterForSettingsChanges?.(onFriendSettings) || null;
@@ -512,6 +640,17 @@
     if (rafId !== null) cancelAnimationFrame(rafId);
     if (dndTimerId !== null) clearInterval(dndTimerId);
     clearTimeout(dndKickId);
+    clearInterval(headerStateTimer);
+    for (const registrations of [headerManagers, headerPopups, headerHistories]) {
+      for (const cleanup of registrations.values()) {
+        try { cleanup?.(); } catch {}
+      }
+      registrations.clear();
+    }
+    window.removeEventListener("focus", syncHeaderStates);
+    document.removeEventListener("visibilitychange", syncHeaderStates);
+    document.removeEventListener("click", onHeaderStateClick);
+    root.classList.remove("aura-header-add-open", "aura-header-downloads-open", "aura-header-friends-open", "aura-header-news-open");
     window.removeEventListener("focus", syncDnd);
     document.removeEventListener("visibilitychange", syncDnd);
     try { dndReg?.unregister?.(); } catch {}

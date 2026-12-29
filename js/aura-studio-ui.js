@@ -553,6 +553,47 @@
   let activeSession = null; // { mode: 'popup'|'overlay', doc, win, destroy }
   let opening = false;
 
+  // Reflect the mounted Studio session on its owning main window (also when
+  // launched from a separate Millennium settings window).
+  let studioHeaderRoot = null;
+  const studioSessionToken = {};
+  function findStudioHeaderRoot(targetDoc) {
+    const mainRoot = (doc) => doc && (doc.documentElement.classList.contains('MillenniumWindow_MainSteamWindow') || /^Steam$/.test(doc.title)) ? doc.documentElement : null;
+    const direct = mainRoot(targetDoc) || mainRoot(document);
+    if (direct) return direct;
+    try {
+      const openerRoot = mainRoot(window.opener?.document);
+      if (openerRoot) return openerRoot;
+    } catch {}
+    for (const owner of [window, window.opener]) {
+      try {
+        for (const instance of owner?.SteamUIStore?.WindowStore?.SteamUIWindows || []) {
+          const found = mainRoot(instance.BrowserWindow?.document);
+          if (found) return found;
+        }
+      } catch {}
+    }
+    return null;
+  }
+
+  function setActiveSession(session, targetDoc) {
+    activeSession = session;
+    if (session && !studioHeaderRoot) {
+      studioHeaderRoot = findStudioHeaderRoot(targetDoc);
+    }
+    if (!studioHeaderRoot) return;
+    // Track owners instead of clearing another window's open session on close.
+    try {
+      const sessions = studioHeaderRoot.__auraStudioOpenSessions ??= new Set();
+      if (session) sessions.add(studioSessionToken);
+      else sessions.delete(studioSessionToken);
+      studioHeaderRoot.classList.toggle('aura-studio-open', sessions.size > 0);
+      if (!sessions.size) delete studioHeaderRoot.__auraStudioOpenSessions;
+    } catch {} finally {
+      if (!session) studioHeaderRoot = null;
+    }
+  }
+
   function el(doc, tag, cls, text) {
     const node = doc.createElement(tag);
     if (cls) node.className = cls;
@@ -1473,7 +1514,7 @@
     clearOpening();
     if (activeSession) {
       const s = activeSession;
-      activeSession = null;
+      setActiveSession(null);
       try { s.destroy(); } catch {}
     }
     if (popupHandle) {
@@ -1498,7 +1539,7 @@
     doc.body.appendChild(backdrop);
     requestAnimationFrame(() => backdrop.classList.add('is-open'));
 
-    activeSession = {
+    setActiveSession({
       mode: 'overlay',
       doc,
       win: doc.defaultView,
@@ -1507,7 +1548,7 @@
         backdrop.classList.remove('is-open');
         setTimeout(() => backdrop.remove(), 200);
       },
-    };
+    }, doc);
   }
 
   function open(targetDoc, tab) {
@@ -1538,14 +1579,14 @@
           const teardown = mountStudio(hostEl, popDoc, 'popup', close, tab);
           try { popWin?.focus?.(); } catch {}
 
-          activeSession = {
+          setActiveSession({
             mode: 'popup',
             doc: popDoc,
             win: popWin,
             destroy: teardown,
-          };
+          }, targetDoc);
           return () => {
-            if (activeSession?.doc === popDoc) activeSession = null;
+            if (activeSession?.doc === popDoc) setActiveSession(null);
             teardown();
           };
         }, []);
@@ -1563,7 +1604,7 @@
           fnOnClose: () => {
             clearOpening();
             popupHandle = null;
-            if (activeSession?.mode === 'popup') activeSession = null;
+            if (activeSession?.mode === 'popup') setActiveSession(null);
           },
         });
         if (handle) {
