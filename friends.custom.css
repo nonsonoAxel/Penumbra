@@ -670,6 +670,59 @@ html.aura-friends-js .friendListHeaderContainer a:has(.addFriendButton):not(#aur
 .favoriteElement .friend.awayOrSnooze .playerNameQuickAccessContainer .playerName { color: var(--aura-fr-away) !important; }
 .favoriteElement .friend.offline .playerNameQuickAccessContainer .playerName { color: var(--aura-text-muted) !important; }
 
+/* Optional compact favorites: smaller tiles, avatars and badges, with names and status intact. */
+html[data-aura-favorites="compact"] .quickAccessFriends:not(.emptyQuickAccess) {
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)) !important;
+  gap: 6px !important;
+}
+
+html[data-aura-favorites="compact"] .quickAccessFriends > .favoriteElement {
+  height: 64px !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+}
+
+html[data-aura-favorites="compact"] .favoriteElement :is(.avatarHolder, .ChatRoomGroupAvatar, .ChatRoomMultiFriendAvatar),
+html[data-aura-favorites="compact"] .favoriteElement .avatarHolder :is(img.avatar, .avatarFrame) {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+html[data-aura-favorites="compact"] .favoriteElement .avatarHolder img.avatar {
+  border-radius: 8px !important;
+}
+
+html[data-aura-favorites="compact"] .favoriteElement .avatarHolder .avatarStatus {
+  width: 9px !important;
+  height: 9px !important;
+  outline-width: 2px !important;
+}
+
+html[data-aura-favorites="compact"] .favoriteElement .FavoriteFriend_GameIcon {
+  width: 16px !important;
+  height: 16px !important;
+  inset-inline-end: -2px !important;
+  bottom: -2px !important;
+}
+
+html[data-aura-favorites="compact"] .favoriteElement :is(.playerNameQuickAccessContainer, .clanName) {
+  bottom: 5px !important;
+  left: 4px !important;
+  right: 4px !important;
+}
+
+html[data-aura-favorites="compact"] .favoriteElement :is(.playerNameQuickAccessContainer .playerName, .clanName) {
+  font-size: 11px !important;
+}
+
+html[data-aura-favorites="compact"] .favoriteElement .ChatRoomGroupAvatar_initials {
+  font-size: 18px !important;
+}
+
+/* This is Steam's game badge, not the colored online/in-game status dot. */
+html[data-aura-favorite-game-icon="hide"] .quickAccessFriends .FavoriteFriend_GameIcon {
+  display: none !important;
+}
+
 .quickAccessFriends.emptyQuickAccess.hintDismissed {
   display: none !important;
 }
