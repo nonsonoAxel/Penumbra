@@ -141,10 +141,32 @@
 /* ---------- 3. Live panel ---------- */
 .kBw3oxuz7a0- .yxoJju6lIIQ- > ._2XEJZMSccE8- {
   flex: 0 0 clamp(400px, 44%, 520px) !important;
+  position: relative;
+  z-index: auto !important;
+  pointer-events: none;
   gap: 14px !important;
   margin-inline-start: auto !important;
   padding: 22px 24px 18px !important;
+  background: transparent !important;
+}
+
+/* Keep the panel fade behind the graph, but its contents above it. */
+.kBw3oxuz7a0- .yxoJju6lIIQ- > ._2XEJZMSccE8-::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pb-card) 82%, transparent) 12%, color-mix(in srgb, var(--pb-card) 92%, transparent) 60%) !important;
+}
+
+.kBw3oxuz7a0- .yxoJju6lIIQ- > ._2XEJZMSccE8- > * {
+  z-index: 4;
+}
+
+/* Only interactive controls capture the pointer; the graph remains accessible. */
+.kBw3oxuz7a0- .yxoJju6lIIQ- > ._2XEJZMSccE8- :is(button, a, [role="button"], .tool-tip-source, .NhYUOPeCoag-) {
+  pointer-events: auto;
 }
 
 .kBw3oxuz7a0- .tfvhH771oDE- {
