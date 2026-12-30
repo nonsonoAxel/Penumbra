@@ -257,11 +257,11 @@
   function capsuleCandidates(app) {
     const id = validId(app?.appid);
     if (!id) return [];
-    const custom = app.rt_custom_image_mtime ? listFromStore('GetCustomVerticalCapsuleURLs', app) : [];
     const raw = [
-      ...custom,
+      ...listFromStore('GetCustomVerticalCapsuleURLs', app),
       ...listFromStore('GetCachedVerticalCapsuleURL', app),
       ...listFromStore('GetVerticalCapsuleURLForApp', app),
+      ...listFromStore('GetPregeneratedVerticalCapsuleForApp', app),
       `${CDN(id)}/library_600x900.jpg`,
     ];
     const seen = new Set();

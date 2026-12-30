@@ -323,10 +323,30 @@
   function safeImgUrl(u) {
     if (typeof u !== 'string' || !u) return '';
     try {
-      const p = new URL(u);
+      // Steam returns local artwork as root-relative /customimages and /assets URLs.
+      const p = u.startsWith('/') && !u.startsWith('//') && location.hostname === 'steamloopback.host'
+        ? new URL(u, location.origin) : new URL(u);
       if (p.protocol === 'https:' || (p.protocol === 'http:' && p.hostname === 'steamloopback.host')) return p.href;
     } catch {}
     return '';
+  }
+
+  function capsuleCandidates(app) {
+    if (!app) return [];
+    // Match Steam's portrait priority: custom, local cache, store, pregenerated.
+    const methods = ['GetCustomVerticalCapsuleURLs'];
+    if (!app.BIsModOrShortcut?.()) methods.push('GetCachedVerticalCapsuleURL', 'GetVerticalCapsuleURLForApp', 'GetPregeneratedVerticalCapsuleForApp');
+    const urls = new Set();
+    for (const method of methods) {
+      try {
+        const raw = W.appStore?.[method]?.(app);
+        for (const candidate of Array.isArray(raw) ? raw : [raw]) {
+          const url = safeImgUrl(candidate);
+          if (url) urls.add(url);
+        }
+      } catch {}
+    }
+    return [...urls];
   }
 
   // LRU cache (cap 50) with optional sessionStorage persistence and eviction
@@ -682,7 +702,7 @@
     let ov = null;
     try { ov = W.appStore?.GetAppOverviewByAppID?.(appid) || null; } catch {}
     if (ov) {
-      try { preloadImg(W.appStore.GetVerticalCapsuleURLForApp?.(ov)); } catch {}
+      preloadImg(capsuleCandidates(ov)[0]);
       try { preloadImg(W.appStore.GetCustomHeroImageURLs?.(ov)?.[0]); } catch {}
     }
     const cachedHero = heroUrlCache.get(appid);
@@ -819,10 +839,7 @@
     let ov = null;
     try { ov = appid ? W.appStore.GetAppOverviewByAppID(appid) : null; } catch {}
     const facts = appid ? storeFacts(appid) : null;
-    let covers = [];
-    try {
-      if (ov) covers = [...((ov.rt_custom_image_mtime && W.appStore.GetCustomVerticalCapsuleURLs?.(ov)) || []), W.appStore.GetVerticalCapsuleURLForApp(ov)].map(safeImgUrl).filter(Boolean);
-    } catch {}
+    const covers = capsuleCandidates(ov);
     let achRaw = '', playersRaw = '';
     if (bar) {
       for (const s of bar.querySelectorAll(SEL.stat)) {
@@ -1858,51 +1875,6 @@
     }
     return document.querySelector(SEL.main);
   }
-  function clearGhost() {
-    if (pageGhost) { pageGhost.remove(); pageGhost = null; }
-  }
-  function showGhost(srcPage) {
-    if (pageGhost && pageGhost.isConnected) return;
-    const host = (watchedHost && watchedHost.isConnected) ? watchedHost : srcPage?.closest(SEL.host);
-    const main = srcPage?.closest(SEL.main);
-    if (!host || !main) return;
-    const srcScroller = main.querySelector(SEL.scroller);
-    const st = srcScroller ? srcScroller.scrollTop : 0;
-    const ghost = document.createElement('div');
-    ghost.className = 'pb-page-ghost';
-    ghost.setAttribute('aria-hidden', 'true');
-    ghost.setAttribute('inert', '');
-    // Lightweight snapshot (hero img + identity header when near top) avoids cloning 1200+ nodes & double style recalc
-    const heroEl = findHeroImg(main);
-    const idEl = st < 120 ? srcPage.querySelector(':scope > .pb-lib-id-left') : null;
-    const heroRect = heroEl && heroEl.src ? heroEl.getBoundingClientRect() : null;
-    const idRect = idEl ? idEl.getBoundingClientRect() : null;
-    const sbGap = srcScroller ? Math.max(0, Math.round(host.clientWidth - srcScroller.clientWidth)) : 0;
-    if (sbGap) ghost.style.setProperty('--pb-ghost-sb', `${sbGap}px`);
-    if (heroRect && heroRect.height > 0) ghost.style.setProperty('--pb-ghost-hero-h', `${Math.round(heroRect.height)}px`);
-    if (idRect && heroRect) ghost.style.setProperty('--pb-ghost-top', `${Math.round(idRect.top - heroRect.top)}px`);
-    if (heroEl && heroEl.src) {
-      const heroWrap = document.createElement('div');
-      heroWrap.className = 'pb-ghost-hero';
-      const heroClone = heroEl.cloneNode(false);
-      heroClone.removeAttribute('class');
-      heroClone.removeAttribute('style');
-      heroClone.removeAttribute('loading');
-      heroWrap.append(heroClone);
-      ghost.append(heroWrap);
-    }
-    if (idEl) {
-      const topWrap = document.createElement('div');
-      topWrap.className = 'pb-ghost-top';
-      topWrap.append(idEl.cloneNode(true));
-      ghost.append(topWrap);
-    }
-    ghost.querySelectorAll('[data-pb-ready]').forEach((p) => p.removeAttribute('data-pb-ready'));
-    ghost.querySelectorAll('video, audio, iframe, object, embed').forEach((m) => m.remove());
-    ghost.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-    host.append(ghost);
-    pageGhost = ghost;
-  }
 
   function isStaleContent(main, content) {
     if (!prevContentNode || !prevContentNode.isConnected) return false;
@@ -1913,13 +1885,13 @@
   }
 
   function findPage() {
-    if (currentPage && currentPage.isConnected && !currentPage.closest('.pb-page-ghost') && currentPage.querySelector(SEL.content)) return currentPage;
+    if (currentPage && currentPage.isConnected && currentPage.querySelector(SEL.content)) return currentPage;
     const scope = liveMain() || ((watchedHost && watchedHost.isConnected) ? watchedHost : document);
     const list = scope.querySelectorAll(SEL.page);
     if (!list.length) return null;
     let fallback = null;
     for (const p of list) {
-      if (p.closest('.pb-page-ghost') || !p.querySelector(SEL.content)) continue;
+      if (!p.querySelector(SEL.content)) continue;
       if (!p.hidden && p.offsetParent !== null) return p;
       fallback = p;
     }
@@ -1945,7 +1917,6 @@
     const right = content.querySelector(SEL.right);
     if (!left || !right) {
       root.classList.remove('pb-lib', 'pb-page-ready');
-      clearGhost();
       return;
     }
     if (!root.classList.contains('pb-lib')) root.classList.add('pb-lib');
@@ -1988,7 +1959,6 @@
     if (page.dataset.pbReady !== String(d.appid)) page.dataset.pbReady = String(d.appid);
     readyAppId = d.appid;
     if (!root.classList.contains('pb-page-ready')) root.classList.add('pb-page-ready');
-    clearGhost();
     bindSpy(page, navChanged);
   }
 
@@ -2025,12 +1995,11 @@
   };
   window.addEventListener('resize', onResize, { passive: true });
 
-  const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows, .pb-page-ghost';
+  const OWN = '.pb-lib-id-left, .pb-lib-nav, .pb-lib-card, .pb-shots-arrows, .pb-copyline, .pb-act, .pb-act-arrows, .pb-comm-arrows';
   const RELEVANT_ADDED_SEL = `${SEL.page}, ${SEL.content}, ${SEL.section}, ${SEL.shotsTrack}, ${SEL.actGroup}, ${SEL.commRow}, ${GIFT_SEL}, ${SIZE_SEL}, ${SEL.heroReq}, ${SEL.spotReview}, ${SEL.spotSummary}, ${SEL.spotNotice}`;
   const WATCHED_TARGET_SEL = `${SEL.left}, ${SEL.right}, ${SEL.content}, ${SEL.actFeed}, ${SEL.commGrid}, ${SEL.shotsTrack}`;
 
   let watchedHost = null;
-  let pageGhost = null;
   let prevContentNode = null;
   let prevHeroSrc = '';
   let bootMo = null;
@@ -2149,7 +2118,6 @@
       prevHeroSrc = '';
       clearTimeout(routeT);
       clearTimeout(dataBatchTimer);
-      clearGhost();
       root.classList.remove('pb-lib', 'pb-page-ready');
       resetPageObservers();
       return;
@@ -2161,7 +2129,6 @@
       const prevMain = prevPage.closest(SEL.main);
       prevContentNode = prevPage.querySelector(SEL.content);
       prevHeroSrc = findHeroImg(prevMain)?.src || '';
-      showGhost(prevPage);
     } else if (!wasGame) {
       prevContentNode = null;
       prevHeroSrc = '';
@@ -2195,7 +2162,6 @@
       if (activeAppId === id && readyAppId !== id) {
         prevContentNode = null;
         prevHeroSrc = '';
-        clearGhost();
         root.classList.remove('pb-lib', 'pb-game-route', 'pb-page-ready');
       }
     }, 1100);
@@ -2247,7 +2213,6 @@
     for (const s of activeSpies) s.off?.();
     activeSpies.clear();
     document.querySelectorAll(OWN).forEach((el) => el.remove());
-    pageGhost = null;
     prevContentNode = null;
     prevHeroSrc = '';
     root.classList.remove('pb-lib', 'pb-game-route', 'pb-page-ready');
