@@ -703,7 +703,8 @@
   };
 
   // ---------- Main Window Shortcut (Ctrl+Shift+A) & Millennium Triggers ----------
-  const isSettingsHost = isMainWindow || root.classList.contains('MillenniumWindow_Settings');
+  const isSettingsHost = isMainWindow || root.classList.contains('MillenniumWindow_Settings') ||
+    document.title === 'Millennium';
   const isStudioPopup = /^Aura Studio$/i.test(document.title || '');
 
   function onKeyDown(e) {
@@ -769,7 +770,7 @@
     }
 
     const drawer = document.querySelector('.MillenniumDesktopSidebar_Content');
-    if (drawer && !drawer.querySelector('[data-aura-studio]')) {
+    if (drawer && !drawer.closest('.pb-millennium-manager-content') && !drawer.querySelector('[data-aura-studio]')) {
       const text = drawer.textContent || '';
       if (/Penumbra|Aura Expressive|Community Hub Masonry|Masonry Community/i.test(text)) {
         const banner = drawer.ownerDocument.createElement('div');
