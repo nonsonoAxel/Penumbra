@@ -173,6 +173,7 @@
     header: 'normal', // 'normal' | 'icons'
     urlbar: 'on', // 'on' | 'off' (title-bar URL pill)
     nav: 'left', // 'left' | 'center' (title-bar pill nav position)
+    arrows: true, // back/forward arrows next to the pill nav
     bar: 'top', // 'top' | 'left' (header on top, or a side bar of icons: js/penumbra-rail.js)
     dynamic: false,
     list: 'left', // 'left' | 'right'
@@ -190,7 +191,7 @@
     'Hero Background Blur (/app/)': new Set(['Sharp', 'Blurred']),
     'Community Hub Masonry': new Set(['Bento 4 columns', 'Steam grid']),
     'Community Chip Performance': new Set(['Balanced', 'Ultra Fast (no blur)']),
-    'URL in Header (Store)': new Set(['On', 'On · Icons only', 'Hidden', 'On · Nav centered']),
+    'URL in Header (Store)': new Set(['On', 'On · Icons only', 'Hidden', 'On · Nav centered', 'On · No arrows', 'On · Icons only · No arrows']),
   });
 
   const WEB_DEFAULTS = Object.freeze({
@@ -292,6 +293,7 @@
     out.header = raw.header === 'icons' ? 'icons' : 'normal';
     out.urlbar = raw.urlbar === 'off' ? 'off' : 'on';
     out.nav = raw.nav === 'center' ? 'center' : 'left';
+    out.arrows = raw.arrows !== false;
     out.bar = raw.bar === 'left' ? 'left' : 'top';
     if (typeof raw.dynamic === 'boolean') out.dynamic = raw.dynamic;
     if (raw.list === 'left' || raw.list === 'right') out.list = raw.list;
@@ -346,6 +348,7 @@
     setAttr('data-aura-header', s.header, 'normal');
     setAttr('data-aura-url', s.urlbar, 'on');
     setAttr('data-aura-nav', s.nav, 'left');
+    setAttr('data-aura-arrows', s.arrows ? 'on' : 'off', 'on');
     setAttr('data-aura-bar', s.bar, 'top');
     setAttr('data-aura-list', s.list, 'left');
     setAttr('data-aura-gamelist', s.gameList, 'normal');
@@ -452,7 +455,7 @@
     clearTimeout(storeSyncTimer);
     storeSyncTimer = setTimeout(async () => {
       try {
-        const want = current.urlbar === 'off' || current.bar === 'left' ? 'Hidden' : current.nav === 'center' ? 'On · Nav centered' : current.header === 'icons' ? 'On · Icons only' : 'On';
+        const want = current.urlbar === 'off' || current.bar === 'left' ? 'Hidden' : current.nav === 'center' ? 'On · Nav centered' : (current.header === 'icons' ? 'On · Icons only' : 'On') + (current.arrows ? '' : ' · No arrows');
         const st = await readWebState();
         if (st.available && st.isAuraActive && st.values[STORE_COND] !== want) await setWebCondition(STORE_COND, want);
       } catch {}

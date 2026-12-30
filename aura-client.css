@@ -481,11 +481,13 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   left: var(--aura-url-mid, calc(25vw - 21px)) !important;
   transform: translateX(-50%) !important;
   z-index: 60 !important;
-  width: max(120px, min(var(--aura-url-room), clamp(180px, calc(var(--aura-url-room) * 0.8), 460px))) !important;
+  width: max(120px, min(var(--aura-url-room), 460px)) !important;
   height: 32px !important;
   min-height: 32px !important;
   margin: 0 !important;
-  padding: 0 12px 0 10px !important;
+  padding: 0 6px !important;
+  gap: 0 !important;
+  animation: pb-url-in 1ms; /* tells js/aura-shell.js that Steam drew the pill */
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
@@ -496,22 +498,154 @@ body.DesktopUI .DzHIT5Uwdts- ._--1xTZwIX4E-,
   border: 1px solid var(--aura-glass-rim) !important;
   border-radius: var(--aura-r-pill) !important;
   box-shadow: none !important;
-  transition: width var(--aura-t-med) var(--aura-ease-emphasized),
-              opacity var(--aura-t-med) var(--aura-ease-emphasized),
+  transition: opacity var(--aura-t-med) var(--aura-ease-emphasized),
               background var(--aura-t-med) var(--aura-ease-emphasized),
-              border-color var(--aura-t-med) var(--aura-ease-emphasized),
-              box-shadow var(--aura-t-med) var(--aura-ease-emphasized) !important;
+              border-color var(--aura-t-med) var(--aura-ease-emphasized) !important;
 }
 
+/* No size change here: most of the pill was a window drag area, so only its buttons got :hover. When the pill grew, the button
+   slid from under the pointer, :hover ended, the pill shrank back and the whole thing shook. */
 .UkR3sY319PuaUNuUWks2K:focus-within,
 .UkR3sY319PuaUNuUWks2K:hover {
-  width: max(120px, min(var(--aura-url-room), 560px)) !important;
   opacity: 1 !important;
-  color: #fff !important;
   background: var(--aura-glass-bg) !important;
   backdrop-filter: var(--aura-blur) !important;
   border-color: color-mix(in srgb, var(--aura-dynamic-accent) 45%, transparent) !important;
-  box-shadow: 0 0 0 3px var(--aura-dynamic-glow), 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Steam's title bar is a window drag area, which swallowed the clicks on refresh */
+.UkR3sY319PuaUNuUWks2K,
+.UkR3sY319PuaUNuUWks2K * {
+  -webkit-app-region: no-drag !important;
+}
+
+/* Parts of the pill. js/aura-shell.js finds and marks them, Steam gives them no name:
+     [data-pb-refresh] = refresh, or the spinner that replaces it while a page loads | [data-pb-idle] = that spinner, it does nothing
+     [data-pb-address] = the address and its wrappers | [data-pb-globe] = globe | [data-pb-tip] = Steam's "Loading" bubble
+   Extendium plugin: .extensions-bar-container > .extensions-bar > button.extension-button */
+@keyframes pb-url-in { from { outline-color: transparent; } }
+
+.UkR3sY319PuaUNuUWks2K [data-pb-globe],
+.UkR3sY319PuaUNuUWks2K [data-pb-tip] {
+  display: none !important;
+}
+
+/* Wrappers around refresh add no space of their own and only shrink when the address is inside them */
+.UkR3sY319PuaUNuUWks2K :has([data-pb-refresh]) {
+  flex-shrink: 0 !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.UkR3sY319PuaUNuUWks2K :has([data-pb-address]) {
+  flex-shrink: 1 !important;
+}
+
+/* Refresh and extension buttons: same 26x24 frame, same hover as the other header buttons.
+   The frame is a shadow, not a border: a border fades in from the text colour, so every new spinner flashed one. */
+.UkR3sY319PuaUNuUWks2K :is([data-pb-refresh], .extension-button) {
+  display: flex !important;
+  flex: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px transparent !important;
+  cursor: pointer !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              box-shadow var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+.UkR3sY319PuaUNuUWks2K .extension-button {
+  color: var(--aura-text-muted) !important;
+}
+.UkR3sY319PuaUNuUWks2K :is([data-pb-refresh], .extension-button):is(:hover, :focus-visible) {
+  color: var(--aura-text) !important;
+  background: var(--aura-glass-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--aura-glass-rim-strong) !important;
+}
+.UkR3sY319PuaUNuUWks2K :is([data-pb-refresh], .extension-button):active {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+.UkR3sY319PuaUNuUWks2K .extension-button svg,
+.UkR3sY319PuaUNuUWks2K [data-pb-refresh]:hover svg {
+  color: inherit !important;
+}
+
+/* --pb-refresh-x, --pb-refresh-dx, --pb-address-x: what is left of Steam's own spacing, measured by js/aura-shell.js */
+.UkR3sY319PuaUNuUWks2K [data-pb-refresh] {
+  margin: 0 7px 0 var(--pb-refresh-x, 0px) !important;
+}
+.UkR3sY319PuaUNuUWks2K svg[data-pb-refresh] {
+  padding: 3px 4px !important;
+}
+.UkR3sY319PuaUNuUWks2K [data-pb-refresh] :is(svg, img) {
+  flex: none !important;
+  width: 18px !important; /* Steam's own is 100% of the box */
+  height: 18px !important;
+  margin: 0 !important;
+  translate: var(--pb-refresh-dx, 0px) 0 !important;
+}
+
+/* The spinner stands inside the part that copies the address: only the address itself takes the pointer there */
+.UkR3sY319PuaUNuUWks2K [data-pb-idle],
+.UkR3sY319PuaUNuUWks2K :has([data-pb-idle]) {
+  pointer-events: none !important;
+}
+.UkR3sY319PuaUNuUWks2K :is([data-pb-address], .extensions-bar-container) {
+  pointer-events: auto !important;
+}
+
+/* The address: shortened with an ellipsis when there is little room, brighter on hover */
+.UkR3sY319PuaUNuUWks2K [data-pb-address] {
+  flex-shrink: 1 !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  margin: 0 0 0 var(--pb-address-x, 0px) !important;
+  padding: 0 !important; /* also on the right: Steam's own is only there without the spinner, so the address changed its length */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  transition: color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+.UkR3sY319PuaUNuUWks2K [data-pb-address] [data-pb-address] {
+  --pb-address-x: 0px;
+}
+.UkR3sY319PuaUNuUWks2K [data-pb-address]:hover {
+  color: var(--aura-text) !important;
+  opacity: 1 !important;
+}
+
+/* The plugin's own margin and ring do not fit in the pill */
+.UkR3sY319PuaUNuUWks2K .extensions-bar-container {
+  flex: none !important;
+  margin-right: 0 !important;
+  padding-left: 7px !important;
+}
+.UkR3sY319PuaUNuUWks2K .extensions-bar-container .extensions-bar {
+  align-items: center !important;
+  border: 0 !important;
+}
+.UkR3sY319PuaUNuUWks2K .extension-button img {
+  width: 16px !important;
+  height: 16px !important;
+}
+/* The puzzle's right tab makes its body look off to the left */
+.UkR3sY319PuaUNuUWks2K .extension-button > svg {
+  translate: 0.67px 0 !important;
 }
 
 .AG1LMhd36Ls- {
@@ -549,8 +683,38 @@ html.aura-urlbar-inflow .UkR3sY319PuaUNuUWks2K {
   pointer-events: auto !important;
 }
 
-/* Hide clunky back/forward arrows next to centered capsule for pure minimalism */
+/* Back/forward arrows: compact buttons in the nav capsule (bCgE577BMXA- = nothing to go to) */
 .AvYYV-KXj-0- .qMSrq2IijdQ- {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+  width: 28px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 8px 7px !important;
+  color: var(--aura-text-muted) !important;
+  background: transparent !important;
+  border-radius: 9px !important;
+  cursor: pointer !important;
+  -webkit-app-region: no-drag !important;
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+.AvYYV-KXj-0- .qMSrq2IijdQ-:hover {
+  color: var(--aura-text) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.AvYYV-KXj-0- .qMSrq2IijdQ-.bCgE577BMXA- {
+  opacity: 0.35 !important;
+  pointer-events: none !important;
+}
+
+/* Aura Studio "Back and forward arrows" = Off (also in the side bar, css/penumbra-rail.css) */
+html:root[data-aura-arrows="off"] .AvYYV-KXj-0- .qMSrq2IijdQ- {
   display: none !important;
 }
 
@@ -1603,7 +1767,7 @@ html body #aura-studio-hb.aura-header-studio-btn,
 html body .UkR3sY319PuaUNuUWks2K {
   border-radius: 10px !important;
 }
-html body .UkR3sY319PuaUNuUWks2K :is(.extensions-bar, .extension-button) { border-radius: 8px !important; }
+html body .UkR3sY319PuaUNuUWks2K :is([data-pb-refresh], .extension-button) { border-radius: 7px !important; }
 .d6lC1DgobB8- .TeJUR2Ktcfk- { border-radius: var(--pb-r-ui, 12px) !important; }
 .d6lC1DgobB8- .TeJUR2Ktcfk- .S6nGVtyaaOo- { border-radius: 9px !important; }
 .d6lC1DgobB8- .title-area-icon { border-radius: 8px !important; }

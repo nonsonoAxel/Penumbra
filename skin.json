@@ -275,7 +275,7 @@
       }
     },
     "URL in Header (Store)": {
-      "description": "Search bar position in the Store header matching the client URL bar and header layout. Managed from Aura Studio (Appearance -> URL in Header & Header). On: search aligns with the URL bar. Hidden: search sits on the right next to Wishlist. Nav centered: URL on the left, search stays on the right next to Wishlist.",
+      "description": "Search bar position in the Store header matching the client URL bar and header layout. Managed from Aura Studio (Appearance -> URL in Header & Header). On: search aligns with the URL bar. Hidden: search sits on the right next to Wishlist. Nav centered: URL on the left, search stays on the right next to Wishlist. No arrows: same, with the back and forward arrows hidden.",
       "tab": "Store & Community",
       "section": "Store",
       "default": "On",
@@ -297,7 +297,23 @@
           }
         },
         "Hidden": {},
-        "On · Nav centered": {}
+        "On · Nav centered": {},
+        "On · No arrows": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))(?:/.*)?$"
+            ],
+            "src": "css/options/web-url-on-noarrows.css"
+          }
+        },
+        "On · Icons only · No arrows": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com(?!/+(?:[Cc]heckout|[Ll]ogin|[Aa]ccount|[Cc]art|[Tt]wofactor|[Jj]oin|[Mm]obileconf|[Pp]hone)(?:[/?#]|$))(?:/.*)?$"
+            ],
+            "src": "css/options/web-url-on-icons-noarrows.css"
+          }
+        }
       }
     }
   }

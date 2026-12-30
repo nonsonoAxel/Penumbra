@@ -442,10 +442,145 @@
     tipObserver.observe(host, { childList: true });
   }
 
+  // ---------- URL pill: Steam gives its parts no name, so they are found by position and marked for aura-client.css ----------
+  const MARK = Object.freeze({ refresh: "data-pb-refresh", globe: "data-pb-globe", address: "data-pb-address", tip: "data-pb-tip", idle: "data-pb-idle" });
+  const URL_GAP = 7; // refresh to address
+  const EXT_BAR = ".extensions-bar-container"; // Extendium plugin
+  const isIcon = (el) => el.matches("svg, img") || !!el.querySelector("svg, img");
+  const centredIcons = new WeakSet();
+  let watchedUrl = null;
+  // Steam swaps the icons on every page load: the new ones are marked before they are painted
+  const urlObserver = new MutationObserver(() => { if (watchedUrl?.isConnected) markUrl(watchedUrl); });
+
+  function floatingParent(node, bar) {
+    for (let el = node.parentElement; el && el !== bar; el = el.parentElement) if (/absolute|fixed/.test(getComputedStyle(el).position)) return el;
+    return null;
+  }
+
+  // What stands before the address is, in order, refresh (or the spinner that replaces it while a page loads) and the globe
+  function findUrlParts(bar) {
+    const texts = [];
+    const walker = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.data.trim() && !n.parentElement.closest(`svg, style, ${EXT_BAR}`)) texts.push(n);
+    }
+    const text = texts.find((n) => /^\s*[a-z][a-z\d+.-]*:\S+\s*$/i.test(n.data)) || texts.find((n) => !floatingParent(n, bar));
+
+    // With the pointer on refresh Steam adds a floating bubble ("Loading")
+    const tips = new Set(texts.filter((n) => n !== text).map((n) => floatingParent(n, bar)).filter((el) => el && !isIcon(el) && !el.contains(text ?? null)));
+    const isTip = (el) => tips.has(el) || (el.children.length > 0 && [...el.children].every(isTip));
+
+    let slots = text ? [] : [...bar.children];
+    for (let node = text; node && node !== bar; node = node.parentNode) {
+      const siblings = [...node.parentNode.children];
+      slots.unshift(...siblings.filter((el) => el !== node && el.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING));
+    }
+    // One wrapper may hold both icons
+    const split = (el) => {
+      const parts = el.matches("svg") ? [] : [...el.children].filter((x) => !isTip(x));
+      return parts.length > 1 && parts.some(isIcon) ? parts.flatMap(split) : [el];
+    };
+    slots = slots.filter((el) => !el.matches(EXT_BAR) && !isTip(el)).flatMap(split);
+
+    const isDrawn = (el) => [el, ...el.querySelectorAll("*")].some((x) => x.getBoundingClientRect().width > 0);
+    const refresh = slots.find(isDrawn) || slots[0];
+    const globes = slots.slice(slots.indexOf(refresh) + 1).filter(isIcon);
+    const address = [];
+    for (let el = text?.parentElement; el && el !== bar && !el.contains(refresh ?? null); el = el.parentElement) address.unshift(el);
+    return { text, refresh, globes, address, tips };
+  }
+
+  // The spinner has no click handler, so a click on it reached the wrapper that copies the address. React keeps handlers in __reactProps$.
+  function isIdle(bar, refresh, text) {
+    if (!refresh || !text) return false;
+    const clicks = (el) => {
+      const key = Object.keys(el).find((k) => k.startsWith("__reactProps$"));
+      return !!key && Object.entries(el[key] || {}).some(([k, v]) => /^on(?:Click|Mouse(?:Down|Up)|Pointer(?:Down|Up))/.test(k) && typeof v === "function");
+    };
+    if ([refresh, ...refresh.querySelectorAll("*")].some(clicks)) return false;
+    for (let el = refresh.parentElement; ; el = el.parentElement) {
+      if (clicks(el)) return el.contains(text);
+      if (el === bar) return false;
+    }
+  }
+
+  // Spinner and arrows sit in different wrappers: refresh always starts at the pill's padding and the address URL_GAP after it,
+  // so nothing moves while a page loads
+  function alignUrl(bar, { text, refresh, address: [address] }) {
+    refresh.style.removeProperty("--pb-refresh-x");
+    address?.style.removeProperty("--pb-address-x");
+    const shift = (el, name, by) => { if (Math.abs(by) > 0.1 && Math.abs(by) < 60) el.style.setProperty(name, `${by.toFixed(2)}px`); };
+    const { borderLeftWidth, paddingLeft } = getComputedStyle(bar);
+    shift(refresh, "--pb-refresh-x", bar.getBoundingClientRect().left + parseFloat(borderLeftWidth) + parseFloat(paddingLeft) - refresh.getBoundingClientRect().left);
+    if (!address) return;
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    shift(address, "--pb-address-x", refresh.getBoundingClientRect().right + URL_GAP - range.getBoundingClientRect().left);
+  }
+
+  // Steam's arrows are not in the middle of their own icon
+  function centreIcon(refresh) {
+    const icon = refresh.querySelector("svg");
+    if (!icon || centredIcons.has(icon)) return;
+    const shapes = [...icon.querySelectorAll("path, polygon, polyline, rect, circle, line")]
+      .filter((el) => !el.closest("defs, clipPath, mask"))
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0);
+    if (!shapes.length) return;
+    centredIcons.add(icon);
+    const box = refresh.getBoundingClientRect();
+    const mid = (Math.min(...shapes.map((r) => r.left)) + Math.max(...shapes.map((r) => r.right))) / 2;
+    const dx = (parseFloat(refresh.style.getPropertyValue("--pb-refresh-dx")) || 0) + box.left + box.width / 2 - mid;
+    refresh.style.setProperty("--pb-refresh-dx", `${Math.max(-20, Math.min(20, dx)).toFixed(2)}px`);
+  }
+
+  function markUrl(bar) {
+    if (bar !== watchedUrl) {
+      urlObserver.disconnect();
+      watchedUrl = bar;
+      urlObserver.observe(bar, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    }
+    for (const el of bar.querySelectorAll(`[${MARK.globe}]`)) el.removeAttribute(MARK.globe); // hidden parts have no size to look at
+
+    const parts = findUrlParts(bar);
+    const { text, refresh, globes, address, tips } = parts;
+    const marks = [
+      [MARK.refresh, refresh ? [refresh] : []],
+      [MARK.globe, globes],
+      [MARK.address, address],
+      [MARK.tip, [...tips]],
+      [MARK.idle, isIdle(bar, refresh, text) ? [refresh] : []],
+    ];
+    for (const [mark, els] of marks) {
+      for (const old of bar.querySelectorAll(`[${mark}]`)) if (!els.includes(old)) old.removeAttribute(mark);
+      for (const el of els) el.setAttribute(mark, "");
+    }
+    if (!refresh || !bar.offsetWidth) return;
+    alignUrl(bar, parts);
+    centreIcon(refresh);
+  }
+
+  // The spinner lets the pointer through to the pill, which may hold the copy handler itself
+  function onUrlClick(event) {
+    const bar = event.target instanceof Element ? event.target.closest(SHELL_SEL.urlBar) : null;
+    const r = bar?.querySelector(`[${MARK.idle}]`)?.getBoundingClientRect();
+    if (r && event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) event.stopImmediatePropagation();
+  }
+
+  // Steam draws the pill anew when a web page opens: its CSS animation says when, without watching the whole page
+  function onUrlDrawn(event) {
+    if (event.animationName === "pb-url-in" && event.target instanceof Element && event.target.matches(SHELL_SEL.urlBar)) markUrl(event.target);
+  }
+
   function start() {
     if (disposed || !document.body) return;
     document.addEventListener("click", onNavClick);
     document.addEventListener("mouseover", onTipOver, { passive: true });
+    document.addEventListener("animationstart", onUrlDrawn);
+    document.addEventListener("click", onUrlClick, true);
+    const urlBar = document.querySelector(SHELL_SEL.urlBar);
+    if (urlBar) markUrl(urlBar);
     // Scoped bootstrap: wait for topbar, then observe ONLY the header + lifted bar (never document.body!)
     if (!document.querySelector(SHELL_SEL.topbar)) {
       bootObserver = new MutationObserver(() => {
@@ -463,7 +598,7 @@
       }, 15000);
     }
     attrObserver = new MutationObserver(() => { cachedNavLeftCss = null; lastUrlState = ""; root.classList.remove("aura-urlbar-inflow"); schedule(); });
-    attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header", "data-aura-url", "data-aura-nav", "data-aura-bar"] });
+    attrObserver.observe(root, { attributes: true, attributeFilter: ["data-aura-header", "data-aura-url", "data-aura-nav", "data-aura-arrows", "data-aura-bar"] });
     if (isRailWanted()) loadRail();
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("load", schedule);
@@ -529,6 +664,9 @@
     document.removeEventListener("DOMContentLoaded", start);
     document.removeEventListener("click", onNavClick);
     document.removeEventListener("mouseover", onTipOver);
+    document.removeEventListener("animationstart", onUrlDrawn);
+    document.removeEventListener("click", onUrlClick, true);
+    urlObserver.disconnect();
     tipObserver?.disconnect();
     window.removeEventListener("resize", onResize);
     window.__PB_RAIL__?.unmount();
