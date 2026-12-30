@@ -366,9 +366,11 @@
   grid-auto-columns: minmax(126px, calc((100% - 7 * 14px) / 8));
   gap: 14px;
   overflow-x: auto;
-  overflow-y: visible;
-  padding: 6px 2px 10px;
-  margin: -6px -2px -2px;
+  overflow-y: hidden;
+  /* Horizontal scrolling clips overflow on both axes. Leave room for the
+     capsule's hover shadow without shifting the cards or the header. */
+  padding: 10px 22px 36px;
+  margin: -10px -22px -12px;
   scrollbar-width: none;
 }
 
