@@ -91,6 +91,11 @@ body:not(.ContextMenuPopupBody):not(.DesktopToastContainer):not(._68Ebf3RFJvI-) 
   background: transparent !important;
 }
 
+/* Keep friend cards and group chevrons aligned when the scrollbar appears. */
+.friendlistListContainer {
+  scrollbar-gutter: stable !important;
+}
+
 .singleWindowDivider {
   background: var(--aura-glass-rim) !important;
   width: 2px !important;
@@ -1054,6 +1059,32 @@ html[data-recent-chats-open] .socialTabContainer > #recent-chats-tab-host { marg
   fill: var(--aura-text) !important;
 }
 
+/* Keep the Offline chevron aligned with the other headers, with the sort
+   button in a reserved slot immediately to its left. */
+.friendlistListContainer .offlineFriends > .groupHeaderContainer {
+  position: relative !important;
+}
+
+.friendlistListContainer .offlineFriends > .groupHeaderContainer > .groupName::before {
+  content: "" !important;
+  flex: 0 0 16px !important;
+  order: 1 !important;
+  margin-left: auto !important;
+}
+
+.friendlistListContainer .offlineFriends > .groupHeaderContainer > .groupName::after {
+  order: 2 !important;
+  margin-left: 0 !important;
+}
+
+.friendlistListContainer .offlineFriends > .groupHeaderContainer > .SortByRecent {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  right: 34px !important;
+  margin: auto 0 !important;
+}
+
 /* Grouped-by-game glass card */
 .friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) {
   margin: 2px 12px 8px !important;
@@ -1086,6 +1117,7 @@ html[data-recent-chats-open] .socialTabContainer > #recent-chats-tab-host { marg
 }
 
 .friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) .friend {
+  --aura-game-friend-hidden-margin: -50px;
   margin: 0 6px !important;
   padding: 6px 8px !important;
   min-height: 48px !important;
@@ -1119,6 +1151,58 @@ html[data-recent-chats-open] .socialTabContainer > #recent-chats-tab-host { marg
   contain: layout style !important;
   transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
               border-color var(--aura-t-fast) var(--aura-ease-emphasized) !important;
+}
+
+/* In-game groups animate the friend card itself, unlike online/offline groups
+   which animate a separate wrapper. Preserve Steam's enter/exit transitions. */
+.friendlistListContainer .friendGroup.gameGroup:not(.noTransitions) > .friendsContainer > .friend {
+  transition: background var(--aura-t-fast) var(--aura-ease-emphasized),
+              border-color var(--aura-t-fast) var(--aura-ease-emphasized),
+              opacity 300ms ease-in-out, margin-bottom 300ms ease-in-out !important;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.noTransitions) > .friendsContainer > .friend:is(
+  .friend-anim-appear:not(.friend-anim-appear-active),
+  .friend-anim-enter:not(.friend-anim-enter-active),
+  .friend-anim-exit-active
+) {
+  margin-bottom: calc(var(--aura-game-friend-hidden-margin, -54px) - var(--aura-friend-extra-height, 0px)) !important;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.noTransitions) > .friendsContainer > .friend.friend-anim-exit-active {
+  transition-duration: var(--aura-t-fast), var(--aura-t-fast), 200ms, 300ms !important;
+}
+
+/* Online/offline and custom groups still use Steam's smaller row offsets.
+   Collapse the full Penumbra card height (54px + 6px bottom spacing). */
+.friendlistListContainer .friendGroup > .groupList,
+.friendlistListContainer .friendGroup > .groupList > .friendCategoryContainer {
+  /* Keep the animated margins inside the group so they cannot collapse
+     with the next group's margin when the last friend is removed. */
+  display: flow-root !important;
+}
+
+.friendlistListContainer .friendGroup:not(.noTransitions) > .groupList > .friendCategoryContainer {
+  transition: opacity 300ms ease-in-out, margin-bottom 300ms ease-in-out !important;
+}
+
+.friendlistListContainer .friendGroup:not(.noTransitions) > .groupList > .friendCategoryContainer:is(
+  .friend-anim-appear:not(.friend-anim-appear-active),
+  .friend-anim-enter:not(.friend-anim-enter-active),
+  .friend-anim-exit-active
+) {
+  margin-bottom: calc(-60px - var(--aura-friend-extra-height, 0px)) !important;
+}
+
+.friendlistListContainer .friendGroup:not(.noTransitions) > .groupList > .friendCategoryContainer.friend-anim-exit-active {
+  transition-duration: 200ms, 300ms !important;
+}
+
+/* Two Rich Presence lines make the label taller than the 36px avatar.
+   Account for the extra measured height only on rows being animated. */
+.friendlistListContainer .friendGroup.gameGroup:not(.noTransitions) > .friendsContainer > .friend:is(.friend-anim-appear, .friend-anim-enter, .friend-anim-exit-active):has(> .labelHolder > .richPresenceContainer > .richPresenceLabel + .richPresenceLabel),
+.friendlistListContainer .friendGroup:not(.noTransitions) > .groupList > .friendCategoryContainer:is(.friend-anim-appear, .friend-anim-enter, .friend-anim-exit-active):has(> .friend > .labelHolder > .richPresenceContainer > .richPresenceLabel + .richPresenceLabel) {
+  --aura-friend-extra-height: 10.890625px;
 }
 
 .friendlistListContainer .friend.online {
