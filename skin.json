@@ -85,6 +85,10 @@
       "TargetJs": "js/penumbra-intro.js"
     },
     {
+      "MatchRegexString": "^Steam$",
+      "TargetJs": "js/penumbra-millennium-windows.js"
+    },
+    {
       "MatchRegexString": "^(?!https?://)",
       "TargetJs": "js/aura-studio.js"
     },

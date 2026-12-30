@@ -43,7 +43,8 @@ html[data-aura-surface="oled"] body.DesktopUI::after {
 html[data-aura-surface="oled"] .uht8-6ZJUF0- > .jsz9DAW75D8-,
 html[data-aura-surface="oled"] .OnJ8dHEJeWk- > ._5vCM-W9orgY-,
 html[data-aura-surface="oled"] .MillenniumSettings .PagedSettingsDialog_PageListColumn,
-html[data-aura-surface="oled"] .MillenniumSettings .PagedSettingDialog_ContentColumn {
+html[data-aura-surface="oled"] .MillenniumSettings .PagedSettingDialog_ContentColumn,
+html[data-aura-surface="oled"] .pb-millennium-manager-content :is(.pb-manager-nav, .pb-manager-pane) {
   background: #000000 !important;
   background-image: none !important;
   border-color: rgba(255, 255, 255, 0.10) !important;

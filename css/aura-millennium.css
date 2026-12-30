@@ -26,7 +26,8 @@ html .MillenniumSettings .DialogContent_InnerWidth {
 }
 
 /* Flush full-height Aura Studio layout — zero grain.png, zero heavy backdrop-filter */
-html .MillenniumSettings .PagedSettingsDialog_PageListColumn {
+html .MillenniumSettings .PagedSettingsDialog_PageListColumn,
+html .pb-millennium-manager-content .pb-manager-nav {
   background:
     radial-gradient(130% 42% at 18% 0%, var(--aura-set-rail-wash), transparent 72%),
     var(--aura-surface-low, #1c2027) !important;
@@ -42,7 +43,8 @@ html .MillenniumSettings .PagedSettingsDialog_PageListColumn {
   overflow: hidden !important;
 }
 
-html .MillenniumSettings .PagedSettingDialog_ContentColumn {
+html .MillenniumSettings .PagedSettingDialog_ContentColumn,
+html .pb-millennium-manager-content .pb-manager-pane {
   background:
     radial-gradient(60% 34% at 15% 0%, var(--aura-set-main-wash), transparent 72%),
     linear-gradient(180deg, var(--aura-surface-card, #21262e), var(--aura-canvas, #171a20)) !important;
@@ -57,11 +59,13 @@ html .MillenniumSettings .PagedSettingDialog_ContentColumn {
 }
 
 /* Sidebar header & navigation tabs (= .aura-studio-brand-title & .aura-studio-tab) */
-html .MillenniumSettings .HDo1-kQMln0- {
+html .MillenniumSettings .HDo1-kQMln0-,
+html .pb-millennium-manager-content .pb-manager-brand {
   color: #ffffff !important;
   font-family: var(--aura-font-display, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
   font-size: 14.5px !important;
   font-weight: 800 !important;
+  line-height: 1.2 !important;
   letter-spacing: -0.02em !important;
   text-transform: none !important;
   padding: 4px 8px 14px !important;
@@ -72,25 +76,50 @@ html .MillenniumSettings .hMFxgFd052k- {
   margin: 8px 12px !important;
 }
 
-html .MillenniumSettings .rB0bL-tvRQQ- {
-  border-radius: 12px !important;
-  margin: 2px 6px !important;
+html .MillenniumSettings .rB0bL-tvRQQ-,
+html .pb-millennium-manager-content .pb-manager-tab {
+  box-sizing: border-box;
+  min-height: 36px !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  margin: 0 0 3px !important;
   padding: 9px 12px !important;
   color: var(--aura-text-muted, #8b94a6) !important;
-  font-weight: 500 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
   transition: background-color 0.14s ease, color 0.14s ease !important;
 }
 
-html .MillenniumSettings .rB0bL-tvRQQ-:hover {
+html .MillenniumSettings .rB0bL-tvRQQ- .JQcvLkhr-Qg-,
+html .pb-millennium-manager-content .pb-manager-tab svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex: none;
+}
+
+html .MillenniumSettings .rB0bL-tvRQQ- .JQcvLkhr-Qg- {
+  margin-inline-end: 10px !important;
+  color: inherit !important;
+}
+
+html .MillenniumSettings .rB0bL-tvRQQ-:hover,
+html .pb-millennium-manager-content .pb-manager-tab:hover {
   background: rgba(255, 255, 255, 0.06) !important;
   color: var(--aura-text, #f0f3f9) !important;
 }
 
-html .MillenniumSettings .rB0bL-tvRQQ-.Active {
+html .MillenniumSettings .rB0bL-tvRQQ-:is(.Active, [aria-selected="true"]),
+html .pb-millennium-manager-content .pb-manager-tab[aria-pressed="true"] {
   background: color-mix(in srgb, var(--aura-accent-container, #3b1e6d) 82%, transparent) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px color-mix(in srgb, var(--aura-accent, #c084fc) 36%, transparent) !important;
   color: var(--aura-on-accent-container, #f3e8ff) !important;
   font-weight: 600 !important;
+}
+
+html .MillenniumSettings .rB0bL-tvRQQ-:is(.Active, [aria-selected="true"]) .JQcvLkhr-Qg-,
+html .pb-millennium-manager-content .pb-manager-tab[aria-pressed="true"] svg {
+  color: var(--aura-accent, #c084fc) !important;
+  opacity: 1;
 }
 
 /* Section headers & author/info links (= .aura-studio-head h2) */
@@ -101,6 +130,24 @@ html .MillenniumSettings .DialogHeader {
   letter-spacing: -0.025em !important;
   padding-bottom: 14px !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.065) !important;
+}
+
+/* Descriptions attach to the native heading regardless of its tabpanel wrapper. */
+.pb-millennium-settings-content .DialogHeader[data-pb-settings-description]::after {
+  content: attr(data-pb-settings-description);
+  display: block;
+}
+
+.pb-millennium-settings-content .DialogHeader[data-pb-settings-description]::after,
+.pb-millennium-manager-content .pb-millennium-description {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--aura-text-muted, #8b94a6);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
 }
 
 html .MillenniumSettings a,
@@ -122,7 +169,8 @@ html .MillenniumSettings .Field,
 html .MillenniumSettings .MillenniumThemes_ThemeItem,
 html .MillenniumSettings .MillenniumPlugins_PluginField,
 html .MillenniumSettings .MillenniumUpdates_Field,
-html .MillenniumSettings .millenniumPluginField {
+html .MillenniumSettings .millenniumPluginField,
+html .pb-millennium-manager-content .MillenniumDesktopSidebar_EditorContent .Field {
   background: var(--aura-row-fill, rgba(255, 255, 255, 0.028)) !important;
   background-image: none !important;
   border: 1px solid var(--aura-row-rim, rgba(255, 255, 255, 0.075)) !important;
@@ -271,6 +319,319 @@ html .MillenniumDesktopSidebar_Content {
   background-image: none !important;
   color: var(--aura-text, #f0f3f9) !important;
   font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+/* Main-window only: private Millennium actions must not flash the old drawer/overlay
+   while Penumbra transfers them to a native popup. Removed on a failed popout. */
+html[data-pb-manager-redirect] :is(.MillenniumDesktopSidebar, .MillenniumDesktopSidebar_Overlay):not(.pb-millennium-window *) {
+  display: none !important;
+}
+
+/* Standalone Millennium windows: keep Steam's native title bar and let its content fill the window. */
+html[data-pb-millennium-popup] .pb-millennium-window,
+html[data-pb-millennium-popup] .pb-millennium-settings-content,
+html[data-pb-millennium-popup] .pb-millennium-manager-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--aura-canvas, #171a20);
+}
+
+html[data-pb-millennium-popup="settings"] .pb-millennium-window .MillenniumSettings {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Match Aura Studio: both sides of the popup header are window drag regions.
+   Keep interactive header controls out of the drag region. */
+html[data-pb-millennium-popup="settings"] .MillenniumSettings :is(.HDo1-kQMln0-, .DialogHeader),
+html[data-pb-millennium-popup="manager"] .pb-millennium-manager-content :is(.pb-manager-brand, .pb-manager-page-header, .MillenniumDesktopSidebar_Title) {
+  -webkit-app-region: drag !important;
+}
+
+html[data-pb-millennium-popup="settings"] .MillenniumSettings :is(.HDo1-kQMln0-, .DialogHeader) :is(button, a, input, select, textarea, [role="button"], [role="combobox"], [tabindex="0"], .DialogDropDown, .MillenniumButton),
+html[data-pb-millennium-popup] .title-bar-actions,
+html[data-pb-millennium-popup] .title-bar-actions * {
+  -webkit-app-region: no-drag !important;
+}
+
+/* Library Manager uses the same two-column visual language as Millennium Settings.
+   Its native drawer and editor stay mounted in the right pane. */
+html[data-pb-millennium-popup="manager"] {
+  --pb-manager-rail-width: max(190px, 23%);
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-manager-content {
+  display: grid;
+  grid-template-columns: var(--pb-manager-rail-width) minmax(0, 1fr);
+  gap: 0;
+}
+
+html .pb-millennium-manager-content .pb-manager-nav {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: auto !important;
+}
+
+.pb-millennium-manager-content .pb-manager-brand {
+  flex: none;
+  margin-bottom: 20px;
+}
+
+.pb-millennium-manager-content .pb-manager-tab {
+  appearance: none;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif);
+  text-align: start;
+  cursor: pointer;
+}
+
+.pb-millennium-manager-content :is(.pb-manager-tab, .pb-manager-footer-button):focus-visible {
+  outline: 2px solid var(--aura-accent, #c084fc);
+  outline-offset: 2px;
+}
+
+/* Match the stacked, pill-shaped actions in the Aura Studio rail footer. */
+.pb-millennium-manager-content .pb-manager-footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pb-millennium-manager-content .pb-manager-footer-button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  color: var(--aura-text-muted, #8b94a6);
+  font: 600 12px var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.pb-millennium-manager-content .pb-manager-footer-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+.pb-millennium-manager-content .pb-manager-footer-studio {
+  min-height: 36px;
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 18%, transparent);
+  border-color: color-mix(in srgb, var(--aura-accent, #c084fc) 40%, transparent);
+  color: #fff;
+  font-size: 12.5px;
+}
+
+.pb-millennium-manager-content .pb-manager-footer-studio:hover {
+  background: color-mix(in srgb, var(--aura-accent, #c084fc) 30%, transparent);
+}
+
+.pb-millennium-manager-content .pb-manager-footer-button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.pb-millennium-manager-content .pb-manager-pane {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pb-millennium-manager-content .pb-manager-page-header {
+  flex: none;
+  min-width: 0;
+  padding: 26px 56px 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.pb-millennium-manager-content .pb-manager-page-header h1 {
+  margin: 0;
+  color: #fff;
+  font: 800 22px/1.15 var(--aura-font-sans, "Poppins", "Segoe UI", system-ui, sans-serif);
+  letter-spacing: -0.025em;
+}
+
+.pb-millennium-manager-content .pb-manager-body {
+  display: flex;
+  flex: 1 1 auto;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Only the popout uses the full-width layout; the native drawer remains unchanged as a fallback. */
+html[data-pb-millennium-popup="manager"] .pb-millennium-window .MillenniumDesktopSidebar {
+  --sidebar-width: 100%;
+  --sidebar-bg: var(--aura-surface-card, #21262e);
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  z-index: auto !important;
+  transform: none !important;
+  transition: none !important;
+  display: flex !important;
+  background: transparent !important;
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-window .MillenniumDesktopSidebar_Overlay {
+  display: none !important;
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-window .MillenniumDesktopSidebar_Content {
+  height: auto !important;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  background: transparent !important;
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-window .MillenniumDesktopSidebar_Title {
+  position: relative !important;
+  top: auto !important;
+  flex: none !important;
+  min-height: 74px;
+  box-sizing: border-box;
+  padding: 26px 56px 15px 24px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+  align-items: center;
+  color: #fff;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+}
+
+/* Steam's absolute title bar extends over the editor's back button. Keep the
+   native close control and drag region on the right, but clear the back button. */
+html[data-pb-millennium-popup="manager"]:has(.pb-millennium-manager-content[data-pb-manager-editor]) .title-area:not(.pb-millennium-window *) {
+  inset-inline-start: calc(var(--pb-manager-rail-width) + 72px) !important;
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-manager-content[data-pb-manager-editor] .MillenniumDesktopSidebar_TitleButtons,
+html[data-pb-millennium-popup="manager"] .pb-millennium-manager-content[data-pb-manager-editor] .MillenniumDesktopSidebar_TitleButtons * {
+  -webkit-app-region: no-drag !important;
+}
+
+/* Replace the overview header; retain Millennium's own title and back button in editors. */
+html[data-pb-millennium-popup="manager"] .pb-millennium-manager-content:not([data-pb-manager-editor]) .MillenniumDesktopSidebar_Title {
+  display: none !important;
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-manager-content:not([data-pb-manager-editor]) .MillenniumDesktopSidebar_Content {
+  padding: 20px 24px 24px !important;
+  box-sizing: border-box;
+}
+
+.pb-millennium-manager-content[data-pb-manager-tab="plugins"]:not([data-pb-manager-editor]) [data-pb-manager-section="themes"],
+.pb-millennium-manager-content[data-pb-manager-tab="themes"]:not([data-pb-manager-editor]) [data-pb-manager-section="plugins"] {
+  display: none !important;
+}
+
+.pb-millennium-manager-content:not([data-pb-manager-editor]) [data-pb-manager-section] {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+}
+
+.pb-millennium-manager-content:not([data-pb-manager-editor]) [data-pb-manager-section] :is(.PanelSectionTitle, ._9wgVBRkm6zw-) {
+  display: none !important;
+}
+
+.pb-millennium-manager-content:not([data-pb-manager-editor]) [data-pb-manager-section] :is(.PanelSectionRow, ._9JrFoR36S-s-) {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html .pb-millennium-manager-content [data-pb-manager-section] .MillenniumDesktopSidebar_LibraryItemButton {
+  width: 100% !important;
+  min-height: 46px;
+  box-sizing: border-box;
+  margin: 0 0 8px !important;
+  padding: 12px 16px !important;
+  background: var(--aura-row-fill, rgba(255, 255, 255, 0.028)) !important;
+  border: 1px solid var(--aura-row-rim, rgba(255, 255, 255, 0.075)) !important;
+  border-radius: var(--aura-r-sm, 12px) !important;
+  box-shadow: none !important;
+  color: var(--aura-text, #f0f3f9) !important;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: start;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+html .pb-millennium-manager-content [data-pb-manager-section] .MillenniumDesktopSidebar_LibraryItemButton:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+html .pb-millennium-manager-content [data-pb-manager-section] .MillenniumDesktopSidebar_LibraryItemButton:disabled {
+  color: var(--aura-text-muted, #8b94a6) !important;
+  cursor: default;
+}
+
+/* The rail footer replaces the original drawer banner in the popout only. */
+.pb-millennium-manager-content .aura-studio-sidebar-banner {
+  display: none !important;
+}
+
+.pb-millennium-manager-content .pb-manager-empty {
+  position: absolute;
+  top: 20px;
+  inset-inline: 24px;
+  z-index: 2;
+  color: var(--aura-text-muted, #8b94a6);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-window .MillenniumDesktopSidebar_EditorHeader {
+  margin-top: 0 !important;
+  padding: 16px 24px !important;
+  box-shadow: none !important;
+}
+
+html[data-pb-millennium-popup="manager"] .pb-millennium-window .MillenniumDesktopSidebar_EditorContent {
+  min-height: 0;
+  padding: 16px 24px 24px !important;
+  box-sizing: border-box;
 }
 
 /* Subtle monochrome glass Aura Studio button immediately to the right of the STEAM pill */

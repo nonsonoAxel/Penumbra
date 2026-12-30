@@ -673,6 +673,8 @@
 
   function openMillenniumSettings() {
     try {
+      const windows = window.opener?.__PB_MILLENNIUM_WINDOWS__ ?? window.__PB_MILLENNIUM_WINDOWS__;
+      if (windows?.openSettings('/millennium/settings/themes')) return;
       const mApi = window.opener?.MILLENNIUM_API ?? window.MILLENNIUM_API;
       if (typeof mApi?.Navigation?.Navigate === 'function') {
         mApi.Navigation.Navigate('/millennium/settings/themes');
